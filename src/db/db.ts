@@ -3,6 +3,7 @@ import type { Activity, Sex, Targets } from '../lib/targets';
 import type { UnitSystem } from '../lib/units';
 import type { DrugId } from '../lib/drugs';
 import { SHAKER_KEY, WATER_GLASS_KEY } from '../lib/shaker';
+import { removeFromLast } from '../lib/water';
 
 /** The single profile record. All measurements metric. */
 export interface Profile {
@@ -261,7 +262,14 @@ export const deleteFoodLog = (id: number) => db.foodLog.delete(id);
 
 export const listWaterSince = (fromDay: string) => db.water.where('date').aboveOrEqual(fromDay).toArray();
 export const addWater = (date: string, ml: number) => db.water.add({ date, ml });
-export const deleteWater = (id: number) => db.water.delete(id);
+/** "−" on the Food screen (workflow 18): takes `ml` off that day's most recent water entry. */
+export const removeWater = (date: string, ml: number) =>
+  db.transaction('rw', db.water, async () => {
+    const step = removeFromLast(await db.water.where('date').equals(date).toArray(), ml);
+    if (!step) return;
+    if ('delete' in step) await db.water.delete(step.delete);
+    else await db.water.update(step.update, { ml: step.ml });
+  });
 
 export const listDayMarksSince = (fromDay: string) => db.dayMarks.where('date').aboveOrEqual(fromDay).toArray();
 export const setLowIntake = (date: string, on: boolean) => (on ? db.dayMarks.put({ date, kind: 'low-intake' }) : db.dayMarks.delete(date));

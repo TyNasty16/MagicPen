@@ -1,5 +1,5 @@
 # Workflow 18 — Water follow-ups: tidy Food section and bonus cups
-Status: Draft
+Status: Built
 Milestone: Post-plan add-on (not in PLAN.md §5). Builds on workflow 17 (built). Uses only water totals already stored.
 
 ## Ideas considered
@@ -73,7 +73,7 @@ By hand: one mocked iPhone pass (390x844), two screenshots: Food water section; 
 
 ## Review checkpoints
 - Token Steward: done — trims applied (tests cut to essentials, owner-report and repeated risks removed, two screenshots, `cup` flag on `goalSteps`)
-- Code Reviewer (sonnet): before commit
+- Code Reviewer (sonnet): done — 3 small fixes applied
 - Plain-Language Explainer (haiku): summary for owner
 
 ## In plain English
@@ -89,4 +89,11 @@ You need to decide
 - Confirm four default answers: show the "Bonus cup 2" label (yes); keep "Goal reached ✓" and an empty glass if you drop back below goal (yes); keep the current first-look rule and confirm your phone's Reduce Motion setting (a setting that turns off movement effects) is off (yes); remove the quick-add and per-entry buttons on Food (yes).
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-11-28 (defaults ok: all four questions yes; Reduce Motion: owner not sure)
+
+## Build notes
+- Built as planned. `waterQuickAdds` became `waterStep` (one size); `goalSteps(from, level, cup)` covers both the goal and the bonus-cup drink.
+- Mocked iPhone pass (imperial, target 90 fl oz): first look past the goal quiet with "Bonus cup 2"; adds pour; a filled cup drinks and the label moves to "Bonus cup 3"; Food shows the glass and "− 8 fl oz" / "+ 8 fl oz", and "−" took 175 → 167. No errors, no CSP refusals.
+- Code review fixes: the Home tile's key includes units (cup size); unused `deleteWater` removed; `tsconfig.tsbuildinfo` ignored.
+- Accepted: if the target is raised after the goal, Home keeps "Goal reached ✓" with the bonus-cup glass while Food fills from the new target.
+- Tests: 402 pass (15 new in `src/lib/water18.test.ts`); build passes.
