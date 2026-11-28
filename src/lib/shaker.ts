@@ -6,7 +6,8 @@ export const SHAKER_KEY = 'steady.shaker';
 export const WATER_GLASS_KEY = 'steady.waterGlass';
 
 export interface ShakerMemory { date: string; lastTotal: number; goalShown: boolean }
-export type ShakerPlay = 'none' | 'shake' | 'goal';
+/** 'cup': a bonus cup past the water goal filled (workflow 18): a short drink, no goal queue. */
+export type ShakerPlay = 'none' | 'shake' | 'goal' | 'cup';
 
 export interface ShakerState {
   /** Fill before any animation (0..1): where the bottle was last time Home showed it. */
@@ -16,24 +17,42 @@ export interface ShakerState {
   play: ShakerPlay;
   /** Goal reached today (stays for the day, even if food is deleted later or the target changes). */
   reached: boolean;
+  /** Bonus cups finished past the goal today (water only; 0 for the shaker). */
+  cups: number;
   next: ShakerMemory;
 }
 
 const fill = (total: number, target: number) => (target > 0 ? Math.min(1, Math.max(0, total / target)) : 0);
 
-export function fillState(today: string, total: number, target: number, memory: ShakerMemory | null): ShakerState {
+/**
+ * `cup` (water only, workflow 18): once the goal is reached, water past it fills bonus cups of this many ml.
+ * With `cup = 0` (the shaker) the glass stays empty after the goal, as before.
+ */
+export function fillState(today: string, total: number, target: number, memory: ShakerMemory | null, cup = 0): ShakerState {
   const atGoal = target > 0 && total >= target;
+  // Past the goal: how far into the current bonus cup, and how many cups are finished (whole ml, never floats).
+  const bonus = (t: number) => {
+    const over = cup > 0 && target > 0 ? Math.max(0, Math.round(t) - target) : 0;
+    return { level: cup > 0 ? (over % cup) / cup : 0, cups: cup > 0 ? Math.floor(over / cup) : 0 };
+  };
+  const now = bonus(total);
   // First look of the day (or ever): the level is set quietly, no animation. If the goal was already reached, it shows as reached.
   if (!memory || memory.date !== today) {
-    return { from: atGoal ? 0 : fill(total, target), level: atGoal ? 0 : fill(total, target), play: 'none', reached: atGoal, next: { date: today, lastTotal: total, goalShown: atGoal } };
+    const lvl = atGoal ? now.level : fill(total, target);
+    return { from: lvl, level: lvl, play: 'none', reached: atGoal, cups: atGoal ? now.cups : 0, next: { date: today, lastTotal: total, goalShown: atGoal } };
   }
   const m = memory;
-  if (m.goalShown) return { from: 0, level: 0, play: 'none', reached: true, next: { ...m, lastTotal: total } };
-  const from = fill(m.lastTotal, target);
   const added = total > m.lastTotal;
+  if (m.goalShown) {
+    const before = bonus(m.lastTotal);
+    const play: ShakerPlay = added && now.cups > before.cups ? 'cup' : added && now.level > before.level ? 'shake' : 'none';
+    return { from: before.level, level: now.level, play, reached: true, cups: now.cups, next: { ...m, lastTotal: total } };
+  }
+  const from = fill(m.lastTotal, target);
   // The goal moment plays only when added protein reaches the goal (a lowered target just marks it reached).
-  if (atGoal) return { from, level: 0, play: added ? 'goal' : 'none', reached: true, next: { date: today, lastTotal: total, goalShown: true } };
-  return { from, level: fill(total, target), play: added ? 'shake' : 'none', reached: false, next: { date: today, lastTotal: total, goalShown: false } };
+  // Past the goal it ends at the bonus-cup level (water); one add that also fills a cup plays the goal moment only.
+  if (atGoal) return { from, level: now.level, play: added ? 'goal' : 'none', reached: true, cups: now.cups, next: { date: today, lastTotal: total, goalShown: true } };
+  return { from, level: fill(total, target), play: added ? 'shake' : 'none', reached: false, cups: 0, next: { date: today, lastTotal: total, goalShown: false } };
 }
 
 export function loadShakerMemory(key = SHAKER_KEY): ShakerMemory | null {

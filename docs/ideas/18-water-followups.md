@@ -24,3 +24,14 @@
 - A tiny "Added 8 fl oz, Undo" chip (I-97) would make "−" less needed.
 
 **Watch-outs:** no advice wording. Bonus cups must not read as "drink more". Use neutral text only. Restore range 0–50000 ml still holds.
+
+## After-build ideas — 2026-11-28
+
+**What landed:** Food water is one glass with "− 8 fl oz / + 8 fl oz"; Home turns the empty glass after the goal into 32 fl oz bonus cups, with a quiet "Bonus cup 2" label from the second cup on.
+
+**Follow-ups**
+1. **Make Home and Food agree after a target change (I-103).** If the target is raised after the goal, Home keeps "Goal reached ✓" while Food fills from the new target. It is rare, but the two screens tell different stories.
+2. **"Added 8 fl oz, Undo" chip (I-97, now stronger).** The "−" button is the only fix on Food now. An Undo chip right after an add covers the common stray tap without hunting for "−".
+3. **Plain bonus-cup line on Food (I-104).** For example "2 bonus cups, 64 fl oz past your goal". Facts only, no "drink more" wording. It would also help check the cup count after a "−".
+
+**Felt off:** no "Added today" list remains (I-98), so a wrong add from earlier in the day can only be walked back 8 fl oz at a time. A custom amount (I-21) would help here.

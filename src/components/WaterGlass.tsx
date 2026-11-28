@@ -13,7 +13,7 @@ const LEFTOVER: [number, number, number][] = [[33, 12, -14], [46, 12, 9], [58, 1
 const STREAM_X = 50, STREAM_TOP = -14;
 
 export interface GlassPose { level: number; angle: number; ripple: number; bob: number; stream: { top: number; bottom: number } | null; ft: number; drink: boolean }
-const REST = (level: number): GlassPose => ({ level, angle: 0, ripple: 0, bob: 0, stream: null, ft: 0, drink: false });
+export const REST = (level: number): GlassPose => ({ level, angle: 0, ripple: 0, bob: 0, stream: null, ft: 0, drink: false });
 
 function Cube({ x, y, s, r, opacity }: { x: number; y: number; s: number; r: number; opacity: number }) {
   return (
@@ -104,19 +104,23 @@ function pourSteps(from: number, to: number): Step<GlassPose>[] {
   ];
 }
 
-/** Goal: pour to the top, then the glass tips and is drunk, leaving the ice. */
-function goalSteps(from: number): Step<GlassPose>[] {
+/**
+ * Goal: pour to the top, then the glass tips and is drunk, leaving the ice. A bonus cup (`cup`, workflow 18) skips
+ * the pause before the tip. Past the goal, a fresh pour then fills the next cup to `level`.
+ */
+function goalSteps(from: number, level: number, cup = false): Step<GlassPose>[] {
   return [
     ...pourSteps(from, 1),
-    { ms: 200, pose: () => REST(1) },
+    ...(cup ? [] : [{ ms: 200, pose: () => REST(1) }]),
     { ms: 320, pose: (t) => ({ ...REST(1), angle: -38 * t, drink: true }) },
     { ms: 900, pose: (t) => ({ ...REST(1 - t), angle: -38 - 6 * t, drink: true }) },
     { ms: 380, pose: (t) => ({ ...REST(0), angle: -44 * (1 - t) }) },
+    ...(level > 0 ? pourSteps(0, level) : []),
   ];
 }
 
 /** The glass with its animation: plays `play` once when shown, then rests at `level`. Reduce Motion: no movement, same end. */
 export default function WaterGlass({ from, level, play, onSettled }: { from: number; level: number; play: ShakerPlay; onSettled?: () => void }) {
-  const pose = useFillAnimation<GlassPose>(play, REST(from), REST(level), () => (play === 'goal' ? goalSteps(from) : pourSteps(from, level)), [play, from, level], onSettled);
+  const pose = useFillAnimation<GlassPose>(play, REST(from), REST(level), () => (play === 'goal' || play === 'cup' ? goalSteps(from, level, play === 'cup') : pourSteps(from, level)), [play, from, level], onSettled);
   return <GlassDrawing pose={pose} />;
 }

@@ -7,14 +7,15 @@ import NutritionRings from '../components/NutritionRings';
 import { BackIcon, ChevronIcon } from '../components/icons';
 import { Button, Card, ScreenHeader } from '../components/ui';
 import {
-  addWater, deleteFood, deleteWater, listDayMarksSince, listFoodLogSince, listFoods, listWaterSince, listWeights, saveFoodLog, setLowIntake,
+  addWater, deleteFood, removeWater, listDayMarksSince, listFoodLogSince, listFoods, listWaterSince, listWeights, saveFoodLog, setLowIntake,
   type Food as FoodRecord, type FoodLogEntry, type Profile,
 } from '../db/db';
 import { dayKey, fromDayKey, shortDate } from '../lib/dates';
 import { dayTotals, entryTotals, MEAL_GROUPS, proteinLowDays, proteinNote, shiftDay, whole } from '../lib/nutrition';
 import { effectiveTargets } from '../lib/profileTargets';
 import { clearAddParam } from '../lib/route';
-import { waterAmount, waterQuickAdds, waterUnit } from '../lib/water';
+import { GlassDrawing, REST } from '../components/WaterGlass';
+import { bonusCupMl, waterAmount, waterStep, waterUnit } from '../lib/water';
 import { latestWeightKg } from '../lib/weight';
 
 type Sheet = { kind: 'log' } | { kind: 'edit'; entry: FoodLogEntry } | { kind: 'favourites' };
@@ -47,10 +48,16 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
   const totals = dayTotals(dayEntries);
   const dayWater = water.filter((w) => w.date === day);
   const waterMl = dayWater.reduce((s, w) => s + w.ml, 0);
+  const u = profile.units;
+  const step = waterStep(u);
+  const waterTarget = targets ? Math.round(targets.waterMl) : 0;
+  const waterOf = targets ? `of ${waterAmount(targets.waterMl, u)} ${waterUnit(u)}` : waterUnit(u);
+  // Below the goal: the share of it; past it: how far into the current bonus cup (as on Home).
+  const waterOver = Math.max(0, Math.round(waterMl) - waterTarget);
+  const waterLevel = waterTarget <= 0 ? 0 : Math.round(waterMl) < waterTarget ? waterMl / waterTarget : (waterOver % bonusCupMl(u)) / bonusCupMl(u);
   const marked = marks.some((m) => m.date === day);
   const pl = targets ? proteinLowDays(entries, marks.map((m) => m.date), targets.proteinG, now) : undefined;
   const note = pl ? proteinNote(pl.low, pl.logged) : null;
-  const u = profile.units;
 
   return (
     <div className="space-y-3.5">
@@ -94,28 +101,22 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
       </div>
 
       <Card>
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.07em] text-muted">Water</p>
-            <p><b className="font-serif text-xl">{waterAmount(waterMl, u)}</b> <span className="text-sm text-muted">{targets ? `/ ${waterAmount(targets.waterMl, u)} ` : ''}{waterUnit(u)}</span></p>
+        <section aria-label="Water">
+          {/* Workflow 18: the same glass as Home, shown still, with one "−" and one "+" step. */}
+          <p className="sr-only" aria-live="polite">{`Water ${waterAmount(waterMl, u)} ${waterOf}.`}</p>
+          <div aria-hidden className="flex items-end justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-[0.07em] text-muted">Water</p>
+              <p className="mt-1 font-serif text-2xl leading-none font-semibold">{waterAmount(waterMl, u)}</p>
+              <p className="mt-1 text-xs text-muted">{waterOf}</p>
+            </div>
+            <GlassDrawing pose={REST(waterLevel)} width={56} />
           </div>
-          <div className="flex gap-1.5">
-            {waterQuickAdds(u).map((q) => (
-              <button key={q.label} type="button" aria-label={`Add ${q.label.slice(2)} water`} onClick={() => addWater(day, q.ml)} className="min-h-11 rounded-2xl border border-line bg-surface px-3 text-sm font-semibold text-accent">{q.label.replace(' fl oz', '').replace(' ml', '')}</button>
-            ))}
+          <div className="mt-2.5 grid grid-cols-2 gap-2">
+            <button type="button" aria-label={`Remove ${step.amount} water`} disabled={dayWater.length === 0} onClick={() => removeWater(day, step.ml)} className="min-h-11 rounded-2xl border border-line bg-surface font-semibold text-accent disabled:opacity-40">− {step.amount}</button>
+            <button type="button" aria-label={`Add ${step.amount} water`} onClick={() => addWater(day, step.ml)} className="min-h-11 rounded-2xl border border-line bg-surface font-semibold text-accent">+ {step.amount}</button>
           </div>
-        </div>
-        {dayWater.length > 0 && (
-          <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Water logged">
-            {dayWater.map((w) => (
-              <li key={w.id}>
-                <button type="button" aria-label={`Remove ${waterAmount(w.ml, u)} ${waterUnit(u)}`} onClick={() => deleteWater(w.id!)} className="min-h-11 rounded-full bg-track px-3 text-xs text-muted">
-                  {u === 'imperial' ? `${waterAmount(w.ml, u)} fl oz` : `${Math.round(w.ml)} ml`} ✕
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+        </section>
       </Card>
 
       <Card>
