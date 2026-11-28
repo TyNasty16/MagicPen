@@ -1,5 +1,5 @@
 # Workflow 19 — Dependency override (Dependabot alert)
-Status: Draft
+Status: Built
 Milestone: Maintenance, outside PLAN.md §5 (milestones 1-7 are done); same kind of change as workflow 13
 
 ## Ideas considered
@@ -35,7 +35,7 @@ I-100 note (lives here because package.json can't hold comments): the override e
 
 ## Review checkpoints
 - Token Steward: done — trims applied (lockfile-only install, single check list, one preview pass)
-- Code Reviewer: before commit
+- Code Reviewer: done — no issues
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -43,4 +43,8 @@ I-100 note (lives here because package.json can't hold comments): the override e
 GitHub, the site that hosts the app's code, flagged two small pieces of borrowed code (called dependencies) as having a moderate security weakness. Both pieces only run while the app is being built, so they are not part of what you see or use on your phone. The fix is a narrow instruction telling the build process to use a patched, newer version of one of them, with no change to the app's screens, wording, or your data. The one risk is that this kind of workaround can hide a future conflict between parts, so a reminder is recorded to remove it once the upstream tool is fixed. It costs nothing and does not touch health records or privacy.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-11-28
+
+## Build notes
+- Done as planned: `npm audit` 0, build ok (sw.js + workbox), 387 tests pass, filelist still on minimatch 5.1.9, app loads offline in preview. CI uses Node 22 (minimatch 11 needs 20+).
+- Code review: no issues; lockfile changes limited to the glob subtree, all dev-only, npm registry URLs with integrity hashes.
