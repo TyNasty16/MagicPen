@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-28 (19 after-build, I-102) · Totals: 💡 89 · ✅ 63 · ⏭️ 36_
+_Last updated: 2026-11-28 (18 after-build, I-103, I-104) · Totals: 💡 91 · ✅ 64 · ⏭️ 36_
 
 ---
 
@@ -29,7 +29,7 @@ _Last updated: 2026-11-28 (19 after-build, I-102) · Totals: 💡 89 · ✅ 63 �
 | I-15 | "Save a copy first" link inside the reset card | 04e opening | Deferred until Milestone 7 export. |
 | I-16 | Short "All data erased" note after the reload | 04e after-build | Owner lands on the disclaimer with no sign the wipe worked. |
 | I-18 | Check other open tabs / installed app after a reset (stale data until refresh) | 04e after-build | Possibly a refresh prompt. |
-| I-21 | Custom water amount | 05 after-build | Quick-adds are only 8 oz / 250 ml and 16 oz / 500 ml; custom was deferred. |
+| I-21 | Custom water amount | 05 after-build, 18 after-build | Water is now one 8 fl oz / 250 ml step with −/+ (18); custom was deferred. Long-press for a bigger step is one option. |
 | I-22 | 7-day protein strip on the Food screen | 05 after-build | Small bars per day vs target, so the protein note can be seen. |
 | I-23 | Recent foods list (one tap to log again) | 05 after-build, 05b opening | For foods not saved to My Foods. 05b also suggested "recent online picks" for offline use; same list would cover both. |
 | I-25 | Warn when an online product's calories don't match its protein/carbs/fat | 05b after-build | Volunteer entries can be wrong (one shake was about 3x off). Simple arithmetic check, no medical wording. |
@@ -88,9 +88,10 @@ _Last updated: 2026-11-28 (19 after-build, I-102) · Totals: 💡 89 · ✅ 63 �
 | I-94 | Tint the lid softly after the goal so the empty bottle reads as "done", not "nothing logged" | 16 after-build | Calm colour only, no new text. A "Preview" for the sequence could join I-74. |
 | I-95 | Share the "Goal reached ✓" line style between the shaker and the glass so they read as a pair | 17 opening | Optional. |
 | I-96 | Tiny ripple only (no full pour) for rapid repeat quick-adds | 17 opening | Optional; keeps rapid taps calm. |
-| I-97 | Short "Added 8 fl oz, Undo" chip after a water quick-add | 17 after-build | A stray tap is easy and the pour makes it look deliberate. Same style as the "barely ate" Undo chip. |
+| I-97 | Short "Added 8 fl oz, Undo" chip after a water quick-add | 17 after-build, 18 after-build | (18: more useful now that "−" is the only fix on Food.) A stray tap is easy and the pour makes it look deliberate. Same style as the "barely ate" Undo chip. |
 | I-98 | Tap the glass on the Food screen for an "Added today" list to fix a mistake | 18 opening | Replaces the removed chips; optional. |
-| I-99 | Quiet "Bonus cup 2" count label from the second bonus cup on | 18 opening | Suggested answer to an open question. |
+| I-103 | After the target is raised past a reached goal, make Home and Food agree (Home keeps "Goal reached ✓" while Food fills from the new target) | 18 after-build | Known accepted limit from 18. Fix idea: end the "goal reached" state when the total falls below the new target. |
+| I-104 | Plain bonus-cup line on Food, e.g. "2 bonus cups, 64 fl oz past your goal" | 18 after-build | Facts only; the cup count is shown on Home only. No "drink more" wording. |
 | I-101 | Check that fails if `npm audit --omit=dev` finds anything | 19 opening, 19 after-build | Keeps shipped code at 0 findings. |
 | I-102 | Override removal check: each upgrade pass (I-77), delete the workbox-build glob override, reinstall, run `npm audit`, build and tests; keep it deleted if audit stays at 0 | 19 after-build | Closes the loop on I-100. Optional: a CI step that does this trial monthly and only reports. |
 | I-64 | After a password change, offer "Back up now with the new password" | 11 second look | Keeps the newest Dropbox copy on the new password. |
@@ -167,8 +168,10 @@ _Last updated: 2026-11-28 (19 after-build, I-102) · Totals: 💡 89 · ✅ 63 �
 | D-58 | Range toggle (7 / 30 / 90 days / All) on the Home weight chart (was I-84) | 15 opening | 15 — PR pending; 90 days default, choice remembered on the phone; 7 days also added to the Body screen |
 | D-59 | Tap details on the weight chart show BMI and category as words (was I-85) | 15 opening | 15 — PR pending; label, key, dotted line labels and tap details all use words |
 | D-60 | Protein shaker on Home: fills with protein, shakes on add, once-a-day goal sequence, "Goal reached ✓" (owner's design) | 16 opening, Owner request | 16 — PR pending; Reduce Motion respected, memory kept on the phone and not backed up, 381 tests pass |
-| D-61 | Water glass on Home: ice, pour on add, goal drink, "+ 8 fl oz" button outside the picture (owner's design) | 17 opening, Owner request | 17 — PR pending; one shared fill driver with the shaker, protein goal first then water, Reduce Motion respected, 387 tests pass || D-62 | Dependabot alert cleared (19) | 19 opening (approach 2, recommended) | 19 — one scoped override (`workbox-build` glob ^14.0.6, minimatch 11.0.9); filelist branch needed no change |
+| D-61 | Water glass on Home: ice, pour on add, goal drink, "+ 8 fl oz" button outside the picture (owner's design) | 17 opening, Owner request | 17 — PR pending; one shared fill driver with the shaker, protein goal first then water, Reduce Motion respected, 387 tests pass |
+| D-62 | Dependabot alert cleared (19) | 19 opening (approach 2, recommended) | 19 — one scoped override (`workbox-build` glob ^14.0.6, minimatch 11.0.9); filelist branch needed no change |
 | D-63 | Note why the override exists and when to remove it (was I-100) | 19 opening | 19 — written in workflow 19 (package.json cannot hold comments); remove once vite-plugin-pwa / workbox-build ships patched versions |
+| D-64 | Food water: glass with −/+ 8 fl oz; Home: 32 fl oz bonus cups past the goal (18). Includes the quiet "Bonus cup 2" label (was I-99) | 18 opening | 18 — PR pending; one step size (`waterStep`), bonus-cup drink via `goalSteps`, label from cup 2 on, 402 tests pass |
 
 ## ⏭️ Skipped
 
