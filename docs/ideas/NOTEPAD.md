@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-28 (18 after-build, I-103, I-104) · Totals: 💡 91 · ✅ 64 · ⏭️ 36_
+_Last updated: 2026-11-28 (20 opening, I-105, I-106) · Totals: 💡 93 · ✅ 64 · ⏭️ 36_
 
 ---
 
@@ -92,6 +92,8 @@ _Last updated: 2026-11-28 (18 after-build, I-103, I-104) · Totals: 💡 91 · �
 | I-98 | Tap the glass on the Food screen for an "Added today" list to fix a mistake | 18 opening | Replaces the removed chips; optional. |
 | I-103 | After the target is raised past a reached goal, make Home and Food agree (Home keeps "Goal reached ✓" while Food fills from the new target) | 18 after-build | Known accepted limit from 18. Fix idea: end the "goal reached" state when the total falls below the new target. |
 | I-104 | Plain bonus-cup line on Food, e.g. "2 bonus cups, 64 fl oz past your goal" | 18 after-build | Facts only; the cup count is shown on Home only. No "drink more" wording. |
+| I-105 | Profile switch for fill pop-ups (all / goals only / off) | 20 opening | For days with many small water adds. Stored on the phone. |
+| I-106 | Shorter pop-up for repeat adds in a row | 20 opening | Keeps rapid taps calm. |
 | I-101 | Check that fails if `npm audit --omit=dev` finds anything | 19 opening, 19 after-build | Keeps shipped code at 0 findings. |
 | I-102 | Override removal check: each upgrade pass (I-77), delete the workbox-build glob override, reinstall, run `npm audit`, build and tests; keep it deleted if audit stays at 0 | 19 after-build | Closes the loop on I-100. Optional: a CI step that does this trial monthly and only reports. |
 | I-64 | After a password change, offer "Back up now with the new password" | 11 second look | Keeps the newest Dropbox copy on the new password. |
