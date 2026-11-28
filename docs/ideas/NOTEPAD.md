@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-28 (19 opening, I-100 to I-101) · Totals: 💡 89 · ✅ 61 · ⏭️ 36_
+_Last updated: 2026-11-28 (19 after-build, I-102) · Totals: 💡 89 · ✅ 63 · ⏭️ 36_
 
 ---
 
@@ -91,8 +91,8 @@ _Last updated: 2026-11-28 (19 opening, I-100 to I-101) · Totals: 💡 89 · ✅
 | I-97 | Short "Added 8 fl oz, Undo" chip after a water quick-add | 17 after-build | A stray tap is easy and the pour makes it look deliberate. Same style as the "barely ate" Undo chip. |
 | I-98 | Tap the glass on the Food screen for an "Added today" list to fix a mistake | 18 opening | Replaces the removed chips; optional. |
 | I-99 | Quiet "Bonus cup 2" count label from the second bonus cup on | 18 opening | Suggested answer to an open question. |
-| I-100 | Note why each package override exists and when to remove it (e.g. when vite-plugin-pwa ships a fix) | 19 opening | Add to the I-77 upgrade pass. Also relates to I-29. |
-| I-101 | Check that fails if `npm audit --omit=dev` finds anything | 19 opening | Keeps shipped code at 0 findings. |
+| I-101 | Check that fails if `npm audit --omit=dev` finds anything | 19 opening, 19 after-build | Keeps shipped code at 0 findings. |
+| I-102 | Override removal check: each upgrade pass (I-77), delete the workbox-build glob override, reinstall, run `npm audit`, build and tests; keep it deleted if audit stays at 0 | 19 after-build | Closes the loop on I-100. Optional: a CI step that does this trial monthly and only reports. |
 | I-64 | After a password change, offer "Back up now with the new password" | 11 second look | Keeps the newest Dropbox copy on the new password. |
 | I-65 | Re-usable security tick-list in the docs, re-checked quarterly | 11 second look | Owner checklist split into "Now" and "When you have time". |
 | I-66 | Show "Last backed up" next to the Home Screen notice | 11 second look | Makes the real protection visible. |
@@ -167,7 +167,8 @@ _Last updated: 2026-11-28 (19 opening, I-100 to I-101) · Totals: 💡 89 · ✅
 | D-58 | Range toggle (7 / 30 / 90 days / All) on the Home weight chart (was I-84) | 15 opening | 15 — PR pending; 90 days default, choice remembered on the phone; 7 days also added to the Body screen |
 | D-59 | Tap details on the weight chart show BMI and category as words (was I-85) | 15 opening | 15 — PR pending; label, key, dotted line labels and tap details all use words |
 | D-60 | Protein shaker on Home: fills with protein, shakes on add, once-a-day goal sequence, "Goal reached ✓" (owner's design) | 16 opening, Owner request | 16 — PR pending; Reduce Motion respected, memory kept on the phone and not backed up, 381 tests pass |
-| D-61 | Water glass on Home: ice, pour on add, goal drink, "+ 8 fl oz" button outside the picture (owner's design) | 17 opening, Owner request | 17 — PR pending; one shared fill driver with the shaker, protein goal first then water, Reduce Motion respected, 387 tests pass |
+| D-61 | Water glass on Home: ice, pour on add, goal drink, "+ 8 fl oz" button outside the picture (owner's design) | 17 opening, Owner request | 17 — PR pending; one shared fill driver with the shaker, protein goal first then water, Reduce Motion respected, 387 tests pass || D-62 | Dependabot alert cleared (19) | 19 opening (approach 2, recommended) | 19 — one scoped override (`workbox-build` glob ^14.0.6, minimatch 11.0.9); filelist branch needed no change |
+| D-63 | Note why the override exists and when to remove it (was I-100) | 19 opening | 19 — written in workflow 19 (package.json cannot hold comments); remove once vite-plugin-pwa / workbox-build ships patched versions |
 
 ## ⏭️ Skipped
 

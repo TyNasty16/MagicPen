@@ -22,3 +22,11 @@
 - Dev and build tools only; nothing in the shipped app changes, so no product-rule, privacy or medical-wording impact; cost stays $0.
 - Re-run build, check the sw.js precache list and all tests after the change.
 - Overrides can hide a real incompatibility later; keep the removal note.
+
+## After-build ideas — 2026-11-28
+
+**What landed:** One scoped override (workbox-build glob ^14.0.6) clears the alert; the filelist branch was outside the advisory range, so it was left alone.
+
+**Follow-ups**
+1. **Removal check for I-100 (new I-102).** In each upgrade pass (I-77), delete the override, reinstall, then run `npm audit`, build and tests. If audit stays at 0, leave it deleted. Why: an override nobody revisits can hide a real incompatibility later.
+2. **Audit guard (I-101, repeated).** A check that fails if `npm audit --omit=dev` finds anything keeps shipped code at 0 findings.
