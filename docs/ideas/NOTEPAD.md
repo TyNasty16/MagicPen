@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-29 (21 opening) · Totals: 💡 96 · ✅ 65 · ⏭️ 36_
+_Last updated: 2026-11-29 (21 after-build) · Totals: 💡 96 · ✅ 66 · ⏭️ 36_
 
 ---
 
@@ -31,7 +31,6 @@ _Last updated: 2026-11-29 (21 opening) · Totals: 💡 96 · ✅ 65 · ⏭️ 36
 | I-18 | Check other open tabs / installed app after a reset (stale data until refresh) | 04e after-build | Possibly a refresh prompt. |
 | I-21 | Custom water amount | 05 after-build, 18 after-build | Water is now one 8 fl oz / 250 ml step with −/+ (18); custom was deferred. Long-press for a bigger step is one option. |
 | I-22 | 7-day protein strip on the Food screen | 05 after-build | Small bars per day vs target, so the protein note can be seen. |
-| I-23 | Recent foods list (one tap to log again) | 05 after-build, 05b opening | For foods not saved to My Foods. 05b also suggested "recent online picks" for offline use; same list would cover both. |
 | I-25 | Warn when an online product's calories don't match its protein/carbs/fat | 05b after-build | Volunteer entries can be wrong (one shake was about 3x off). Simple arithmetic check, no medical wording. |
 | I-27 | Add common café and restaurant items to the built-in list | 05b after-build | Online search mostly misses Starbucks-type items. Needs a sourced data list. |
 | I-28 | Keep the barcode on a saved food (and on "not found" hand entry) so the next scan finds it offline | 05c opening, 05c after-build | Needs a new stored field. Deliberately left out of 05c. |
@@ -78,7 +77,6 @@ _Last updated: 2026-11-29 (21 opening) · Totals: 💡 96 · ✅ 65 · ⏭️ 36
 | I-82 | Bullet-journal redesign: dot-grid pages, washi-tape section labels, bullet-journal signifiers, sticky notes, handwritten notes (Caveat, self-hosted) | Owner, 2026-11-27 | Your idea, parked: not sure yet. Mockups: `docs/screenshots/14-bujo-screen-*.png` (Home, Doses, Body, Food) and `14-bujo-1-dot-grid.png` (the weight chart you liked). Questions still open: handwriting for numbers?, tape colours, Symptoms and Profile screens. |
 | I-83 | Profile switch "Plain line" to turn off the BMI colours on weight charts | 15 opening | Accessibility and comfort option; stored on the phone. |
 | I-86 | Add a non-colour mark per BMI category (dot shape or line style) on the weight chart | 15 after-build | Red and green can look alike to some colour-blind readers; words already carry the meaning, this adds a visual cue. |
-| I-87 | Show the weight change for the chosen range ("-2.1 lb in 30 days") next to the range toggle | 15 after-build | Home shows change since start only. Facts only, no advice. |
 | I-88 | Name the odd weigh-in when a BMI outside 10 to 80 turns the whole chart plain | 15 after-build | Today the chart goes plain with no reason shown. Factual wording ("This weigh-in looks unusual, check it"), no advice. |
 | I-89 | Still (no animation) shaker also in the Food screen header | 16 opening | Optional. |
 | I-90 | Faint "last 7 days" row of tiny bottles | 16 opening | Optional; facts only. |
@@ -107,7 +105,9 @@ _Last updated: 2026-11-29 (21 opening) · Totals: 💡 96 · ✅ 65 · ⏭️ 36
 | I-59 | Real-iPhone check that the Share sheet offers Calendar for the .ics reminder | 10 after-build, 11 after-build, 12 after-build, 15 after-build, 17 after-build | (17: glass pour and drink smooth, Reduce Motion goes to the end state.) Owner check after release. If it does not, fall back to a download link or a "Copy to Files" step. Same check list covers Dropbox sign-in, Back up now and Restore, plus (from 11) barcode scan, photo pick, report share and a Home Screen update, since only mocked runs were done against the new CSP. From 12: confetti runs smoothly, Reduce Motion is respected, nothing repeats after reopening. |
 | I-67 | SHA-pin the GitHub Actions | 11 after-build | Left out of Phase 1 on purpose. Dependabot can keep the hashes fresh. |
 | I-68 | Check the live site's CSP after deploy (no policy errors in the console) | 11 after-build | The CSP is a meta tag and does not cover sw.js (GitHub Pages cannot send headers). |
-| I-69 | Show a plain build version and date in Settings | 11 after-build | Confirms the Home Screen copy has updated. Earlier "commit hash" idea was judged too developer-ish. |
+| I-111 | Tap the weight-change line to see the two weigh-ins it used (dates and weights) | 21 after-build | Explains "over 28 days" under a "30 days" button. Facts only. |
+| I-112 | Pre-select the meal last used for a Recent food | 21 after-build | Numbers and servings already fill in; the meal is still picked each time. |
+| I-113 | Tap the "App updated" line in Settings to copy it | 21 after-build | Handy for problem reports. Pairs with I-110. |
 
 ## ✅ Done
 
@@ -178,6 +178,7 @@ _Last updated: 2026-11-29 (21 opening) · Totals: 💡 96 · ✅ 65 · ⏭️ 36
 | D-63 | Note why the override exists and when to remove it (was I-100) | 19 opening | 19 — written in workflow 19 (package.json cannot hold comments); remove once vite-plugin-pwa / workbox-build ships patched versions |
 | D-64 | Food water: glass with −/+ 8 fl oz; Home: 32 fl oz bonus cups past the goal (18). Includes the quiet "Bonus cup 2" label (was I-99) | 18 opening | 18 — PR pending; one step size (`waterStep`), bonus-cup drink via `goalSteps`, label from cup 2 on, 402 tests pass |
 | D-65 | Fill pop-up: shaker and glass play big and centred when protein or water is added; Home tiles still (was I-105, the on/off switch) | 20 opening | 20 |
+| D-66 | Recent foods (5) in Log food; app version line in Settings; weight change line for 7/30/90 days (was I-23, I-69, I-87) | 05 after-build, 05b opening, 11 after-build, 15 after-build | 21 — recents from the food log (My Foods left out, 60 days, fills the form); "App updated" build time at the bottom of Settings; change line on Home and Body (not on "All"), 424 tests pass |
 
 ## ⏭️ Skipped
 

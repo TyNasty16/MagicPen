@@ -37,3 +37,14 @@
 - Privacy: recents come from data already on the phone; the build date is baked in at build time; no new network calls.
 - Cost: $0. A build-time define in `vite.config.ts` adds nothing to hosting.
 - Keep the Recent list from re-sending foods online; picking one must never trigger a search.
+
+## After-build ideas — 2026-11-29
+
+**What landed:** Recent foods (5) in Log food, an "App updated" line at the bottom of Settings, and a weight-change line under the 7/30/90 day buttons on Home and Body.
+
+**Follow-ups**
+1. **Tap the weight-change line to see the two weigh-ins it used** (dates and weights). Why: "over 28 days" is easier to trust when you can see which weigh-ins it compared. Facts only.
+2. **Pre-select the meal you used last time for a Recent food.** Why: the form fills the numbers and servings, but you still pick the meal each time; the same food is usually eaten at the same meal.
+3. **Tap the "App updated" line to copy it.** Why: handy when you report a problem or check that the Home Screen copy matches the website. Pairs with I-110 ("Check for update").
+
+**Anything that felt off:** Nothing serious. The weight line says "over 28 days" under a "30 days" button, which is honest but may look like a mismatch at first glance; the tap-for-detail idea above would explain it. Recent foods leave the list when the matching log entry is deleted (known and accepted).
