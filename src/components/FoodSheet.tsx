@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { deleteFoodLog, saveFood, saveFoodLog, type FoodLogEntry, type FoodValues, type Meal } from '../db/db';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { deleteFoodLog, listFoodLogSince, listFoods, saveFood, saveFoodLog, type FoodLogEntry, type FoodValues, type Meal } from '../db/db';
+import { addDays, dayKey } from '../lib/dates';
+import { recentFoods, RECENT_DAYS, type RecentFood } from '../lib/recentFoods';
 import { fromUsda, loadFoods, pickValues, searchFoods, statesAmount, type Pickable, type PickedValues, type UsdaFood } from '../lib/foodSearch';
 import { lookupBarcode, searchOnline } from '../lib/offClient';
 import { BARCODE_TEXT, type ShortFormat } from '../lib/barcode';
@@ -33,6 +36,8 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
   const [meal, setMeal] = useState<Meal>(initial?.meal ?? 'none');
   const [favourite, setFavourite] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Recent foods (workflow 21): read when the sheet opens (nothing else writes the log while it is open); not shown when editing.
+  const recent = useLiveQuery(async () => (initial ? [] : recentFoods(await listFoodLogSince(dayKey(addDays(new Date(), -RECENT_DAYS))), await listFoods())), []) ?? [];
 
   // A new pick fills the name; changing grams keeps whatever name is in the box. Online picks pre-tick My Foods.
   const fill = (v: PickedValues, newPick: boolean, online: boolean) => {
@@ -84,7 +89,7 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
       footer={<Button className="w-full" onClick={save}>Save{preview}</Button>}
     >
       <div className="space-y-4">
-        {!initial && <FoodSearch onPick={fill} />}
+        {!initial && <FoodSearch onPick={fill} recent={recent} onRecent={(r) => { fill(r, true, false); setServings(String(r.servings)); }} />}
         <Field label="Name" htmlFor="fname" error={errors.name} hint={servingDesc ? `Per serving: ${servingDesc}` : undefined}>
           <input id="fname" className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
         </Field>
@@ -154,7 +159,7 @@ type Online = { state: 'idle' } | { state: 'notice' } | { state: 'loading' } | {
  * Search box: the built-in USDA list (on the phone) first; "Search online" sends the words to Open Food Facts only when tapped.
  * Picking a food and a portion fills the form.
  */
-function FoodSearch({ onPick }: { onPick: (v: PickedValues, newPick: boolean, online: boolean) => void }) {
+function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, newPick: boolean, online: boolean) => void; recent: RecentFood[]; onRecent: (r: RecentFood) => void }) {
   const [foods, setFoods] = useState<UsdaFood[]>();
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
@@ -248,8 +253,24 @@ function FoodSearch({ onPick }: { onPick: (v: PickedValues, newPick: boolean, on
 
   const results = foods && !picked ? searchFoods(foods, query) : [];
   const unit = picked?.food.unit ?? 'g';
+  const [recentUsed, setRecentUsed] = useState(false);
   return (
     <div className="rounded-2xl border border-line bg-bg/60 p-3">
+      {recent.length > 0 && !query && !picked && !recentUsed && (
+        <div className="mb-3">
+          <p className="mb-1 text-sm font-medium" id="recent-label">Recent</p>
+          <ul role="list" className="divide-y divide-line overflow-hidden rounded-xl bg-surface" aria-labelledby="recent-label">
+            {recent.map((r, i) => (
+              <li key={`${r.name}-${i}`}>
+                <button type="button" onClick={() => { setRecentUsed(true); onRecent(r); }} className="flex min-h-11 w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm">
+                  <span className="min-w-0 truncate font-medium">{r.name}</span>
+                  <span className="shrink-0 text-xs text-muted">{whole(r.proteinG)} g protein · {whole(r.kcal)} kcal</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <label htmlFor="fsearch" className="mb-1 block text-sm font-medium">Search foods</label>
       <input
         id="fsearch"
