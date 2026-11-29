@@ -1,5 +1,5 @@
 # Workflow 21 — Three picks from the notepad (I-23, I-69, I-87)
-Status: Draft
+Status: Built
 Milestone: Post-plan add-on (not in PLAN.md §5). Small extras from `docs/ideas/NOTEPAD.md`.
 
 ## Ideas considered
@@ -70,7 +70,7 @@ By hand: one mocked iPhone pass (390x844) with 2 screenshots: (1) Log food sheet
 
 ## Review checkpoints
 - Token Steward: done — trims applied (shorter ideas note, two screenshots, duplicate lines removed)
-- Code Reviewer: before commit
+- Code Reviewer: done — 3 small fixes applied
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -78,4 +78,10 @@ By hand: one mocked iPhone pass (390x844) with 2 screenshots: (1) Log food sheet
 This plan adds three small extras to the app, and each one only shows or repeats information you already have. First, the Log food screen gets a "Recent" list at the top with up to 8 foods you logged in the last 60 days, so you can add one again with a single tap. Tapping a recent food only fills in the form with its numbers and the amount you used last time, and nothing is saved until you press Save. Second, the bottom of Settings shows a small grey line saying when the current version of the app was made, so you can tell whether an update has reached your phone. Third, a small grey line under the 7, 30 and 90 day buttons on Home and on the Weight screen states how much your weight changed over that time, using plain facts with no "good" or "bad" label. Nothing new is sent off your phone, the way your data is stored does not change, and the cost stays at $0 a month. Two things to know: deleting a log entry also removes that food from the Recent list, and the Settings line can show an older time until a new version reaches your phone.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-11-29 (after a mockup). Answers: a recent food fills the form; servings start at last time's; with fewer than 2 weigh-ins the line is simply not shown; build line at the bottom of Settings. After the mockup the owner also approved: no change line on "All" (the tile's "since start" covers it) and at most 5 recent foods.
+
+## Build notes
+- Built: `recentFoods.ts` (5 foods, 60 days, My Foods left out), `buildInfo.ts` + `__BUILD_TIME__` define (`src/globals.d.ts`), `weightChange.ts` used by Home and Body.
+- Mocked iPhone pass: Recent fills "Greek yogurt, plain" with its numbers; Home 30 days shows "−2.6 lb over 28 days (first to last weigh-in)"; All and 7 days (one weigh-in) show no line; Settings shows "App updated: …". No errors.
+- Code review fixes: the change line names the real span between the first and last weigh-in in the range (e.g. "over 28 days" with weekly weigh-ins), not the button's length; 24-hour time can no longer print "24:05"; Recent list keeps list semantics for VoiceOver.
+- Known: the dev server also shows a time (harmless). Tests: 424 pass (11 new in `notepad21.test.ts`); build passes.

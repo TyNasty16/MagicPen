@@ -36,7 +36,7 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
   const [meal, setMeal] = useState<Meal>(initial?.meal ?? 'none');
   const [favourite, setFavourite] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  // Recent foods (workflow 21): read once when the sheet opens; not shown when editing.
+  // Recent foods (workflow 21): read when the sheet opens (nothing else writes the log while it is open); not shown when editing.
   const recent = useLiveQuery(async () => (initial ? [] : recentFoods(await listFoodLogSince(dayKey(addDays(new Date(), -RECENT_DAYS))), await listFoods())), []) ?? [];
 
   // A new pick fills the name; changing grams keeps whatever name is in the box. Online picks pre-tick My Foods.
@@ -259,9 +259,9 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
       {recent.length > 0 && !query && !picked && !recentUsed && (
         <div className="mb-3">
           <p className="mb-1 text-sm font-medium" id="recent-label">Recent</p>
-          <ul className="divide-y divide-line overflow-hidden rounded-xl bg-surface" aria-labelledby="recent-label">
+          <ul role="list" className="divide-y divide-line overflow-hidden rounded-xl bg-surface" aria-labelledby="recent-label">
             {recent.map((r, i) => (
-              <li key={i}>
+              <li key={`${r.name}-${i}`}>
                 <button type="button" onClick={() => { setRecentUsed(true); onRecent(r); }} className="flex min-h-11 w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm">
                   <span className="min-w-0 truncate font-medium">{r.name}</span>
                   <span className="shrink-0 text-xs text-muted">{whole(r.proteinG)} g protein · {whole(r.kcal)} kcal</span>

@@ -7,7 +7,7 @@ export type RecentFood = FoodValues & { servings: number };
 const sameKey = (f: FoodValues) => [f.name.trim().toLowerCase(), f.kcal, f.proteinG, f.carbsG, f.fatG, f.fiberG ?? ''].join('|');
 
 /** Up to `limit` different foods, newest first, each with the servings last used. */
-export function recentFoods(entries: FoodLogEntry[], mine: FoodValues[], limit = 8): RecentFood[] {
+export function recentFoods(entries: FoodLogEntry[], mine: FoodValues[], limit = 5): RecentFood[] {
   const skip = new Set(mine.map(sameKey));
   const seen = new Set<string>();
   const out: RecentFood[] = [];
