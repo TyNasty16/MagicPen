@@ -34,10 +34,10 @@ describe('weight change for the range', () => {
   const today = new Date(2026, 10, 29);
   const w = (date: string, kg: number) => ({ date, kg });
   it.each([
-    ['30 days, a loss', [w('2026-11-01', 90), w('2026-11-29', 89)], '30d', 'imperial', '−2.2 lb over 28 days (first to last weigh-in)'],
-    ['7 days, a gain in kg', [w('2026-11-24', 80), w('2026-11-28', 80.6)], '7d', 'metric', '+0.6 kg over 4 days (first to last weigh-in)'],
-    ['no change', [w('2026-11-01', 90), w('2026-11-29', 90)], '30d', 'metric', 'No change over 28 days (first to last weigh-in)'],
-    ['the real span is named', [w('2026-11-20', 90), w('2026-11-29', 89.5)], '30d', 'metric', '−0.5 kg over 9 days (first to last weigh-in)'],
+    ['30 days, a loss', [w('2026-11-01', 90), w('2026-11-29', 89)], '30d', 'imperial', '−2.2 lb in the last 30 days'],
+    ['7 days, a gain in kg', [w('2026-11-24', 80), w('2026-11-28', 80.6)], '7d', 'metric', '+0.6 kg in the last 7 days'],
+    ['no change', [w('2026-11-01', 90), w('2026-11-29', 90)], '30d', 'metric', 'No change in the last 30 days'],
+    ['weigh-ins spanning only 3 days still name the period (owner, 22)', [w('2026-11-26', 90), w('2026-11-29', 89.5)], '90d', 'metric', '−0.5 kg in the last 90 days'],
     ['one weigh-in in range: no line', [w('2026-10-01', 92), w('2026-11-29', 90)], '30d', 'metric', undefined],
     ['All: no line (the tile says "since start")', [w('2026-01-01', 99), w('2026-11-29', 90)], 'all', 'metric', undefined],
   ] as const)('%s', (_, daily, range, u, out) => expect(rangeChange([...daily], range, u, today)).toBe(out));

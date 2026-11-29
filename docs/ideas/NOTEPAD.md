@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-29 (owner idea I-114) · Totals: 💡 97 · ✅ 66 · ⏭️ 36_
+_Last updated: 2026-11-29 (22 after-build) · Totals: 💡 98 · ✅ 67 · ⏭️ 36_
 
 ---
 
@@ -102,13 +102,14 @@ _Last updated: 2026-11-29 (owner idea I-114) · Totals: 💡 97 · ✅ 66 · ⏭
 | I-66 | Show "Last backed up" next to the Home Screen notice | 11 second look | Makes the real protection visible. |
 | I-57 | Password reminder: "write it down" check and optional hint | 10 after-build | A forgotten password cannot be recovered. A hint stored in the file header would be unencrypted, so the owner must be warned. Could also ask once, a week later, "Do you still have your password?" |
 | I-58 | Restore preview that compares the backup with what is on the phone | 10 after-build | e.g. "Backup: 12 injections, 40 weights. On this phone: 14 injections, 43 weights." Facts only. Helps avoid restoring over newer data. |
-| I-59 | Real-iPhone check that the Share sheet offers Calendar for the .ics reminder | 10 after-build, 11 after-build, 12 after-build, 15 after-build, 17 after-build | (17: glass pour and drink smooth, Reduce Motion goes to the end state.) Owner check after release. If it does not, fall back to a download link or a "Copy to Files" step. Same check list covers Dropbox sign-in, Back up now and Restore, plus (from 11) barcode scan, photo pick, report share and a Home Screen update, since only mocked runs were done against the new CSP. From 12: confetti runs smoothly, Reduce Motion is respected, nothing repeats after reopening. |
+| I-59 | Real-iPhone check that the Share sheet offers Calendar for the .ics reminder | 10 after-build, 11 after-build, 12 after-build, 15 after-build, 17 after-build, 22 after-build | (22: photo-dot taps still open the photo with the new chart touch.) (17: glass pour and drink smooth, Reduce Motion goes to the end state.) Owner check after release. If it does not, fall back to a download link or a "Copy to Files" step. Same check list covers Dropbox sign-in, Back up now and Restore, plus (from 11) barcode scan, photo pick, report share and a Home Screen update, since only mocked runs were done against the new CSP. From 12: confetti runs smoothly, Reduce Motion is respected, nothing repeats after reopening. |
 | I-67 | SHA-pin the GitHub Actions | 11 after-build | Left out of Phase 1 on purpose. Dependabot can keep the hashes fresh. |
 | I-68 | Check the live site's CSP after deploy (no policy errors in the console) | 11 after-build | The CSP is a meta tag and does not cover sw.js (GitHub Pages cannot send headers). |
 | I-111 | Tap the weight-change line to see the two weigh-ins it used (dates and weights) | 21 after-build | Explains "over 28 days" under a "30 days" button. Facts only. |
 | I-112 | Pre-select the meal last used for a Recent food | 21 after-build | Numbers and servings already fill in; the meal is still picked each time. |
 | I-113 | Tap the "App updated" line in Settings to copy it | 21 after-build | Handy for problem reports. Pairs with I-110. |
-| I-114 | Weight chart: the weigh-in details box covers the graph; show it only while you tap or press-and-slide along the line, and hide it when you let go | Owner, 2026-11-29 | Your idea. Applies to Home and Body charts. |
+| I-116 | Keyboard and screen-reader way to read a weigh-in now that the chart details show only on touch (e.g. a plain list of recent weigh-ins under the chart, or arrow keys) | 22 after-build | The details box no longer stays up, so the chart label and text summary are the only route. Facts only. |
+| I-117 | Keep a quick tap's details visible for about 1 second after release | 22 opening, 22 after-build | Today a quick tap hides at once (the default). Add only if it feels too brief on the real iPhone. |
 
 ## ✅ Done
 
@@ -180,6 +181,7 @@ _Last updated: 2026-11-29 (owner idea I-114) · Totals: 💡 97 · ✅ 66 · ⏭
 | D-64 | Food water: glass with −/+ 8 fl oz; Home: 32 fl oz bonus cups past the goal (18). Includes the quiet "Bonus cup 2" label (was I-99) | 18 opening | 18 — PR pending; one step size (`waterStep`), bonus-cup drink via `goalSteps`, label from cup 2 on, 402 tests pass |
 | D-65 | Fill pop-up: shaker and glass play big and centred when protein or water is added; Home tiles still (was I-105, the on/off switch) | 20 opening | 20 |
 | D-66 | Recent foods (5) in Log food; app version line in Settings; weight change line for 7/30/90 days (was I-23, I-69, I-87) | 05 after-build, 05b opening, 11 after-build, 15 after-build | 21 — recents from the food log (My Foods left out, 60 days, fills the form); "App updated" build time at the bottom of Settings; change line on Home and Body (not on "All"), 424 tests pass |
+| D-67 | Weight change line names the period (7/30/90 days); chart details show only while you touch the chart (was I-114, I-115) | Owner, 2026-11-29 | 22 — "−1.4 lb in the last 30 days" (no "first to last weigh-in"); tooltip, cursor line and dot gated on touch/hover, `touch-pan-y` keeps page scroll, 424 tests pass |
 
 ## ⏭️ Skipped
 
