@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-29 (20 after-build) · Totals: 💡 94 · ✅ 65 · ⏭️ 36_
+_Last updated: 2026-11-29 (21 opening) · Totals: 💡 96 · ✅ 65 · ⏭️ 36_
 
 ---
 
@@ -86,6 +86,8 @@ _Last updated: 2026-11-29 (20 after-build) · Totals: 💡 94 · ✅ 65 · ⏭�
 | I-92 | Move the shaker animation to CSS transforms on one group instead of redrawing the SVG every frame | 16 after-build | Only if it stutters on the real phone; add "shaker smoothness" to the I-59 check list. |
 | I-93 | If a pop-up opens mid-sequence, pause the goal sequence; save "seen" only when it finishes, so a closed app still gets to see it | 16 after-build | Both are known rare limits from 16. |
 | I-94 | Tint the lid softly after the goal so the empty bottle reads as "done", not "nothing logged" | 16 after-build | Calm colour only, no new text. A "Preview" for the sequence could join I-74. |
+| I-109 | Hide button on a "Recent" food you never want suggested | 21 opening | Optional; stored on the phone. |
+| I-110 | "Check for update" button next to the build version line in Settings | 21 opening | Optional; plain reload of the app files. |
 | I-95 | Share the "Goal reached ✓" line style between the shaker and the glass so they read as a pair | 17 opening | Optional. |
 | I-96 | Tiny ripple only (no full pour) for rapid repeat quick-adds | 17 opening | Optional; keeps rapid taps calm. |
 | I-97 | Short "Added 8 fl oz, Undo" chip after a water quick-add | 17 after-build, 18 after-build | (18: more useful now that "−" is the only fix on Food.) A stray tap is easy and the pour makes it look deliberate. Same style as the "barely ate" Undo chip. |
