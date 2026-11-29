@@ -114,7 +114,7 @@ function goalSteps(from: number): Step[] {
 }
 
 /** The shaker with its animation: plays `play` once when shown, then rests at `level`. Reduce Motion: no movement, same end. */
-export default function ProteinShaker({ from, level, play, goal, onSettled }: { from: number; level: number; play: ShakerPlay; goal: number; onSettled?: () => void }) {
+export default function ProteinShaker({ from, level, play, goal, width, onSettled }: { from: number; level: number; play: ShakerPlay; goal: number; width?: number; onSettled?: () => void }) {
   const pose = useFillAnimation<ShakerPose>(play, REST(from), REST(level), () => (play === 'goal' ? goalSteps(from) : shakeSteps(from, level)), [play, from, level], onSettled);
-  return <ShakerDrawing pose={pose} goal={goal} />;
+  return <ShakerDrawing pose={pose} goal={goal} width={width} />;
 }

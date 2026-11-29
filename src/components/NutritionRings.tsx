@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
 import ProteinShaker from './ProteinShaker';
-import { loadShakerMemory, saveShakerMemory, shakerState, type ShakerState } from '../lib/shaker';
+import { loadShakerMemory, shakerState } from '../lib/shaker';
 import type { Targets } from '../lib/targets';
 import { whole, type Totals } from '../lib/nutrition';
 
@@ -91,21 +90,9 @@ function MiniRing({ frac: f, colour }: { frac: number; colour: string }) {
  * shakes when protein is added and is drunk when the goal is reached; today's calories below. Carbs and fat are on Food.
  */
 export function CompactNutritionRings({ totals, targets, today }: { totals: Totals; targets: Targets; today: string }) {
-  const protein = Math.round(totals.proteinG);
-  const key = `${today}|${protein}|${targets.proteinG}`;
-  const handled = useRef<string>();
-  const [shaker, setShaker] = useState<ShakerState>(() => shakerState(today, protein, targets.proteinG, loadShakerMemory()));
-  const [settledKey, setSettledKey] = useState<string>(); // which state's animation has finished
-  // Work out (and remember) what to show once per change, so the animation plays once and not on every visit.
-  useEffect(() => {
-    if (handled.current === key) return;
-    handled.current = key;
-    const s = shakerState(today, protein, targets.proteinG, loadShakerMemory());
-    saveShakerMemory(s.next);
-    setShaker((cur) => (cur.play === s.play && cur.from === s.from && cur.level === s.level && cur.reached === s.reached ? cur : s));
-  }, [key, today, protein, targets.proteinG]);
-  // "Goal reached" appears once the goal moment has finished (straight away with Reduce Motion or after it played).
-  const reachedShown = shaker.reached && (shaker.play !== 'goal' || settledKey === key);
+  // Still: the fill pop-up does the moving (workflow 20). This only reads the remembered state; it never writes it.
+  const shaker = shakerState(today, Math.round(totals.proteinG), targets.proteinG, loadShakerMemory());
+  const reachedShown = shaker.reached;
   const summary = `Protein ${whole(totals.proteinG)} of ${targets.proteinG} g.${shaker.reached ? ' Goal reached.' : ''} Calories ${whole(totals.kcal)} of ${targets.calories.toLocaleString()} kcal.`;
   return (
     <div role="img" aria-label={summary}>
@@ -116,7 +103,7 @@ export function CompactNutritionRings({ totals, targets, today }: { totals: Tota
           <p className="text-sm font-semibold">Protein</p>
           <p className={`mt-1 text-xs font-semibold whitespace-nowrap text-[#3b7a57] ${reachedShown ? '' : 'invisible'}`}>Goal reached ✓</p>
         </div>
-        <ProteinShaker from={shaker.from} level={shaker.level} play={shaker.play} goal={targets.proteinG} onSettled={() => setSettledKey(key)} />
+        <ProteinShaker from={shaker.level} level={shaker.level} play="none" goal={targets.proteinG} />
       </div>
       <div className="mt-2.5 flex items-center justify-center gap-2" aria-hidden>
         <MiniRing frac={frac(totals.kcal, targets.calories)} colour="stroke-clay" />
