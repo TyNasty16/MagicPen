@@ -123,7 +123,7 @@ function goalSteps(from: number, level: number, cup = false): Step<GlassPose>[] 
 }
 
 /** The glass with its animation: plays `play` once when shown, then rests at `level`. Reduce Motion: no movement, same end. */
-export default function WaterGlass({ from, level, play, onSettled }: { from: number; level: number; play: ShakerPlay; onSettled?: () => void }) {
+export default function WaterGlass({ from, level, play, width, onSettled }: { from: number; level: number; play: ShakerPlay; width?: number; onSettled?: () => void }) {
   const pose = useFillAnimation<GlassPose>(play, REST(from), REST(level), () => (play === 'goal' || play === 'cup' ? goalSteps(from, level, play === 'cup') : pourSteps(from, level)), [play, from, level], onSettled);
-  return <GlassDrawing pose={pose} />;
+  return <GlassDrawing pose={pose} width={width} />;
 }

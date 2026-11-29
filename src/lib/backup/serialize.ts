@@ -62,7 +62,7 @@ const food = (r: Record<string, unknown>) =>
 const optBool = (r: Record<string, unknown>, k: string) => r[k] === undefined || typeof r[k] === 'boolean';
 /** Milestone record and switches on the profile (workflow 12), all optional. */
 const milestoneFields = (r: Record<string, unknown>) =>
-  optBool(r, 'showMilestones') && optBool(r, 'showWeightMilestones') && optNum(r, 'milestoneStartKg', 0, 1000) &&
+  optBool(r, 'showMilestones') && optBool(r, 'showFillPopups') && optBool(r, 'showWeightMilestones') && optNum(r, 'milestoneStartKg', 0, 1000) &&
   (r.milestonesEarned === undefined ||
     (Array.isArray(r.milestonesEarned) && r.milestonesEarned.length <= 500 &&
       r.milestonesEarned.every((m) => isObj(m) && typeof m.key === 'string' && isCalendarDay(m.on) && (m.run === undefined || isCalendarDay(m.run)))));

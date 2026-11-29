@@ -103,6 +103,13 @@ function MilestoneSettings() {
           </label>
           <p className="leading-relaxed text-muted">{all ? 'Includes weight lost since your starting weight. Turn this off to hide only those.' : 'Turn on Show milestones first.'}</p>
         </div>
+        <div>
+          <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
+            Fill pop-ups
+            <input type="checkbox" role="switch" className="size-5 accent-accent" checked={profile.showFillPopups !== false} onChange={(e) => void saveProfile({ showFillPopups: e.target.checked })} />
+          </label>
+          <p className="leading-relaxed text-muted">A short pop-up showing your water or protein filling when you add some. It appears only inside the app, and nothing leaves your phone.</p>
+        </div>
       </div>
     </Card>
   );

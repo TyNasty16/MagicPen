@@ -14,6 +14,7 @@ import { dayKey, fromDayKey, shortDate } from '../lib/dates';
 import { dayTotals, entryTotals, MEAL_GROUPS, proteinLowDays, proteinNote, shiftDay, whole } from '../lib/nutrition';
 import { effectiveTargets } from '../lib/profileTargets';
 import { clearAddParam } from '../lib/route';
+import { announceFill, holdFill } from '../lib/fillEvents';
 import { GlassDrawing, REST } from '../components/WaterGlass';
 import { bonusCupMl, waterAmount, waterStep, waterUnit } from '../lib/water';
 import { latestWeightKg } from '../lib/weight';
@@ -34,6 +35,13 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
   useEffect(() => {
     if (startAdding) clearAddParam();
   }, [startAdding]);
+  // While a food sheet is open, protein added shows as one fill pop-up when it closes (workflow 20).
+  const sheetOpen = !!sheet;
+  useEffect(() => {
+    if (!sheetOpen) return;
+    holdFill('protein');
+    return () => announceFill('protein');
+  }, [sheetOpen]);
 
   // Load from whichever is earlier: the shown day or the start of the 7-day protein window.
   const since = [day, shiftDay(today, -7)].sort()[0];
@@ -114,7 +122,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
           </div>
           <div className="mt-2.5 grid grid-cols-2 gap-2">
             <button type="button" aria-label={`Remove ${step.amount} water`} disabled={dayWater.length === 0} onClick={() => removeWater(day, step.ml)} className="min-h-11 rounded-2xl border border-line bg-surface font-semibold text-accent disabled:opacity-40">− {step.amount}</button>
-            <button type="button" aria-label={`Add ${step.amount} water`} onClick={() => addWater(day, step.ml)} className="min-h-11 rounded-2xl border border-line bg-surface font-semibold text-accent">+ {step.amount}</button>
+            <button type="button" aria-label={`Add ${step.amount} water`} onClick={() => { if (day === today) announceFill('water'); void addWater(day, step.ml); }} className="min-h-11 rounded-2xl border border-line bg-surface font-semibold text-accent">+ {step.amount}</button>
           </div>
         </section>
       </Card>

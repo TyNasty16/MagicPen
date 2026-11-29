@@ -81,6 +81,7 @@ describe('restore limits and checks', () => {
       foods: [{ id: 7, name: 'Bar', kcal: 190, proteinG: 20, carbsG: 22, fatG: 6, fiberG: 3 }] };
     expect(() => validatePayload({ format: 1, schemaVersion: 9, tables: t }, 9)).not.toThrow();
   });
+  it.each([true, false])('a profile with the fill pop-up switch %s passes', (v) => expect(() => validatePayload(withRow('profile', { id: 'me', units: 'metric', showFillPopups: v }), 9)).not.toThrow());
   it('a backup made by the current app passes', () => expect(validatePayload({ format: 1, schemaVersion: 9, tables: good() }, 9).tables.injections).toHaveLength(1));
   it.each([
     ['an unknown site', 'injections', { datetime: '2026-11-20T09:00:00Z', doseMg: 0.5, site: 'elbow' }],
@@ -92,6 +93,7 @@ describe('restore limits and checks', () => {
     ['a text measurement', 'measurements', { date: '2026-11-21', waistCm: 'big' }],
     ['an unknown day mark', 'dayMarks', { date: '2026-11-22', kind: 'party' }],
     ['a bad weekday in the profile', 'profile', { id: 'me', units: 'metric', injectionWeekday: 9 }],
+    ['a text fill pop-up switch', 'profile', { id: 'me', units: 'metric', showFillPopups: 'yes' }],
   ])('refuses %s', (_, k, row) => expect(() => validatePayload(withRow(k as keyof Tables, row), 9)).toThrow('unreadable'));
 });
 

@@ -1,5 +1,5 @@
 # Workflow 20 — Fill pop-up for protein and water
-Status: Draft
+Status: Built
 Milestone: Post-plan add-on (not in PLAN.md §5). Builds on workflows 16, 17 and 18 (built) and the milestone pop-up (workflow 12).
 
 ## Ideas considered
@@ -78,4 +78,10 @@ By hand: one mocked iPhone pass (390x844), one screenshot (a goal moment); check
 When you add water or protein, a large pop-up in the middle of the screen will show it filling up, instead of the small circles on the Home page moving. Those Home circles will stop animating and simply show your current level. For water, the pop-up appears about one second after your last tap, so several quick taps show as one pour. For protein, it appears when you close the food log or My Foods screen, but only if protein went up. Cancelling, deleting, or lowering protein shows nothing. The pop-up shows a "Goal reached" note or an extra "Bonus cup" note when those apply, and it closes when you tap it or after a few seconds. A "Fill pop-ups" switch, on by default, turns these pop-ups off. Nothing leaves your phone, and the app gives no advice.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-11-29 (answers: switch in Settings; water waits 2 s; My Foods counts; today only; 3 s / 1.5 s close; mockup seen first)
+
+## Build notes
+- Built as planned, with the owner's 2 s water wait. Notes (`fillEvents.ts`): a food sheet holds protein while open and announces on close; water "+" announces before saving. `planFill` (`fillPopup.ts`) wraps `fillState`. `FillPopupHost` in `App.tsx` is the only writer of the fill memory; the Home tiles only read it and stay still.
+- Mocked iPhone pass: three water taps 0.5 s apart → no pop-up until about 2 s after the last tap, then one pour and it closes by itself; a food saved in the Log sheet → the protein goal moment when the sheet closes, then "Goal reached ✓"; "−" silent. No errors.
+- Code review fixes: the pop-up reads today's total straight from the database (a food saved just before the sheet closes is never missed); totals are tagged with their day (no wrong memory at midnight); a card already showing stays when a milestone appears over it; Escape closes the card.
+- Tests: 413 pass (fillPopup.test.ts; backup accepts the new switch, refuses a text value); build passes.
