@@ -36,3 +36,13 @@
 - Use `touch-action: pan-y` on the wrapper, not the SVG, and keep text selection and the iOS callout from triggering on long press (`user-select: none`, `-webkit-touch-callout: none`).
 - Keyboard and screen-reader users lose the details box. Keep the text summary or the chart label as the accessible route.
 - Tap-only on a point must show briefly while down. A quick tap may flash, so consider keeping it for about 1 second after release only if the owner wants. Default: hide at once.
+
+## After-build ideas — 2026-11-29
+
+**What landed:** the change line now reads "in the last 7 / 30 / 90 days", and the chart details show only while you touch (or hover) the chart.
+
+**Follow-ups**
+- **Readable route without touch (I-116).** The details no longer stay up, so keyboard and screen-reader users have only the chart label. A plain list of recent weigh-ins under the chart (facts only) would close that gap.
+- **Short linger after a quick tap (I-117).** A quick tap hides the box at once. If that feels too brief on the real iPhone, keep it about 1 second after release.
+
+**Felt off:** nothing seen in the mocked run. Real-iPhone check added to I-59: photo-dot taps still open the photo with the new touch handling.
