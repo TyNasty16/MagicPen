@@ -109,7 +109,7 @@ _Last updated: 2026-11-29 (owner idea I-115) · Totals: 💡 98 · ✅ 66 · ⏭
 | I-112 | Pre-select the meal last used for a Recent food | 21 after-build | Numbers and servings already fill in; the meal is still picked each time. |
 | I-113 | Tap the "App updated" line in Settings to copy it | 21 after-build | Handy for problem reports. Pairs with I-110. |
 | I-114 | Weight chart: the weigh-in details box covers the graph; show it only while you tap or press-and-slide along the line, and hide it when you let go | Owner, 2026-11-29 | Your idea. Applies to Home and Body charts. |
-| I-115 | Weight change line should name the option you are viewing ("over 7 / 30 / 90 days"), not the days between your first and last weigh-in in it | Owner, 2026-11-29 | Your report: it says "3 days" on every option. Since 21 the line counts the real days between the two weigh-ins it compares; with only 3 days of weigh-ins every range gives "3 days". Fix idea: say "in the last 30 days" (the option) and keep "first to last weigh-in". |
+| I-115 | Weight change line should name the option you are viewing ("over 7 / 30 / 90 days"), not the days between your first and last weigh-in in it | Owner, 2026-11-29 | Your report: it says "3 days" on every option. Since 21 the line counts the real days between the two weigh-ins it compares; with only 3 days of weigh-ins every range gives "3 days". Fix idea: say "in the last 30 days" (the option) and keep "first to last weigh-in". In progress (22). |
 
 ## ✅ Done
 
