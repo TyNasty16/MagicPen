@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-28 (20 opening, I-105, I-106) · Totals: 💡 93 · ✅ 64 · ⏭️ 36_
+_Last updated: 2026-11-29 (20 after-build) · Totals: 💡 94 · ✅ 65 · ⏭️ 36_
 
 ---
 
@@ -67,7 +67,7 @@ _Last updated: 2026-11-28 (20 opening, I-105, I-106) · Totals: 💡 93 · ✅ 6
 | I-71 | Weekly "This week" line (days logged, weigh-in done) | 12 opening | Counts only, no streak. |
 | I-72 | "Clear milestones" button for a fresh start | 12 opening | Optional. |
 | I-73 | Revisit the milestone pop-up titles (NICE START … HISTORY MADE) | Owner, 2026-11-27 | Your request: the titles were approved for now; come back and change them later. |
-| I-74 | "Preview" button in Settings that plays a sample milestone pop-up | 12 after-build, 17 after-build | (17: could also replay the shaker and glass goal sequences.) There is nothing to look back on, so this is the only way to see the confetti and title again, or to check Reduce Motion. Sample text only, records nothing. |
+| I-74 | "Preview" button in Settings that plays a sample milestone pop-up | 12 after-build, 17 after-build, 20 after-build | (20: the fill pop-up now plays big, so Preview could replay it too.) (17: could also replay the shaker and glass goal sequences.) There is nothing to look back on, so this is the only way to see the confetti and title again, or to check Reduce Motion. Sample text only, records nothing. |
 | I-75 | Stop the on-schedule streak re-showing a step after the injection weekday is changed | 12 after-build | Known rare limit from 12. Fix idea: tie the run to the first injection date only, ignoring the weekday. |
 | I-76 | Let a tap pass through to the screen underneath while the pop-up is open | 12 after-build | Owner chose "tap anywhere closes it", so the first tap is used up closing it. A pass-through would close it and still press the button. Owner decision needed. |
 | I-77 | Planned "major upgrade pass" every few months (React 19, Vite 8, TypeScript 7, recharts 3, vitest 5 …), one package family per change, with a note of which majors are held back | 13 opening, 13 after-build | Dependabot will stop proposing majors (change 13), so they need their own planned changes. Relates to I-29. Do soon: the ignore rule hides majors for good. |
@@ -92,7 +92,8 @@ _Last updated: 2026-11-28 (20 opening, I-105, I-106) · Totals: 💡 93 · ✅ 6
 | I-98 | Tap the glass on the Food screen for an "Added today" list to fix a mistake | 18 opening | Replaces the removed chips; optional. |
 | I-103 | After the target is raised past a reached goal, make Home and Food agree (Home keeps "Goal reached ✓" while Food fills from the new target) | 18 after-build | Known accepted limit from 18. Fix idea: end the "goal reached" state when the total falls below the new target. |
 | I-104 | Plain bonus-cup line on Food, e.g. "2 bonus cups, 64 fl oz past your goal" | 18 after-build | Facts only; the cup count is shown on Home only. No "drink more" wording. |
-| I-105 | Profile switch for fill pop-ups (all / goals only / off) | 20 opening | For days with many small water adds. Stored on the phone. |
+| I-107 | Give screen-reader users more time on the fill pop-up (longer timer, or stay open until closed) | 20 after-build | The pop-up auto-closes fast for them. Facts only; no new wording needed. |
+| I-108 | Let the protein shaker show something after the goal, like water's bonus cups | 20 after-build | The shaker stays empty past the goal, so more protein shows no pop-up. Plain facts only ("12 g past your goal"); never "eat more". |
 | I-106 | Shorter pop-up for repeat adds in a row | 20 opening | Keeps rapid taps calm. |
 | I-101 | Check that fails if `npm audit --omit=dev` finds anything | 19 opening, 19 after-build | Keeps shipped code at 0 findings. |
 | I-102 | Override removal check: each upgrade pass (I-77), delete the workbox-build glob override, reinstall, run `npm audit`, build and tests; keep it deleted if audit stays at 0 | 19 after-build | Closes the loop on I-100. Optional: a CI step that does this trial monthly and only reports. |
@@ -174,6 +175,7 @@ _Last updated: 2026-11-28 (20 opening, I-105, I-106) · Totals: 💡 93 · ✅ 6
 | D-62 | Dependabot alert cleared (19) | 19 opening (approach 2, recommended) | 19 — one scoped override (`workbox-build` glob ^14.0.6, minimatch 11.0.9); filelist branch needed no change |
 | D-63 | Note why the override exists and when to remove it (was I-100) | 19 opening | 19 — written in workflow 19 (package.json cannot hold comments); remove once vite-plugin-pwa / workbox-build ships patched versions |
 | D-64 | Food water: glass with −/+ 8 fl oz; Home: 32 fl oz bonus cups past the goal (18). Includes the quiet "Bonus cup 2" label (was I-99) | 18 opening | 18 — PR pending; one step size (`waterStep`), bonus-cup drink via `goalSteps`, label from cup 2 on, 402 tests pass |
+| D-65 | Fill pop-up: shaker and glass play big and centred when protein or water is added; Home tiles still (was I-105, the on/off switch) | 20 opening | 20 |
 
 ## ⏭️ Skipped
 

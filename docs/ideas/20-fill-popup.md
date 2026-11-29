@@ -32,9 +32,18 @@
 - Backdrop blocks the first tap (see I-76); water "+" pressed twice quickly would close it, so rapid taps must reach the button or extend the timer.
 - Everything stays on the phone; no cost.
 
-### Questions for the owner
+### Questions for the owner (opening)
 1. Should small water adds pop up every time, or only the first of a run? Suggested: every add, merged when quick.
 2. Should the Home tiles stay completely still? Suggested: yes.
 3. Show it on a protein edit too? Suggested: only if the amount went up.
 4. Add a Profile switch for pop-ups? Suggested: yes, small, default on.
 5. Auto-close time? Suggested: about 3 s, goal moments longer.
+
+## After-build ideas — 2026-11-29
+
+**What landed:** The shaker and glass now play big and centred as a fill pop-up when protein or water is added; the Home tiles stay still.
+
+### Follow-ups
+1. **More time for screen-reader users (I-107).** The pop-up auto-closes fast, so spoken amounts can be cut off. A longer timer, or staying open until closed, would fix it. Wording stays the same.
+2. **Something for protein past the goal (I-108).** The shaker stays empty after the goal, so extra protein shows no pop-up, while water has bonus cups. A plain fact line ("12 g past your goal") would close the gap. No "eat more" wording; owner decision on whether protein should have this at all.
+3. **Replay the pop-up (I-74).** The existing Preview idea in Settings could also replay the fill pop-up, so Reduce Motion and the goal moments can be checked without logging.
