@@ -15,6 +15,8 @@ Protein and water fills play as one big centred pop-up instead of inside the Hom
 - Tiles (`NutritionRings.tsx`, `WaterTile.tsx`): no animation; level and "Goal reached ✓" / "Bonus cup N" shown from the same remembered state.
 - Profile-stored switch "Fill pop-ups", default on.
 
+- Glass drawing fix: no line across the opening (owner asked, 2026-11-29); the top of the body follows the rim.
+
 ## Out of scope
 - A pop-up for weight, doses or symptoms; sound; I-74 Preview/replay; a goals-only mode.
 - Changing targets, the goal rule, or the bonus-cup size (946 ml / 1,000 ml).

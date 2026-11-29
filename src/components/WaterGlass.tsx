@@ -6,7 +6,10 @@ import { useFillAnimation, type Step } from '../lib/useFillAnimation';
 // adding water pours a stream in from above; at the goal it is drunk, leaving a few cubes behind.
 
 const TOP = 40, BOT = 168;
-const BODY = `M16,${TOP} L80,${TOP} L72,${BOT - 6} Q71,${BOT} 65,${BOT} L31,${BOT} Q25,${BOT} 24,${BOT - 6} Z`;
+// The body's top follows the front of the rim, so no line crosses the glass's opening (owner, 2026-11-29).
+const SIDES = `L72,${BOT - 6} Q71,${BOT} 65,${BOT} L31,${BOT} Q25,${BOT} 24,${BOT - 6}`;
+const BODY = `M16,${TOP} A32,3.5 0 0 0 80,${TOP} ${SIDES} Z`;
+const OUTLINE = `M80,${TOP} ${SIDES} L16,${TOP}`;
 // Ice: x, depth below the surface (negative pokes out), size, tilt.
 const ICE: [number, number, number, number][] = [[30, -4, 14, -12], [47, -3, 13, 10], [62, -2, 12, -6], [38, 9, 12, 22], [55, 13, 11, -18], [44, 24, 10, 8]];
 const LEFTOVER: [number, number, number][] = [[33, 12, -14], [46, 12, 9], [58, 11, -4], [40, 11, 25]];
@@ -85,7 +88,7 @@ export function GlassDrawing({ pose, width = 66 }: { pose: GlassPose; width?: nu
           {rings}
           {!drink && level > 0 && [[30, 0.5], [58, 0.3], [44, 0.78]].map(([x, k]) => <circle key={x} cx={x} cy={y + 12 + k * (BOT - y - 20)} r="1.4" fill="#fff" opacity=".6" />)}
         </g>
-        <path d={BODY} fill="none" stroke="#2a4a60" strokeOpacity=".3" />
+        <path d={OUTLINE} fill="none" stroke="#2a4a60" strokeOpacity=".3" />
         <ellipse cx="48" cy={TOP} rx="32" ry="3.5" fill="none" stroke="#2a4a60" strokeOpacity=".25" />
         <path d={`M22,${TOP + 8} L29,${BOT - 14}`} stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".75" />
       </g>
