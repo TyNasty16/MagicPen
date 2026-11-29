@@ -1,5 +1,5 @@
 # Workflow 22 — Range change wording and press-only chart details
-Status: Draft
+Status: Built
 Milestone: Follow-up to milestone 3 (Weight & measurements + charts), after workflow 21
 
 ## Ideas considered
@@ -57,7 +57,7 @@ The weight change line names the range option being viewed instead of the real s
 
 ## Review checkpoints
 - Token Steward: done — trims applied (one mocked check on Body only, since both charts share TrendChart; full test run once)
-- Code Reviewer: before commit
+- Code Reviewer: done — 2 fixes applied
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -65,4 +65,11 @@ The weight change line names the range option being viewed instead of the real s
 The weight-change line will name the time period you are viewing, such as "in the last 30 days", instead of the exact gap between your first and last weigh-in in that period. The numbers themselves do not change, only the wording. On the Home, Weight and Body charts, the small details box about a weigh-in will show only while your finger or mouse button is held on the chart, and it disappears as soon as you let go. That means the box no longer sits over the graph when you are just looking at it, and dragging up or down on the chart still scrolls the page. The weight-change line stays hidden on the "All" view and when there are fewer than two weigh-ins.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-11-29 (drop "(first to last weigh-in)"; add I-114)
+
+## Build notes
+- Line: "−1.4 lb in the last 7 / 30 / 90 days"; none on All or with fewer than 2 weigh-ins (mocked check).
+- Chart details: Tooltip, its cursor line and the highlighted dot show only while pressed or (mouse) hovered. Recharts only follows a finger once it moves, so touchstart sends one mousemove so the weigh-in under the finger shows at once; touchend sends a mouseout so the dot clears. `touch-pan-y` keeps up-down page scrolling.
+- Mocked iPhone (Body): hidden at rest, shown on finger down and while sliding, hidden on release and after a quick tap; no errors.
+- Code review fixes: the dot and line are gated on the same flag (a phone's late mouse events after a tap can't bring them back); the release event goes to a stable element. To check on the real iPhone: photo-dot taps still open the photo.
+- Tests: 424 pass; build passes.

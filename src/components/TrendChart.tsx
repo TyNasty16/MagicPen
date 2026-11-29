@@ -1,4 +1,5 @@
 import { CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
+import { useState } from 'react';
 import { fromDayKey } from '../lib/dates';
 import { doseNotesByPoint, placeDoseMarks } from '../lib/range';
 import { BMI_BOUNDARIES, BMI_CATS, bmiCat, bmiCategory, bmiColoursOn, type BmiCat } from '../lib/body';
@@ -83,6 +84,10 @@ function niceStep(span: number): number {
 }
 
 export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgLabel, goal, goalNearWithin = Infinity, window, doseMarks = [], photoDays, onPhoto, bmi }: Props) {
+  const [pressed, setPressed] = useState(false);
+  const [hover, setHover] = useState(false);
+  // The details box, its line and the highlighted dot show only while pressed or hovered (a phone's late mouse events can't revive them).
+  const details = pressed || hover;
   const rows: Row[] = points.map((p) => ({ t: fromDayKey(p.date).getTime(), date: p.date, value: p.value, avg: p.avg }));
   // BMI colours need at least 2 points and believable BMIs (a typing slip leaves the plain line).
   const bmiOn = bmiColoursOn(rows.map((r) => r.value), bmi?.toBmi);
@@ -130,7 +135,17 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
         )}
       </div>
       <div
-        className="h-56"
+        className="h-56 touch-pan-y select-none [-webkit-touch-callout:none]"
+        // The weigh-in details show only while a finger (or mouse button) is on the chart, or a mouse hovers (owner, workflow 22).
+        onPointerDown={() => setPressed(true)}
+        onPointerUp={() => setPressed(false)}
+        onPointerCancel={() => setPressed(false)}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
+        onPointerLeave={(e) => { setPressed(false); if (e.pointerType === 'mouse') setHover(false); }}
+        // Letting go also clears the highlighted dot, as if the pointer had left the chart.
+        onTouchEnd={(e) => { setPressed(false); (e.currentTarget.querySelector('.recharts-wrapper') ?? e.currentTarget).dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: document.body })); }}
+        // Recharts only follows a finger once it moves; this shows the weigh-in under the finger as soon as it lands.
+        onTouchStart={(e) => { const t = e.touches[0]; if (t) e.target.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: t.clientX, clientY: t.clientY })); }}
         role="img"
         aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}${latest.avg !== undefined ? `, 7-day average ${latest.avg} ${unit}` : ''}.${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}
       >
@@ -153,7 +168,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
                 label={m.showLabel ? <DoseLabel text={m.label} nearRight={(m.t - domain[0]) / (domain[1] - domain[0] || 1) > 0.75} /> : undefined}
               />
             ))}
-            <Tooltip content={<ChartTooltip unit={unit} seriesLabel={pointLabel ?? seriesLabel} avgLabel={avgLabel} toBmi={bmiOn ? bmi!.toBmi : undefined} weighIns={rows} />} cursor={{ stroke: AXIS_TEXT, strokeWidth: 1 }} />
+            <Tooltip active={details ? undefined : false} content={<ChartTooltip unit={unit} seriesLabel={pointLabel ?? seriesLabel} avgLabel={avgLabel} toBmi={bmiOn ? bmi!.toBmi : undefined} weighIns={rows} />} cursor={details ? { stroke: AXIS_TEXT, strokeWidth: 1 } : false} />
             {avgLabel && !single && <Line dataKey="avg" stroke={avgColour} strokeWidth={bmiOn ? 2 : 2.5} strokeDasharray={bmiOn ? '4 3' : undefined} dot={false} activeDot={false} isAnimationActive={false} connectNulls={bmiOn} />}
             {bmiOn && BMI_CATS.filter((c) => chartRows.some((r) => r[c.id] !== undefined)).map((c) => (
               <Line
@@ -163,7 +178,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
                 strokeWidth={3}
                 connectNulls={false}
                 dot={(p: { cx?: number; cy?: number; payload?: Row }) => (p.payload?.cross || p.payload?.cat !== c.id ? <g key={`${c.id}-${p.payload?.t}`} /> : <ValueDot key={`${c.id}-${p.payload?.date}`} cx={p.cx} cy={p.cy} date={p.payload?.date} photoDays={photoDays} onPhoto={onPhoto} colour={c.colour} />)}
-                activeDot={(p: { cx?: number; cy?: number; payload?: Row }) => (p.payload?.cross || p.payload?.cat !== c.id || p.cx === undefined ? <g key={`a-${c.id}`} /> : <circle key={`a-${c.id}`} cx={p.cx} cy={p.cy} r={6} fill={c.colour} stroke="#fffaf5" strokeWidth={2} />)}
+                activeDot={(p: { cx?: number; cy?: number; payload?: Row }) => (!details || p.payload?.cross || p.payload?.cat !== c.id || p.cx === undefined ? <g key={`a-${c.id}`} /> : <circle key={`a-${c.id}`} cx={p.cx} cy={p.cy} r={6} fill={c.colour} stroke="#fffaf5" strokeWidth={2} />)}
                 isAnimationActive={false}
               />
             ))}
@@ -172,7 +187,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
               stroke={VALUE}
               strokeWidth={1.5}
               dot={(p: { cx?: number; cy?: number; payload?: Row }) => <ValueDot key={p.payload?.date} cx={p.cx} cy={p.cy} date={p.payload?.date} photoDays={photoDays} onPhoto={onPhoto} />}
-              activeDot={{ r: 6, fill: VALUE, stroke: '#fffaf5', strokeWidth: 2 }}
+              activeDot={details ? { r: 6, fill: VALUE, stroke: '#fffaf5', strokeWidth: 2 } : false}
               isAnimationActive={false}
             />}
           </ComposedChart>
