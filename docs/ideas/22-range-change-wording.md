@@ -17,3 +17,22 @@
 - Check that the screen-reader label and the no-data text match the new wording.
 
 **Owner question:** keep "(first to last weigh-in)" on every line, or drop it when the weigh-ins fill most of the range? Suggested: keep it always, for consistency.
+
+## I-114 added (owner, 2026-11-29)
+
+**Owner decision (wording):** drop "(first to last weigh-in)". The line becomes just "−2.2 lb in the last 30 days" (approach 3 above). Same for the no-change line.
+
+**Request, restated:** on the Home and Body weight charts, the weigh-in details box covers the graph. Show it only while a finger or mouse is down on the chart, and hide it on release.
+
+**Approaches**
+1. **Pointer tracking plus forced-off Tooltip (Recommended).** Wrapper tracks pointer down/up/cancel and sets Tooltip `active={false}` unless pressed. Add `touch-action: pan-y`. Mouse hover may still show it. Effort: S. Recommended because it is small, local to TrendChart, and keeps the up-down page scroll.
+2. **Hide the box, show the value in a fixed line above the chart.** While pressed, the date and weight appear in a reserved strip, so nothing ever covers the graph. Pros: no overlap even while pressed, no layout shift. Cons: slightly more design. Effort: S–M.
+3. **Keep the box but move it** (fixed corner via Tooltip `position`). Cons: still covers part of the line. Not advised.
+
+**Watch-outs (iOS Safari, recharts 2.15)**
+- Recharts drives Tooltip from mouse and touch events, not pointer events. Check that a touch slide updates it. Pointer events on the wrapper only gate visibility.
+- `pointercancel` fires when Safari takes over a vertical scroll. Hide the box then. Also handle `pointerleave` for the mouse.
+- Safari can fire a late synthetic mouse event after touchend, which may re-show the box. Test a quick tap.
+- Use `touch-action: pan-y` on the wrapper, not the SVG, and keep text selection and the iOS callout from triggering on long press (`user-select: none`, `-webkit-touch-callout: none`).
+- Keyboard and screen-reader users lose the details box. Keep the text summary or the chart label as the accessible route.
+- Tap-only on a point must show briefly while down. A quick tap may flash, so consider keeping it for about 1 second after release only if the owner wants. Default: hide at once.

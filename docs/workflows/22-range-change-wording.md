@@ -1,53 +1,68 @@
-# Workflow 22 — Range change wording
+# Workflow 22 — Range change wording and press-only chart details
 Status: Draft
 Milestone: Follow-up to milestone 3 (Weight & measurements + charts), after workflow 21
 
 ## Ideas considered
-See [docs/ideas/22-range-change-wording.md](../ideas/22-range-change-wording.md). Chosen: approach 1, name the option plus the short "(first to last weigh-in)" note.
+See [docs/ideas/22-range-change-wording.md](../ideas/22-range-change-wording.md). Chosen: wording approach 3 (option name only, owner decision 2026-11-29) and I-114 approach 1 (pointer tracking plus forced-off Tooltip).
 
 ## Goal
-The weight change line names the range option being viewed (7, 30 or 90 days) instead of the real span between weigh-ins, which read "3 days" on every option.
+The weight change line names the range option being viewed instead of the real span between weigh-ins. The weigh-in details box on the charts shows only while a finger or mouse button is pressed, so it no longer covers the graph.
 
 ## In scope
 - `src/lib/weightChange.ts`: wording only, using the option's day count.
-  - "−2.2 lb in the last 30 days (first to last weigh-in)"
-  - "+0.6 kg in the last 7 days (first to last weigh-in)"
-  - "No change in the last 90 days (first to last weigh-in)"
+  - "−2.2 lb in the last 30 days"
+  - "+0.6 kg in the last 7 days"
+  - "No change in the last 90 days"
+  - The number is still the change from the first to the last weigh-in in that period.
+- `src/components/TrendChart.tsx` (used by Home, Weight and Body):
+  - The details box (Tooltip) shows only while a pointer is pressed on the chart (tap, or press and slide). It hides on release or cancel.
+  - A mouse hover may still show it.
+  - Wrapper gets `touch-action: pan-y`, `user-select: none` and `-webkit-touch-callout: none`.
 - Update the cases in `src/lib/notepad21.test.ts`.
 
 ## Out of scope
 - Any other text change; the "only N days of weigh-ins" hint; showing the real span.
-- Changing the maths, or when the line shows.
+- Changing the maths, or when the line shows (still hidden on All and with fewer than 2 weigh-ins).
+- Keeping the box for a moment after release; moving it to a fixed strip.
+- Adding a per-weigh-in text table to the charts.
 
 ## Steps
-1. In `weightChange.ts`, replace the `over N days` span with `in the last N days` from the range (7, 30, 90). Drop the now-unused `daysBetween` and update the comment.
-2. Update `notepad21.test.ts` expectations (drop the "real span is named" case or recast it as "option is named").
-3. Run the tests and typecheck.
-4. Run the app in the mocked iPhone and read the line on Home and Weight.
-5. Code review.
+1. In `weightChange.ts`, replace the `over N days` span with `in the last N days` from the range (7, 30, 90), with no suffix. Drop the now-unused `daysBetween` and update the comment.
+2. Update `notepad21.test.ts` expectations (drop the "real span is named" case or recast it as "option is named"; no "(first to last weigh-in)").
+3. In `TrendChart.tsx`, track pointer down, up, cancel and leave on the chart wrapper. Pass `active={false}` to Tooltip unless pressed (or hovered by mouse). Add the touch-action and selection styles to the wrapper.
+4. Run the tests and typecheck.
+5. Mocked iPhone check on Home and Body (see Tests).
+6. Code review.
 
 ## Acceptance criteria
-- 30d, 90 kg to 89 kg, imperial shows "−2.2 lb in the last 30 days (first to last weigh-in)".
-- 7d gain shows "+0.6 kg in the last 7 days (first to last weigh-in)"; no change shows "No change in the last 90 days (first to last weigh-in)" on 90d.
+- 30d, 90 kg to 89 kg, imperial shows "−2.2 lb in the last 30 days".
+- 7d gain shows "+0.6 kg in the last 7 days"; no change shows "No change in the last 90 days" on 90d.
 - The line stays hidden on All and with fewer than 2 weigh-ins in the range.
 - The days named never depend on the dates of the weigh-ins.
+- On Home and Body charts, no details box is visible at rest.
+- Touching the chart shows the box for the touched weigh-in; releasing, or Safari taking over a vertical scroll, hides it at once.
+- A quick tap does not leave the box showing afterwards.
+- Dragging up or down on the chart still scrolls the page. Long-press does not select text or open the iOS callout.
 
 ## Tests
 - Automatic: updated `notepad21.test.ts` cases, including hidden cases.
-- By hand: one check in the mocked iPhone that the line text is right on Home and Weight.
+- By hand: one mocked iPhone check: touch-tap shows the box, release hides it, and the line text is right.
 
 ## Risks & open questions
-- Keep "(first to last weigh-in)" on every line? Default: yes.
-- Low risk: wording only, no data, privacy or cost impact. The screen-reader label uses the same string.
+- Accessibility: the chart wrapper is `role="img"` with an `aria-label` summary (latest value, 7-day average, dose changes, BMI). There is no table of individual weigh-ins, so keyboard and screen-reader users never had per-point details, and this change does not add or remove any. Unchanged, but worth knowing.
+- Recharts 2.15 drives Tooltip from mouse and touch events, so pointer events only gate visibility. Check that a touch slide still updates the box.
+- Safari can fire a late synthetic mouse event after touch end, which could re-show the box; the quick-tap check covers this.
+- Low risk otherwise: no data, privacy or cost impact. The screen-reader label for the change line uses the same string.
+- Questions for the owner: none.
 
 ## Review checkpoints
-- Token Steward: done — trims applied (text check instead of a full iPhone run; example numbers made consistent)
+- Token Steward: done — trims applied (one mocked check on Body only, since both charts share TrendChart; full test run once)
 - Code Reviewer: before commit
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
 
-The weight change line will name the time option you picked (7, 30 or 90 days) instead of the real gap between your weigh-ins, which showed "3 days" no matter which option you chose. For example, the 30-day view will read "−2.2 lb in the last 30 days (first to last weigh-in)." The line stays hidden on the All option or when there are fewer than two weigh-ins, and the numbers themselves do not change. This is wording only, so there is no cost, no change to stored data, and nothing for you to decide.
+The weight-change line will name the time period you are viewing, such as "in the last 30 days", instead of the exact gap between your first and last weigh-in in that period. The numbers themselves do not change, only the wording. On the Home, Weight and Body charts, the small details box about a weigh-in will show only while your finger or mouse button is held on the chart, and it disappears as soon as you let go. That means the box no longer sits over the graph when you are just looking at it, and dragging up or down on the chart still scrolls the page. The weight-change line stays hidden on the "All" view and when there are fewer than two weigh-ins.
 
 ## Approval
 - [ ] Approved by owner — date:
