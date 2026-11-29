@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-29 (21 after-build) · Totals: 💡 96 · ✅ 66 · ⏭️ 36_
+_Last updated: 2026-11-29 (owner idea I-114) · Totals: 💡 97 · ✅ 66 · ⏭️ 36_
 
 ---
 
@@ -108,6 +108,7 @@ _Last updated: 2026-11-29 (21 after-build) · Totals: 💡 96 · ✅ 66 · ⏭�
 | I-111 | Tap the weight-change line to see the two weigh-ins it used (dates and weights) | 21 after-build | Explains "over 28 days" under a "30 days" button. Facts only. |
 | I-112 | Pre-select the meal last used for a Recent food | 21 after-build | Numbers and servings already fill in; the meal is still picked each time. |
 | I-113 | Tap the "App updated" line in Settings to copy it | 21 after-build | Handy for problem reports. Pairs with I-110. |
+| I-114 | Weight chart: the weigh-in details box covers the graph; show it only while you tap or press-and-slide along the line, and hide it when you let go | Owner, 2026-11-29 | Your idea. Applies to Home and Body charts. |
 
 ## ✅ Done
 
