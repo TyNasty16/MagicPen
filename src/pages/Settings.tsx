@@ -4,6 +4,7 @@ import BottomSheet from '../components/BottomSheet';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { getProfile, resetAllData, saveProfile } from '../db/db';
 import { revokeForReset } from '../lib/backup/run';
+import { buildLine } from '../lib/buildInfo';
 import { DISCLAIMER } from '../lib/disclaimer';
 
 const CONFIRM_WORD = 'RESET';
@@ -47,6 +48,8 @@ export default function Settings() {
           Reset all data…
         </button>
       </Card>
+
+      <p className="px-1 text-center text-xs text-muted">{buildLine(typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : undefined)}</p>
 
       {open && (
         <BottomSheet title="Reset all data" onClose={close}

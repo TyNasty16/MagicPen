@@ -10,6 +10,7 @@ import Measurements from './Measurements';
 import { deleteWeight, getPhoto, listInjections, listWeights, saveWeighIn, weightIdsWithPhotos, type Profile, type WeightEntry } from '../db/db';
 import { dayKey, fromDayKey, shortDate } from '../lib/dates';
 import { doseChanges, doseMarkLabel, filterRange, rangeStart, RANGES, type Range } from '../lib/range';
+import { rangeChange } from '../lib/weightChange';
 import { resizeToJpeg } from '../lib/image';
 import { clearAddParam } from '../lib/route';
 import { displayWeight, weightToKg, weightUnit } from '../lib/units';
@@ -63,6 +64,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
   );
   const today = dayKey(new Date());
   const from = rangeStart(range);
+  const changeLine = rangeChange(daily, range, u);
   const doseMarks = doseChanges(injections).map((c) => ({ date: c.date, label: doseMarkLabel(c) }));
 
   return (
@@ -93,6 +95,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
             {daily.length > 0 && (
               <div className="mb-3">
                 <Segmented label="Graph range" value={range} onChange={setRange} options={RANGES} small />
+                {changeLine && <p className="mt-2 text-xs text-muted">{changeLine}</p>}
               </div>
             )}
             {daily.length === 0 ? (

@@ -21,6 +21,7 @@ import { effectiveTargets } from '../lib/profileTargets';
 import { displayWeight, round1, weightUnit } from '../lib/units';
 import { BMI_HINT, bmiCategory, bmiChart, bmiColourStatus, bmiCat, bmiColour, bmiColoursOn, currentBmi, plausibleBmi } from '../lib/body';
 import { doseChanges, doseMarkLabel, filterRange, rangeStart, RANGES, type Range } from '../lib/range';
+import { rangeChange } from '../lib/weightChange';
 
 // The chart library loads only when the chart is drawn, so Home opens fast.
 const TrendChart = lazy(() => import('../components/TrendChart'));
@@ -133,6 +134,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
   const status = bmiColourStatus(profile);
   const points = filterRange(daily.map((d) => ({ date: d.date, value: displayWeight(d.kg, u) })), range);
   const from = rangeStart(range);
+  const changeLine = rangeChange(daily, range, u);
   const fns = status === 'ok' ? bmiChart(profile.heightCm!, u) : undefined;
   // The coloured category shows only when the chart below shows colours too (with the CDC note).
   const showBmi = bmiNow !== undefined && plausibleBmi(bmiNow) && bmiColoursOn(points.map((p) => p.value), fns?.toBmi);
@@ -159,6 +161,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
           {daily.length > 1 && (
             <div className="mt-3">
               <Segmented label="Graph range" value={range} onChange={setRange} options={RANGES} small />
+              {changeLine && <p className="mt-2 text-xs text-muted">{changeLine}</p>}
             </div>
           )}
           <div className="mt-3">

@@ -10,6 +10,8 @@ import { injectSecurityMeta } from './src/lib/csp';
 const securityMeta = (): Plugin => ({ name: 'steady-security-meta', apply: 'build', transformIndexHtml: { order: 'post', handler: injectSecurityMeta } });
 
 export default defineConfig({
+  // When this copy of the app was built, for the line at the bottom of Settings (workflow 21).
+  define: { __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
   base: process.env.VITE_BASE ?? '/',
   plugins: [
     securityMeta(),
