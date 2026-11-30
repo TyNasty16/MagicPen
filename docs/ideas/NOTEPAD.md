@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-29 (22 after-build) · Totals: 💡 101 · ✅ 67 · ⏭️ 36_
+_Last updated: 2026-11-30 (23 after-build) · Totals: 💡 100 · ✅ 68 · ⏭️ 36_
 
 ---
 
@@ -47,7 +47,6 @@ _Last updated: 2026-11-29 (22 after-build) · Totals: 💡 101 · ✅ 67 · ⏭�
 | I-40 | Connection to Apple Health (e.g. weight, steps, workouts in; weigh-ins and food out) | Owner, 2026-11-26 | Your idea. A web app can't reach Apple Health — it needs the App Store version (PLAN v3, Capacitor). Data would stay on the phone; Apple's own permission screen controls each item. |
 | I-41 | Connection to Apple Fitness (workouts, activity rings) | Owner, 2026-11-26 | Your idea. Apple Fitness has no separate connection for apps; its workouts and activity reach apps through Apple Health, so this comes with I-40 and the App Store version. |
 | I-42 | Medication curve (estimated medicine level over the week, from your logged doses) plus a plain "how GLP-1 works" explainer, including the ups and downs | Owner, 2026-11-26 | Your idea. The labels give the facts to draw it: peak "1 to 3 days post dose", half-life "approximately 1 week", steady state "4 to 5 weeks", "present in the circulation for about 5 weeks after the last dose" (Ozempic label, DailyMed). Must be shown as an estimate for understanding, never dose advice; explainer wording from cited sources, owner-approved. Pairs well with I-38 (Insights) and the symptom-by-day chart. |
-| I-43 | Home reminder card the day before the next appointment, with a "Make report for this visit" button | 08 opening, 08a after-build | Unblocked: 08b (the report) is built. Facts only, no advice. |
 | I-44 | Carry open questions into the report and tick them off after the visit | 08a after-build, 09 opening | "Questions open" marker built in 08a; 08b prints open questions as your own words; 09 lets you type them on the report. Still open: ticking them off after the visit. |
 | I-45 | Back-to-Home link on Settings | 08a after-build | Settings has no back button today; the new menu makes this more noticeable. |
 | I-46 | Several photos per weigh-in (e.g. front, side, back) | Owner, 2026-11-26 | Your idea. Today each weigh-in holds one photo (Milestone 2b). Needs the photos table to allow more than one per weigh-in, a small gallery in the viewer, and more phone storage — photos are the biggest data; the planned backup (Milestone 7) must include them. Could pair with the report's optional photos section. |
@@ -88,7 +87,6 @@ _Last updated: 2026-11-29 (22 after-build) · Totals: 💡 101 · ✅ 67 · ⏭�
 | I-110 | "Check for update" button next to the build version line in Settings | 21 opening | Optional; plain reload of the app files. |
 | I-95 | Share the "Goal reached ✓" line style between the shaker and the glass so they read as a pair | 17 opening | Optional. |
 | I-96 | Tiny ripple only (no full pour) for rapid repeat quick-adds | 17 opening | Optional; keeps rapid taps calm. |
-| I-97 | Short "Added 8 fl oz, Undo" chip after a water quick-add | 17 after-build, 18 after-build | (18: more useful now that "−" is the only fix on Food.) A stray tap is easy and the pour makes it look deliberate. Same style as the "barely ate" Undo chip. |
 | I-98 | Tap the glass on the Food screen for an "Added today" list to fix a mistake | 18 opening | Replaces the removed chips; optional. |
 | I-103 | After the target is raised past a reached goal, make Home and Food agree (Home keeps "Goal reached ✓" while Food fills from the new target) | 18 after-build | Known accepted limit from 18. Fix idea: end the "goal reached" state when the total falls below the new target. |
 | I-104 | Plain bonus-cup line on Food, e.g. "2 bonus cups, 64 fl oz past your goal" | 18 after-build | Facts only; the cup count is shown on Home only. No "drink more" wording. |
@@ -112,8 +110,9 @@ _Last updated: 2026-11-29 (22 after-build) · Totals: 💡 101 · ✅ 67 · ⏭�
 | I-117 | Keep a quick tap's details visible for about 1 second after release | 22 opening, 22 after-build | Today a quick tap hides at once (the default). Add only if it feels too brief on the real iPhone. |
 | I-118 | Visit reminder card shows how many report questions are saved, linking to the questions box | 23 opening | Optional; facts only. |
 | I-119 | "Add to calendar" for an appointment, as a shared file | 23 opening | Optional; no network needed. |
-| I-120 | Visit card also on the visit day (report period ends at this visit, starts at the previous one; questions saved to this visit) | 23 opening | On the visit day today's report would cover only that one day. Needs a `?visit=` style link. |
 | I-121 | Questions typed on the report should go to your next visit | 23 code review | Today (since workflow 09) questions typed the day before a visit save to the previous visit, so they are missing from the visit-day report. Fix idea: save to the visit that is today or tomorrow when there is one, and carry over any open questions. Needs your OK (changes where questions are kept). |
+| I-122 | Show "Last backed up" on the visit card, so you know your data is safe before sharing a report | 23 after-build | Facts only; pairs with I-66. |
+| I-123 | Same 5-second Undo chip after other quick logs (weigh-in, "barely ate" already has one) | 23 after-build | Reuses the water Undo chip pattern. Optional. |
 
 ## ✅ Done
 
@@ -186,6 +185,7 @@ _Last updated: 2026-11-29 (22 after-build) · Totals: 💡 101 · ✅ 67 · ⏭�
 | D-65 | Fill pop-up: shaker and glass play big and centred when protein or water is added; Home tiles still (was I-105, the on/off switch) | 20 opening | 20 |
 | D-66 | Recent foods (5) in Log food; app version line in Settings; weight change line for 7/30/90 days (was I-23, I-69, I-87) | 05 after-build, 05b opening, 11 after-build, 15 after-build | 21 — recents from the food log (My Foods left out, 60 days, fills the form); "App updated" build time at the bottom of Settings; change line on Home and Body (not on "All"), 424 tests pass |
 | D-67 | Weight change line names the period (7/30/90 days); chart details show only while you touch the chart (was I-114, I-115) | Owner, 2026-11-29 | 22 — "−1.4 lb in the last 30 days" (no "first to last weigh-in"); tooltip, cursor line and dot gated on touch/hover, `touch-pan-y` keeps page scroll, 424 tests pass |
+| D-68 | Undo after a water add; visit reminder card the day before and the day of (was I-97, I-43, I-120) | 17 after-build, 18 after-build, 08 opening, 08a after-build, 23 opening | 23 — "Added 8 fl oz · Undo" chip for 5 s (no pop-up if the total is back where it started); Home visit card with Dismiss per day; on a visit day the report starts at the previous visit. 436 tests pass |
 
 ## ⏭️ Skipped
 

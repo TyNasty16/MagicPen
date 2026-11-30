@@ -50,3 +50,13 @@ How it works today: a "+" calls `announceFill('water')`, then saves. The pop-up 
 - No medical wording is needed; the card is dates and a button. Keep it free of advice such as "ask about your dose".
 - No cost or privacy change. Nothing leaves the phone.
 - Undo must never change the water goal or step size.
+
+## After-build ideas — 2026-11-30
+
+**What landed:** Water Undo chip and a Home visit card (day before and day of), with the report starting at the previous visit on a visit day.
+
+**Follow-ups:**
+- I-122: show "Last backed up" on the visit card, so you can see your data is safe before sharing a report. Facts only.
+- I-123: reuse the Undo chip after other quick logs (e.g. a weigh-in), so a stray tap is easy to fix.
+
+Already logged: I-121 (questions typed the day before a visit should go to the next visit).
