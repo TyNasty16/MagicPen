@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-30 (25 after-build) · Totals: 💡 106 · ✅ 70 · ⏭️ 36_
+_Last updated: 2026-11-30 (26 opening) · Totals: 💡 109 · ✅ 70 · ⏭️ 36_
 
 ---
 
@@ -14,11 +14,14 @@ _Last updated: 2026-11-30 (25 after-build) · Totals: 💡 106 · ✅ 70 · ⏭�
 | # | Idea | From | Notes |
 |---|------|------|-------|
 | I-01 | Tap a day-square to see that day's entries ("Nausea, Mon 23: 4 of 5"), by tap or long-press | 04c after-build, 04d opening + after-build | Suggested three times. Also helps screen readers. |
-| I-02 | Shade the shot days on the drill-down "Each injection week" chart | 04c after-build | |
-| I-03 | Make the "hidden symptoms" note easier to notice | 04c after-build | It explains why a symptom has no row. |
-| I-04 | Tap a colour in the legend to highlight all squares of that severity | 04d opening + after-build | |
-| I-05 | Option in Profile to turn the numbers in the squares on or off | 04d opening + after-build | For people who prefer the pure colour view. |
-| I-06 | Reword "not logged in over 3 days" so it reads naturally under a 7-day map (the 3-day rule itself stays — owner's rule) | 04d opening + after-build | Wording only. |
+| I-02 | Shade the shot days on the drill-down "Each injection week" chart | 04c after-build, 26 opening | 26: each dot already is a shot day, so proposed a faint band plus 💉 label. |
+| I-03 | Make the "hidden symptoms" note easier to notice | 04c after-build, 26 opening | It explains why a symptom has no row. 26: accent bar, larger text. |
+| I-04 | Tap a colour in the legend to highlight all squares of that severity | 04d opening + after-build, 26 opening | 26: fade other squares. |
+| I-05 | Option to turn the numbers in the squares on or off | 04d opening + after-build, 26 opening | For people who prefer the pure colour view. 26: Settings or Symptoms screen? |
+| I-06 | Reword "not logged in over 3 days" so it reads naturally under a 7-day map (the 3-day rule itself stays — owner's rule) | 04d opening + after-build, 26 opening | Wording only. 26: "…weren't logged in the last 3 days." |
+| I-131 | Show "last logged Mon 23" per hidden symptom in the hidden note | 26 opening | Facts only. Optional. |
+| I-132 | Long-press a square to highlight its severity level | 26 opening | Pairs with I-04. Optional. |
+| I-133 | Make the doctor report follow the map's numbers on/off choice | 26 opening | Pairs with I-05. Optional. |
 | I-07 | Label the drill-down day chart "Avg severity" | 04d after-build | |
 | I-09 | Use one shared trend wording on the map and the drill-down (map says "Same" while drill-down says "milder lately") | 04d after-build | 04d added a caption; the words can still disagree. |
 | I-10 | Trim the dense footnote under the map | 04d after-build | |

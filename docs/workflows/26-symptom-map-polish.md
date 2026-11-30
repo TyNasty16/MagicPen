@@ -1,0 +1,76 @@
+# Workflow 26 — Symptom map polish
+Status: Draft
+Milestone: Follow-up to workflows 04c/04d (symptom map and drill-down)
+
+## Ideas considered
+See [docs/ideas/26-symptom-map-polish.md](../ideas/26-symptom-map-polish.md). Chosen, all the recommended options: I-02 option 1 (faint band plus 💉), I-03 option 1 (stronger note, no "Show anyway"), I-04 option 1 (fade the other squares, labels untouched), I-05 option 1 (a saved switch, default on), I-06 option 1 (reworded note). Existing code: `SymptomMap.tsx`, `SymptomDetail.tsx`, `InjectionWeekChart.tsx`, `lib/symptomMap.ts`.
+
+## Goal
+Five small tidy-ups on the Symptoms screen: shot days stand out on the weekly chart, the tucked-away note is easier to see, tapping a legend colour highlights that level, the numbers in the squares can be turned off, and the 3-day note reads more naturally.
+
+## In scope
+- **I-02 (drill-down, "Each injection week" chart):** a faint vertical band behind each dot, and `💉` under that dot's date label. Bands are one soft tint; no new data (each dot already sits on its shot day).
+- **I-03 (map):** the tucked-away note gets a left accent bar, `text-sm` in ink colour (not muted), and moves directly under the grid, above the legend. The card stays non-tappable.
+- **I-06 (map):** new wording, same place as I-03:
+  - Many: `2 symptoms are tucked away because they weren't logged in the last 3 days: Fatigue, Headache.`
+  - One: `1 symptom is tucked away because it wasn't logged in the last 3 days: Fatigue.`
+  - Empty-state line stays: `Nothing logged in the last 3 days.`
+- **I-04 (map legend):** each legend swatch becomes a 44 px button. Tapping level N fades every square not at level N to about 30% and shows `Showing severity N` with a `Clear` link beside the legend. Tapping the same swatch again, or `Clear`, resets. The selected swatch shows a ring and `aria-pressed="true"`. Row labels, numbers and row accessible names are unchanged. Screen state only; resets on leaving the page.
+- **I-05 (map):** a switch `Numbers in squares` on the Symptoms map card header, saved on the phone (profile, like `showMilestones`). Default on, so nothing changes today. Off hides the digits only; the squares, colours and accessible labels stay.
+- The owner's 3-day hide rule is unchanged.
+- Tests, plus one mocked iPhone pass.
+
+## Out of scope
+- "Show anyway" on hidden symptoms, per-symptom "last logged" dates, alternating week shading (I-02 option 2), highlight by outline (I-04 option 2).
+- Long-press to highlight, tapping a day-square (I-01), fading the row labels.
+- Changing the 3-day rule or its tests.
+- Doctor report changes (the numbers switch affects the map only).
+- Any medical wording, dose wording or advice.
+
+## Steps
+1. `src/lib/symptomMap.ts`: add and export `hiddenNote(labels)` returning the I-06 text (one/many).
+2. `src/components/SymptomMap.tsx`: move and restyle the note using `hiddenNote`; add highlight state, the 44 px legend buttons and the `Showing severity N` line with `Clear`; fade non-matching squares.
+3. `src/db/db.ts`: add `showSymptomNumbers?: boolean` to the profile type (on when unset). `src/pages/Profile.tsx` line 90: add it to the fields left out of the form draft, so saving the profile form cannot overwrite it. `SymptomMap.tsx`: the header switch reads and saves it with the existing profile helper; digits hidden when off.
+4. `src/components/InjectionWeekChart.tsx`: add the band behind each dot and `💉` under each date label.
+5. Tests (below), typecheck, build.
+6. Mocked iPhone pass (2 screenshots), then code review.
+
+## Acceptance criteria
+- Two symptoms unlogged for 3+ days: the note reads `2 symptoms are tucked away because they weren't logged in the last 3 days: Fatigue, Headache.`, sits under the grid and above the legend, in ink-coloured `text-sm` with a left bar.
+- One such symptom: `1 symptom is tucked away because it wasn't logged in the last 3 days: Fatigue.`
+- None hidden: no note. Nothing logged at all: `Nothing logged in the last 3 days.`
+- A symptom logged 2 days ago still shows; one last logged 4 days ago is tucked away (rule unchanged).
+- Tapping the level 3 swatch fades all squares not at level 3 and shows `Showing severity 3`. Tapping it again, or `Clear`, restores all squares.
+- Tapping level 2 while level 3 is selected switches to level 2.
+- A level with no squares: the line reads `Showing severity 4` and every square fades; `Clear` restores. (Nothing hidden or lost.)
+- Highlighting never removes numbers or changes row accessible names.
+- Numbers switch off: no digits in squares, colours and accessible names unchanged. On again: digits return. Choice survives a reload and saving the profile form.
+- New install: numbers on.
+- "Each injection week" with 4 weeks shows 4 bands and 4 `💉` marks, each under its dot's date. With 1 week: 1 band, 1 mark. With none: the empty state as today.
+- No network calls; no medical wording.
+
+## Tests
+- Automatic: `hiddenNote` (one, many, label order, apostrophe text); 3-day rule unchanged (existing tests untouched); legend highlight (select, switch level, tap again clears, `Clear`, level with no squares, numbers and labels still present); numbers switch (default on, off hides digits only, saved and re-read, survives profile form save); injection chart renders one band and one `💉` per dot (0, 1, many).
+- By hand: one mocked iPhone pass, 2 screenshots: (1) the map with a legend level highlighted and the tucked-away note under the grid; (2) the drill-down "Each injection week" chart with bands and `💉`.
+
+## Risks & open questions
+- Faded squares at 30% on the pale colours may look like empty ones; the selected swatch ring and the `Showing severity N` line carry the meaning, not colour alone.
+- The profile gains one optional field; older backups lack it and default to on, so backup and restore keep working.
+- A header switch plus tappable legend adds touch targets on a small card; all are 44 px.
+- Band tint must stay readable in the existing theme; checked in the mocked pass.
+- Low risk otherwise: no data, privacy or cost change.
+- Owner question (I-02): is a faint band plus `💉` at each dot what you pictured? Default: yes.
+- Owner question (I-05): where does the switch live, Settings or the Symptoms screen? Default: on the Symptoms map card.
+
+## Review checkpoints
+- Token Steward: done — trims applied (one pass on SymptomMap.tsx, touched tests while building, full suite once, two screenshots)
+- Code Reviewer: before commit
+- Plain-Language Explainer: summary for owner
+
+## In plain English
+
+This is a set of small tidy-ups to the Symptoms screen, with no new health information collected and no change to cost or privacy. On the weekly injection chart, each shot day gets a faint shaded stripe behind it and a small syringe icon under its date, so shot days are easier to spot. The note about symptoms hidden from the map (ones you have not logged for 3 days) moves just below the grid, is easier to read, and names the hidden symptoms. Tapping a colour in the map's key fades every square except that severity level, and a "Clear" link turns it back off. A new switch on the map card turns the numbers inside the squares on or off; it is on by default, so nothing looks different until you change it, and your choice is saved on your phone. The 3-day hiding rule, the doctor report and all medical wording stay as they are.
+
+
+## Approval
+- [ ] Approved by owner — date:
