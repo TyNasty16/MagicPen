@@ -13,3 +13,9 @@
 **Watch-outs**
 - Check the line still reads clearly next to the BMI colours. `TrendChart` already switches the average to a dashed style when the colours are on. The 7-day range can have only 1 or 2 points. The chart already hides the line for a single point.
 - This is only the average of your own weigh-ins, with no advice and no medical wording. No cost, and the data stays on the phone.
+
+## After-build ideas — 2026-11-30
+
+**What landed:** the dashed 7-day average line now shows on the Home weight chart, the same as on Body.
+
+**Follow-up (1):** when a short range (7 days) has only one or two weigh-ins, the average line is hidden with no explanation. A quiet line such as "Average needs 2 or more weigh-ins" would explain the gap. Facts only. Optional.

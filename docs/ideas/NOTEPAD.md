@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-30 (25 opening) · Totals: 💡 103 · ✅ 69 · ⏭️ 36_
+_Last updated: 2026-11-30 (25 after-build) · Totals: 💡 104 · ✅ 70 · ⏭️ 36_
 
 ---
 
@@ -115,6 +115,7 @@ _Last updated: 2026-11-30 (25 opening) · Totals: 💡 103 · ✅ 69 · ⏭️ 3
 | I-124 | Show the pinned chart point with a slightly larger dot, and let arrow keys move it | 24 opening | Optional; pairs with I-116. |
 | I-125 | Let a mouse click keep the chart details on a computer (today only hover shows them) | 24 after-build | A click does not pin because the chart drops its point when the mouse leaves. Optional. |
 | I-127 | One shared "average, then cut to range" helper used by both the Home and Body weight charts | 25 opening | Optional; keeps the two charts from drifting apart. |
+| I-128 | Quiet line "Average needs 2 or more weigh-ins" when a short range hides the 7-day average line | 25 after-build | Facts only. Optional. |
 | I-126 | Check pinned chart details are read out by screen readers (polite live region) | 24 after-build | Details now stay up, so this matters more. Pairs with I-116. |
 
 ## ✅ Done
@@ -190,6 +191,7 @@ _Last updated: 2026-11-30 (25 opening) · Totals: 💡 103 · ✅ 69 · ⏭️ 3
 | D-67 | Weight change line names the period (7/30/90 days); chart details show only while you touch the chart (was I-114, I-115) | Owner, 2026-11-29 | 22 — "−1.4 lb in the last 30 days" (no "first to last weigh-in"); tooltip, cursor line and dot gated on touch/hover, `touch-pan-y` keeps page scroll, 424 tests pass |
 | D-68 | Undo after a water add; visit reminder card the day before and the day of (was I-97, I-43, I-120) | 17 after-build, 18 after-build, 08 opening, 08a after-build, 23 opening | 23 — "Added 8 fl oz · Undo" chip for 5 s (no pop-up if the total is back where it started); Home visit card with Dismiss per day; on a visit day the report starts at the previous visit. 436 tests pass |
 | D-69 | Weight chart: a tap keeps the weigh-in details until you tap away (24) (was I-117) | 22 opening, 22 after-build | 24 — tap pins, slide moves, tap outside / Escape / range buttons clear; scrolling keeps it; 436 tests pass |
+| D-70 | Home weight chart: 7-day average trend line, as on Body (25) | 25 opening (approach 1, recommended) | 25 |
 
 ## ⏭️ Skipped
 
