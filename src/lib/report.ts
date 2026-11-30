@@ -1,7 +1,7 @@
 // Doctor report (workflow 08b): pure maths and the approved wording. No PDF or UI code.
 // Facts from the owner's own entries only — never advice, never interpretation (docs/ideas/08-doctor-report-brief.md).
 import type { Appointment, DayMark, FoodLogEntry, Injection, Measurement, Profile, Symptom, WaterEntry, WeightEntry } from '../db/db';
-import { lastAppointmentOnOrBefore, sortAppointments } from './appointments';
+import { lastAppointmentBefore, lastAppointmentOnOrBefore, sortAppointments } from './appointments';
 import { bmi, MEASURE_FIELDS } from './body';
 import { addDays, dayKey, daysBetween, fromDayKey } from './dates';
 import { drugName, drugOf } from './drugs';
@@ -78,10 +78,15 @@ function firstEntryDay(d: ReportData): string | undefined {
   return keys.sort()[0];
 }
 
-/** Default period: since the last appointment on or before today; with none, since the first entry. Ends today. */
+/**
+ * Default period: since the last appointment before today, through today; with none, since the first entry. On a
+ * visit day the period runs from the previous visit, not from today's (workflow 23). Questions still go to today's.
+ */
 export function defaultPeriod(d: ReportData, today: Date): Period {
   const end = dayKey(today);
-  const start = lastAppointmentOnOrBefore(end, d.appointments)?.date ?? firstEntryDay(d) ?? end;
+  const visitToday = d.appointments.some((a) => a.date === end);
+  const prev = visitToday ? lastAppointmentBefore(end, d.appointments) : lastAppointmentOnOrBefore(end, d.appointments);
+  const start = prev?.date ?? firstEntryDay(d) ?? end;
   return { start: start <= end ? start : end, end };
 }
 
