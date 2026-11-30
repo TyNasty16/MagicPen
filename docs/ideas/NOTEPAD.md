@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-29 (22 after-build) · Totals: 💡 98 · ✅ 67 · ⏭️ 36_
+_Last updated: 2026-11-29 (22 after-build) · Totals: 💡 101 · ✅ 67 · ⏭️ 36_
 
 ---
 
@@ -110,6 +110,9 @@ _Last updated: 2026-11-29 (22 after-build) · Totals: 💡 98 · ✅ 67 · ⏭�
 | I-113 | Tap the "App updated" line in Settings to copy it | 21 after-build | Handy for problem reports. Pairs with I-110. |
 | I-116 | Keyboard and screen-reader way to read a weigh-in now that the chart details show only on touch (e.g. a plain list of recent weigh-ins under the chart, or arrow keys) | 22 after-build | The details box no longer stays up, so the chart label and text summary are the only route. Facts only. |
 | I-117 | Keep a quick tap's details visible for about 1 second after release | 22 opening, 22 after-build | Today a quick tap hides at once (the default). Add only if it feels too brief on the real iPhone. |
+| I-118 | Visit reminder card shows how many report questions are saved, linking to the questions box | 23 opening | Optional; facts only. |
+| I-119 | "Add to calendar" for an appointment, as a shared file | 23 opening | Optional; no network needed. |
+| I-120 | Visit card also on the visit day (report period ends at this visit, starts at the previous one; questions saved to this visit) | 23 opening | On the visit day today's report would cover only that one day. Needs a `?visit=` style link. |
 
 ## ✅ Done
 
