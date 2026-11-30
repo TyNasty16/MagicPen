@@ -16,7 +16,7 @@ import { dayKey, daysBetween, shortDate } from '../lib/dates';
 import { dayTotals } from '../lib/nutrition';
 import { formatDrugDose } from '../lib/injections';
 import { nextDose } from '../lib/nextDose';
-import { dailyWeights, latestWeightKg } from '../lib/weight';
+import { dailyWeights, latestWeightKg, movingAverage7 } from '../lib/weight';
 import { weighInStatus } from '../lib/weighIn';
 import { effectiveTargets } from '../lib/profileTargets';
 import { displayWeight, round1, weightUnit } from '../lib/units';
@@ -135,7 +135,9 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
   const daily = dailyWeights(weights);
   const latest = daily.at(-1);
   const status = bmiColourStatus(profile);
-  const points = filterRange(daily.map((d) => ({ date: d.date, value: displayWeight(d.kg, u) })), range);
+  // The 7-day average trend line, as on Body (workflow 25): averaged over all weigh-ins first, then cut to the range.
+  const avg = movingAverage7(daily);
+  const points = filterRange(daily.map((d, i) => ({ date: d.date, value: displayWeight(d.kg, u), avg: displayWeight(avg[i].kg, u) })), range);
   const from = rangeStart(range);
   const changeLine = rangeChange(daily, range, u);
   const fns = status === 'ok' ? bmiChart(profile.heightCm!, u) : undefined;
@@ -175,6 +177,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
                 <TrendChart
                   points={points}
                   seriesLabel="Weigh-ins"
+                  avgLabel="7-day average"
                   pointLabel="Weigh-in"
                   unit={unit}
                   goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)}

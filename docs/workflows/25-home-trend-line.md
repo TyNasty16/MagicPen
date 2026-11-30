@@ -1,5 +1,5 @@
 # Workflow 25 — Trend line on the Home weight chart
-Status: Draft
+Status: Built
 Milestone: Post-plan tweak to 3 — Weight & measurements + charts (PLAN.md §5)
 
 ## Goal
@@ -37,7 +37,7 @@ Ideas: [docs/ideas/25-home-trend-line.md](../ideas/25-home-trend-line.md). Chose
 
 ## Review checkpoints
 - Token Steward: done — small; one Home tile check only
-- Code Reviewer: before commit
+- Code Reviewer: done — no issues
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -45,4 +45,7 @@ Ideas: [docs/ideas/25-home-trend-line.md](../ideas/25-home-trend-line.md). Chose
 The weight chart on the Home screen will get a dashed line showing your 7-day average weight, the same line you already see on the Body weight chart. Both screens will show the same average for the same day, and the label will read "7-day average". If you have only one weigh-in, no line appears, as it does today.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-11-30 ("Yes": legend "7-day average")
+
+## Build notes
+- Home WeightTile now passes the 7-day average (same method as Body) and `avgLabel="7-day average"`. Screenshot on a mocked iPhone shows the dashed line and legend. Code review: no issues. 436 tests pass; build passes.
