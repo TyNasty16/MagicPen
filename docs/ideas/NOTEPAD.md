@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-30 (26 after-build) · Totals: 💡 104 · ✅ 71 · ⏭️ 36_
+_Last updated: 2026-11-30 (27 opening) · Totals: 💡 106 · ✅ 71 · ⏭️ 36_
 
 ---
 
@@ -71,7 +71,7 @@ _Last updated: 2026-11-30 (26 after-build) · Totals: 💡 104 · ✅ 71 · ⏭�
 | I-79 | Brand "steady line" as loading and empty-state artwork | 14 opening | Optional; only if the owner picks the steady-line direction. |
 | I-80 | "Plain mode" switch: stronger contrast, no decoration | 14 opening | Accessibility option; stored on the phone. |
 | I-81 | Before/after screenshot check for every screen after a redesign | 14 opening | Keeps screens consistent. |
-| I-82 | Bullet-journal redesign: dot-grid pages, washi-tape section labels, bullet-journal signifiers, sticky notes, handwritten notes (Caveat, self-hosted) | Owner, 2026-11-27 | Your idea, parked: not sure yet. Mockups: `docs/screenshots/14-bujo-screen-*.png` (Home, Doses, Body, Food) and `14-bujo-1-dot-grid.png` (the weight chart you liked). Questions still open: handwriting for numbers?, tape colours, Symptoms and Profile screens. |
+| I-82 | Bullet-journal redesign: dot-grid pages, washi-tape section labels, bullet-journal signifiers, sticky notes, handwritten notes (Caveat, self-hosted) | Owner, 2026-11-27 | **In progress (27).** Owner picked direction B from 3 mockups (`docs/mockups/27-bullet-journal/`); stage 1 = Home, Food, Body. Was: parked. Old mockups: `docs/screenshots/14-bujo-screen-*.png` (Home, Doses, Body, Food) and `14-bujo-1-dot-grid.png` (the weight chart you liked). Questions still open: handwriting for numbers?, tape colours, Symptoms and Profile screens. |
 | I-83 | Profile switch "Plain line" to turn off the BMI colours on weight charts | 15 opening | Accessibility and comfort option; stored on the phone. |
 | I-86 | Add a non-colour mark per BMI category (dot shape or line style) on the weight chart | 15 after-build | Red and green can look alike to some colour-blind readers; words already carry the meaning, this adds a visual cue. |
 | I-88 | Name the odd weigh-in when a BMI outside 10 to 80 turns the whole chart plain | 15 after-build | Today the chart goes plain with no reason shown. Factual wording ("This weigh-in looks unusual, check it"), no advice. |
@@ -117,6 +117,8 @@ _Last updated: 2026-11-30 (26 after-build) · Totals: 💡 104 · ✅ 71 · ⏭�
 | I-126 | Check pinned chart details are read out by screen readers (polite live region) | 24 after-build | Details now stay up, so this matters more. Pairs with I-116. |
 | I-129 | Add the date to dose-change labels on the weight chart ("Start 0.25 mg · Nov 24") | Owner, 2026-11-30 | Your idea after the 7-day chart looked off: the line was on the right day, but the chart did not say which. |
 | I-130 | Show the date on the bottom axis under each dose-change line | Owner, 2026-11-30 | Same reason as I-129; pairs with it. |
+| I-135 | Plain mode / "Reduce wobble" switch for the journal look (no hand-drawn filter, no tape) | 27 opening | Pairs with I-80. Build the filter so it can be turned off. |
+| I-136 | Same ink look on the doctor-report PDF | 27 opening | Optional, later stage. |
 
 ## ✅ Done
 
