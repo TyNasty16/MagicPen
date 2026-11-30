@@ -7,7 +7,8 @@ import { ChevronIcon } from '../components/icons';
 import Segmented from '../components/Segmented';
 import { CompactNutritionRings } from '../components/NutritionRings';
 import WaterTile from '../components/WaterTile';
-import { listFoodLogSince, listInjections, listSymptoms, listWaterSince, listWeights, type Injection, type Profile } from '../db/db';
+import VisitCard from '../components/VisitCard';
+import { listFoodLogSince, listInjections, listSymptoms, listWaterSince, listWeights, type Injection, type Profile, listAppointments } from '../db/db';
 import { symptomLabel } from '../lib/symptoms';
 import AlertCards from '../components/AlertCards';
 import HomeScreenTip from '../components/HomeScreenTip';
@@ -50,6 +51,7 @@ export default function Home({ profile }: { profile: Profile }) {
   const symptoms = useLiveQuery(listSymptoms);
   const food = useLiveQuery(() => listFoodLogSince(today), [today]);
   const water = useLiveQuery(() => listWaterSince(today), [today]);
+  const appointments = useLiveQuery(listAppointments);
   if (!injections || !weights || !symptoms || !food || !water) return null;
   const targets = effectiveTargets(profile, latestWeightKg(weights));
   const totals = dayTotals(food.filter((e) => e.date === today));
@@ -78,6 +80,7 @@ export default function Home({ profile }: { profile: Profile }) {
           <AlertCards symptoms={symptoms} now={now} mode="popup" />
           <HomeScreenTip firstUse={profile.disclaimerAcceptedAt} now={now} />
           <WeighInCard dayKeys={weights.map((w) => w.date)} now={now} />
+          {appointments && <VisitCard appointments={appointments} now={now} />}
           <DoseHero last={injections[0]} weekday={profile.injectionWeekday} now={now} />
 
           <WeightTile profile={profile} weights={weights} injections={injections} bmiNow={bmiNow} />

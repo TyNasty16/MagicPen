@@ -15,3 +15,8 @@ const send = (n: FillNote) => listeners.forEach((fn) => fn(n));
 export const holdFill = (kind: FillKind) => send({ type: 'hold', kind });
 /** Protein: the food sheet closed. Water: a "+" was tapped (the pop-up waits for the taps to stop). Call before saving. */
 export const announceFill = (kind: FillKind) => send({ type: 'go', kind });
+/**
+ * Undo (workflow 23): call before taking water back out. The pop-up waits again and then compares; if the total is back
+ * where it started, nothing shows, and a pop-up still waiting for the undone tap never appears.
+ */
+export const undoFill = (kind: FillKind) => send({ type: 'go', kind });

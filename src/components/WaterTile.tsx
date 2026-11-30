@@ -1,6 +1,8 @@
 import WaterGlass from './WaterGlass';
-import { addWater } from '../db/db';
-import { announceFill } from '../lib/fillEvents';
+import { useState } from 'react';
+import UndoChip from './UndoChip';
+import { addWater, deleteWater } from '../db/db';
+import { announceFill, undoFill } from '../lib/fillEvents';
 import { fillState, loadShakerMemory, WATER_GLASS_KEY } from '../lib/shaker';
 import { bonusCupMl, waterAmount, waterStep, waterUnit } from '../lib/water';
 import type { UnitSystem } from '../lib/units';
@@ -12,6 +14,7 @@ export default function WaterTile({ ml, targetMl, units, today }: { ml: number; 
   const reachedShown = state.reached;
   const amount = waterAmount(ml, units), of = `of ${waterAmount(targetMl, units)} ${waterUnit(units)}`;
   const quick = waterStep(units);
+  const [last, setLast] = useState<{ tap: number; id?: number }>({ tap: 0 });
   // From the second bonus cup on, a quiet count (workflow 18); shown once the goal moment has played.
   const cupLabel = state.reached && state.cups >= 1 ? `Bonus cup ${state.cups + 1}` : '';
   return (
@@ -30,9 +33,10 @@ export default function WaterTile({ ml, targetMl, units, today }: { ml: number; 
           <WaterGlass from={state.level} level={state.level} play="none" />
         </div>
       </div>
-      <button type="button" aria-label={`Add ${quick.amount} water`} onClick={() => { announceFill('water'); void addWater(today, quick.ml); }} className="mt-2.5 min-h-11 w-full rounded-2xl border border-line font-semibold text-accent">
+      <button type="button" aria-label={`Add ${quick.amount} water`} onClick={() => { announceFill('water'); const tap = Date.now(); setLast({ tap }); void addWater(today, quick.ml).then((id) => setLast((l) => (l.tap === tap ? { tap, id } : l))); }} className="mt-2.5 min-h-11 w-full rounded-2xl border border-line font-semibold text-accent">
         + {quick.amount}
       </button>
+      <UndoChip tap={last.tap} text={`Added ${quick.amount}`} onUndo={() => { if (last.id === undefined) return false; undoFill('water'); void deleteWater(last.id); return true; }} />
     </section>
   );
 }

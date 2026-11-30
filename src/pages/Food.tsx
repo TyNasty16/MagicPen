@@ -7,14 +7,15 @@ import NutritionRings from '../components/NutritionRings';
 import { BackIcon, ChevronIcon } from '../components/icons';
 import { Button, Card, ScreenHeader } from '../components/ui';
 import {
-  addWater, deleteFood, removeWater, listDayMarksSince, listFoodLogSince, listFoods, listWaterSince, listWeights, saveFoodLog, setLowIntake,
+  addWater, deleteFood, deleteWater, removeWater, listDayMarksSince, listFoodLogSince, listFoods, listWaterSince, listWeights, saveFoodLog, setLowIntake,
   type Food as FoodRecord, type FoodLogEntry, type Profile,
 } from '../db/db';
 import { dayKey, fromDayKey, shortDate } from '../lib/dates';
 import { dayTotals, entryTotals, MEAL_GROUPS, proteinLowDays, proteinNote, shiftDay, whole } from '../lib/nutrition';
 import { effectiveTargets } from '../lib/profileTargets';
 import { clearAddParam } from '../lib/route';
-import { announceFill, holdFill } from '../lib/fillEvents';
+import { announceFill, holdFill, undoFill } from '../lib/fillEvents';
+import UndoChip from '../components/UndoChip';
 import { GlassDrawing, REST } from '../components/WaterGlass';
 import { bonusCupMl, waterAmount, waterStep, waterUnit } from '../lib/water';
 import { latestWeightKg } from '../lib/weight';
@@ -31,6 +32,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
     setShownToday(today);
     if (day === shownToday) setDay(today);
   }
+  const [lastWater, setLastWater] = useState<{ tap: number; id?: number; day?: string }>({ tap: 0 });
   const [sheet, setSheet] = useState<Sheet | undefined>(startAdding ? { kind: 'log' } : undefined);
   useEffect(() => {
     if (startAdding) clearAddParam();
@@ -72,11 +74,11 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
       <ScreenHeader title="Food" backHref={backHref} />
 
       <div className="-mt-1 flex items-center justify-between">
-        <button type="button" aria-label="Previous day" onClick={() => setDay(shiftDay(day, -1))} className="grid size-11 place-items-center rounded-2xl bg-surface text-accent shadow-soft">
+        <button type="button" aria-label="Previous day" onClick={() => { setLastWater({ tap: 0 }); setDay(shiftDay(day, -1)); }} className="grid size-11 place-items-center rounded-2xl bg-surface text-accent shadow-soft">
           <BackIcon />
         </button>
         <p className="font-semibold" aria-live="polite">{day === today ? 'Today · ' : ''}{shortDate(fromDayKey(day))}</p>
-        <button type="button" aria-label="Next day" disabled={day >= today} onClick={() => setDay(shiftDay(day, 1))} className="grid size-11 place-items-center rounded-2xl bg-surface text-accent shadow-soft disabled:opacity-35">
+        <button type="button" aria-label="Next day" disabled={day >= today} onClick={() => { setLastWater({ tap: 0 }); setDay(shiftDay(day, 1)); }} className="grid size-11 place-items-center rounded-2xl bg-surface text-accent shadow-soft disabled:opacity-35">
           <ChevronIcon />
         </button>
       </div>
@@ -121,9 +123,10 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
             <GlassDrawing pose={REST(waterLevel)} width={56} />
           </div>
           <div className="mt-2.5 grid grid-cols-2 gap-2">
-            <button type="button" aria-label={`Remove ${step.amount} water`} disabled={dayWater.length === 0} onClick={() => removeWater(day, step.ml)} className="min-h-11 rounded-2xl border border-line bg-surface font-semibold text-accent disabled:opacity-40">− {step.amount}</button>
-            <button type="button" aria-label={`Add ${step.amount} water`} onClick={() => { if (day === today) announceFill('water'); void addWater(day, step.ml); }} className="min-h-11 rounded-2xl border border-line bg-surface font-semibold text-accent">+ {step.amount}</button>
+            <button type="button" aria-label={`Remove ${step.amount} water`} disabled={dayWater.length === 0} onClick={() => { setLastWater({ tap: 0 }); void removeWater(day, step.ml); }} className="min-h-11 rounded-2xl border border-line bg-surface font-semibold text-accent disabled:opacity-40">− {step.amount}</button>
+            <button type="button" aria-label={`Add ${step.amount} water`} onClick={() => { if (day === today) announceFill('water'); const tap = Date.now(); setLastWater({ tap, day }); void addWater(day, step.ml).then((id) => setLastWater((l) => (l.tap === tap ? { tap, id, day } : l))); }} className="min-h-11 rounded-2xl border border-line bg-surface font-semibold text-accent">+ {step.amount}</button>
           </div>
+          <UndoChip key={day} tap={lastWater.day === day ? lastWater.tap : 0} text={`Added ${step.amount}`} onUndo={() => { if (lastWater.id === undefined) return false; if (day === today) undoFill('water'); void deleteWater(lastWater.id); setLastWater({ tap: 0 }); return true; }} />
         </section>
       </Card>
 

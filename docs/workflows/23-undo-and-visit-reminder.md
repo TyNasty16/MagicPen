@@ -1,5 +1,5 @@
 # Workflow 23 — Undo water and visit reminder
-Status: Draft
+Status: Built
 Milestone: Follow-up to milestone 5 (Water, food and appointments), after workflow 22
 
 ## Ideas considered
@@ -75,7 +75,7 @@ After a water "+", a short chip lets the owner take that one tap back. On the da
 
 ## Review checkpoints
 - Token Steward: done — re-checked after revision; trims applied (same-day default adopted, touched tests while building, full suite once)
-- Code Reviewer: before commit
+- Code Reviewer: done — 3 fixes applied, 1 existing issue logged (I-121)
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -83,4 +83,13 @@ After a water "+", a short chip lets the owner take that one tap back. On the da
 After you tap "+" to add water, a small line appears for 5 seconds showing how much you added, with an Undo link that takes back only that one tap. If you tap Undo within 2 seconds, the pop-up that follows a water tap will not appear. Undo never changes your water goal or your step size. On the day before and the day of an appointment, Home shows a simple card with the visit's date and doctor's name, and a button to make your report for that visit. You can tap "Dismiss" to hide the card for that day, and it comes back the next day. On the visit day, the report covers the time since your previous visit, through today.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-11-30 (chip 5 s; card the day before AND the day of; Dismiss; same-day double booking: only an earlier day counts)
+
+## Build notes
+- Undo: `addWater` returns the new id; Undo deletes only that row. Instead of a separate cancel note, Undo sends a fresh "go" (`undoFill`): the pop-up waits 2 s again, re-reads the total and shows nothing when it is back where it started (also after a pop-up already played).
+- Visit card: `upcomingVisit` (today wins over tomorrow); dismissal per day in `steady.visitCardDismissed` (Reset clears it; not backed up).
+- Report: on a visit day the default period starts at the previous visit (`lastAppointmentBefore`); questions still go to today's appointment.
+- Mocked iPhone: card "Appointment tomorrow · Tue, Dec 1 · Dr. Patel"; + then Undo: 33 → 25 fl oz and no pop-up; chip gone after 5 s; Dismiss holds after reload. No errors.
+- Code review fixes: the chip text is announced to screen readers (stable status region); Undo tapped before the save finished keeps the line instead of silently doing nothing; on Food the chip clears when you change day or use "−".
+- Known (from review, existing since workflow 09, not changed here): questions typed on the report the day before a visit save to the previous visit, so on the visit day they don't appear in that day's report. Logged as an idea for the owner (I-121).
+- Tests: 436 pass (12 new in `visit23.test.ts`); build passes.

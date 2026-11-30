@@ -4,6 +4,7 @@ import type { UnitSystem } from '../lib/units';
 import type { DrugId } from '../lib/drugs';
 import { SHAKER_KEY, WATER_GLASS_KEY } from '../lib/shaker';
 import { removeFromLast } from '../lib/water';
+import { VISIT_DISMISS_KEY } from '../lib/appointments';
 
 /** The single profile record. All measurements metric. */
 export interface Profile {
@@ -262,7 +263,8 @@ export const saveFoodLog = (e: FoodLogEntry) => db.foodLog.put(e);
 export const deleteFoodLog = (id: number) => db.foodLog.delete(id);
 
 export const listWaterSince = (fromDay: string) => db.water.where('date').aboveOrEqual(fromDay).toArray();
-export const addWater = (date: string, ml: number) => db.water.add({ date, ml });
+export const addWater = (date: string, ml: number) => db.water.add({ date, ml }); // returns the new entry's id (Undo, workflow 23)
+export const deleteWater = (id: number) => db.water.delete(id);
 /** "−" on the Food screen (workflow 18): takes `ml` off that day's most recent water entry. */
 export const removeWater = (date: string, ml: number) =>
   db.transaction('rw', db.water, async () => {
@@ -300,8 +302,8 @@ export const UI_KEYS = ['steady.helpShownOn', 'steady.alertsHidden', 'steady.ale
 /** Deletes everything the owner has entered, in one transaction, then the saved screen preferences. */
 export async function resetAllData(): Promise<void> {
   await db.transaction('rw', db.tables, () => Promise.all(db.tables.map((t) => t.clear())));
-  // UI_KEYS, plus the shaker's and water glass's memory (not backed up, but Reset clears them: workflows 16, 17).
-  for (const k of [...UI_KEYS, SHAKER_KEY, WATER_GLASS_KEY]) {
+  // UI_KEYS, plus the shaker's and water glass's memory and the visit card's dismissal (not backed up, but Reset clears them: workflows 16, 17, 23).
+  for (const k of [...UI_KEYS, SHAKER_KEY, WATER_GLASS_KEY, VISIT_DISMISS_KEY]) {
     try { localStorage.removeItem(k); } catch { /* storage blocked: nothing saved there */ }
   }
 }

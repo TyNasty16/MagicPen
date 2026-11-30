@@ -113,6 +113,7 @@ _Last updated: 2026-11-29 (22 after-build) · Totals: 💡 101 · ✅ 67 · ⏭�
 | I-118 | Visit reminder card shows how many report questions are saved, linking to the questions box | 23 opening | Optional; facts only. |
 | I-119 | "Add to calendar" for an appointment, as a shared file | 23 opening | Optional; no network needed. |
 | I-120 | Visit card also on the visit day (report period ends at this visit, starts at the previous one; questions saved to this visit) | 23 opening | On the visit day today's report would cover only that one day. Needs a `?visit=` style link. |
+| I-121 | Questions typed on the report should go to your next visit | 23 code review | Today (since workflow 09) questions typed the day before a visit save to the previous visit, so they are missing from the visit-day report. Fix idea: save to the visit that is today or tomorrow when there is one, and carry over any open questions. Needs your OK (changes where questions are kept). |
 
 ## ✅ Done
 
