@@ -1,5 +1,5 @@
 # Workflow 27 — Bullet-journal redesign, stage 1 (Home, Food, Body)
-Status: Draft
+Status: Draft — owner answers 2026-11-30: (1) no classic/journal switch yet, added to the notepad as I-137; (2) every figure handwritten, including small ones (dates, calendar weights, units), at a size that stays readable; (3) empty plate with "Set a target" link: yes; (4) over-target extras in plain ink, no judging words: yes; (5) plain mode later (I-135); keep the wobble easy to switch off.
 Milestone: 27 — owner-requested redesign after the PLAN.md §5 build order (milestones 1–7 are done). It changes looks only.
 
 ## Ideas considered
@@ -67,7 +67,7 @@ Each part follows the standing review process separately: build, Code Reviewer, 
 2. Add a `CaloriePlate` drawing driven by existing daily totals and the stages above. Its text equivalent reads like "Plate: 62% of 2,000 kcal". With no target it shows an empty plate and a "Set a target" link.
 3. Past target, extras show neutrally in ink. There is no red and no wording about overeating.
 4. Body: add a `TapeMeasure` (start, current "you" marker, goal; facts only) with a text equivalent.
-5. Body: replace the weigh-in list with a monthly calendar. Weigh-in days are circled and the calendar uses a plain readable face for small figures. Tapping a day reaches the same edit and delete actions the list had.
+5. Body: replace the weigh-in list with a monthly calendar. Weigh-in days are circled; all figures, small ones too, are handwritten (owner, 2026-11-30), sized to stay readable. Tapping a day reaches the same edit and delete actions the list had.
 6. Update class-name-based tests and add tests for plate stages, tape-measure position and the calendar. Run all tests.
 7. Mocked-iPhone pass with screenshots.
 

@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-30 (27 opening) · Totals: 💡 106 · ✅ 71 · ⏭️ 36_
+_Last updated: 2026-11-30 (27 opening) · Totals: 💡 107 · ✅ 71 · ⏭️ 36_
 
 ---
 
@@ -119,6 +119,7 @@ _Last updated: 2026-11-30 (27 opening) · Totals: 💡 106 · ✅ 71 · ⏭️ 3
 | I-130 | Show the date on the bottom axis under each dose-change line | Owner, 2026-11-30 | Same reason as I-129; pairs with it. |
 | I-135 | Plain mode / "Reduce wobble" switch for the journal look (no hand-drawn filter, no tape) | 27 opening | Pairs with I-80. Build the filter so it can be turned off. |
 | I-136 | Same ink look on the doctor-report PDF | 27 opening | Optional, later stage. |
+| I-137 | A switch in Settings to flip between the classic look and the journal look | Owner, 2026-11-30 | "Not yet." Until then the `classic` branch is the way back (docs/CLASSIC-VERSION.md). Doubles future build work. |
 
 ## ✅ Done
 
