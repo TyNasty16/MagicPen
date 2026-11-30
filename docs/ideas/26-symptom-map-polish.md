@@ -49,3 +49,10 @@ Question: none. Same words also fix the empty-state line: "Nothing logged in the
 - Colour is not the only cue: highlighting must keep the numbers and the accessible row labels working (I-12).
 - Phone-only setting; no cost or privacy impact.
 - I-01 (tap a day-square) is a natural neighbour of I-04; keep it separate.
+
+## After-build ideas — 2026-11-30
+
+1. **What landed:** shot-day bands, a clearer tucked-away note, tap-the-key highlight and a Settings numbers switch on the Symptoms screen.
+2. **Follow-ups:**
+   - Tap a day-square to read it ("Nausea, Mon 23: 4 of 5"). Highlighting now exists, so this is the natural next step and helps screen readers (I-01).
+   - Tap a dot on the injection-week chart to read its date and score. On long histories only every other date is shown, so a tap would fill the gap (I-134).

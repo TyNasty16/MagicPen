@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-30 (26 opening) · Totals: 💡 109 · ✅ 70 · ⏭️ 36_
+_Last updated: 2026-11-30 (26 after-build) · Totals: 💡 105 · ✅ 71 · ⏭️ 36_
 
 ---
 
@@ -13,12 +13,7 @@ _Last updated: 2026-11-30 (26 opening) · Totals: 💡 109 · ✅ 70 · ⏭️ 3
 
 | # | Idea | From | Notes |
 |---|------|------|-------|
-| I-01 | Tap a day-square to see that day's entries ("Nausea, Mon 23: 4 of 5"), by tap or long-press | 04c after-build, 04d opening + after-build | Suggested three times. Also helps screen readers. |
-| I-02 | Shade the shot days on the drill-down "Each injection week" chart | 04c after-build, 26 opening | 26: each dot already is a shot day, so proposed a faint band plus 💉 label. |
-| I-03 | Make the "hidden symptoms" note easier to notice | 04c after-build, 26 opening | It explains why a symptom has no row. 26: accent bar, larger text. |
-| I-04 | Tap a colour in the legend to highlight all squares of that severity | 04d opening + after-build, 26 opening | 26: fade other squares. |
-| I-05 | Option to turn the numbers in the squares on or off | 04d opening + after-build, 26 opening | For people who prefer the pure colour view. 26: Settings or Symptoms screen? |
-| I-06 | Reword "not logged in over 3 days" so it reads naturally under a 7-day map (the 3-day rule itself stays — owner's rule) | 04d opening + after-build, 26 opening | Wording only. 26: "…weren't logged in the last 3 days." |
+| I-01 | Tap a day-square to see that day's entries ("Nausea, Mon 23: 4 of 5"), by tap or long-press | 04c after-build, 04d opening + after-build, 26 after-build | Suggested four times. Also helps screen readers. Natural next step after the 26 highlight. |
 | I-131 | Show "last logged Mon 23" per hidden symptom in the hidden note | 26 opening | Facts only. Optional. |
 | I-132 | Long-press a square to highlight its severity level | 26 opening | Pairs with I-04. Optional. |
 | I-133 | Make the doctor report follow the map's numbers on/off choice | 26 opening | Pairs with I-05. Optional. |
@@ -122,6 +117,7 @@ _Last updated: 2026-11-30 (26 opening) · Totals: 💡 109 · ✅ 70 · ⏭️ 3
 | I-126 | Check pinned chart details are read out by screen readers (polite live region) | 24 after-build | Details now stay up, so this matters more. Pairs with I-116. |
 | I-129 | Add the date to dose-change labels on the weight chart ("Start 0.25 mg · Nov 24") | Owner, 2026-11-30 | Your idea after the 7-day chart looked off: the line was on the right day, but the chart did not say which. |
 | I-130 | Show the date on the bottom axis under each dose-change line | Owner, 2026-11-30 | Same reason as I-129; pairs with it. |
+| I-134 | Tap a dot on the "Each injection week" chart to read its date and score | 26 after-build | With more than 7 weeks only every other date shows; a tap fills the gap. Facts only. |
 
 ## ✅ Done
 
@@ -197,6 +193,7 @@ _Last updated: 2026-11-30 (26 opening) · Totals: 💡 109 · ✅ 70 · ⏭️ 3
 | D-68 | Undo after a water add; visit reminder card the day before and the day of (was I-97, I-43, I-120) | 17 after-build, 18 after-build, 08 opening, 08a after-build, 23 opening | 23 — "Added 8 fl oz · Undo" chip for 5 s (no pop-up if the total is back where it started); Home visit card with Dismiss per day; on a visit day the report starts at the previous visit. 436 tests pass |
 | D-69 | Weight chart: a tap keeps the weigh-in details until you tap away (24) (was I-117) | 22 opening, 22 after-build | 24 — tap pins, slide moves, tap outside / Escape / range buttons clear; scrolling keeps it; 436 tests pass |
 | D-70 | Home weight chart: 7-day average trend line, as on Body (25) | 25 opening (approach 1, recommended) | 25 |
+| D-71 | Symptoms: shot-day bands on the injection-week chart, clearer tucked-away note, tap the key to highlight a severity, numbers switch in Settings (26) (was I-02, I-03, I-04, I-05, I-06) | 04c after-build, 04d opening + after-build, 26 opening | 26 — 441 tests pass; 3-day rule unchanged |
 
 ## ⏭️ Skipped
 
