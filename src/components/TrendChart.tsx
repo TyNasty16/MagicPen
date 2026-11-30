@@ -1,5 +1,5 @@
 import { CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { fromDayKey } from '../lib/dates';
 import { doseNotesByPoint, placeDoseMarks } from '../lib/range';
 import { BMI_BOUNDARIES, BMI_CATS, bmiCat, bmiCategory, bmiColoursOn, type BmiCat } from '../lib/body';
@@ -86,8 +86,35 @@ function niceStep(span: number): number {
 export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgLabel, goal, goalNearWithin = Infinity, window, doseMarks = [], photoDays, onPhoto, bmi }: Props) {
   const [pressed, setPressed] = useState(false);
   const [hover, setHover] = useState(false);
-  // The details box, its line and the highlighted dot show only while pressed or hovered (a phone's late mouse events can't revive them).
-  const details = pressed || hover;
+  // A tap (or click) keeps the details showing until you tap away (owner, workflow 24). Holding and sliding still moves them.
+  const [pinned, setPinned] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  // The details box, its line and the highlighted dot show only while pressed, hovered or pinned (a phone's late mouse events can't revive them).
+  const details = pressed || hover || pinned;
+  useEffect(() => {
+    if (!pinned) return;
+    // A tap anywhere off this chart (another chart, the range buttons, the page) or Escape clears it. Scrolling keeps it.
+    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setPinned(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setPinned(false); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [pinned]);
+  // A different set of days (another range) clears it, however the range was changed.
+  const span = `${points[0]?.date}|${points.length}`;
+  useEffect(() => setPinned(false), [span]);
+  // After a finger lifts, phones send the chart "mouse left" events that would drop the chosen point; ignore them
+  // for a moment after a touch, so the tapped day stays.
+  const touchAt = useRef(0); // set on touch start (the shown-at-once point) and end (the 1 s window)
+  const scrolled = useRef(false); // the browser took this touch over as a page scroll: don't pin from it
+  // The chart wrapper is always rendered, so the ref is set at mount.
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const hold = (e: MouseEvent) => { if (Date.now() - touchAt.current < 1000) e.stopPropagation(); };
+    el.addEventListener('mouseout', hold, true);
+    return () => el.removeEventListener('mouseout', hold, true);
+  }, []);
   const rows: Row[] = points.map((p) => ({ t: fromDayKey(p.date).getTime(), date: p.date, value: p.value, avg: p.avg }));
   // BMI colours need at least 2 points and believable BMIs (a typing slip leaves the plain line).
   const bmiOn = bmiColoursOn(rows.map((r) => r.value), bmi?.toBmi);
@@ -135,17 +162,19 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
         )}
       </div>
       <div
+        ref={box}
         className="h-56 touch-pan-y select-none [-webkit-touch-callout:none]"
-        // The weigh-in details show only while a finger (or mouse button) is on the chart, or a mouse hovers (owner, workflow 22).
+        // Details show while a finger (or mouse button) is on the chart or a mouse hovers (workflow 22), and stay after a tap or click (workflow 24).
         onPointerDown={() => setPressed(true)}
+        // A mouse has hover; a touch pins on touchend (below).
         onPointerUp={() => setPressed(false)}
-        onPointerCancel={() => setPressed(false)}
+        onPointerCancel={() => { setPressed(false); scrolled.current = true; }}
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
         onPointerLeave={(e) => { setPressed(false); if (e.pointerType === 'mouse') setHover(false); }}
-        // Letting go also clears the highlighted dot, as if the pointer had left the chart.
-        onTouchEnd={(e) => { setPressed(false); (e.currentTarget.querySelector('.recharts-wrapper') ?? e.currentTarget).dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: document.body })); }}
+        // Letting go keeps the last point showing (pinned) until you tap away.
+        onTouchEnd={() => { touchAt.current = Date.now(); setPressed(false); if (!scrolled.current) setPinned(true); }}
         // Recharts only follows a finger once it moves; this shows the weigh-in under the finger as soon as it lands.
-        onTouchStart={(e) => { const t = e.touches[0]; if (t) e.target.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: t.clientX, clientY: t.clientY })); }}
+        onTouchStart={(e) => { touchAt.current = Date.now(); scrolled.current = false; const t = e.touches[0]; if (t) e.target.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: t.clientX, clientY: t.clientY })); }}
         role="img"
         aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}${latest.avg !== undefined ? `, 7-day average ${latest.avg} ${unit}` : ''}.${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}
       >
