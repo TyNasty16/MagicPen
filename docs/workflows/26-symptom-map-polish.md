@@ -1,5 +1,5 @@
 # Workflow 26 — Symptom map polish
-Status: Draft (owner 2026-11-30: numbers switch goes in Settings, not the map card; I-02 mockup sent)
+Status: Built
 Milestone: Follow-up to workflows 04c/04d (symptom map and drill-down)
 
 ## Ideas considered
@@ -64,7 +64,7 @@ Five small tidy-ups on the Symptoms screen: shot days stand out on the weekly ch
 
 ## Review checkpoints
 - Token Steward: done — trims applied (one pass on SymptomMap.tsx, touched tests while building, full suite once, two screenshots)
-- Code Reviewer: before commit
+- Code Reviewer: done — 4 fixes applied
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -73,4 +73,13 @@ This is a set of small tidy-ups to the Symptoms screen, with no new health infor
 
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-11-30 (after the I-02 mockup; the numbers switch goes in Settings, not the map card)
+
+## Build notes
+- I-02: faint band behind each week's dot and 💉 under each date; every week's date shows (more than 7 weeks: every other date, always the latest).
+- I-03/I-06: note under the grid with an accent bar, "2 symptoms are tucked away because they weren't logged in the last 3 days: Fatigue, Headache."
+- I-04: key colours are buttons (44 px tall); other squares fade; "Showing severity 2 · Clear".
+- I-05: "Numbers in squares" switch in Settings (with the line "Shows the severity number (1–5) inside each square on the Symptoms map. The colours stay either way."); stored on the profile, kept by the Profile form, checked in backups.
+- Mocked iPhone: highlight, note and switch-off all as planned; no errors.
+- Code review fixes: a merged comment in the profile type split back; numbers no longer flash on while the profile loads; with numbers off, the highlighted level still shows its number; more than 7 weeks shows every other date so labels never overlap.
+- Tests: 441 pass (5 new in `symptom26.test.ts`); build passes.

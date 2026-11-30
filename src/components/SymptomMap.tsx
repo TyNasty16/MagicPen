@@ -1,7 +1,9 @@
-import type { Injection, Symptom } from '../db/db';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useState } from 'react';
+import { getProfile, type Injection, type Symptom } from '../db/db';
 import { fromDayKey, dayKey } from '../lib/dates';
 import { symptomLabel } from '../lib/symptoms';
-import { dailyMaxByType, MAP_DAYS, RAMP, rampText, timingPhrase, trendFor, visibleSymptoms, windowDays, type Trend } from '../lib/symptomMap';
+import { dailyMaxByType, hiddenNote, MAP_DAYS, RAMP, rampText, timingPhrase, trendFor, visibleSymptoms, windowDays, type Trend } from '../lib/symptomMap';
 
 const TREND: Record<Trend, { text: string; cls: string }> = {
   better: { text: '↓ Better', cls: 'text-[#4f6b3f]' },
@@ -18,6 +20,11 @@ export default function SymptomMap({ symptoms, injections }: { symptoms: Symptom
   const shotDays = new Set(injections.map((i) => dayKey(new Date(i.datetime))));
   const byType = dailyMaxByType(symptoms, now);
   const { shown, hidden } = visibleSymptoms(symptoms, now);
+  // Tap a colour in the key to see only that severity (workflow 26); screen state only.
+  const [only, setOnly] = useState<number>();
+  const profile = useLiveQuery(getProfile);
+  // Settings switch (workflow 26), on by default; hidden while the profile loads so switched-off numbers never flash.
+  const numbers = profile !== undefined && profile?.showSymptomNumbers !== false;
   const cols = `6.5rem repeat(${MAP_DAYS}, minmax(0, 1fr)) 0.75rem`;
 
   return (
@@ -67,10 +74,10 @@ export default function SymptomMap({ symptoms, injections }: { symptoms: Symptom
                       return (
                         <span
                           key={d}
-                          className={`grid h-9 place-items-center rounded-lg text-[13px] font-bold ${shotDays.has(d) ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface' : v === 0 ? 'border border-line' : ''}`}
-                          style={{ background: RAMP[v], color: rampText(v) }}
+                          className={`grid h-9 place-items-center rounded-lg text-[13px] font-bold transition-opacity ${shotDays.has(d) ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface' : v === 0 ? 'border border-line' : ''}`}
+                          style={{ background: RAMP[v], color: rampText(v), opacity: only !== undefined && v !== only ? 0.3 : 1 }}
                         >
-                          {v > 0 ? v : ''}
+                          {v > 0 && (numbers || only === v) ? v : ''}
                         </span>
                       );
                     })}
@@ -82,12 +89,29 @@ export default function SymptomMap({ symptoms, injections }: { symptoms: Symptom
           </ul>
         </>
       )}
-      <div className="mt-3 flex items-center gap-1 text-[11px] text-muted" aria-hidden>
-        None {RAMP.map((c, i) => <i key={c} className={`inline-grid h-3.5 w-5 place-items-center rounded-sm text-[9px] font-bold not-italic ${i === 0 ? 'border border-line' : ''}`} style={{ background: c, color: rampText(i) }}>{i || ''}</i>)} Severe
-      </div>
       {hidden.length > 0 && (
-        <p className="mt-2.5 rounded-xl bg-track px-3 py-2 text-xs text-muted">
-          {hidden.length} {hidden.length === 1 ? 'symptom' : 'symptoms'} not logged in over 3 days {hidden.length === 1 ? 'is' : 'are'} hidden ({hidden.map(symptomLabel).join(', ')}).
+        <p className="mt-2.5 border-l-4 border-accent py-1 pl-3 text-sm text-ink">{hiddenNote(hidden.map(symptomLabel))}</p>
+      )}
+      {/* The key: tap a colour to see only that severity on the map (workflow 26). */}
+      <div className="mt-2 flex flex-wrap items-center gap-x-0.5 text-[11px] text-muted" role="group" aria-label="Severity key">
+        <span aria-hidden>None</span>
+        {RAMP.map((c, i) => (
+          <button
+            key={c}
+            type="button"
+            aria-pressed={only === i}
+            aria-label={i === 0 ? 'Show only days with none' : `Show only severity ${i}`}
+            onClick={() => setOnly(only === i ? undefined : i)}
+            className="grid h-11 w-9 place-items-center"
+          >
+            <i className={`inline-grid h-3.5 w-5 place-items-center rounded-sm text-[9px] font-bold not-italic ${i === 0 ? 'border border-line' : ''} ${only === i ? 'ring-2 ring-ink ring-offset-1 ring-offset-surface' : ''}`} style={{ background: c, color: rampText(i) }}>{i || ''}</i>
+          </button>
+        ))}
+        <span aria-hidden>Severe</span>
+      </div>
+      {only !== undefined && (
+        <p className="mt-1 text-xs text-muted" aria-live="polite">
+          {only === 0 ? 'Showing days with none' : `Showing severity ${only}`} · <button type="button" className="min-h-11 font-semibold text-accent" onClick={() => setOnly(undefined)}>Clear</button>
         </p>
       )}
       <p className="mt-2 text-xs text-muted">

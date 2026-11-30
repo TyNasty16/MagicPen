@@ -24,7 +24,7 @@ export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionW
           <CartesianGrid vertical={false} stroke={GRID} />
           {/* Each point is a week's shot day: a faint band behind it (workflow 26). */}
           {rows.map((r) => <ReferenceLine key={`band-${r.start}`} x={r.name} stroke={SHOT} strokeOpacity={0.1} strokeWidth={16} />)}
-          <XAxis dataKey="name" height={34} tick={<ShotTick />} axisLine={{ stroke: GRID }} tickLine={false} interval={0} />
+          <XAxis dataKey="name" height={34} tick={<ShotTick count={rows.length} />} axisLine={{ stroke: GRID }} tickLine={false} interval={0} />
           <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fill: AXIS, fontSize: 11 }} axisLine={false} tickLine={false} />
           {rows.filter((r) => r.changed).map((r) => (
             <ReferenceLine key={r.name} x={r.name} stroke={DOSE} strokeDasharray="3 3" strokeWidth={1.5} label={{ value: formatDose(r.doseMg), position: 'top', fill: AXIS, fontSize: 10, fontWeight: 600 }} />
@@ -38,11 +38,13 @@ export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionW
 }
 
 /** Date under each week's point, with a 💉 below it: every point is a shot day. */
-function ShotTick({ x, y, payload }: { x?: number; y?: number; payload?: { value: string } }) {
+function ShotTick({ x, y, payload, index, count }: { x?: number; y?: number; payload?: { value: string }; index?: number; count?: number }) {
   if (x === undefined || y === undefined || !payload) return null;
+  // Many weeks on a narrow phone: every other date (the 💉 stays under each), always the latest.
+  const skipDate = (count ?? 0) > 7 && (index ?? 0) % 2 === 1 && index !== (count ?? 0) - 1;
   return (
     <g transform={`translate(${x},${y})`}>
-      <text dy={10} textAnchor="middle" fill={AXIS} fontSize={10}>{payload.value}</text>
+      {!skipDate && <text dy={10} textAnchor="middle" fill={AXIS} fontSize={10}>{payload.value}</text>}
       <text dy={24} textAnchor="middle" fontSize={10} aria-hidden>💉</text>
     </g>
   );

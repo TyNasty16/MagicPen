@@ -113,6 +113,13 @@ function MilestoneSettings() {
           </label>
           <p className="leading-relaxed text-muted">A short pop-up showing your water or protein filling when you add some. It appears only inside the app, and nothing leaves your phone.</p>
         </div>
+        <div>
+          <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
+            Numbers in squares
+            <input type="checkbox" role="switch" className="size-5 accent-accent" checked={profile.showSymptomNumbers !== false} onChange={(e) => void saveProfile({ showSymptomNumbers: e.target.checked })} />
+          </label>
+          <p className="leading-relaxed text-muted">Shows the severity number (1–5) inside each square on the Symptoms map. The colours stay either way.</p>
+        </div>
       </div>
     </Card>
   );
