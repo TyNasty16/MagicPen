@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-30 (26 after-build) · Totals: 💡 105 · ✅ 71 · ⏭️ 36_
+_Last updated: 2026-11-30 (26 after-build) · Totals: 💡 104 · ✅ 71 · ⏭️ 36_
 
 ---
 
@@ -117,7 +117,6 @@ _Last updated: 2026-11-30 (26 after-build) · Totals: 💡 105 · ✅ 71 · ⏭�
 | I-126 | Check pinned chart details are read out by screen readers (polite live region) | 24 after-build | Details now stay up, so this matters more. Pairs with I-116. |
 | I-129 | Add the date to dose-change labels on the weight chart ("Start 0.25 mg · Nov 24") | Owner, 2026-11-30 | Your idea after the 7-day chart looked off: the line was on the right day, but the chart did not say which. |
 | I-130 | Show the date on the bottom axis under each dose-change line | Owner, 2026-11-30 | Same reason as I-129; pairs with it. |
-| I-134 | Tap a dot on the "Each injection week" chart to read its date and score | 26 after-build | With more than 7 weeks only every other date shows; a tap fills the gap. Facts only. |
 
 ## ✅ Done
 
@@ -193,7 +192,7 @@ _Last updated: 2026-11-30 (26 after-build) · Totals: 💡 105 · ✅ 71 · ⏭�
 | D-68 | Undo after a water add; visit reminder card the day before and the day of (was I-97, I-43, I-120) | 17 after-build, 18 after-build, 08 opening, 08a after-build, 23 opening | 23 — "Added 8 fl oz · Undo" chip for 5 s (no pop-up if the total is back where it started); Home visit card with Dismiss per day; on a visit day the report starts at the previous visit. 436 tests pass |
 | D-69 | Weight chart: a tap keeps the weigh-in details until you tap away (24) (was I-117) | 22 opening, 22 after-build | 24 — tap pins, slide moves, tap outside / Escape / range buttons clear; scrolling keeps it; 436 tests pass |
 | D-70 | Home weight chart: 7-day average trend line, as on Body (25) | 25 opening (approach 1, recommended) | 25 |
-| D-71 | Symptoms: shot-day bands on the injection-week chart, clearer tucked-away note, tap the key to highlight a severity, numbers switch in Settings (26) (was I-02, I-03, I-04, I-05, I-06) | 04c after-build, 04d opening + after-build, 26 opening | 26 — 441 tests pass; 3-day rule unchanged |
+| D-71 | Symptoms: shot-day bands on the injection-week chart, clearer tucked-away note, tap the key to highlight a severity, numbers switch in Settings (26) (was I-02, I-03, I-04, I-05, I-06, and I-134: tap a dot on the injection-week chart) | 04c after-build, 04d opening + after-build, 26 opening | 26 — 441 tests pass; 3-day rule unchanged |
 
 ## ⏭️ Skipped
 

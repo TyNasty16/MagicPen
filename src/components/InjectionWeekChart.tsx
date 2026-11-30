@@ -2,6 +2,7 @@ import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Too
 import { fromDayKey } from '../lib/dates';
 import { formatDose } from '../lib/injections';
 import type { InjectionWeek } from '../lib/symptomMap';
+import { usePinnedDetails } from '../lib/usePinnedDetails';
 
 const LINE = '#a85540';
 const GRID = '#eadfd3';
@@ -16,9 +17,11 @@ export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionW
     name: fromDayKey(w.start).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
     changed: i > 0 && w.doseMg !== weeks[i - 1].doseMg,
   }));
-  const summary = rows.map((r) => `${r.name} ${r.average ?? 'none'}`).join(', ');
+  // Tap a dot to read that week; it stays until you tap away (I-134, workflow 26), as on the weight chart.
+  const { details, box, handlers } = usePinnedDetails(`${label}|${weeks[0]?.start}|${weeks.length}`);
+  const summary = rows.map((r) => `${r.name} (${formatDose(r.doseMg)}) ${r.average ?? 'none'}`).join(', ');
   return (
-    <div className="h-44" role="img" aria-label={`${label}, average severity per injection week: ${summary}.`}>
+    <div ref={box} className="h-44 touch-pan-y select-none [-webkit-touch-callout:none]" {...handlers} role="img" aria-label={`${label}, average severity per injection week: ${summary}.`}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={rows} margin={{ top: 22, right: 18, bottom: 0, left: -24 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
@@ -29,8 +32,8 @@ export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionW
           {rows.filter((r) => r.changed).map((r) => (
             <ReferenceLine key={r.name} x={r.name} stroke={DOSE} strokeDasharray="3 3" strokeWidth={1.5} label={{ value: formatDose(r.doseMg), position: 'top', fill: AXIS, fontSize: 10, fontWeight: 600 }} />
           ))}
-          <Tooltip content={<Tip />} cursor={{ stroke: AXIS, strokeWidth: 1 }} />
-          <Line dataKey="average" stroke={LINE} strokeWidth={2} connectNulls dot={{ r: 4, fill: LINE, stroke: '#fffaf5', strokeWidth: 2 }} isAnimationActive={false} />
+          <Tooltip active={details ? undefined : false} content={<Tip />} cursor={details ? { stroke: AXIS, strokeWidth: 1 } : false} />
+          <Line dataKey="average" stroke={LINE} strokeWidth={2} connectNulls dot={{ r: 4, fill: LINE, stroke: '#fffaf5', strokeWidth: 2 }} activeDot={details ? { r: 6, fill: LINE, stroke: '#fffaf5', strokeWidth: 2 } : false} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>

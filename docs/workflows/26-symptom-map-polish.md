@@ -82,4 +82,5 @@ This is a set of small tidy-ups to the Symptoms screen, with no new health infor
 - I-05: "Numbers in squares" switch in Settings (with the line "Shows the severity number (1–5) inside each square on the Symptoms map. The colours stay either way."); stored on the profile, kept by the Profile form, checked in backups.
 - Mocked iPhone: highlight, note and switch-off all as planned; no errors.
 - Code review fixes: a merged comment in the profile type split back; numbers no longer flash on while the profile loads; with numbers off, the highlighted level still shows its number; more than 7 weeks shows every other date so labels never overlap.
+- Added at the owner's request after build (I-134): tap a dot on "Each injection week" to read "Week of Nov 9 · 0.25 mg / Average 2 of 5 · 4 entries"; it stays until you tap away, as on the weight chart. The weight chart's tap-and-hold logic moved into a shared helper (`usePinnedDetails`) used by both charts; review found it behaviour-identical. The chart's screen-reader summary now includes each week's dose.
 - Tests: 441 pass (5 new in `symptom26.test.ts`); build passes.
