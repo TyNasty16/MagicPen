@@ -111,3 +111,10 @@ export function weeklyTrend(weeks: InjectionWeek[]): 'milder lately' | 'about th
 /** Entries of one type in the last 8 weeks. */
 export const recentCount = (symptoms: Entry[], type: string, now = new Date()) =>
   symptoms.filter((s) => s.type === type && counted(s) && notFuture(s, now) && daysBetween(new Date(s.datetime), now) < 56).length;
+
+/** The note under the map for symptoms not shown (workflow 26). The 3-day rule itself is the owner's and unchanged. */
+export function hiddenNote(labels: string[]): string {
+  return labels.length === 1
+    ? `1 symptom is tucked away because it wasn't logged in the last 3 days: ${labels[0]}.`
+    : `${labels.length} symptoms are tucked away because they weren't logged in the last 3 days: ${labels.join(', ')}.`;
+}

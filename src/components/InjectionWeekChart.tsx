@@ -2,11 +2,13 @@ import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Too
 import { fromDayKey } from '../lib/dates';
 import { formatDose } from '../lib/injections';
 import type { InjectionWeek } from '../lib/symptomMap';
+import { usePinnedDetails } from '../lib/usePinnedDetails';
 
 const LINE = '#a85540';
 const GRID = '#eadfd3';
 const AXIS = '#6f5b4c';
 const DOSE = '#8a7464';
+const SHOT = '#a85540'; // faint band behind each shot day (workflow 26)
 
 /** Average severity per injection week, with dashed lines where the logged dose changed (facts only). */
 export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionWeek[]; label: string }) {
@@ -15,22 +17,39 @@ export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionW
     name: fromDayKey(w.start).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
     changed: i > 0 && w.doseMg !== weeks[i - 1].doseMg,
   }));
-  const summary = rows.map((r) => `${r.name} ${r.average ?? 'none'}`).join(', ');
+  // Tap a dot to read that week; it stays until you tap away (I-134, workflow 26), as on the weight chart.
+  const { details, box, handlers } = usePinnedDetails(`${label}|${weeks[0]?.start}|${weeks.length}`);
+  const summary = rows.map((r) => `${r.name} (${formatDose(r.doseMg)}) ${r.average ?? 'none'}`).join(', ');
   return (
-    <div className="h-44" role="img" aria-label={`${label}, average severity per injection week: ${summary}.`}>
+    <div ref={box} className="h-44 touch-pan-y select-none [-webkit-touch-callout:none]" {...handlers} role="img" aria-label={`${label}, average severity per injection week: ${summary}.`}>
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={rows} margin={{ top: 22, right: 10, bottom: 0, left: -24 }}>
+        <LineChart data={rows} margin={{ top: 22, right: 18, bottom: 0, left: -24 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
-          <XAxis dataKey="name" tick={{ fill: AXIS, fontSize: 10 }} axisLine={{ stroke: GRID }} tickLine={false} interval="preserveStartEnd" minTickGap={6} />
+          {/* Each point is a week's shot day: a faint band behind it (workflow 26). */}
+          {rows.map((r) => <ReferenceLine key={`band-${r.start}`} x={r.name} stroke={SHOT} strokeOpacity={0.1} strokeWidth={16} />)}
+          <XAxis dataKey="name" height={34} tick={<ShotTick count={rows.length} />} axisLine={{ stroke: GRID }} tickLine={false} interval={0} />
           <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fill: AXIS, fontSize: 11 }} axisLine={false} tickLine={false} />
           {rows.filter((r) => r.changed).map((r) => (
             <ReferenceLine key={r.name} x={r.name} stroke={DOSE} strokeDasharray="3 3" strokeWidth={1.5} label={{ value: formatDose(r.doseMg), position: 'top', fill: AXIS, fontSize: 10, fontWeight: 600 }} />
           ))}
-          <Tooltip content={<Tip />} cursor={{ stroke: AXIS, strokeWidth: 1 }} />
-          <Line dataKey="average" stroke={LINE} strokeWidth={2} connectNulls dot={{ r: 4, fill: LINE, stroke: '#fffaf5', strokeWidth: 2 }} isAnimationActive={false} />
+          <Tooltip active={details ? undefined : false} content={<Tip />} cursor={details ? { stroke: AXIS, strokeWidth: 1 } : false} />
+          <Line dataKey="average" stroke={LINE} strokeWidth={2} connectNulls dot={{ r: 4, fill: LINE, stroke: '#fffaf5', strokeWidth: 2 }} activeDot={details ? { r: 6, fill: LINE, stroke: '#fffaf5', strokeWidth: 2 } : false} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>
+  );
+}
+
+/** Date under each week's point, with a 💉 below it: every point is a shot day. */
+function ShotTick({ x, y, payload, index, count }: { x?: number; y?: number; payload?: { value: string }; index?: number; count?: number }) {
+  if (x === undefined || y === undefined || !payload) return null;
+  // Many weeks on a narrow phone: every other date (the 💉 stays under each), always the latest.
+  const skipDate = (count ?? 0) > 7 && (index ?? 0) % 2 === 1 && index !== (count ?? 0) - 1;
+  return (
+    <g transform={`translate(${x},${y})`}>
+      {!skipDate && <text dy={10} textAnchor="middle" fill={AXIS} fontSize={10}>{payload.value}</text>}
+      <text dy={24} textAnchor="middle" fontSize={10} aria-hidden>💉</text>
+    </g>
   );
 }
 
