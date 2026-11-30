@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-30 (25 after-build) · Totals: 💡 104 · ✅ 70 · ⏭️ 36_
+_Last updated: 2026-11-30 (25 after-build) · Totals: 💡 106 · ✅ 70 · ⏭️ 36_
 
 ---
 
@@ -117,6 +117,8 @@ _Last updated: 2026-11-30 (25 after-build) · Totals: 💡 104 · ✅ 70 · ⏭�
 | I-127 | One shared "average, then cut to range" helper used by both the Home and Body weight charts | 25 opening | Optional; keeps the two charts from drifting apart. |
 | I-128 | Quiet line "Average needs 2 or more weigh-ins" when a short range hides the 7-day average line | 25 after-build | Facts only. Optional. |
 | I-126 | Check pinned chart details are read out by screen readers (polite live region) | 24 after-build | Details now stay up, so this matters more. Pairs with I-116. |
+| I-129 | Add the date to dose-change labels on the weight chart ("Start 0.25 mg · Nov 24") | Owner, 2026-11-30 | Your idea after the 7-day chart looked off: the line was on the right day, but the chart did not say which. |
+| I-130 | Show the date on the bottom axis under each dose-change line | Owner, 2026-11-30 | Same reason as I-129; pairs with it. |
 
 ## ✅ Done
 
