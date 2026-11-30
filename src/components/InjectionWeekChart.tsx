@@ -7,6 +7,7 @@ const LINE = '#a85540';
 const GRID = '#eadfd3';
 const AXIS = '#6f5b4c';
 const DOSE = '#8a7464';
+const SHOT = '#a85540'; // faint band behind each shot day (workflow 26)
 
 /** Average severity per injection week, with dashed lines where the logged dose changed (facts only). */
 export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionWeek[]; label: string }) {
@@ -19,9 +20,11 @@ export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionW
   return (
     <div className="h-44" role="img" aria-label={`${label}, average severity per injection week: ${summary}.`}>
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={rows} margin={{ top: 22, right: 10, bottom: 0, left: -24 }}>
+        <LineChart data={rows} margin={{ top: 22, right: 18, bottom: 0, left: -24 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
-          <XAxis dataKey="name" tick={{ fill: AXIS, fontSize: 10 }} axisLine={{ stroke: GRID }} tickLine={false} interval="preserveStartEnd" minTickGap={6} />
+          {/* Each point is a week's shot day: a faint band behind it (workflow 26). */}
+          {rows.map((r) => <ReferenceLine key={`band-${r.start}`} x={r.name} stroke={SHOT} strokeOpacity={0.1} strokeWidth={16} />)}
+          <XAxis dataKey="name" height={34} tick={<ShotTick />} axisLine={{ stroke: GRID }} tickLine={false} interval={0} />
           <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fill: AXIS, fontSize: 11 }} axisLine={false} tickLine={false} />
           {rows.filter((r) => r.changed).map((r) => (
             <ReferenceLine key={r.name} x={r.name} stroke={DOSE} strokeDasharray="3 3" strokeWidth={1.5} label={{ value: formatDose(r.doseMg), position: 'top', fill: AXIS, fontSize: 10, fontWeight: 600 }} />
@@ -31,6 +34,17 @@ export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionW
         </LineChart>
       </ResponsiveContainer>
     </div>
+  );
+}
+
+/** Date under each week's point, with a 💉 below it: every point is a shot day. */
+function ShotTick({ x, y, payload }: { x?: number; y?: number; payload?: { value: string } }) {
+  if (x === undefined || y === undefined || !payload) return null;
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <text dy={10} textAnchor="middle" fill={AXIS} fontSize={10}>{payload.value}</text>
+      <text dy={24} textAnchor="middle" fontSize={10} aria-hidden>💉</text>
+    </g>
   );
 }
 

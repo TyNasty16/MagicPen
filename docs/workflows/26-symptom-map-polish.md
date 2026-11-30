@@ -1,5 +1,5 @@
 # Workflow 26 — Symptom map polish
-Status: Draft
+Status: Draft (owner 2026-11-30: numbers switch goes in Settings, not the map card; I-02 mockup sent)
 Milestone: Follow-up to workflows 04c/04d (symptom map and drill-down)
 
 ## Ideas considered
