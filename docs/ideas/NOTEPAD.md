@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-30 (23 after-build) · Totals: 💡 100 · ✅ 68 · ⏭️ 36_
+_Last updated: 2026-11-30 (24 opening) · Totals: 💡 101 · ✅ 68 · ⏭️ 36_
 
 ---
 
@@ -107,12 +107,13 @@ _Last updated: 2026-11-30 (23 after-build) · Totals: 💡 100 · ✅ 68 · ⏭�
 | I-112 | Pre-select the meal last used for a Recent food | 21 after-build | Numbers and servings already fill in; the meal is still picked each time. |
 | I-113 | Tap the "App updated" line in Settings to copy it | 21 after-build | Handy for problem reports. Pairs with I-110. |
 | I-116 | Keyboard and screen-reader way to read a weigh-in now that the chart details show only on touch (e.g. a plain list of recent weigh-ins under the chart, or arrow keys) | 22 after-build | The details box no longer stays up, so the chart label and text summary are the only route. Facts only. |
-| I-117 | Keep a quick tap's details visible for about 1 second after release | 22 opening, 22 after-build | Today a quick tap hides at once (the default). Add only if it feels too brief on the real iPhone. |
+| I-117 | Keep a quick tap's details visible for about 1 second after release | 22 opening, 22 after-build | Today a quick tap hides at once (the default). Add only if it feels too brief on the real iPhone. **Covered by 24** (tap-to-pin replaces the 1-second idea); mark Done after 24 is built. |
 | I-118 | Visit reminder card shows how many report questions are saved, linking to the questions box | 23 opening | Optional; facts only. |
 | I-119 | "Add to calendar" for an appointment, as a shared file | 23 opening | Optional; no network needed. |
 | I-121 | Questions typed on the report should go to your next visit | 23 code review | Today (since workflow 09) questions typed the day before a visit save to the previous visit, so they are missing from the visit-day report. Fix idea: save to the visit that is today or tomorrow when there is one, and carry over any open questions. Needs your OK (changes where questions are kept). Owner, 2026-11-30: can wait. |
 | I-122 | Show "Last backed up" on the visit card, so you know your data is safe before sharing a report | 23 after-build | Facts only; pairs with I-66. |
 | I-123 | Same 5-second Undo chip after other quick logs (weigh-in, "barely ate" already has one) | 23 after-build | Reuses the water Undo chip pattern. Optional. |
+| I-124 | Show the pinned chart point with a slightly larger dot, and let arrow keys move it | 24 opening | Optional; pairs with I-116. |
 
 ## ✅ Done
 
