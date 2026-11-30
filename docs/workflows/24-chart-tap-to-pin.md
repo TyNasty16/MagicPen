@@ -1,5 +1,5 @@
 # Workflow 24 — Weight chart: tap to pin the details
-Status: Draft
+Status: Built
 Milestone: Follow-up to milestone 3 (Weight & measurements + charts), after workflow 22
 
 ## Ideas considered
@@ -53,7 +53,7 @@ A tap on a chart opens the weigh-in details and keeps them open until you tap aw
 
 ## Review checkpoints
 - Token Steward: done — one mocked pass after review; the two questions kept for the owner (their defaults are in scope)
-- Code Reviewer: before commit
+- Code Reviewer: done — 3 fixes applied
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -61,4 +61,11 @@ A tap on a chart opens the weigh-in details and keeps them open until you tap aw
 On a chart, a tap now opens a day's weigh-in details and keeps them showing until you tap away, instead of hiding as soon as you lift your finger. Tapping another spot on the chart moves them to that day, and tapping outside the chart closes them. Scrolling the page keeps them open, while changing the time-range buttons or pressing Escape on a computer closes them. Only one chart shows details at a time, and tapping a photo marker still opens the photo as before. Your data, the numbers, and what is stored or shared stay exactly the same.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-11-30 (scrolling keeps the details; range buttons clear them)
+
+## Build notes
+- `pinned` state in TrendChart: a tap (touchend) pins; a slide moves the point and it stays on release; a document pointerdown outside the chart or Escape clears it; a change of days (any range change, also by keyboard) clears it. Two charts: tapping one clears the other.
+- Phones send "mouse left" events after a finger lifts, which made the chart drop the chosen point; these are ignored for 1 s after a touch.
+- Mocked iPhone: shown 2 s after a tap; slide moves it and it stays; scroll keeps it; tap outside and range button clear it; a scroll swipe that starts on the chart does not pin. No errors.
+- Code review fixes: a scroll that starts on the chart no longer pins; range changes by keyboard clear the pin. Change from plan: on a computer, hover shows the details but a click no longer pins (the chart drops its point when the mouse leaves, so a pin would be empty).
+- Tests: 436 pass; build passes.
