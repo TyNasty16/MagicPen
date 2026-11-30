@@ -29,3 +29,11 @@
 **Owner questions**
 1. Should scrolling the page keep the details? Suggested: yes, keep them.
 2. Should the details stay on when you tap a range button? Suggested: no, they clear.
+
+## After-build ideas — 2026-11-30
+
+**What landed:** a tap on the weight chart now keeps the weigh-in details until you tap away; slide moves them, range buttons and Escape clear them.
+
+**Follow-ups**
+1. **Let a mouse click keep the details on a computer.** Today only hover shows them (a click does not pin, because the chart drops its point when the mouse leaves). Helps anyone using the app on a laptop. Small, optional.
+2. **Check pinned details are read out by screen readers** (a polite live region), as the opening pass suggested. Helps VoiceOver users now that details stay up. Pairs with I-116.
