@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-30 (24 after-build) · Totals: 💡 102 · ✅ 69 · ⏭️ 36_
+_Last updated: 2026-11-30 (25 opening) · Totals: 💡 103 · ✅ 69 · ⏭️ 36_
 
 ---
 
@@ -114,6 +114,7 @@ _Last updated: 2026-11-30 (24 after-build) · Totals: 💡 102 · ✅ 69 · ⏭�
 | I-123 | Same 5-second Undo chip after other quick logs (weigh-in, "barely ate" already has one) | 23 after-build | Reuses the water Undo chip pattern. Optional. |
 | I-124 | Show the pinned chart point with a slightly larger dot, and let arrow keys move it | 24 opening | Optional; pairs with I-116. |
 | I-125 | Let a mouse click keep the chart details on a computer (today only hover shows them) | 24 after-build | A click does not pin because the chart drops its point when the mouse leaves. Optional. |
+| I-127 | One shared "average, then cut to range" helper used by both the Home and Body weight charts | 25 opening | Optional; keeps the two charts from drifting apart. |
 | I-126 | Check pinned chart details are read out by screen readers (polite live region) | 24 after-build | Details now stay up, so this matters more. Pairs with I-116. |
 
 ## ✅ Done
