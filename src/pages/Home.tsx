@@ -1,10 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useState } from 'react';
-import { PlusIcon, SyringeIcon } from '../components/icons';
 import GearMenu from '../components/GearMenu';
-import { Tile } from '../components/ui';
-import { ChevronIcon } from '../components/icons';
-import Segmented from '../components/Segmented';
+import { Circled, LogLine, SignifierKey, Tape } from '../components/journal';
 import { CompactNutritionRings } from '../components/NutritionRings';
 import WaterTile from '../components/WaterTile';
 import VisitCard from '../components/VisitCard';
@@ -30,18 +27,12 @@ const RANGE_KEY = 'steady.homeRange';
 const readRange = (): Range => { try { const v = localStorage.getItem(RANGE_KEY); return RANGES.some((r) => r.id === v) ? (v as Range) : '90d'; } catch { return '90d'; } };
 import { useNow } from '../lib/useNow';
 
-// Items without an href are not built yet and show as "Soon" (all are built as of Milestone 5).
-const QUICK_ADD: { label: string; color: string; href?: string }[] = [
-  { label: 'Dose', color: 'bg-clay', href: '#/injections?from=home&add=1' },
-  { label: 'Weight', color: 'bg-sage', href: '#/weight?from=home&add=1' },
-  { label: 'Symptom', color: 'bg-gold', href: '#/symptoms?from=home&add=1' },
-  { label: 'Food', color: 'bg-accent', href: '#/food?from=home&add=1' },
+const QUICK_ADD: { label: string; href: string }[] = [
+  { label: 'Dose', href: '#/injections?from=home&add=1' },
+  { label: 'Weight', href: '#/weight?from=home&add=1' },
+  { label: 'Symptom', href: '#/symptoms?from=home&add=1' },
+  { label: 'Food', href: '#/food?from=home&add=1' },
 ];
-
-function greeting(now: Date) {
-  const h = now.getHours();
-  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-}
 
 export default function Home({ profile }: { profile: Profile }) {
   const now = useNow();
@@ -59,21 +50,23 @@ export default function Home({ profile }: { profile: Profile }) {
   const lastSymptom = symptoms[0];
   const bmiNow = currentBmi(profile, weights);
 
+  const first = injections.at(-1);
+  const week = first ? Math.max(1, Math.floor(daysBetween(new Date(first.datetime), now) / 7) + 1) : undefined;
+
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-6 pt-1">
       <header className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-muted">{now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-          <h1 className="mt-0.5 font-serif text-[30px] font-semibold">{greeting(now)}</h1>
+          <h1 className="font-script text-[40px] leading-none font-bold">{now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</h1>
+          {injections[0] && <p className="mt-1 text-pencil">Week {week} · {formatDrugDose(injections[0])}</p>}
         </div>
         <GearMenu />
       </header>
 
       {!targets ? (
-        <a href="#/profile" className="block rounded-card bg-gradient-to-br from-hero-from to-hero-to p-5 text-white shadow-soft">
-          <p className="text-sm">Welcome to Steady</p>
-          <p className="mt-1 font-serif text-2xl font-semibold">Set up your profile</p>
-          <p className="mt-2 text-sm">Add your details to see your daily targets and injection day.</p>
+        <a href="#/profile" className="block -rotate-1 bg-[#fff3b8] px-4 py-3.5 shadow-[0_1px_0_#e6d88f]">
+          <p className="font-script text-[26px] leading-tight font-bold">Set up your profile</p>
+          <p className="mt-1">Add your details to see your daily targets and injection day.</p>
         </a>
       ) : (
         <>
@@ -81,41 +74,34 @@ export default function Home({ profile }: { profile: Profile }) {
           <HomeScreenTip firstUse={profile.disclaimerAcceptedAt} now={now} />
           <WeighInCard dayKeys={weights.map((w) => w.date)} now={now} />
           {appointments && <VisitCard appointments={appointments} now={now} />}
-          <DoseHero last={injections[0]} weekday={profile.injectionWeekday} now={now} />
 
           <WeightTile profile={profile} weights={weights} injections={injections} bmiNow={bmiNow} />
 
-          <div className="grid grid-cols-2 gap-3.5">
-            <Tile title="Nutrition" href="#/food?from=home">
-              <CompactNutritionRings totals={totals} targets={targets} today={today} />
-            </Tile>
-            <WaterTile ml={waterMl} targetMl={targets.waterMl} units={profile.units} today={today} />
-          </div>
-
-          <section aria-label="Quick add">
-            <h2 className="mx-0.5 mt-4 mb-2 text-xs font-semibold uppercase tracking-[0.07em] text-muted">Quick add</h2>
-            <div className="grid grid-cols-4 gap-2.5">
-              {QUICK_ADD.map((q) =>
-                q.href ? (
-                  <a key={q.label} href={q.href} className="rounded-2xl bg-surface px-1 pt-3 pb-2 text-center text-xs font-medium shadow-soft transition active:scale-95">
-                    <div className={`mx-auto mb-1.5 grid size-9 place-items-center rounded-xl text-white ${q.color}`}><PlusIcon width={18} height={18} /></div>
-                    {q.label}
-                    <span className="mt-0.5 block text-[10px] font-normal text-muted">Add</span>
-                  </a>
-                ) : (
-                  <div key={q.label} aria-disabled="true" className="rounded-2xl bg-surface/70 px-1 pt-3 pb-2 text-center text-xs shadow-soft">
-                    <div className={`mx-auto mb-1.5 grid size-9 place-items-center rounded-xl text-white opacity-45 ${q.color}`}><PlusIcon width={18} height={18} /></div>
-                    {q.label}
-                    <span className="mt-0.5 block text-[10px] text-muted">Soon</span>
-                  </div>
-                ),
-              )}
-            </div>
-            {lastSymptom && (
-              <a href="#/symptoms?from=home" className="mt-2 flex min-h-11 items-center px-1 text-sm text-muted">
-                Last logged: {symptomLabel(lastSymptom.type).toLowerCase()} {lastSymptom.severity}/5 · {relDays(lastSymptom.datetime, now)}
+          <section aria-labelledby="todays-log" className="space-y-4">
+            <Tape colour="blue" tilt={1}><span id="todays-log">Today's log</span></Tape>
+            <div className="grid grid-cols-2 gap-4">
+              <a href="#/food?from=home" className="block text-pen no-underline">
+                <CompactNutritionRings totals={totals} targets={targets} today={today} />
               </a>
-            )}
+              <WaterTile ml={waterMl} targetMl={targets.waterMl} units={profile.units} today={today} />
+            </div>
+            <ul className="space-y-2.5">
+              <DoseLines last={injections[0]} weekday={profile.injectionWeekday} now={now} />
+              <LogLine mark="done">Calories <u className="underline-offset-3">{Math.round(totals.kcal).toLocaleString()}</u> of {targets.calories.toLocaleString()}</LogLine>
+              {lastSymptom && (
+                <LogLine mark="symptom"><a href="#/symptoms?from=home" className="text-pen no-underline">{symptomLabel(lastSymptom.type)}, {lastSymptom.severity} of 5 · {relDays(lastSymptom.datetime, now)}</a></LogLine>
+              )}
+            </ul>
+            <SignifierKey />
+          </section>
+
+          <section aria-labelledby="quick-add">
+            <Tape colour="sage" tilt={-1}><span id="quick-add">Quick add</span></Tape>
+            <div className="mt-3 grid grid-cols-2 gap-2.5">
+              {QUICK_ADD.map((q) => (
+                <a key={q.label} href={q.href} className="grid min-h-11 place-items-center border-[1.5px] border-dashed border-pen text-lg text-pen no-underline">+ {q.label.toLowerCase()}</a>
+              ))}
+            </div>
           </section>
         </>
       )}
@@ -144,19 +130,19 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
   // The coloured category shows only when the chart below shows colours too (with the CDC note).
   const showBmi = bmiNow !== undefined && plausibleBmi(bmiNow) && bmiColoursOn(points.map((p) => p.value), fns?.toBmi);
   return (
-    <section className="rounded-card bg-surface p-4 shadow-soft" aria-label="Weight">
-      <a href="#/weight?from=home" className="mb-1 flex min-h-11 items-center justify-between text-xs font-semibold uppercase tracking-[0.07em] text-muted">
-        <span>Weight</span>
-        <ChevronIcon width={18} height={18} />
+    <section aria-label="Weight">
+      <a href="#/weight?from=home" className="flex min-h-11 items-center gap-2 text-pen no-underline">
+        <Tape>Weight</Tape>
+        <span aria-hidden className="font-script text-2xl text-pencil">→</span>
       </a>
       {latest ? (
         <>
-          <div className="flex items-end justify-between gap-3">
-            <p className="font-serif text-4xl leading-none font-semibold">{displayWeight(latest.kg, u)} <span className="font-sans text-sm text-muted">{unit}</span></p>
-            <div className="text-right text-sm">
-              {profile.startWeightKg && <p className="font-semibold text-accent">{changeText(latest.kg - profile.startWeightKg, u)}</p>}
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-x-3">
+            <p className="font-script text-[64px] leading-[0.9] font-bold whitespace-nowrap">{displayWeight(latest.kg, u)} <span className="font-hand text-base font-normal text-pencil">{unit}</span></p>
+            <div className="ml-auto text-right">
+              {profile.startWeightKg && <p className="font-script text-2xl text-rust">{changeText(latest.kg - profile.startWeightKg, u)}</p>}
               {bmiNow !== undefined && (
-                <p className="text-muted">
+                <p className="text-pencil">
                   {showBmi && <span aria-hidden className="mr-1.5 inline-block size-2 rounded-full" style={{ background: bmiColour(bmiCat(bmiNow)) }} />}
                   BMI {round1(bmiNow).toFixed(1)}{showBmi ? ` · ${bmiCategory(bmiNow)}` : ''}
                 </p>
@@ -165,13 +151,13 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
           </div>
           {daily.length > 1 && (
             <div className="mt-3">
-              <Segmented label="Graph range" value={range} onChange={setRange} options={RANGES} small />
-              {changeLine && <p className="mt-2 text-xs text-muted">{changeLine}</p>}
+              <Circled label="Graph range" value={range} onChange={setRange} options={RANGES.map((r) => ({ id: r.id, label: r.id === 'all' ? 'all' : r.id, aria: r.label }))} />
+              {changeLine && <p className="mt-1 text-pencil">{changeLine}</p>}
             </div>
           )}
           <div className="mt-3">
             {points.length === 0 ? (
-              <p className="py-6 text-center text-sm text-muted">No weigh-ins in the last {range === '7d' ? '7' : range === '30d' ? '30' : '90'} days. Choose “All” to see earlier ones.</p>
+              <p className="py-6 text-center text-pencil">No weigh-ins in the last {range === '7d' ? '7' : range === '30d' ? '30' : '90'} days. Choose “all” to see earlier ones.</p>
             ) : (
               <Suspense fallback={<div className="min-h-[18.5rem]" />}>
                 <TrendChart
@@ -188,16 +174,16 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
                 />
               </Suspense>
             )}
-            {points.length > 1 && BMI_HINT[status] && <p className="mt-2 text-xs text-muted">{BMI_HINT[status]}</p>}
+            {points.length > 1 && BMI_HINT[status] && <p className="mt-2 text-[15px] text-pencil">{BMI_HINT[status]}</p>}
           </div>
         </>
       ) : (
         <a href="#/weight?from=home&add=1" className="block">
-          <p className="font-serif text-2xl font-semibold">
+          <p className="mt-2 font-script text-4xl font-bold">
             {Math.round(displayWeight(profile.startWeightKg!, u))} <span aria-label="to">→</span> {Math.round(displayWeight(profile.goalWeightKg!, u))}
           </p>
-          <p className="text-xs text-muted">{unit} · start → goal</p>
-          <p className="mt-2 text-xs font-medium text-accent">Log your first weigh-in</p>
+          <p className="text-pencil">{unit} · start → goal</p>
+          <p className="mt-1 text-ink-blue underline">Log your first weigh-in</p>
         </a>
       )}
     </section>
@@ -218,16 +204,16 @@ function WeighInCard({ dayKeys, now }: { dayKeys: string[]; now: Date }) {
     },
   }[s.state];
   return (
-    <section className="rounded-card bg-gradient-to-br from-weigh-from to-weigh-to p-4.5 text-white shadow-soft" aria-label="Weekly weigh-in">
-      <p className="text-xs font-bold tracking-[0.06em] uppercase">{copy.label}</p>
-      <p className="mt-1 font-serif text-2xl leading-tight font-semibold">{copy.title}</p>
-      <p className="mt-1.5 text-sm leading-snug">{copy.body}</p>
+    <section className="-rotate-1 bg-[#fff3b8] px-4 py-3.5 shadow-[0_1px_0_#e6d88f]" aria-label="Weekly weigh-in">
+      <p className="text-[15px] text-pencil">{copy.label}</p>
+      <p className="font-script text-[26px] leading-tight font-bold">{copy.title}</p>
+      <p className="mt-1 leading-snug">{copy.body}</p>
       {s.weeks.length > 0 && (
-        <div className="mt-3 flex items-center gap-1.5 text-xs">
+        <div className="mt-3 flex items-center gap-1.5">
           {s.weeks.map((done, i) => {
             const isCurrent = i === s.weeks.length - 1;
             return (
-              <span key={i} aria-hidden className={`grid size-6 place-items-center rounded-full text-[11px] font-bold ${done ? 'bg-white text-weigh-from' : 'bg-white/25'}`}>
+              <span key={i} aria-hidden className={`grid size-6 place-items-center rounded-full border-[1.5px] border-pen font-script text-base ${done ? 'bg-tape-sage' : ''}`}>
                 {done ? '✓' : isCurrent ? '?' : ''}
               </span>
             );
@@ -236,8 +222,8 @@ function WeighInCard({ dayKeys, now }: { dayKeys: string[]; now: Date }) {
         </div>
       )}
       <div className="mt-3.5 grid grid-cols-2 gap-2">
-        <a href="#/weight?from=home&add=1" className="grid min-h-11 place-items-center rounded-2xl bg-white font-semibold text-weigh-from">Log weigh-in</a>
-        <a href="#/weight?from=home&add=1&photo=1" className="grid min-h-11 place-items-center rounded-2xl bg-black/15 font-semibold">+ Add photo</a>
+        <a href="#/weight?from=home&add=1" className="grid min-h-11 place-items-center bg-pen text-lg text-paper no-underline">log weigh-in</a>
+        <a href="#/weight?from=home&add=1&photo=1" className="grid min-h-11 place-items-center border-[1.5px] border-dashed border-pen text-lg text-pen no-underline">+ add photo</a>
       </div>
     </section>
   );
@@ -254,19 +240,14 @@ function changeText(diffKg: number, units: Profile['units']) {
   return `${diffKg < 0 ? '−' : '+'}${v} ${weightUnit(units)} since start`;
 }
 
-function DoseHero({ last, weekday, now }: { last?: Injection; weekday?: number; now: Date }) {
+/** The last and next dose as journal lines (workflow 27b): × the last injection, ○ the next one. */
+function DoseLines({ last, weekday, now }: { last?: Injection; weekday?: number; now: Date }) {
   const next = nextDose(last?.datetime, weekday, now);
-  if (!next) return null;
-  const title = next.daysAway === 0 ? 'Today' : next.daysAway < 0 || next.daysAway > 6 ? shortDate(next.date) : next.date.toLocaleDateString(undefined, { weekday: 'long' });
+  const day = next && (next.daysAway === 0 ? 'today' : next.daysAway < 0 || next.daysAway > 6 ? shortDate(next.date) : next.date.toLocaleDateString(undefined, { weekday: 'long' }));
   return (
-    <a href="#/injections?from=home" className="flex items-center gap-3.5 rounded-card bg-gradient-to-br from-hero-from to-hero-to p-4.5 text-white shadow-soft transition active:scale-[0.98]">
-      <div className="grid size-12 flex-none place-items-center rounded-2xl bg-white/20"><SyringeIcon /></div>
-      <div className="min-w-0">
-        <p className="text-sm">Next injection</p>
-        <p className="font-serif text-[22px] leading-tight font-semibold">{title}</p>
-        {last && <p className="mt-0.5 text-xs">Last: {formatDrugDose(last)} on {shortDate(new Date(last.datetime))}</p>}
-      </div>
-      {next.daysAway !== 0 && <span className="ml-auto whitespace-nowrap rounded-full bg-black/15 px-3 py-1.5 text-sm font-semibold">{next.label}</span>}
-    </a>
+    <>
+      {last && <LogLine mark="injection"><a href="#/injections?from=home" className="text-pen no-underline">Injection · {formatDrugDose(last)} · {shortDate(new Date(last.datetime))}</a></LogLine>}
+      {next && <LogLine mark="upcoming"><a href="#/injections?from=home" className="text-pen no-underline">Next shot <u className="underline-offset-3">{day}</u>{next.daysAway !== 0 ? ` · ${next.label}` : ''}</a></LogLine>}
+    </>
   );
 }

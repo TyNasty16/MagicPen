@@ -23,7 +23,7 @@ export default defineConfig({
       // Precache the built-in USDA food list too, so food search works offline.
       // Precache only: no runtimeCaching, so Open Food Facts replies are never stored (workflow 05b).
       // The barcode reader (zxing chunk) is not precached: it loads on first scan, which needs a connection anyway (05c).
-      workbox: { globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,json}'], globIgnores: ['**/zxing-*.js'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,json,woff2}'], globIgnores: ['**/zxing-*.js'] },
       manifest: {
         name: 'Steady',
         short_name: 'Steady',

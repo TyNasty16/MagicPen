@@ -24,6 +24,19 @@
   --font-serif: "New York", ui-serif, Georgia, serif;
   --radius-card: 22px;
   --shadow-soft: 0 6px 18px rgb(80 50 30 / 0.08);
+  /* Journal look (workflow 27): cream paper, soft pen ink, pencil grey, washi-tape colours, handwriting. */
+  --color-paper: #fbf8f1;
+  --color-dot: #e2dace;
+  --color-pen: #4d4740;    /* 8.6:1 on paper */
+  --color-pencil: #776c5e; /* 4.8:1 on paper */
+  --color-rust: #9a3f27;
+  --color-ink-blue: #2f4f6f;
+  --color-tape-rose: #e9c9b6;
+  --color-tape-blue: #c9d6e2;
+  --color-tape-sage: #d9e3c9;
+  --color-tape-butter: #f0d98c;
+  --font-script: Caveat, "Segoe Print", cursive;
+  --font-hand: Kalam, "Segoe Print", cursive;
 }
 
 html, body { background: var(--color-bg); color: var(--color-ink); color-scheme: light; }
@@ -43,3 +56,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 .milestone-title { animation: slam 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 .milestone-leave { transition: opacity 0.4s; opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .milestone-leave { transition: none; } }
+
+/* Journal look (workflow 27). `.journal` turns a screen into a dot-grid notebook page written by hand. */
+.journal { overflow-x: clip; background-color: var(--color-paper); background-image: radial-gradient(var(--color-dot) 1px, transparent 1.2px); background-size: 18px 18px; background-position: 9px 9px; color: var(--color-pen); font-family: var(--font-hand); }
+.journal .font-script { font-family: var(--font-script); }
+/* A hand-drawn box: slightly uneven corners, as if drawn with a pen. */
+.hand-box { border: 1.5px solid var(--color-pencil); border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px; }

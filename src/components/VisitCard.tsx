@@ -17,15 +17,15 @@ export default function VisitCard({ appointments, now }: { appointments: Appoint
     try { localStorage.setItem(DISMISS_KEY, today); } catch { /* storage blocked: hidden for this visit only */ }
   };
   return (
-    <section className="rounded-card bg-surface p-4 shadow-soft" aria-label="Appointment reminder">
+    <section className="rotate-1 bg-[#fff3b8] px-4 py-3.5 shadow-[0_1px_0_#e6d88f]" aria-label="Appointment reminder">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="font-serif text-xl font-semibold">{visit.when === 'today' ? 'Appointment today' : 'Appointment tomorrow'}</h2>
-          <p className="mt-0.5 text-sm text-muted">{date}{visit.appt.who ? ` · ${visit.appt.who}` : ''}</p>
+          <h2 className="font-script text-[26px] leading-tight font-bold">{visit.when === 'today' ? 'Appointment today' : 'Appointment tomorrow'}</h2>
+          <p className="mt-0.5">{date}{visit.appt.who ? ` · ${visit.appt.who}` : ''}</p>
         </div>
-        <button type="button" onClick={dismiss} className="-mt-2 -mr-2 min-h-11 px-2 text-sm text-muted underline">Dismiss</button>
+        <button type="button" onClick={dismiss} className="-mt-2 -mr-2 min-h-11 px-2 text-pencil underline">Dismiss</button>
       </div>
-      <a href="#/report?from=home" className="mt-3 grid min-h-11 place-items-center rounded-2xl bg-accent font-semibold text-on-accent">Make report for this visit</a>
+      <a href="#/report?from=home" className="mt-3 grid min-h-11 place-items-center bg-pen text-lg text-paper no-underline">Make report for this visit</a>
     </section>
   );
 }

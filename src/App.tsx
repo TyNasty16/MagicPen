@@ -1,6 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { lazy, Suspense, useEffect, useState, type ComponentType, type SVGProps } from 'react';
-import { HomeIcon, PulseIcon, ScaleIcon, SyringeIcon, UserIcon } from './components/icons';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { getProfile, storageAvailable } from './db/db';
 import Disclaimer from './pages/Disclaimer';
 import Food from './pages/Food';
@@ -11,6 +10,9 @@ import { handleRedirectReturn } from './lib/backup/auth';
 import { maybeAutoBackup } from './lib/backup/run';
 import { useMilestones } from './lib/useMilestones';
 import MilestonePopup from './components/MilestonePopup';
+import { InkFilters } from './components/journal';
+// Development-only sample of the journal parts (#/settings?sample=journal); dropped from the built app.
+import JournalSample from './pages/JournalSample';
 import FillPopupHost from './components/FillPopup';
 import Home from './pages/Home';
 import Injections from './pages/Injections';
@@ -22,15 +24,17 @@ const Weight = lazy(() => import('./pages/Weight'));
 const Symptoms = lazy(() => import('./pages/Symptoms'));
 
 // Tabs appear only once their milestone ships.
-const TABS: { route: Route; label: string; Icon: ComponentType<SVGProps<SVGSVGElement>> }[] = [
-  { route: 'home', label: 'Home', Icon: HomeIcon },
-  { route: 'injections', label: 'Doses', Icon: SyringeIcon },
-  { route: 'weight', label: 'Body', Icon: ScaleIcon },
-  { route: 'symptoms', label: 'Symptoms', Icon: PulseIcon },
-  { route: 'profile', label: 'Profile', Icon: UserIcon },
+const TABS: { route: Route; label: string }[] = [
+  { route: 'home', label: 'Home' },
+  { route: 'injections', label: 'Doses' },
+  { route: 'weight', label: 'Body' },
+  { route: 'symptoms', label: 'Symptoms' },
+  { route: 'profile', label: 'Profile' },
 ];
 const ROUTES = ['home', 'injections', 'weight', 'symptoms', 'profile', 'settings', 'food', 'appointments', 'report', 'backup'] as const;
 type Route = (typeof ROUTES)[number];
+// Screens already in the journal look (workflow 27); more join as each part ships.
+const JOURNAL_ROUTES = new Set<Route>(['home', 'food', 'weight']);
 interface Location { route: Route; params: URLSearchParams }
 
 // Hash routing (#/profile?from=home&section=targets) works on any static host without server config.
@@ -86,12 +90,14 @@ export default function App() {
   if (!profile?.disclaimerAcceptedAt) return <Disclaimer />;
 
   const backHref = params.get('from') === 'home' ? '#/home' : undefined;
+  const devSample = import.meta.env.DEV && params.get('sample') === 'journal';
   const startAdding = params.get('add') === '1';
   // Food opens from Home's nutrition tile, so Home stays highlighted there.
   const activeTab = route === 'settings' ? null : route === 'food' || route === 'appointments' || route === 'report' || route === 'backup' ? 'home' : route;
 
   return (
-    <div className="mx-auto min-h-dvh max-w-md">
+    <div className={`mx-auto min-h-dvh max-w-md ${JOURNAL_ROUTES.has(route) ? 'journal' : ''}`}>
+      <InkFilters />
       {celebration && <MilestonePopup celebration={celebration} onClose={closeCelebration} />}
       <FillPopupHost profile={profile} />
       <main className="px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-40">
@@ -108,22 +114,22 @@ export default function App() {
           </Suspense>
         )}
         {route === 'profile' && <Profile key={params.toString()} profile={profile} backHref={backHref} section={params.get('section') ?? undefined} />}
-        {route === 'settings' && <Settings />}
+        {route === 'settings' && (devSample ? <JournalSample /> : <Settings />)}
         {route === 'appointments' && <Appointments key={params.toString()} backHref={backHref} startAdding={startAdding} />}
         {route === 'report' && <DoctorReport backHref={backHref} />}
         {route === 'backup' && <Backup key={params.toString()} backHref={backHref ?? '#/home'} signin={params.get('signin') ?? undefined} />}
         {route === 'food' && <Food key={params.toString()} profile={profile} backHref={backHref} startAdding={startAdding} />}
       </main>
-      <nav className="fixed inset-x-0 bottom-0 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      {/* The tab bar in the journal look (workflow 27): handwritten words on paper, the current one underlined. */}
+      <nav className="fixed inset-x-0 bottom-0 border-t-[1.5px] border-pen bg-paper pb-[env(safe-area-inset-bottom)]">
         <ul className="mx-auto flex max-w-md">
-          {TABS.map(({ route: r, label, Icon }) => (
+          {TABS.map(({ route: r, label }) => (
             <li key={r} className="flex-1">
               <a
                 href={`#/${r}`}
                 aria-current={activeTab === r ? 'page' : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] ${activeTab === r ? 'font-semibold text-accent' : 'text-muted'}`}
+                className={`flex min-h-14 items-center justify-center font-script text-[21px] lowercase ${activeTab === r ? 'font-bold text-pen underline underline-offset-4' : 'text-pencil'}`}
               >
-                <Icon />
                 {label}
               </a>
             </li>
