@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-01 (28 opening) · Totals: 💡 114 · ✅ 72 · ⏭️ 36_
+_Last updated: 2026-12-01 (29 opening) · Totals: 💡 117 · ✅ 72 · ⏭️ 36_
 
 ---
 
@@ -126,6 +126,9 @@ _Last updated: 2026-12-01 (28 opening) · Totals: 💡 114 · ✅ 72 · ⏭️ 3
 | I-142 | Small handwritten meal tags on the flat "Eaten today" list | 27 after-build | Meal groups were dropped in 27c; tags keep the meal without headings. |
 | I-144 | Tiny handwritten "front" / "back" captions under the body figures | 28 opening | Optional. |
 | I-145 | Last-used date as a small pencil note beside each body-map zone | 28 opening | Facts only. Optional. |
+| I-146 | Tiny "today's protein" number under the Food tab label | 29 opening | Facts only, no target colour. Optional. |
+| I-147 | Show your name as a small line on the menu's Profile row | 29 opening | Optional. |
+| I-148 | Let the ☰ menu open from Food and Body too, so Profile is not Home-only | 29 opening | Optional; menu is Home-only today. |
 | I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build | Join the I-59 check list. |
 
 ## ✅ Done
