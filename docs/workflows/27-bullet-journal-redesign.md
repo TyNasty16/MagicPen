@@ -1,5 +1,5 @@
 # Workflow 27 — Bullet-journal redesign (whole app, six parts)
-Status: Draft — owner answers 2026-11-30: (1) no classic/journal switch yet, added to the notepad as I-137; (2) every figure handwritten, including small ones (dates, calendar weights, units), at a size that stays readable; (3) empty plate with "Set a target" link: yes; (4) over-target extras in plain ink, no judging words: yes; (5) plain mode later (I-135); keep the wobble easy to switch off. Also 2026-11-30: "The rest of the app needs the new design", so every screen and overlay is now in scope.
+Status: Approved 2026-11-30 — building in parts (27a built) — owner answers 2026-11-30: (1) no classic/journal switch yet, added to the notepad as I-137; (2) every figure handwritten, including small ones (dates, calendar weights, units), at a size that stays readable; (3) empty plate with "Set a target" link: yes; (4) over-target extras in plain ink, no judging words: yes; (5) plain mode later (I-135); keep the wobble easy to switch off. Also 2026-11-30: "The rest of the app needs the new design", so every screen and overlay is now in scope.
 Milestone: 27 — owner-requested redesign after the PLAN.md §5 build order (milestones 1–7 are done). It changes looks only.
 
 ## Ideas considered
@@ -149,4 +149,15 @@ Earlier questions (1 to 5) are answered on the Status line.
 The whole app gets the new hand-drawn notebook look: cream paper with faint dots, handwriting-style fonts, label strips and sketched drawings. Your saved data, how the app works, and the medical wording all stay the same. It is done in six parts. First the shared look (27a), then Home (27b), Food and Body (27c), Doses and Symptoms (27d), Profile, Settings, Appointments, the Doctor report screen, Backup and the welcome screen (27e), and finally the pop-ups and sheets such as Log food, Log weight, milestones and "When to get help" (27f). Each part goes online on its own, and before that you get a quick screenshot preview to look at. Food gets one simple "Eaten today" list and a calorie plate that fills up through the day, with extra items in plain ink if you go over, never warning colours. Body gets a tape measure from start to goal and a monthly calendar in place of the weigh-in list, and you can still edit or delete any weigh-in. The PDF doctor report that you share is not changed in this work (idea I-136). The old look stays saved on a "classic" branch in case you want to go back.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-11-30 (whole app, six parts; every figure handwritten; plate empty with "Set a target"; extras in plain ink; plain mode later; switch later as I-137)
+
+## Build notes
+### 27a (shared look)
+- Fonts: @fontsource Caveat (500, 700) and Kalam (400, 700), Latin only, SIL OFL; woff2 precached; no outside requests (checked in a mocked iPhone: none).
+- Tokens: paper, dot, pen (8.6:1), pencil (4.8:1), rust, ink blue, four tape colours (pen on tape 5.9–6.9:1); fonts `--font-script`, `--font-hand`.
+- `.journal` page class (dot grid, handwriting), on for Home, Food and Body; other screens join in 27d–27f.
+- `src/components/journal.tsx`: Tape, Circled (radio group, 44×44 targets), LogLine + signifiers, InkFilters/`wobble` with an off switch (`WOBBLE_ON`).
+- Tab bar: handwritten lowercase words on paper, current one underlined; icons removed (as in the mockup); names unchanged.
+- Dev-only sample at `#/settings?sample=journal`; not in the built app (checked).
+- Code review fixes: Circled as a radio group with 44 px width; one dev-sample check; no sideways scroll from tilted tape.
+- Tests: 443 pass (2 new: no outside font hosts in the CSP; the agreed signifiers); build passes.
