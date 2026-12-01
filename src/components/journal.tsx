@@ -16,15 +16,15 @@ export function Tape({ children, colour = 'rose', tilt = -1.5, as: Tag = 'h2' }:
 }
 
 /** Choices written in a row; the chosen one is circled by hand. Buttons are at least 44 px tall. */
-export function Circled<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (v: T) => void; options: { id: T; label: string }[] }) {
+export function Circled<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (v: T) => void; options: { id: T; label: string; aria?: string }[] }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex flex-wrap items-center gap-1">
+    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-1">
       {options.map((o) => (
         <button
           key={o.id}
           type="button"
-          role="radio"
-          aria-checked={value === o.id}
+          aria-pressed={value === o.id}
+          aria-label={o.aria}
           onClick={() => onChange(o.id)}
           className={`min-h-11 min-w-11 px-2.5 font-script text-[21px] leading-none ${value === o.id ? 'rounded-[50%] border-[1.5px] border-pen text-pen' : 'text-pencil'}`}
         >

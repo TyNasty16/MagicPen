@@ -1,5 +1,5 @@
 # Workflow 27 — Bullet-journal redesign (whole app, six parts)
-Status: Approved 2026-11-30 — building in parts (27a built) — owner answers 2026-11-30: (1) no classic/journal switch yet, added to the notepad as I-137; (2) every figure handwritten, including small ones (dates, calendar weights, units), at a size that stays readable; (3) empty plate with "Set a target" link: yes; (4) over-target extras in plain ink, no judging words: yes; (5) plain mode later (I-135); keep the wobble easy to switch off. Also 2026-11-30: "The rest of the app needs the new design", so every screen and overlay is now in scope.
+Status: Approved 2026-11-30 — building in parts (27a, 27b built) — owner answers 2026-11-30: (1) no classic/journal switch yet, added to the notepad as I-137; (2) every figure handwritten, including small ones (dates, calendar weights, units), at a size that stays readable; (3) empty plate with "Set a target" link: yes; (4) over-target extras in plain ink, no judging words: yes; (5) plain mode later (I-135); keep the wobble easy to switch off. Also 2026-11-30: "The rest of the app needs the new design", so every screen and overlay is now in scope.
 Milestone: 27 — owner-requested redesign after the PLAN.md §5 build order (milestones 1–7 are done). It changes looks only.
 
 ## Ideas considered
@@ -161,3 +161,14 @@ The whole app gets the new hand-drawn notebook look: cream paper with faint dots
 - Dev-only sample at `#/settings?sample=journal`; not in the built app (checked).
 - Code review fixes: Circled as a radio group with 44 px width; one dev-sample check; no sideways scroll from tilted tape.
 - Tests: 443 pass (2 new: no outside font hosts in the CSP; the agreed signifiers); build passes.
+
+### 27b (Home)
+- Header: handwritten date and "Week N · dose" (weeks from the first injection, at least 1). The greeting is gone, as in the mockup.
+- Weight: Tape heading (links to Body), big handwritten weight, change in rust, BMI line, circled ranges (screen readers hear "7 days" etc.), change line, chart.
+- "Today's log": ink shaker (links to Food) and ink glass with the + water button and Undo; journal lines for the last injection (×), the next shot (○), calories (•) and the last symptom (−); the signifier key. The next-dose card became these two lines.
+- Weigh-in card and visit card are yellow sticky notes; Quick add is four dashed handwritten links.
+- Shaker and glass gain an `ink` look (pen outline, hatched fill spilling a little past the lines, gentle wobble when still). Their default look is unchanged; the fill pop-up switches in 27f.
+- Mocked iPhone: header, weight, log, quick add as in the mockup; no errors.
+- Code review fixes: the protein summary is read out inside the Food link; week never shows 0; the default drawings are unchanged; range choices read as "7 days" etc.; empty-state text matches "all".
+- Not in 27b (from the mockup): the symptom grid on Home — the last symptom is a log line; the grid stays on Symptoms.
+- Tests: 443 pass; build passes.

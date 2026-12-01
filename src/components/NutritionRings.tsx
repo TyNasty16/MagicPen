@@ -73,21 +73,9 @@ export default function NutritionRings({ totals, targets }: { totals: Totals; ta
   );
 }
 
-function MiniRing({ frac: f, colour }: { frac: number; colour: string }) {
-  const S = 34, r = 13, len = 2 * Math.PI * r, v = Math.min(Math.max(f, 0), 1);
-  return (
-    <div className="shrink-0">
-      <svg width={S} height={S} className="-rotate-90" aria-hidden>
-        <circle cx={S / 2} cy={S / 2} r={r} strokeWidth={5} fill="none" className="stroke-track" />
-        {v > 0 && <circle cx={S / 2} cy={S / 2} r={r} strokeWidth={5} fill="none" strokeLinecap="round" className={colour} strokeDasharray={len} strokeDashoffset={len * (1 - v)} />}
-      </svg>
-    </div>
-  );
-}
-
 /**
  * Home's compact nutrition (workflow 15, shaker from workflow 16): the protein goal as a shaker that fills,
- * shakes when protein is added and is drunk when the goal is reached; today's calories below. Carbs and fat are on Food.
+ * in the journal look (workflow 27b). Calories are a line in Today's log; carbs and fat are on Food.
  */
 export function CompactNutritionRings({ totals, targets, today }: { totals: Totals; targets: Targets; today: string }) {
   // Still: the fill pop-up does the moving (workflow 20). This only reads the remembered state; it never writes it.
@@ -95,22 +83,13 @@ export function CompactNutritionRings({ totals, targets, today }: { totals: Tota
   const reachedShown = shaker.reached;
   const summary = `Protein ${whole(totals.proteinG)} of ${targets.proteinG} g.${shaker.reached ? ' Goal reached.' : ''} Calories ${whole(totals.kcal)} of ${targets.calories.toLocaleString()} kcal.`;
   return (
-    <div role="img" aria-label={summary}>
-      <div className="flex items-end justify-between gap-1" aria-hidden>
-        <div className="min-w-0">
-          <p className="font-serif text-2xl leading-none font-semibold whitespace-nowrap">{whole(totals.proteinG)} g</p>
-          <p className="mt-1 text-xs whitespace-nowrap text-muted">of {targets.proteinG}</p>
-          <p className="text-sm font-semibold">Protein</p>
-          <p className={`mt-1 text-xs font-semibold whitespace-nowrap text-[#3b7a57] ${reachedShown ? '' : 'invisible'}`}>Goal reached ✓</p>
-        </div>
-        <ProteinShaker from={shaker.level} level={shaker.level} play="none" goal={targets.proteinG} />
-      </div>
-      <div className="mt-2.5 flex items-center justify-center gap-2" aria-hidden>
-        <MiniRing frac={frac(totals.kcal, targets.calories)} colour="stroke-clay" />
-        <div className="leading-tight">
-          <div className="text-sm font-semibold whitespace-nowrap">{whole(totals.kcal)} <span className="text-xs font-normal text-muted">of {targets.calories.toLocaleString()}</span></div>
-          <div className="text-[11px] text-muted">Calories</div>
-        </div>
+    <div className="flex items-end gap-2">
+      <span className="sr-only">{summary} Open Food.</span>
+      <ProteinShaker from={shaker.level} level={shaker.level} play="none" goal={targets.proteinG} width={58} ink />
+      <div aria-hidden className="min-w-0 pb-1">
+        <p className="font-script text-[28px] leading-none font-bold whitespace-nowrap">{whole(totals.proteinG)}<span className="text-lg font-medium"> / {targets.proteinG} g</span></p>
+        <p className="font-script text-lg">protein</p>
+        <p className={`font-script text-lg text-[#3b7a57] ${reachedShown ? '' : 'invisible'}`}>goal reached ✓</p>
       </div>
     </div>
   );

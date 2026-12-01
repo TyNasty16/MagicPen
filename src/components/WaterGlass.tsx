@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import type { ShakerPlay } from '../lib/shaker';
+import { wobble } from './journal';
 import { useFillAnimation, type Step } from '../lib/useFillAnimation';
 
 // Water glass (workflow 17): an original drawing of a tall glass with ice. It fills toward the day's water target;
@@ -18,16 +19,23 @@ const STREAM_X = 50, STREAM_TOP = -14;
 export interface GlassPose { level: number; angle: number; ripple: number; bob: number; stream: { top: number; bottom: number } | null; ft: number; drink: boolean }
 export const REST = (level: number): GlassPose => ({ level, angle: 0, ripple: 0, bob: 0, stream: null, ft: 0, drink: false });
 
-function Cube({ x, y, s, r, opacity }: { x: number; y: number; s: number; r: number; opacity: number }) {
+function Cube({ x, y, s, r, opacity, ink }: { x: number; y: number; s: number; r: number; opacity: number; ink?: boolean }) {
   return (
     <g transform={`rotate(${r} ${x + s / 2} ${y + s / 2})`}>
-      <rect x={x} y={y} width={s} height={s} rx="3" fill="#f4fbff" opacity={opacity} stroke="#a9cfe6" strokeWidth=".9" />
-      <path d={`M${x + 3},${y + 3} l${s * 0.35},0`} stroke="#fff" strokeWidth="1.4" strokeLinecap="round" opacity=".9" />
+      <rect x={x} y={y} width={s} height={s} rx={ink ? 1.5 : 3} fill={ink ? '#fffdf8' : '#f4fbff'} opacity={ink ? 1 : opacity} stroke={ink ? PEN : '#a9cfe6'} strokeWidth={ink ? 1.5 : 0.9} />
+      {!ink && <path d={`M${x + 3},${y + 3} l${s * 0.35},0`} stroke="#fff" strokeWidth="1.4" strokeLinecap="round" opacity=".9" />}
     </g>
   );
 }
 
-export function GlassDrawing({ pose, width = 66 }: { pose: GlassPose; width?: number }) {
+const PEN = '#4d4740';
+const INK_BLUE = '#2f4f6f';
+
+/**
+ * `ink` draws it in the journal look (workflow 27): pen outline, water shaded with blue pencil strokes that spill a
+ * little past the lines. `rough` adds the hand-drawn wobble, for still drawings only.
+ */
+export function GlassDrawing({ pose, width = 66, ink = false, rough = false }: { pose: GlassPose; width?: number; ink?: boolean; rough?: boolean }) {
   const id = useId().replace(/:/g, '');
   const { level, angle, ripple, bob, stream, ft, drink } = pose;
   const u = (n: string) => `url(#${id}${n})`;
@@ -67,30 +75,35 @@ export function GlassDrawing({ pose, width = 66 }: { pose: GlassPose; width?: nu
         <linearGradient id={`${id}sw`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#8fd0ef" stopOpacity="0" /><stop offset=".3" stopColor="#8fd0ef" stopOpacity=".9" /><stop offset="1" stopColor="#3b8cc8" stopOpacity=".95" /></linearGradient>
         <radialGradient id={`${id}f`}><stop offset="0" stopColor="#3a2a22" stopOpacity=".2" /><stop offset="1" stopColor="#3a2a22" stopOpacity="0" /></radialGradient>
         <clipPath id={`${id}c`}><path d={BODY} /></clipPath>
+        {ink && <pattern id={`${id}h`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0 V6" stroke={INK_BLUE} strokeWidth="2.2" /></pattern>}
       </defs>
-      <ellipse cx="48" cy={BOT + 3} rx="30" ry="4" fill={u('f')} />
+      {!ink && <ellipse cx="48" cy={BOT + 3} rx="30" ry="4" fill={u('f')} />}
       {/* The pivot moves smoothly from the base to the middle as the glass tips, so it never jumps. */}
-      <g transform={`rotate(${angle} 48 ${BOT + (96 - BOT) * Math.min(1, Math.abs(angle) / 20)})`}>
-        <path d={BODY} fill={u('g')} />
+      <g transform={`rotate(${angle} 48 ${BOT + (96 - BOT) * Math.min(1, Math.abs(angle) / 20)})`} filter={rough ? wobble : undefined}>
+        <path d={BODY} fill={ink ? '#fffdf8' : u('g')} />
+        {/* Journal look: the pencil shading lands a little outside the lines. */}
+        {ink && (drink || level > 0) && (
+          <g transform="translate(2.2 -1.9)" opacity=".7"><g clipPath={u('c')}>{drink ? <path d={`M0,0 L96,0 L96,${drinkEdge + 4} L0,${drinkEdge + 4} Z`} fill={u('h')} /> : <path d={`${surf} L96,200 L0,200 Z`} fill={u('h')} />}</g></g>
+        )}
         <g clipPath={u('c')}>
           {drink ? (
-            <path d={`M0,0 L96,0 L96,${drinkEdge + 4} C64,${drinkEdge} 32,${drinkEdge + 8} 0,${drinkEdge + 4} Z`} fill={u('w')} />
+            <path d={`M0,0 L96,0 L96,${drinkEdge + 4} C64,${drinkEdge} 32,${drinkEdge + 8} 0,${drinkEdge + 4} Z`} fill={ink ? u('h') : u('w')} />
           ) : (
             level > 0 && (
               <>
-                <path d={`${surf} L96,200 L0,200 Z`} fill={u('w')} />
-                <path d={`${surf} L96,${y + 3} C64,${y + 5} 30,${y + 1} 0,${y + 3} Z`} fill="#fff" opacity=".45" />
+                <path d={`${surf} L96,200 L0,200 Z`} fill={ink ? u('h') : u('w')} />
+                {ink ? <path d={surf} fill="none" stroke={PEN} strokeWidth="1.6" /> : <path d={`${surf} L96,${y + 3} C64,${y + 5} 30,${y + 1} 0,${y + 3} Z`} fill="#fff" opacity=".45" />}
               </>
             )
           )}
-          {level > 0.06 && !drink && ICE.filter(([, d]) => iceY(d) < BOT - 10).map(([x, d, s, r]) => <Cube key={x} x={x} y={iceY(d)} s={s} r={r + bob * 6} opacity={d < 0 ? 0.8 : 0.5} />)}
-          {(level <= 0.06 || drink) && LEFTOVER.map(([x, s, r], k) => <Cube key={x} x={x} y={BOT - 8 - s - (k === 3 ? 9 : 0)} s={s} r={r} opacity={0.85} />)}
-          {rings}
-          {!drink && level > 0 && [[30, 0.5], [58, 0.3], [44, 0.78]].map(([x, k]) => <circle key={x} cx={x} cy={y + 12 + k * (BOT - y - 20)} r="1.4" fill="#fff" opacity=".6" />)}
+          {level > 0.06 && !drink && ICE.filter(([, d]) => iceY(d) < BOT - 10).filter(([, d]) => !ink || d < 6).map(([x, d, s, r]) => <Cube key={x} x={x} y={iceY(d)} s={s} r={r + bob * 6} opacity={d < 0 ? 0.8 : 0.5} ink={ink} />)}
+          {(level <= 0.06 || drink) && LEFTOVER.map(([x, s, r], k) => <Cube key={x} x={x} y={BOT - 8 - s - (k === 3 ? 9 : 0)} s={s} r={r} opacity={0.85} ink={ink} />)}
+          {!ink && rings}
+          {!ink && !drink && level > 0 && [[30, 0.5], [58, 0.3], [44, 0.78]].map(([x, k]) => <circle key={x} cx={x} cy={y + 12 + k * (BOT - y - 20)} r="1.4" fill="#fff" opacity=".6" />)}
         </g>
-        <path d={OUTLINE} fill="none" stroke="#2a4a60" strokeOpacity=".3" />
-        <ellipse cx="48" cy={TOP} rx="32" ry="3.5" fill="none" stroke="#2a4a60" strokeOpacity=".25" />
-        <path d={`M22,${TOP + 8} L29,${BOT - 14}`} stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".75" />
+        <path d={OUTLINE} fill="none" stroke={ink ? PEN : '#2a4a60'} strokeOpacity={ink ? 1 : 0.3} strokeWidth={ink ? 2.2 : undefined} strokeLinejoin={ink ? 'round' : undefined} />
+        <ellipse cx="48" cy={TOP} rx="32" ry="3.5" fill="none" stroke={ink ? PEN : '#2a4a60'} strokeOpacity={ink ? 0.8 : 0.25} strokeWidth={ink ? 1.6 : undefined} />
+        {!ink && <path d={`M22,${TOP + 8} L29,${BOT - 14}`} stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".75" />}
       </g>
       {streamEl}
     </svg>
@@ -123,7 +136,7 @@ function goalSteps(from: number, level: number, cup = false): Step<GlassPose>[] 
 }
 
 /** The glass with its animation: plays `play` once when shown, then rests at `level`. Reduce Motion: no movement, same end. */
-export default function WaterGlass({ from, level, play, width, onSettled }: { from: number; level: number; play: ShakerPlay; width?: number; onSettled?: () => void }) {
+export default function WaterGlass({ from, level, play, width, ink, onSettled }: { from: number; level: number; play: ShakerPlay; width?: number; ink?: boolean; onSettled?: () => void }) {
   const pose = useFillAnimation<GlassPose>(play, REST(from), REST(level), () => (play === 'goal' || play === 'cup' ? goalSteps(from, level, play === 'cup') : pourSteps(from, level)), [play, from, level], onSettled);
-  return <GlassDrawing pose={pose} width={width} />;
+  return <GlassDrawing pose={pose} width={width} ink={ink} rough={ink && play === 'none'} />;
 }
