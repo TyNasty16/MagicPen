@@ -44,7 +44,7 @@ export default function Settings() {
       <Card title="Reset all data">
         <p className="text-sm leading-relaxed text-muted">Erase everything you have entered and start again from the beginning.</p>
         <button type="button" onClick={() => setOpen(true)}
-          className="mt-3 min-h-11 w-full rounded-2xl border border-reset/40 px-4 font-semibold text-reset">
+          className="mt-3 min-h-11 w-full border-[1.5px] border-dashed border-rust px-4 text-lg text-rust">
           Reset all data…
         </button>
       </Card>
@@ -55,7 +55,7 @@ export default function Settings() {
         <BottomSheet title="Reset all data" onClose={close}
           footer={
             <button type="button" onClick={confirm} disabled={typed !== CONFIRM_WORD || busy}
-              className="min-h-12 w-full rounded-2xl bg-reset px-4 font-semibold text-white disabled:opacity-40">
+              className="min-h-12 w-full bg-rust px-4 text-lg text-paper disabled:opacity-40">
               {busy ? 'Erasing…' : 'Erase everything'}
             </button>
           }>
@@ -74,7 +74,7 @@ export default function Settings() {
             <label htmlFor="reset-confirm" className="block pt-1 font-semibold">Type {CONFIRM_WORD} to confirm</label>
             <input id="reset-confirm" value={typed} onChange={(e) => setTyped(e.target.value)}
               autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false}
-              className="min-h-11 w-full rounded-xl border border-line bg-bg px-3 text-base tracking-wide" />
+              className="hand-box min-h-11 w-full bg-[#fffdf8] px-3 text-lg tracking-wide" />
             {error && <p role="alert" className="text-danger">{error}</p>}
           </div>
         </BottomSheet>

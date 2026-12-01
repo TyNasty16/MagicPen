@@ -187,3 +187,11 @@ The whole app gets the new hand-drawn notebook look: cream paper with faint dots
 - Shared `JournalHeader` (sticky back link) and an `id` prop on `Tape`.
 - Review fixes: sticky header, shared header part, Tape id, screen-reader "Severity" text instead of aria-label on a span.
 - Not changed: the log sheets (27f), AlertCards (27f), all dose and symptom wording.
+
+### 27e (Profile, Settings and the rest)
+- The shared parts now draw in the journal look: Button (pen fill or ink-blue link), Card (tape title, no box), ScreenHeader (script title, sticky back link), Field and inputs (hand-drawn boxes), Banner (side rule), Segmented (circled choice).
+- Inside `.journal` the older colour tokens map to the notebook colours (pencil, pen, ink blue, paper), so anything left over reads as part of the page. Shadows are off there.
+- Every screen is now a journal page, the first-run welcome screen included.
+- Page touches: Profile units circled, dashed secondary buttons on Backup, Settings and Appointments, rust reset buttons, report preview as a hand-drawn sheet with script section titles. PDF generation untouched. All wording unchanged.
+- Review fixes: visible focus on inputs, chosen backup marked with ✓ and aria-pressed, report switches in pen.
+- Overlays (sheets and pop-ups) already pick up the new colours and fonts; their own polish is 27f.

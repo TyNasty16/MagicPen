@@ -148,7 +148,7 @@ export default function Profile({ profile, backHref, section }: { profile: Profi
               key={u}
               aria-pressed={draft.units === u}
               onClick={() => setUnits(u)}
-              className={`min-h-11 rounded-xl border font-medium transition ${draft.units === u ? 'border-accent bg-accent text-on-accent' : 'border-line bg-bg'}`}
+              className={`min-h-11 rounded-[48%_52%_50%_46%] border-[1.5px] text-lg transition ${draft.units === u ? 'border-pen font-bold text-pen' : 'border-transparent text-pencil'}`}
             >
               {u === 'imperial' ? 'lb / in' : 'kg / cm'}
             </button>

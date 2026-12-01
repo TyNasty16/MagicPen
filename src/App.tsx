@@ -33,8 +33,6 @@ const TABS: { route: Route; label: string }[] = [
 ];
 const ROUTES = ['home', 'injections', 'weight', 'symptoms', 'profile', 'settings', 'food', 'appointments', 'report', 'backup'] as const;
 type Route = (typeof ROUTES)[number];
-// Screens already in the journal look (workflow 27); more join as each part ships.
-const JOURNAL_ROUTES = new Set<Route>(['home', 'food', 'weight', 'injections', 'symptoms']);
 interface Location { route: Route; params: URLSearchParams }
 
 // Hash routing (#/profile?from=home&section=targets) works on any static host without server config.
@@ -87,7 +85,7 @@ export default function App() {
     );
   }
   if (profile === undefined) return null;
-  if (!profile?.disclaimerAcceptedAt) return <Disclaimer />;
+  if (!profile?.disclaimerAcceptedAt) return <div className="journal min-h-dvh"><Disclaimer /></div>;
 
   const backHref = params.get('from') === 'home' ? '#/home' : undefined;
   const devSample = import.meta.env.DEV && params.get('sample') === 'journal';
@@ -96,7 +94,7 @@ export default function App() {
   const activeTab = route === 'settings' ? null : route === 'food' || route === 'appointments' || route === 'report' || route === 'backup' ? 'home' : route;
 
   return (
-    <div className={`mx-auto min-h-dvh max-w-md ${JOURNAL_ROUTES.has(route) ? 'journal' : ''}`}>
+    <div className="journal mx-auto min-h-dvh max-w-md">
       <InkFilters />
       {celebration && <MilestonePopup celebration={celebration} onClose={closeCelebration} />}
       <FillPopupHost profile={profile} />

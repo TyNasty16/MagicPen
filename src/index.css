@@ -60,6 +60,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* Journal look (workflow 27). `.journal` turns a screen into a dot-grid notebook page written by hand. */
 .journal { overflow-x: clip; background-color: var(--color-paper); background-image: radial-gradient(var(--color-dot) 1px, transparent 1.2px); background-size: 18px 18px; background-position: 9px 9px; color: var(--color-pen); font-family: var(--font-hand); }
 .journal .font-script { font-family: var(--font-script); }
+/* Older parts inside a journal page take the notebook colours: pencil for quiet text, ink blue for links, paper for boxes. */
+.journal { --color-ink: var(--color-pen); --color-muted: var(--color-pencil); --color-accent: var(--color-ink-blue); --color-bg: var(--color-paper); --color-surface: #fffdf8; --color-line: var(--color-dot); --color-track: #f1ebdf; }
+.journal .shadow-soft { box-shadow: none; }
 /* Chart labels in the handwriting too. */
 .journal .recharts-wrapper text { font-family: var(--font-hand); }
 /* A hand-drawn box: slightly uneven corners, as if drawn with a pen. */

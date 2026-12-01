@@ -30,7 +30,7 @@ export default function Appointments({ backHref, startAdding }: { backHref?: str
         <ul className="space-y-2.5">
           {sorted.map((a) => (
             <li key={a.id}>
-              <button type="button" onClick={() => setEditing(a)} className="w-full rounded-2xl bg-surface px-4 py-3 text-left shadow-soft">
+              <button type="button" onClick={() => setEditing(a)} className="hand-box w-full bg-[#fffdf8] px-4 py-3 text-left">
                 <span className="block font-semibold">{shortDate(fromDayKey(a.date))}{a.who ? ` · ${a.who}` : ''}</span>
                 {a.questions && <span className="mt-1 inline-block rounded-full bg-track px-2.5 py-0.5 text-xs font-semibold text-accent">Questions open</span>}
               </button>

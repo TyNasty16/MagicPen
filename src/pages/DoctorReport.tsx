@@ -148,19 +148,19 @@ function ReportBuilder({ data, backHref }: { data: ReportData; backHref?: string
 
       {report && included && (
         <>
-          <section aria-label="Preview" className="rounded-card bg-surface p-4 shadow-soft">
-            <h2 className="font-serif text-2xl font-semibold">{report.title}</h2>
+          <section aria-label="Preview" className="hand-box bg-[#fffdf8] p-4">
+            <h2 className="font-script text-[30px] leading-tight font-bold">{report.title}</h2>
             <p className="mt-1 text-sm text-muted">{report.subtitle}</p>
-            <div className="mt-3 space-y-3 border-t-2 border-accent pt-3">
+            <div className="mt-3 space-y-3 border-t-[1.5px] border-dashed border-pen pt-3">
               {report.sections.map((s) => {
                 const on = included[s.id];
                 const extra = SECTIONS.find((x) => x.id === s.id)!.extra;
                 return (
-                  <div key={s.id} className="rounded-2xl border border-line p-3">
+                  <div key={s.id} className="border-b border-dashed border-dot pb-3">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-serif text-lg font-semibold text-accent">{s.title}</h3>
+                      <h3 className="font-script text-2xl font-bold text-rust">{s.title}</h3>
                       <label className="flex min-h-11 items-center gap-2 text-sm font-medium">
-                        <input type="checkbox" role="switch" aria-label={`Include ${s.title}`} className="size-5 accent-accent" checked={on} onChange={(e) => setIncluded(s.id, e.target.checked)} />
+                        <input type="checkbox" role="switch" aria-label={`Include ${s.title}`} className="size-5 accent-pen" checked={on} onChange={(e) => setIncluded(s.id, e.target.checked)} />
                         <span aria-hidden>{on ? 'Included' : 'Left out'}</span>
                       </label>
                     </div>
