@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-11-30 (27 opening) · Totals: 💡 107 · ✅ 71 · ⏭️ 36_
+_Last updated: 2026-12-01 (27 after-build) · Totals: 💡 112 · ✅ 72 · ⏭️ 36_
 
 ---
 
@@ -71,7 +71,6 @@ _Last updated: 2026-11-30 (27 opening) · Totals: 💡 107 · ✅ 71 · ⏭️ 3
 | I-79 | Brand "steady line" as loading and empty-state artwork | 14 opening | Optional; only if the owner picks the steady-line direction. |
 | I-80 | "Plain mode" switch: stronger contrast, no decoration | 14 opening | Accessibility option; stored on the phone. |
 | I-81 | Before/after screenshot check for every screen after a redesign | 14 opening | Keeps screens consistent. |
-| I-82 | Bullet-journal redesign: dot-grid pages, washi-tape section labels, bullet-journal signifiers, sticky notes, handwritten notes (Caveat, self-hosted) | Owner, 2026-11-27 | **In progress (27).** Owner picked direction B from 3 mockups (`docs/mockups/27-bullet-journal/`); stage 1 = Home, Food, Body. Was: parked. Old mockups: `docs/screenshots/14-bujo-screen-*.png` (Home, Doses, Body, Food) and `14-bujo-1-dot-grid.png` (the weight chart you liked). Questions still open: handwriting for numbers?, tape colours, Symptoms and Profile screens. |
 | I-83 | Profile switch "Plain line" to turn off the BMI colours on weight charts | 15 opening | Accessibility and comfort option; stored on the phone. |
 | I-86 | Add a non-colour mark per BMI category (dot shape or line style) on the weight chart | 15 after-build | Red and green can look alike to some colour-blind readers; words already carry the meaning, this adds a visual cue. |
 | I-88 | Name the odd weigh-in when a BMI outside 10 to 80 turns the whole chart plain | 15 after-build | Today the chart goes plain with no reason shown. Factual wording ("This weigh-in looks unusual, check it"), no advice. |
@@ -120,6 +119,12 @@ _Last updated: 2026-11-30 (27 opening) · Totals: 💡 107 · ✅ 71 · ⏭️ 3
 | I-135 | Plain mode / "Reduce wobble" switch for the journal look (no hand-drawn filter, no tape) | 27 opening | Pairs with I-80. Build the filter so it can be turned off. |
 | I-136 | Same ink look on the doctor-report PDF | 27 opening | Optional, later stage. |
 | I-137 | A switch in Settings to flip between the classic look and the journal look | Owner, 2026-11-30 | "Not yet." Until then the `classic` branch is the way back (docs/CLASSIC-VERSION.md). Doubles future build work. |
+| I-138 | Redraw the injection-sheet body figure and the BodyMap in the pen-outline journal style | 27 after-build | Still the older flat drawing; the one visible mismatch. |
+| I-139 | Hand-drawn stamp or ink circle on the milestone pop-up | 27 after-build | Pop-up never shot in the build (needs a round number); look it over when it first appears. |
+| I-140 | Chart tooltips as small sticky notes with a hand-drawn tail | 27 after-build | Colours already match; facts only. |
+| I-141 | Bring the 7-day symptom grid back on Home | 27 after-build | Left out of 27b; Home shows only the last symptom as a log line. Optional. |
+| I-142 | Small handwritten meal tags on the flat "Eaten today" list | 27 after-build | Meal groups were dropped in 27c; tags keep the meal without headings. |
+| I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build | Join the I-59 check list. |
 
 ## ✅ Done
 
@@ -196,6 +201,7 @@ _Last updated: 2026-11-30 (27 opening) · Totals: 💡 107 · ✅ 71 · ⏭️ 3
 | D-69 | Weight chart: a tap keeps the weigh-in details until you tap away (24) (was I-117) | 22 opening, 22 after-build | 24 — tap pins, slide moves, tap outside / Escape / range buttons clear; scrolling keeps it; 436 tests pass |
 | D-70 | Home weight chart: 7-day average trend line, as on Body (25) | 25 opening (approach 1, recommended) | 25 |
 | D-71 | Symptoms: shot-day bands on the injection-week chart, clearer tucked-away note, tap the key to highlight a severity, numbers switch in Settings (26) (was I-02, I-03, I-04, I-05, I-06, and I-134: tap a dot on the injection-week chart) | 04c after-build, 04d opening + after-build, 26 opening | 26 — 441 tests pass; 3-day rule unchanged |
+| D-72 | Bullet-journal redesign, whole app: dot-grid pages, tape headings, signifiers, sticky notes, handwriting (Caveat, Kalam, self-hosted) (was I-82) | Owner, 2026-11-27 | 27a–27f — shared look, Home, Food and Body, Doses and Symptoms, Profile and Settings, sheets and pop-ups; wobble filter has an off switch; no data or wording changes; 467 tests pass |
 
 ## ⏭️ Skipped
 

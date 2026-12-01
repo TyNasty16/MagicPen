@@ -44,3 +44,17 @@
 3. **Calorie plate at the target:** what happens when no target is set? Suggested: empty plate with "Set a target" link, no guess.
 4. **Over-target extras (roll, cookie):** facts only, never "too much". Suggested: show them neutrally in ink, no red, no wording about overeating.
 5. **Do you want "Plain mode" (no wobble, no tape) added in stage 1 or later?** Suggested: later (I-80), but build the filter so it can be turned off.
+
+## After the build — 2026-12-01
+
+**What landed:** the whole app is now a journal page (27a–27f): shared look, Home, Food and Body, Doses and Symptoms, Profile and Settings, then sheets and pop-ups. No data or wording changed.
+
+Follow-ups (take or leave; nothing is built without a new request):
+1. **Hand-drawn body figure.** The figure in the injection sheet and the BodyMap are still the older flat drawing, so they stand out next to the ink figure on Doses. Redraw them in the same pen outline.
+2. **Hand-drawn stamp on the milestone pop-up.** A rubber-stamp or ink-circle mark around the title would suit it. The pop-up was never shot in the build (it needs a round number), so a real look is still owed.
+3. **Chart tooltips as small notes.** Tooltips match the colours now; they could be a tiny sticky note with a hand-drawn tail. Facts only.
+4. **Symptom grid on Home.** The mockup had it; 27b left it out and shows only the last symptom as a log line. Add it back if Home feels thin on symptoms.
+5. **Meal tags on the flat "Eaten today" list.** The meal groups are gone; a small handwritten tag (breakfast, lunch...) would keep the meal without the old headings.
+6. **Real-phone look check.** Photograph every screen, sheet and pop-up on the iPhone: offline fonts, filter smoothness on animated parts, the milestone pop-up. Joins the I-59 list.
+
+**Felt off:** the older flat figures (1) are the one visible mismatch; the milestone pop-up is the one unseen part. Wording and colour contrast looked consistent in the build notes.
