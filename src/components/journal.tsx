@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { BackIcon } from './icons';
 
 // Shared parts of the journal look (workflow 27): washi-tape headings, circled choices, bullet-journal signifiers,
 // and the hand-drawn wobble filter for static drawings.
@@ -7,11 +8,22 @@ export type TapeColour = 'rose' | 'blue' | 'sage' | 'butter';
 const TAPE: Record<TapeColour, string> = { rose: 'bg-tape-rose', blue: 'bg-tape-blue', sage: 'bg-tape-sage', butter: 'bg-tape-butter' };
 
 /** A section heading written on a strip of washi tape, a little crooked. */
-export function Tape({ children, colour = 'rose', tilt = -1.5, as: Tag = 'h2' }: { children: ReactNode; colour?: TapeColour; tilt?: number; as?: 'h2' | 'h3' | 'span' }) {
+export function Tape({ children, colour = 'rose', tilt = -1.5, as: Tag = 'h2', id }: { children: ReactNode; colour?: TapeColour; tilt?: number; as?: 'h2' | 'h3' | 'span'; id?: string }) {
   return (
-    <Tag className={`inline-block px-3 py-0.5 font-script text-[22px] leading-tight font-bold text-pen ${TAPE[colour]}`} style={{ transform: `rotate(${tilt}deg)` }}>
+    <Tag id={id} className={`inline-block px-3 py-0.5 font-script text-[22px] leading-tight font-bold text-pen ${TAPE[colour]}`} style={{ transform: `rotate(${tilt}deg)` }}>
       {children}
     </Tag>
+  );
+}
+
+/** A page title in script, with a back link that stays in reach while the page scrolls. */
+export function JournalHeader({ title, backHref, size = 44, children }: { title: string; backHref?: string; size?: number; children?: ReactNode }) {
+  return (
+    <div className="sticky top-0 z-10 -mx-1 flex items-center gap-1 bg-paper/95 px-1 py-1">
+      {backHref && <a href={backHref} aria-label="Back" className="-ml-2 grid size-11 place-items-center text-pen"><BackIcon /></a>}
+      <h1 className="font-script leading-none font-bold" style={{ fontSize: size }}>{title}</h1>
+      {children && <span className="ml-auto">{children}</span>}
+    </div>
   );
 }
 

@@ -34,7 +34,7 @@ const TABS: { route: Route; label: string }[] = [
 const ROUTES = ['home', 'injections', 'weight', 'symptoms', 'profile', 'settings', 'food', 'appointments', 'report', 'backup'] as const;
 type Route = (typeof ROUTES)[number];
 // Screens already in the journal look (workflow 27); more join as each part ships.
-const JOURNAL_ROUTES = new Set<Route>(['home', 'food', 'weight']);
+const JOURNAL_ROUTES = new Set<Route>(['home', 'food', 'weight', 'injections', 'symptoms']);
 interface Location { route: Route; params: URLSearchParams }
 
 // Hash routing (#/profile?from=home&section=targets) works on any static host without server config.

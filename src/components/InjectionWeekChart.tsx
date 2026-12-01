@@ -4,11 +4,11 @@ import { formatDose } from '../lib/injections';
 import type { InjectionWeek } from '../lib/symptomMap';
 import { usePinnedDetails } from '../lib/usePinnedDetails';
 
-const LINE = '#a85540';
-const GRID = '#eadfd3';
-const AXIS = '#6f5b4c';
-const DOSE = '#8a7464';
-const SHOT = '#a85540'; // faint band behind each shot day (workflow 26)
+const LINE = '#4d4740'; // pen
+const GRID = '#e2dace'; // dot
+const AXIS = '#776c5e'; // pencil
+const DOSE = '#776c5e';
+const SHOT = '#9a3f27'; // faint band behind each shot day (workflow 26)
 
 /** Average severity per injection week, with dashed lines where the logged dose changed (facts only). */
 export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionWeek[]; label: string }) {
@@ -28,12 +28,12 @@ export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionW
           {/* Each point is a week's shot day: a faint band behind it (workflow 26). */}
           {rows.map((r) => <ReferenceLine key={`band-${r.start}`} x={r.name} stroke={SHOT} strokeOpacity={0.1} strokeWidth={16} />)}
           <XAxis dataKey="name" height={34} tick={<ShotTick count={rows.length} />} axisLine={{ stroke: GRID }} tickLine={false} interval={0} />
-          <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fill: AXIS, fontSize: 11 }} axisLine={false} tickLine={false} />
+          <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fill: AXIS, fontSize: 13 }} axisLine={false} tickLine={false} />
           {rows.filter((r) => r.changed).map((r) => (
-            <ReferenceLine key={r.name} x={r.name} stroke={DOSE} strokeDasharray="3 3" strokeWidth={1.5} label={{ value: formatDose(r.doseMg), position: 'top', fill: AXIS, fontSize: 10, fontWeight: 600 }} />
+            <ReferenceLine key={r.name} x={r.name} stroke={DOSE} strokeDasharray="3 3" strokeWidth={1.5} label={{ value: formatDose(r.doseMg), position: 'top', fill: AXIS, fontSize: 12, fontWeight: 600 }} />
           ))}
           <Tooltip active={details ? undefined : false} content={<Tip />} cursor={details ? { stroke: AXIS, strokeWidth: 1 } : false} />
-          <Line dataKey="average" stroke={LINE} strokeWidth={2} connectNulls dot={{ r: 4, fill: LINE, stroke: '#fffaf5', strokeWidth: 2 }} activeDot={details ? { r: 6, fill: LINE, stroke: '#fffaf5', strokeWidth: 2 } : false} isAnimationActive={false} />
+          <Line dataKey="average" stroke={LINE} strokeWidth={2} connectNulls dot={{ r: 4, fill: LINE, stroke: '#fbf8f1', strokeWidth: 2 }} activeDot={details ? { r: 6, fill: LINE, stroke: '#fbf8f1', strokeWidth: 2 } : false} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -47,8 +47,8 @@ function ShotTick({ x, y, payload, index, count }: { x?: number; y?: number; pay
   const skipDate = (count ?? 0) > 7 && (index ?? 0) % 2 === 1 && index !== (count ?? 0) - 1;
   return (
     <g transform={`translate(${x},${y})`}>
-      {!skipDate && <text dy={10} textAnchor="middle" fill={AXIS} fontSize={10}>{payload.value}</text>}
-      <text dy={24} textAnchor="middle" fontSize={10} aria-hidden>💉</text>
+      {!skipDate && <text dy={10} textAnchor="middle" fill={AXIS} fontSize={12}>{payload.value}</text>}
+      <text dy={24} textAnchor="middle" fontSize={12} aria-hidden>💉</text>
     </g>
   );
 }

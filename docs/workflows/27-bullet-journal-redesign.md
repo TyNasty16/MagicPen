@@ -179,3 +179,11 @@ The whole app gets the new hand-drawn notebook look: cream paper with faint dots
 - Measurements restyled with the shared parts.
 - Pure helpers in `src/lib/journalFood.ts`, tested in `journal27c.test.ts`.
 - Review fixes: several weigh-ins per day, month bounds, photo route, grams without targets, unique tape pattern id.
+
+### 27d (Doses and Symptoms)
+- Doses: script header with a pen doodle; "next injection" on a sticky note with the last dose and an ink body figure marking the site; "+ log injection"; dashed calendar-reminder button (wording unchanged); History as × log lines (date, site, dose).
+- Symptoms: "+ log symptoms", "When to get help" in a rust hand-drawn box, the 7-day map with tape heading and hand-drawn squares (numbers and 💉 still carry the meaning), Recent as − log lines.
+- Symptom detail: hand-box stats, tape sections, ink-coloured charts with handwritten labels, tips with a tape edge, entries as − log lines.
+- Shared `JournalHeader` (sticky back link) and an `id` prop on `Tape`.
+- Review fixes: sticky header, shared header part, Tape id, screen-reader "Severity" text instead of aria-label on a span.
+- Not changed: the log sheets (27f), AlertCards (27f), all dose and symptom wording.

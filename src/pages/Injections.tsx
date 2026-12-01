@@ -5,19 +5,16 @@ import { useCallback, useState } from 'react';
 import BodyMap from '../components/BodyMap';
 import BodyThumb from '../components/BodyThumb';
 import BottomSheet from '../components/BottomSheet';
-import { PlusIcon } from '../components/icons';
-import { Button, Field, inputClass, ScreenHeader } from '../components/ui';
+import { JournalHeader, Tape, wobble } from '../components/journal';
+import { Button, Field, inputClass } from '../components/ui';
 import { db, listInjections, saveInjection, type Injection, type Profile, type Site } from '../db/db';
 import { fromLocalInput, shortDate, toLocalInput } from '../lib/dates';
-import { areaOf } from '../lib/injectionGuide';
 import { formatDrugDose, siteLabel, suggestSite } from '../lib/injections';
 import { DRUG_IDS, DRUGS, drugOf, type DrugId } from '../lib/drugs';
 import Segmented from '../components/Segmented';
 import { nextDose } from '../lib/nextDose';
 import { parseNum } from '../lib/units';
 import { clearAddParam } from '../lib/route';
-
-const AREA_DOT = { stomach: 'bg-accent', thigh: 'bg-sage', arm: 'bg-gold' } as const;
 
 export default function Injections({ profile, backHref, startAdding }: { profile: Profile; backHref?: string; startAdding: boolean }) {
   const injections = useLiveQuery(listInjections);
@@ -32,57 +29,49 @@ export default function Injections({ profile, backHref, startAdding }: { profile
   const next = nextDose(last?.datetime, profile.injectionWeekday);
 
   return (
-    <div className="space-y-4">
-      <ScreenHeader title="Doses" backHref={backHref} />
+    <div className="space-y-5 pt-1">
+      <JournalHeader title="Doses" backHref={backHref}><PenDoodle /></JournalHeader>
 
-      <section className="rounded-card bg-gradient-to-br from-hero-from to-hero-to p-4.5 text-white shadow-soft">
-        <p className="text-sm">Next injection</p>
-        <p className="mt-0.5 font-serif text-2xl leading-tight font-semibold">
+      <section aria-labelledby="dose-next" className="hand-box -rotate-[0.6deg] bg-tape-butter/40 px-4 py-3">
+        <p id="dose-next" className="text-pencil">next injection</p>
+        <p className="font-script text-[32px] leading-tight font-bold">
           {next ? (next.daysAway === 0 ? 'Today' : `${shortDate(next.date)} · ${next.label}`) : 'Set your injection day in Profile'}
         </p>
         {last ? (
-          <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-            <div className="rounded-2xl bg-black/15 px-3 py-2.5">
-              <p className="text-[11px]">Last dose</p>
-              <p className="font-semibold">{formatDrugDose(last)}</p>
-              <p className="text-[11px]">{shortDate(new Date(last.datetime))}</p>
-            </div>
-            <div className="flex items-center gap-2 rounded-2xl bg-black/15 px-2.5 py-2">
-              <BodyThumb site={last.site} />
-              <div className="min-w-0">
-                <p className="text-[11px]">Last site</p>
-                <p className="font-semibold leading-tight">{siteLabel(last.site)}</p>
-              </div>
-            </div>
+          <div className="mt-2 flex items-center gap-3 border-t border-dashed border-pencil/50 pt-2">
+            <BodyThumb site={last.site} />
+            <p className="min-w-0 text-lg leading-snug">
+              <span className="text-pencil">last dose </span><span className="font-script text-2xl font-bold">{formatDrugDose(last)}</span>
+              <br /><span className="text-pencil">{shortDate(new Date(last.datetime))} · </span>{siteLabel(last.site)}
+            </p>
           </div>
         ) : (
-          <p className="mt-2 text-sm">No injections logged yet.</p>
+          <p className="mt-1 text-pencil">No injections logged yet.</p>
         )}
       </section>
 
+      <button type="button" onClick={() => setEditing('new')} className="min-h-11 w-full bg-pen text-lg text-paper">+ log injection</button>
+
       <CalendarReminder weekday={profile.injectionWeekday} />
 
-      <Button className="flex w-full items-center justify-center gap-2" onClick={() => setEditing('new')}>
-        <PlusIcon width={20} height={20} /> Log injection
-      </Button>
-
       {injections.length > 0 && (
-        <section aria-label="History">
-          <h2 className="mx-1 mb-2.5 text-xs font-semibold uppercase tracking-[0.07em] text-muted">History</h2>
-          <ol className="relative space-y-2.5 pl-6 before:absolute before:top-2 before:bottom-2 before:left-2 before:w-0.5 before:bg-line">
+        <section aria-labelledby="dose-history">
+          <Tape colour="rose" tilt={-1.5} id="dose-history">History</Tape>
+          <ul className="mt-2">
             {injections.map((inj) => (
-              <li key={inj.id} className="relative">
-                <span className={`absolute top-5 -left-[22px] size-3 rounded-full border-2 border-bg ${AREA_DOT[areaOf(inj.site)]}`} aria-hidden />
-                <button className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-surface px-3.5 py-3 text-left shadow-soft" onClick={() => setEditing(inj)}>
+              <li key={inj.id}>
+                <button className="flex min-h-12 w-full items-baseline gap-3 border-b border-dashed border-dot py-1.5 text-left text-lg" onClick={() => setEditing(inj)}>
+                  <span aria-hidden className="w-3.5 shrink-0 font-bold">×</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{shortDate(new Date(inj.datetime))}</span>
-                    <span className="block truncate text-sm text-muted">{siteLabel(inj.site)}{inj.notes ? ` · ${inj.notes}` : ''}</span>
+                    <span className="block">{shortDate(new Date(inj.datetime))}</span>
+                    <span className="block truncate text-[15px] text-pencil">{siteLabel(inj.site)}{inj.notes ? ` · ${inj.notes}` : ''}</span>
                   </span>
-                  <span className="whitespace-nowrap rounded-full bg-track px-3 py-1 text-sm font-semibold">{formatDrugDose(inj)}</span>
+                  <span className="whitespace-nowrap font-script text-2xl font-bold">{formatDrugDose(inj)}</span>
                 </button>
               </li>
             ))}
-          </ol>
+          </ul>
+          <p className="mt-1.5 text-[15px] text-pencil">× = injection · tap one to edit it</p>
         </section>
       )}
 
@@ -214,15 +203,31 @@ function CalendarReminder({ weekday }: { weekday?: number }) {
   };
   return (
     <div>
-      <button type="button" disabled={weekday === undefined} onClick={() => void add()} className="min-h-11 w-full rounded-2xl border border-line bg-surface px-3 text-sm font-semibold text-accent disabled:opacity-50">
+      <button type="button" disabled={weekday === undefined} onClick={() => void add()} className="min-h-11 w-full border-[1.5px] border-dashed border-pen px-3 text-lg disabled:opacity-50">
         Add weekly injection reminder to Calendar
       </button>
-      <p className="mt-1 px-1 text-xs text-muted">
+      <p className="mt-1 px-1 text-[15px] leading-snug text-pencil">
         {weekday === undefined
           ? 'Choose your injection day in Profile first.'
           : 'Makes a repeating all-day event on your injection day. It has no dose or medicine in it. Tapping again adds another copy, and changing your injection day later does not change the event already in your Calendar.'}
       </p>
-      <div aria-live="polite">{msg && <p className="mt-1 px-1 text-sm">{msg}</p>}</div>
+      <div aria-live="polite">{msg && <p className="mt-1 px-1">{msg}</p>}</div>
     </div>
+  );
+}
+
+/** A small dosing-pen doodle for the Doses heading (no dose or numbers on it). */
+function PenDoodle() {
+  return (
+    <svg width="58" height="30" viewBox="0 0 58 30" aria-hidden className="-rotate-12">
+      <g filter={wobble} strokeLinecap="round">
+        <path d="M6 10 H40 V20 H6 Z" fill="#c9d6e3" opacity=".7" transform="translate(1.4 -1.2)" />
+        <path d="M6 10 H40 V20 H6 Z" fill="#c9d6e3" stroke="#776c5e" strokeWidth="1.5" />
+        <path d="M18 12.5 H30 V17.5 H18 Z" fill="#fffdf8" stroke="#776c5e" strokeWidth="1" />
+        <path d="M40 11.5 H48 V18.5 H40" fill="#e8d9c5" stroke="#776c5e" strokeWidth="1.4" />
+        <path d="M48 15 H54" stroke="#776c5e" strokeWidth="1.2" />
+        <path d="M2 12 V18 M2 15 H6" stroke="#9a3f27" strokeWidth="1.6" />
+      </g>
+    </svg>
   );
 }
