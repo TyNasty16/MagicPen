@@ -24,8 +24,8 @@ export default function Backup({ backHref, signin }: { backHref?: string; signin
     <div className="space-y-4">
       <ScreenHeader title="Backup" backHref={backHref} />
       <p className="px-1 text-sm text-muted">{TOP_NOTE}</p>
-      {signin === 'browser' && <p role="alert" className="rounded-2xl bg-warn/15 p-3 text-sm">Sign-in finished in the browser, not in the app. Go back to Steady and choose Connect with a code.</p>}
-      {!connected && (signin === 'failed' || signin === 'cancelled') && <p role="alert" className="rounded-2xl bg-warn/15 p-3 text-sm">Dropbox sign-in didn’t finish. Nothing was changed. Try again.</p>}
+      {signin === 'browser' && <p role="alert" className="border-l-4 border-rust py-1 pl-3">Sign-in finished in the browser, not in the app. Go back to Steady and choose Connect with a code.</p>}
+      {!connected && (signin === 'failed' || signin === 'cancelled') && <p role="alert" className="border-l-4 border-rust py-1 pl-3">Dropbox sign-in didn’t finish. Nothing was changed. Try again.</p>}
       {!connected ? <Connect error={s.lastError} /> : !hasKey ? <PasswordSetup first /> : <Ready />}
     </div>
   );
@@ -52,7 +52,7 @@ function Connect({ error }: { error?: string }) {
       {error && <p role="alert" className="mb-3 text-sm text-danger">{error}</p>}
       <Button className="w-full" onClick={() => void connectWithRedirect()}>Connect Dropbox</Button>
       <p className="mt-4 text-sm text-muted">Sign-in didn’t return to the app?</p>
-      <button type="button" onClick={() => { setCodeMode(true); void startCodeSignIn(); }} className="mt-1 min-h-11 w-full rounded-2xl border border-line bg-surface font-semibold text-accent">Connect with a code</button>
+      <button type="button" onClick={() => { setCodeMode(true); void startCodeSignIn(); }} className="mt-1 min-h-11 w-full border-[1.5px] border-dashed border-pen text-lg">Connect with a code</button>
       {codeMode && (
         <div className="mt-3 space-y-2">
           <p className="text-sm">Dropbox will show a code. Copy it, come back to Steady, and paste it here.</p>
@@ -137,20 +137,20 @@ function Ready() {
         </select>
         <Button className="mt-3 w-full" disabled={busy} onClick={() => void backUp()}>{busy ? 'Backing up…' : 'Back up now'}</Button>
         {confirmSmall && (
-          <div className="mt-2 rounded-2xl bg-warn/15 p-3 text-sm">
+          <div className="mt-2 border-l-4 border-rust py-1 pl-3">
             <p>This is much smaller than your last backup. Back up anyway? Your older backups stay until a newer one replaces them.</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => setConfirmSmall(false)} className="min-h-11 rounded-2xl border border-line font-semibold text-accent">Cancel</button>
-              <button type="button" onClick={() => void backUp(true)} className="min-h-11 rounded-2xl bg-accent font-semibold text-on-accent">Back up</button>
+              <button type="button" onClick={() => setConfirmSmall(false)} className="min-h-11 border-[1.5px] border-dashed border-pen text-lg">Cancel</button>
+              <button type="button" onClick={() => void backUp(true)} className="min-h-11 bg-pen text-lg text-paper">Back up</button>
             </div>
           </div>
         )}
         <div aria-live="polite">{msg && <p className="mt-2 text-sm">{msg}</p>}</div>
       </Card>
-      <button type="button" onClick={() => setView('restore')} className="min-h-11 w-full rounded-2xl border border-line bg-surface font-semibold text-accent">Restore from a backup</button>
-      <button type="button" onClick={() => setView('password')} className="min-h-11 w-full rounded-2xl border border-line bg-surface font-semibold text-accent">Change password</button>
+      <button type="button" onClick={() => setView('restore')} className="min-h-11 w-full border-[1.5px] border-dashed border-pen text-lg">Restore from a backup</button>
+      <button type="button" onClick={() => setView('password')} className="min-h-11 w-full border-[1.5px] border-dashed border-pen text-lg">Change password</button>
       <div>
-        <button type="button" onClick={() => void disconnect()} className="min-h-11 w-full rounded-2xl border border-line bg-surface font-semibold text-danger">Disconnect Dropbox</button>
+        <button type="button" onClick={() => void disconnect()} className="min-h-11 w-full border-[1.5px] border-dashed border-rust text-lg text-rust">Disconnect Dropbox</button>
         <p className="mt-1 px-1 text-sm text-muted">Your backups stay in Dropbox. You can also remove Steady at dropbox.com under Connected apps.</p>
       </div>
     </>
@@ -205,8 +205,8 @@ function Restore({ onClose }: { onClose: () => void }) {
         <ul className="space-y-2">
           {files.map((f) => (
             <li key={f.path}>
-              <button type="button" disabled={busy} onClick={() => void open(f)} className={`flex min-h-11 w-full items-center justify-between rounded-2xl border px-3 text-left text-sm ${pick?.path === f.path ? 'border-accent' : 'border-line'}`}>
-                <span>{fmtDateTime(f.made)}</span>
+              <button type="button" disabled={busy} aria-pressed={pick?.path === f.path} onClick={() => void open(f)} className={`flex min-h-11 w-full items-center justify-between hand-box px-3 text-left ${pick?.path === f.path ? '!border-pen bg-tape-butter/40' : ''}`}>
+                <span>{pick?.path === f.path && <span aria-hidden className="mr-1.5 font-bold">✓</span>}{fmtDateTime(f.made)}</span>
                 <span className="text-muted">{fmtSize(f.size)}</span>
               </button>
             </li>
@@ -224,7 +224,7 @@ function Restore({ onClose }: { onClose: () => void }) {
         <div className="space-y-2 text-sm">
           <p>This replaces your entries on this phone with the backup from {fmtDate(pick.made)}: {sum.injections} injections, {sum.weighIns} weigh-ins, {sum.measurements} measurements, {sum.symptoms} symptoms, {sum.food} food entries, {sum.appointments} appointments. Last entry {sum.lastEntry ? fmtDate(new Date(`${sum.lastEntry}T12:00:00`)) : '—'}. Photos on this phone are not changed. Type RESTORE to confirm.</p>
           <input aria-label="Type RESTORE to confirm" className={inputClass} autoComplete="off" autoCapitalize="characters" value={typed} onChange={(e) => setTyped(e.target.value)} />
-          <button type="button" disabled={typed !== 'RESTORE' || busy} onClick={() => void replace()} className="min-h-12 w-full rounded-2xl bg-reset px-4 font-semibold text-white disabled:opacity-40">Replace my data</button>
+          <button type="button" disabled={typed !== 'RESTORE' || busy} onClick={() => void replace()} className="min-h-12 w-full bg-rust px-4 text-lg text-paper disabled:opacity-40">Replace my data</button>
         </div>
       )}
       <div aria-live="polite">{msg && <p role="alert" className="mt-2 text-sm text-danger">{msg}</p>}</div>
