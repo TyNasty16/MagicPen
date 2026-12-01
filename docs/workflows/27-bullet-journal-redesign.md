@@ -172,3 +172,10 @@ The whole app gets the new hand-drawn notebook look: cream paper with faint dots
 - Code review fixes: the protein summary is read out inside the Food link; week never shows 0; the default drawings are unchanged; range choices read as "7 days" etc.; empty-state text matches "all".
 - Not in 27b (from the mockup): the symptom grid on Home — the last symptom is a log line; the grid stays on Symptoms.
 - Tests: 443 pass; build passes.
+
+### 27c (Food and Body)
+- Food: ink shaker for protein, a top-down calorie plate that piles on food (veg, then protein, then a carb; extras past the target, no judging words), colour-in rows for carbs, fat and fiber, ink water glass, one flat "Eaten today" list (no meal groups). No targets → "Set a target" link and plain grams.
+- Body: hand-box stats, tape measure from start to goal, handwritten trend, and a month calendar in place of the weigh-in list. A day with one weigh-in opens it; a day with more than one, or with a photo, lists its weigh-ins below with "see photo". Months run from the first weigh-in to the last (or today).
+- Measurements restyled with the shared parts.
+- Pure helpers in `src/lib/journalFood.ts`, tested in `journal27c.test.ts`.
+- Review fixes: several weigh-ins per day, month bounds, photo route, grams without targets, unique tape pattern id.

@@ -1,11 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
-import { CameraIcon, PlusIcon } from '../components/icons';
+import { BackIcon, CameraIcon } from '../components/icons';
+import { Circled, Tape } from '../components/journal';
+import { ScaleDoodle, TapeMeasure, WeighInCalendar } from '../components/JournalBody';
 import PhotoViewer from '../components/PhotoViewer';
-import { Button, Card, Field, inputClass, ScreenHeader } from '../components/ui';
+import { Button, Card, Field, inputClass } from '../components/ui';
 import TrendChart from '../components/TrendChart';
 import { BMI_HINT, bmiChart, bmiColourStatus } from '../lib/body';
-import Segmented from '../components/Segmented';
 import Measurements from './Measurements';
 import { deleteWeight, getPhoto, listInjections, listWeights, saveWeighIn, weightIdsWithPhotos, type Profile, type WeightEntry } from '../db/db';
 import { dayKey, fromDayKey, shortDate } from '../lib/dates';
@@ -23,17 +24,15 @@ export default function Body(props: { profile: Profile; backHref?: string; start
   const [view, setView] = useState<View>(props.view ?? 'weight');
   const [range, setRange] = useState<Range>('90d'); // kept here so it survives switching views
   return (
-    <div className="space-y-4">
-      <ScreenHeader title="Body" backHref={props.backHref} />
-      <Segmented
-        label="Body section"
-        value={view}
-        onChange={setView}
-        options={[
-          { id: 'weight', label: 'Weight' },
-          { id: 'measurements', label: 'Measurements' },
-        ]}
-      />
+    <div className="space-y-5 pt-1">
+      <div className="flex flex-wrap items-center gap-x-2">
+        {props.backHref && <a href={props.backHref} aria-label="Back" className="-ml-2 grid size-11 place-items-center text-pen"><BackIcon /></a>}
+        <h1 className="font-script text-[44px] leading-none font-bold">Body</h1>
+        <ScaleDoodle />
+        <span className="ml-auto">
+          <Circled label="Body section" value={view} onChange={setView} options={[{ id: 'weight', label: 'weight' }, { id: 'measurements', label: 'measure', aria: 'Measurements' }]} />
+        </span>
+      </div>
       {view === 'weight' ? <Weight {...props} range={range} setRange={setRange} /> : <Measurements profile={props.profile} />}
     </div>
   );
@@ -84,63 +83,59 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
         <>
           {stats && (
             <div className="grid grid-cols-3 gap-2.5">
-              <Stat label="Current" value={displayWeight(stats.currentKg, u)} unit={unit} />
+              <Stat label="now" value={displayWeight(stats.currentKg, u)} note={unit} />
               {stats.lostKg !== undefined && (
-                <Stat label={stats.lostKg >= 0 ? 'Lost' : 'Gained'} value={displayWeight(Math.abs(stats.lostKg), u)} unit={`${unit} · ${Math.abs(stats.lostPct ?? 0)}%`} />
+                <Stat label={stats.lostKg >= 0 ? 'lost' : 'gained'} value={displayWeight(Math.abs(stats.lostKg), u)} note={`${unit} · ${Math.abs(stats.lostPct ?? 0)}%`} accent tilt />
               )}
-              {stats.toGoalKg !== undefined && <Stat label="To goal" value={displayWeight(stats.toGoalKg, u)} unit={stats.toGoalKg === 0 ? 'Goal reached' : unit} />}
+              {stats.toGoalKg !== undefined && <Stat label="to goal" value={displayWeight(stats.toGoalKg, u)} note={stats.toGoalKg === 0 ? 'goal reached' : unit} />}
             </div>
           )}
-          <Card title="Trend">
+          {stats && profile.startWeightKg !== undefined && profile.goalWeightKg !== undefined && profile.startWeightKg !== profile.goalWeightKg && (
+            <section aria-label="From start to goal">
+              <p className="text-[15px] text-pencil">the tape: from your start to your goal</p>
+              <TapeMeasure startKg={profile.startWeightKg} goalKg={profile.goalWeightKg} nowKg={stats.currentKg} show={(kg) => `${displayWeight(kg, u)} ${unit}`} />
+            </section>
+          )}
+          <section aria-labelledby="body-trend">
+            <Tape><span id="body-trend">Trend</span></Tape>
             {daily.length > 0 && (
-              <div className="mb-3">
-                <Segmented label="Graph range" value={range} onChange={setRange} options={RANGES} small />
-                {changeLine && <p className="mt-2 text-xs text-muted">{changeLine}</p>}
+              <div className="mt-1">
+                <Circled label="Graph range" value={range} onChange={setRange} options={RANGES.map((r) => ({ id: r.id, label: r.id === 'all' ? 'all' : r.id, aria: r.label }))} />
+                {changeLine && <p className="text-pencil">{changeLine}</p>}
               </div>
             )}
-            {daily.length === 0 ? (
-              <p className="text-sm text-muted">Log your first weigh-in to start your graph.</p>
-            ) : points.length === 0 ? (
-              <p className="py-8 text-center text-sm text-muted">No weigh-ins in the last {range === '7d' ? '7' : range === '30d' ? '30' : '90'} days. Choose “All” to see earlier ones.</p>
-            ) : (
-              <TrendChart
-                points={points}
-                seriesLabel="Weigh-ins"
-                pointLabel="Weigh-in"
-                avgLabel="7-day average"
-                unit={unit}
-                goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)}
-                goalNearWithin={u === 'imperial' ? 15 : 7}
-                window={from ? [from, today] : undefined}
-                doseMarks={doseMarks}
-                photoDays={photoDays}
-                onPhoto={(id) => setViewing({ id, caption: caption(byId.get(id)!) })}
-                bmi={bmiColourStatus(profile) === 'ok' ? bmiChart(profile.heightCm!, u) : undefined}
-              />
-            )}
-            {points.length > 1 && BMI_HINT[bmiColourStatus(profile)] && <p className="mt-2 text-xs text-muted">{BMI_HINT[bmiColourStatus(profile)]}</p>}
-          </Card>
-          <Button className="flex w-full items-center justify-center gap-2" onClick={() => setEditing('new')}>
-            <PlusIcon width={20} height={20} /> Log weight
-          </Button>
+            <div className="mt-2">
+              {daily.length === 0 ? (
+                <p className="text-pencil">Log your first weigh-in to start your graph.</p>
+              ) : points.length === 0 ? (
+                <p className="py-8 text-center text-pencil">No weigh-ins in the last {range === '7d' ? '7' : range === '30d' ? '30' : '90'} days. Choose “all” to see earlier ones.</p>
+              ) : (
+                <TrendChart
+                  points={points}
+                  seriesLabel="Weigh-ins"
+                  pointLabel="Weigh-in"
+                  avgLabel="7-day average"
+                  unit={unit}
+                  goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)}
+                  goalNearWithin={u === 'imperial' ? 15 : 7}
+                  window={from ? [from, today] : undefined}
+                  doseMarks={doseMarks}
+                  photoDays={photoDays}
+                  onPhoto={(id) => setViewing({ id, caption: caption(byId.get(id)!) })}
+                  bmi={bmiColourStatus(profile) === 'ok' ? bmiChart(profile.heightCm!, u) : undefined}
+                />
+              )}
+              {points.length > 1 && BMI_HINT[bmiColourStatus(profile)] && <p className="mt-2 text-[15px] text-pencil">{BMI_HINT[bmiColourStatus(profile)]}</p>}
+            </div>
+          </section>
+          <button type="button" onClick={() => setEditing('new')} className="min-h-11 w-full bg-pen text-lg text-paper">+ log weight</button>
           {entries.length > 0 && (
-            <Card title="Weigh-ins">
-              <ul className="-my-2 divide-y divide-line">
-                {[...entries].reverse().map((e) => (
-                  <li key={e.id} className="flex items-center">
-                    <button className="flex min-h-12 flex-1 items-center justify-between py-2 text-left" onClick={() => setEditing(e)}>
-                      <span>{shortDate(fromDayKey(e.date))}</span>
-                      <span className="font-semibold">{displayWeight(e.weightKg, u)} {unit}</span>
-                    </button>
-                    {photoIds.has(e.id!) && (
-                      <button aria-label={`Open photo, ${caption(e)}`} className="-mr-2 ml-1 grid size-11 place-items-center text-accent" onClick={() => setViewing({ id: e.id!, caption: caption(e) })}>
-                        <CameraIcon width={20} height={20} />
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </Card>
+            <section aria-labelledby="body-weighins">
+              <Tape colour="blue" tilt={1}><span id="body-weighins">Weigh-ins</span></Tape>
+              <div className="mt-2">
+                <WeighInCalendar entries={entries} photoIds={photoIds} today={today} weightOf={(e) => `${displayWeight(e.weightKg, u)} ${unit}`} onOpen={(e) => setEditing(e)} onPhoto={(e) => setViewing({ id: e.id!, caption: caption(e) })} />
+              </div>
+            </section>
           )}
         </>
       )}
@@ -149,12 +144,12 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
   );
 }
 
-function Stat({ label, value, unit }: { label: string; value: number; unit: string }) {
+function Stat({ label, value, note, accent, tilt }: { label: string; value: number; note: string; accent?: boolean; tilt?: boolean }) {
   return (
-    <div className="rounded-2xl bg-surface p-3 shadow-soft">
-      <p className="text-xs text-muted">{label}</p>
-      <p className="font-serif text-xl font-semibold">{value}</p>
-      <p className="text-[11px] text-muted">{unit}</p>
+    <div className={`hand-box px-2.5 py-2 ${tilt ? '-rotate-1' : ''}`}>
+      <p className="text-pencil">{label}</p>
+      <p className={`font-script text-[34px] leading-none font-bold ${accent ? 'text-rust' : ''}`}>{value}</p>
+      <p className="text-[15px] text-pencil">{note}</p>
     </div>
   );
 }
