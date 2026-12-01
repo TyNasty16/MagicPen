@@ -1,5 +1,5 @@
 # Workflow 27 — Bullet-journal redesign (whole app, six parts)
-Status: Approved 2026-11-30 — building in parts (27a, 27b built) — owner answers 2026-11-30: (1) no classic/journal switch yet, added to the notepad as I-137; (2) every figure handwritten, including small ones (dates, calendar weights, units), at a size that stays readable; (3) empty plate with "Set a target" link: yes; (4) over-target extras in plain ink, no judging words: yes; (5) plain mode later (I-135); keep the wobble easy to switch off. Also 2026-11-30: "The rest of the app needs the new design", so every screen and overlay is now in scope.
+Status: Approved — built (27a–27f)
 Milestone: 27 — owner-requested redesign after the PLAN.md §5 build order (milestones 1–7 are done). It changes looks only.
 
 ## Ideas considered
@@ -195,3 +195,12 @@ The whole app gets the new hand-drawn notebook look: cream paper with faint dots
 - Page touches: Profile units circled, dashed secondary buttons on Backup, Settings and Appointments, rust reset buttons, report preview as a hand-drawn sheet with script section titles. PDF generation untouched. All wording unchanged.
 - Review fixes: visible focus on inputs, chosen backup marked with ✓ and aria-pressed, report switches in pen.
 - Overlays (sheets and pop-ups) already pick up the new colours and fonts; their own polish is 27f.
+
+### 27f (pop-ups and sheets)
+- Sheets slide up as a page of dot-grid paper with a script title and an ink-blue "Cancel".
+- Pop-ups (When to get help, Take a closer look, milestone, fill, home-screen tip) are hand-drawn boxes on paper; the help box keeps its red edge.
+- Choice chips (symptoms, food filters, injection sites, doses): chosen = pen border, butter fill and bold; unchosen = a soft pencil border (3:1 or better).
+- Menu, undo line, barcode and food-search buttons, chart tooltips and the injection guide match.
+- Removed unused old parts: the large nutrition rings and the dashboard tile.
+- Review fixes: dose buttons show their pen border, chip borders meet 3:1, the last old buttons and the injection guide restyled, the chosen measurement box shows its pen border.
+- Not shot: the milestone pop-up (needs a round number); it uses the same box as the others.

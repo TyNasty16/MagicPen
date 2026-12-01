@@ -234,7 +234,7 @@ function ChartTooltip({ active, payload, unit, seriesLabel, avgLabel, toBmi, wei
   if (row.cross) row = weighIns.reduce((best, r) => (Math.abs(r.t - row.t) < Math.abs(best.t - row.t) ? r : best), weighIns[0]);
   const b = toBmi?.(row.value);
   return (
-    <div className="rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink shadow-soft">
+    <div className="hand-box bg-paper px-3 py-2 text-[15px] text-pen">
       <p className="mb-1 font-semibold">{fmtDay(row.t)}</p>
       <p>{seriesLabel}: {row.value} {unit}</p>
       {b !== undefined && <p>BMI {round1(b).toFixed(1)} · {bmiCategory(b)}</p>}

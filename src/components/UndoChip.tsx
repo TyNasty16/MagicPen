@@ -20,7 +20,7 @@ export default function UndoChip({ tap, text, onUndo }: { tap: number; text: str
           <>
             <span>{text}</span>
             <span aria-hidden>·</span>
-            <button type="button" className="min-h-11 px-1 font-semibold text-accent" onClick={() => { if (onUndo()) setShown(0); }}>Undo</button>
+            <button type="button" className="min-h-11 px-1 text-ink-blue underline" onClick={() => { if (onUndo()) setShown(0); }}>Undo</button>
           </>
         ) : null}
       </div>

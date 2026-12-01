@@ -241,7 +241,7 @@ function WeightForm({ initial, profile, focusPhoto, onDone }: { initial?: Weight
               type="button"
               disabled={busy}
               onClick={() => fileRef.current?.click()}
-              className={`flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-dashed text-sm font-semibold text-accent ${focusPhoto ? 'border-accent bg-accent/5' : 'border-line'}`}
+              className={`flex min-h-12 w-full items-center justify-center gap-2 border-[1.5px] border-dashed text-lg ${focusPhoto ? 'border-ink-blue bg-tape-blue/30' : 'border-pen'}`}
             >
               <CameraIcon width={20} height={20} /> {busy ? 'Preparing photo…' : 'Add a photo'}
             </button>

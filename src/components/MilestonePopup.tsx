@@ -27,7 +27,7 @@ export default function MilestonePopup({ celebration, onClose }: { celebration: 
     <div className={`fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/25 py-[max(1rem,env(safe-area-inset-top))] backdrop-blur-md ${leaving ? 'milestone-leave' : ''}`} onClick={onClose}>
       <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full" />
       <div className="relative w-full max-w-md px-4">
-        <div role="status" aria-live="polite" className="milestone-card rounded-card bg-surface p-5 text-center shadow-soft">
+        <div role="status" aria-live="polite" className="milestone-card hand-box bg-paper p-5 text-center shadow-[0_10px_30px_rgb(77_71_64/0.18)]">
           <p className="sr-only">Milestone reached</p>
           <p className="milestone-title font-sans text-[34px] leading-none font-black tracking-tight text-accent uppercase italic">{celebration.title}</p>
           <ul className="mt-3 space-y-1 text-sm font-medium">

@@ -124,16 +124,16 @@ function FillCard({ item, onClose }: { item: Item; onClose: () => void }) {
     // A tap anywhere closes it. Centred with the app blurred behind it, like the milestone pop-up.
     <div className={`fixed inset-0 z-40 flex items-center justify-center bg-black/25 backdrop-blur-md ${leaving ? 'milestone-leave' : ''}`} onClick={onClose}>
       <div className="w-full max-w-md px-6">
-        <div role="status" aria-live="polite" className="milestone-card rounded-card bg-surface px-5 pt-4 pb-4 text-center shadow-soft">
+        <div role="status" aria-live="polite" className="milestone-card hand-box bg-paper px-5 pt-4 pb-4 text-center shadow-[0_10px_30px_rgb(77_71_64/0.18)]">
           <p className="sr-only">{`${name} ${item.amount} ${item.of}.${goalLine ? ' Goal reached.' : ''}${cupLine ? ` ${cupLine}.` : ''}`}</p>
           <div aria-hidden>
-            <p className="text-xs font-semibold uppercase tracking-[0.07em] text-muted">{name}</p>
+            <p className="font-script text-xl text-pencil">{name}</p>
             <div className="flex h-[310px] items-center justify-center">
               {kind === 'protein'
                 ? <ProteinShaker from={plan.from} level={plan.level} play={plan.play} goal={item.goal} width={160} onSettled={() => setSettled(true)} />
                 : <WaterGlass from={plan.from} level={plan.level} play={plan.play} width={150} onSettled={() => setSettled(true)} />}
             </div>
-            <p className="font-serif text-4xl leading-none font-semibold">{item.amount}</p>
+            <p className="font-script text-5xl leading-none font-bold">{item.amount}</p>
             <p className="mt-1 text-sm text-muted">{item.of}</p>
             <p className={`mt-1.5 text-sm font-semibold text-[#3b7a57] ${goalLine ? '' : 'invisible'}`}>{goalLine || 'Goal reached ✓'}{cupLine && <span className="font-normal text-muted"> · {cupLine}</span>}</p>
             <p className="mt-2 text-xs text-muted">Tap to close</p>

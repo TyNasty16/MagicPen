@@ -57,7 +57,7 @@ function Tip({ active, payload }: TooltipProps<number, string>) {
   if (!active || !payload?.length) return null;
   const w = payload[0].payload as InjectionWeek & { name: string };
   return (
-    <div className="rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink shadow-soft">
+    <div className="hand-box bg-paper px-3 py-2 text-[15px] text-pen">
       <p className="font-semibold">Week of {fromDayKey(w.start).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · {formatDose(w.doseMg)}</p>
       <p>{w.count ? `Average ${w.average} of 5 · ${w.count} ${w.count === 1 ? 'entry' : 'entries'}` : 'No entries'}</p>
     </div>

@@ -63,7 +63,7 @@ export default function Measurements({ profile }: { profile: Profile }) {
                     type="button"
                     aria-pressed={selected === f.key}
                     onClick={() => setSelected(f.key)}
-                    className={`min-h-16 px-3 py-2 text-left ${selected === f.key ? 'hand-box border-pen' : 'border-[1.5px] border-dashed border-[#c9bfae]'}`}
+                    className={`min-h-16 px-3 py-2 text-left ${selected === f.key ? 'hand-box !border-pen' : 'border-[1.5px] border-dashed border-[#c9bfae]'}`}
                   >
                     <span className="block text-pencil">{f.label}</span>
                     <span className="block font-script text-[28px] leading-none font-bold">{fmt(f.key, c.latest)}</span>

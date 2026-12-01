@@ -83,7 +83,7 @@ export default function AlertCards({
         <button
           type="button"
           onClick={() => setPopupOpen(true)}
-          className="fixed right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 flex min-h-11 items-center gap-2 rounded-full border border-gold/70 bg-[#fbf3e2] px-4 text-sm font-semibold shadow-soft"
+          className="fixed right-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 flex min-h-11 items-center gap-2 hand-box !border-[#8a6a2a] bg-tape-butter px-4 text-sm font-semibold shadow-soft"
         >
           <span className="size-2.5 rounded-full bg-gold" aria-hidden />
           {alerts.length} to look at
@@ -96,8 +96,8 @@ export default function AlertCards({
 
 function AlertCard({ alert: a, onHelp, onHide }: { alert: SymptomAlert; onHelp: () => void; onHide: () => void }) {
   return (
-    <section className="rounded-card border border-gold/60 bg-[#fbf3e2] p-4" aria-label={`${ALERT_TITLE}: ${a.reason}`}>
-      <p className="font-serif text-lg font-semibold">{ALERT_TITLE}</p>
+    <section className="hand-box !border-[#8a6a2a] bg-tape-butter/30 p-4" aria-label={`${ALERT_TITLE}: ${a.reason}`}>
+      <p className="font-script text-2xl font-bold">{ALERT_TITLE}</p>
       <p className="mt-0.5 text-sm">{a.reason}</p>
       {a.extra && <p className="mt-1.5 text-sm">{a.extra}</p>}
       <div className="mt-2 flex gap-2">
@@ -116,7 +116,7 @@ function AlertPopup({ onClose, children }: { onClose: () => void; children: Reac
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={ALERT_TITLE}>
       <div className="absolute inset-0 bg-ink/40 animate-[fade_.2s_ease-out]" onClick={onClose} />
-      <div className="relative flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-card bg-surface shadow-[0_10px_40px_rgb(0_0_0/0.25)] animate-[fade_.2s_ease-out]">
+      <div className="relative flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden hand-box bg-paper shadow-[0_10px_40px_rgb(0_0_0/0.25)] animate-[fade_.2s_ease-out]">
         <div className="space-y-2.5 overflow-y-auto overscroll-contain p-3">{children}</div>
         <div className="border-t border-line p-3">
           <Button ref={btn} className="w-full" onClick={onClose}>Close</Button>

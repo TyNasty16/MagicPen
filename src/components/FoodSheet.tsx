@@ -22,7 +22,7 @@ const NUM_FIELDS: { key: NumKey; label: string }[] = [
   { key: 'fatG', label: 'Fat g' },
 ];
 const QUICK_SERVINGS: [string, string][] = [['½', '0.5'], ['1', '1'], ['1½', '1.5']];
-const chip = (on: boolean) => `min-h-11 rounded-full border px-4 text-sm font-semibold transition ${on ? 'border-accent bg-accent text-on-accent' : 'border-line bg-bg text-muted'}`;
+const chip = (on: boolean) => `min-h-11 rounded-full border px-4 text-sm font-semibold transition ${on ? 'border-pen bg-tape-butter font-bold text-pen' : 'border-[#c9bfae] bg-[#fffdf8] text-pencil'}`;
 const num = (n?: number) => (n === undefined ? '' : String(Math.round(n * 10) / 10));
 
 /** Log a food (with optional USDA search) or edit one log entry. */
@@ -255,7 +255,7 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
   const unit = picked?.food.unit ?? 'g';
   const [recentUsed, setRecentUsed] = useState(false);
   return (
-    <div className="rounded-2xl border border-line bg-bg/60 p-3">
+    <div className="hand-box bg-[#fffdf8] p-3">
       {recent.length > 0 && !query && !picked && !recentUsed && (
         <div className="mb-3">
           <p className="mb-1 text-sm font-medium" id="recent-label">Recent</p>
@@ -291,15 +291,15 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
       {!picked && (
         <div className="mt-2">
           {scan.state === 'notice' ? (
-            <div role="group" aria-label="Scan a barcode?" className="rounded-xl border border-line bg-surface p-3 text-sm">
+            <div role="group" aria-label="Scan a barcode?" className="hand-box bg-[#fffdf8] p-3">
               <p>{BARCODE_TEXT.notice}</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <button type="button" onClick={() => setScan({ state: 'idle' })} className="min-h-11 rounded-2xl border border-line font-semibold text-accent">Cancel</button>
-                <button type="button" autoFocus onClick={acceptScanNotice} className="min-h-11 rounded-2xl bg-accent font-semibold text-on-accent">Scan</button>
+                <button type="button" onClick={() => setScan({ state: 'idle' })} className="min-h-11 border-[1.5px] border-dashed border-pen text-lg">Cancel</button>
+                <button type="button" autoFocus onClick={acceptScanNotice} className="min-h-11 bg-pen text-lg text-paper">Scan</button>
               </div>
             </div>
           ) : (
-            <button type="button" onClick={startScan} disabled={scan.state === 'looking' || coolingDown} className="min-h-11 w-full rounded-2xl border border-line bg-surface px-3 text-sm font-semibold text-accent disabled:opacity-60">
+            <button type="button" onClick={startScan} disabled={scan.state === 'looking' || coolingDown} className="min-h-11 w-full border-[1.5px] border-dashed border-pen px-3 text-lg disabled:opacity-60">
               {scan.state === 'looking' ? 'Looking up…' : coolingDown ? 'Wait…' : 'Scan barcode'}
             </button>
           )}
@@ -325,15 +325,15 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
       {query.trim() && !picked && (
         <div className="mt-2">
           {online.state === 'notice' ? (
-            <div role="group" aria-label="Search online?" className="rounded-xl border border-line bg-surface p-3 text-sm">
+            <div role="group" aria-label="Search online?" className="hand-box bg-[#fffdf8] p-3">
               <p>{OFF_NOTICE}</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <button type="button" onClick={() => { setOnline({ state: 'idle' }); setTimeout(() => onlineButton.current?.focus()); }} className="min-h-11 rounded-2xl border border-line font-semibold text-accent">Cancel</button>
-                <button type="button" autoFocus onClick={acceptNotice} className="min-h-11 rounded-2xl bg-accent font-semibold text-on-accent">Search</button>
+                <button type="button" onClick={() => { setOnline({ state: 'idle' }); setTimeout(() => onlineButton.current?.focus()); }} className="min-h-11 border-[1.5px] border-dashed border-pen text-lg">Cancel</button>
+                <button type="button" autoFocus onClick={acceptNotice} className="min-h-11 bg-pen text-lg text-paper">Search</button>
               </div>
             </div>
           ) : (
-            <button ref={onlineButton} type="button" onClick={askOnline} disabled={coolingDown || online.state === 'loading'} className="min-h-11 w-full rounded-2xl border border-line bg-surface px-3 text-sm font-semibold text-accent disabled:opacity-60">
+            <button ref={onlineButton} type="button" onClick={askOnline} disabled={coolingDown || online.state === 'loading'} className="min-h-11 w-full border-[1.5px] border-dashed border-pen px-3 text-lg disabled:opacity-60">
               {online.state === 'loading' ? 'Searching…' : coolingDown ? 'Wait…' : `Search online for “${query.trim()}”`}
             </button>
           )}

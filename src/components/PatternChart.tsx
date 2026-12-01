@@ -35,7 +35,7 @@ function Tip({ active, payload }: TooltipProps<number, string>) {
   if (!active || !payload?.length) return null;
   const b = payload[0].payload as DayBucket & { name: string };
   return (
-    <div className="rounded-xl border border-line bg-surface px-3 py-2 text-xs text-ink shadow-soft">
+    <div className="hand-box bg-paper px-3 py-2 text-[15px] text-pen">
       <p className="font-semibold">{b.day === 0 ? 'Injection day' : `${b.day} day${b.day === 1 ? '' : 's'} after`}</p>
       <p>{b.count ? `Average ${b.average} of 5 · ${b.count} ${b.count === 1 ? 'entry' : 'entries'}` : 'No entries'}</p>
     </div>

@@ -159,7 +159,7 @@ function InjectionSheet({ initial, history, defaultDrug, onDone }: { initial?: I
         </div>
         <div>
           <p className="mb-1 text-sm font-medium" id="dose-label">Dose taken (mg)</p>
-          <div className="flex gap-0.5 rounded-xl border border-line bg-bg p-1" role="group" aria-labelledby="dose-label">
+          <div className="flex gap-0.5" role="group" aria-labelledby="dose-label">
             {[...doses, 'other' as const].map((d) => (
               <button
                 key={d}
@@ -167,7 +167,7 @@ function InjectionSheet({ initial, history, defaultDrug, onDone }: { initial?: I
                 aria-pressed={dose === d}
                 aria-label={d === 'other' ? 'Other dose' : `${d} mg`}
                 onClick={() => setDose(d)}
-                className={`h-11 flex-1 rounded-lg text-sm font-semibold transition ${dose === d ? 'bg-accent text-on-accent shadow-[0_2px_6px_rgb(168_85_64/0.35)]' : 'text-muted'}`}
+                className={`h-11 flex-1 rounded-lg border-[1.5px] text-base transition ${dose === d ? 'border-pen bg-tape-butter font-bold text-pen' : 'border-transparent text-pencil'}`}
               >
                 {d === 'other' ? 'Other' : d}
               </button>

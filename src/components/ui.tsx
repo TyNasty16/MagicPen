@@ -1,5 +1,4 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { ChevronIcon } from './icons';
 import { JournalHeader, Tape, type TapeColour } from './journal';
 
 // Section tapes vary by title, so a page of cards looks hand-made rather than stamped out (same title, same tape).
@@ -25,25 +24,6 @@ export function Card({ title, children, id }: { title?: string; children: ReactN
       {title && <div className="mb-2"><Tape colour={tapeFor(title)} tilt={tiltFor(title)}>{title}</Tape></div>}
       {children}
     </section>
-  );
-}
-
-/** Dashboard tile. With `href` the whole tile is a link with a chevron; without, it is static. */
-export function Tile({ title, href, children, className = '' }: { title: string; href?: string; children: ReactNode; className?: string }) {
-  const body = (
-    <>
-      <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.07em] text-muted">
-        <span>{title}</span>
-        {href && <ChevronIcon width={18} height={18} />}
-      </div>
-      {children}
-    </>
-  );
-  const cls = `block rounded-card bg-surface p-4 shadow-soft ${className}`;
-  return href ? (
-    <a href={href} className={`${cls} transition active:scale-[0.98]`}>{body}</a>
-  ) : (
-    <section className={cls}>{body}</section>
   );
 }
 
