@@ -113,7 +113,7 @@ export default function BarcodeScanner({ onCode, onClose }: { onCode: (code: str
             }}
             onKeyDown={(e) => e.key === 'Enter' && lookUp()}
           />
-          <button type="button" onClick={lookUp} disabled={!typed.trim()} className="min-h-11 flex-none rounded-2xl bg-accent px-5 font-semibold text-on-accent disabled:opacity-50">{BARCODE_TEXT.typedButton}</button>
+          <button type="button" onClick={lookUp} disabled={!typed.trim()} className="min-h-11 flex-none bg-pen px-5 text-lg text-paper disabled:opacity-50">{BARCODE_TEXT.typedButton}</button>
         </div>
         {bad && <p role="alert" className="mt-1 text-sm text-danger">{BARCODE_TEXT.bad}</p>}
       </div>

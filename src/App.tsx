@@ -79,7 +79,7 @@ export default function App() {
   if (!storageOk) {
     return (
       <main className="mx-auto max-w-md px-4 py-10">
-        <h1 className="mb-2 font-serif text-2xl font-semibold">Storage unavailable</h1>
+        <h1 className="mb-2 font-script text-[30px] leading-tight font-bold">Storage unavailable</h1>
         <p>Steady keeps your data on this device, but this browser is not allowing it (private browsing can cause this). Open Steady in a normal browser window or from your home screen.</p>
       </main>
     );

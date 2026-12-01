@@ -66,7 +66,7 @@ export default function SymptomSheet({ initial, onDone }: { initial?: Symptom; o
                 type="button"
                 aria-pressed={picked.has(t.id)}
                 onClick={() => toggle(t.id)}
-                className={`min-h-11 rounded-xl border px-1.5 text-[13px] leading-tight transition ${picked.has(t.id) ? 'border-accent bg-accent font-semibold text-on-accent' : 'border-line bg-bg'}`}
+                className={`min-h-11 rounded-xl border px-1.5 text-[13px] leading-tight transition ${picked.has(t.id) ? 'border-pen bg-tape-butter font-bold text-pen' : 'border-[#c9bfae] bg-[#fffdf8]'}`}
               >
                 {t.label}
               </button>
@@ -86,7 +86,7 @@ export default function SymptomSheet({ initial, onDone }: { initial?: Symptom; o
                   aria-pressed={sev === n}
                   aria-label={`Severity ${n}`}
                   onClick={() => setPicked(new Map(picked).set(type, n))}
-                  className={`h-11 flex-1 rounded-lg border text-sm font-semibold transition ${sev === n ? 'border-accent bg-accent text-on-accent' : 'border-line bg-bg text-muted'}`}
+                  className={`h-11 flex-1 rounded-lg border text-sm font-semibold transition ${sev === n ? 'border-pen bg-tape-butter font-bold text-pen' : 'border-[#c9bfae] bg-[#fffdf8] text-pencil'}`}
                 >
                   {n}
                 </button>

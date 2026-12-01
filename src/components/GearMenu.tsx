@@ -38,11 +38,11 @@ export default function GearMenu() {
   }, [open]);
   return (
     <div ref={root} className="relative">
-      <button ref={button} type="button" aria-label="Menu" aria-controls="home-menu" aria-expanded={open} onClick={() => setOpen(!open)} className="grid size-11 place-items-center rounded-2xl bg-surface text-muted shadow-soft">
+      <button ref={button} type="button" aria-label="Menu" aria-controls="home-menu" aria-expanded={open} onClick={() => setOpen(!open)} className="grid size-11 place-items-center text-pen">
         <MenuIcon width={22} height={22} />
       </button>
       {open && (
-        <nav id="home-menu" aria-label="Menu" className="absolute top-12 right-0 z-30 w-52 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_10px_30px_rgb(80_50_30/0.15)]">
+        <nav id="home-menu" aria-label="Menu" className="absolute top-12 right-0 z-30 w-52 overflow-hidden hand-box bg-paper shadow-[0_10px_30px_rgb(80_50_30/0.15)]">
           {ITEMS.map((i) => (
             <a key={i.href} href={i.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b border-line px-4 font-medium last:border-b-0">
               {i.label}

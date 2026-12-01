@@ -14,10 +14,10 @@ export default function HomeScreenTip({ firstUse, now }: { firstUse?: string; no
     setDismissed(true);
   };
   return (
-    <section aria-labelledby="hs-tip" className="rounded-card bg-surface p-4 shadow-soft">
-      <h2 id="hs-tip" className="font-semibold">Keep your entries safe</h2>
+    <section aria-labelledby="hs-tip" className="hand-box bg-[#fffdf8] p-4">
+      <h2 id="hs-tip" className="font-script text-2xl font-bold">Keep your entries safe</h2>
       <p className="mt-1 text-sm leading-relaxed">You are using Steady in a browser tab. Your browser may clear its saved data if you do not open it for a week. Open Steady from your Home Screen instead: tap Share, then Add to Home Screen. Backing up to Dropbox also protects your entries.</p>
-      <button type="button" onClick={hide} className="mt-3 min-h-11 w-full rounded-2xl border border-line bg-surface font-semibold text-accent">Got it</button>
+      <button type="button" onClick={hide} className="mt-3 min-h-11 w-full border-[1.5px] border-dashed border-pen text-lg">Got it</button>
     </section>
   );
 }

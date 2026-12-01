@@ -92,7 +92,7 @@ export default function BodyMap({ value, suggested, lastUsed, onChange, now = ne
             type="button"
             aria-pressed={id === value}
             onClick={() => onChange(id)}
-            className={`min-h-11 rounded-xl border px-2 text-sm transition ${id === value ? 'border-accent bg-accent font-semibold text-on-accent' : 'border-line bg-bg'}`}
+            className={`min-h-11 rounded-xl border px-2 text-sm transition ${id === value ? 'border-pen bg-tape-butter font-bold text-pen' : 'border-[#c9bfae] bg-[#fffdf8]'}`}
           >
             {siteLabel(id)}
             {id === suggested && <span className={id === value ? '' : 'text-muted'}> · Suggested</span>}
@@ -110,9 +110,9 @@ function InjectionGuide({ site, drug }: { site: Site; drug: DrugId }) {
   // Ozempic: only its Medication Guide's own lines (the Wegovy per-area tips and pen steps are not used).
   if (drug === 'ozempic') {
     return (
-      <section className="mt-3 rounded-2xl border border-line bg-white/60 p-3.5" aria-label="How to inject">
-        <h3 className="mb-2 flex items-center gap-2 font-serif text-lg font-semibold">
-          <span className="grid size-6 place-items-center rounded-lg bg-track font-sans text-sm text-accent" aria-hidden>i</span>
+      <section className="mt-3 hand-box bg-[#fffdf8] p-3.5" aria-label="How to inject">
+        <h3 className="mb-2 flex items-center gap-2 font-script text-2xl font-bold">
+          <span className="grid size-6 place-items-center rounded-full border-[1.5px] border-ink-blue text-sm text-ink-blue" aria-hidden>i</span>
           How to inject
         </h3>
         <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
@@ -123,9 +123,9 @@ function InjectionGuide({ site, drug }: { site: Site; drug: DrugId }) {
     );
   }
   return (
-    <section className="mt-3 rounded-2xl border border-line bg-white/60 p-3.5" aria-label="How to inject here">
-      <h3 className="mb-2 flex items-center gap-2 font-serif text-lg font-semibold">
-        <span className="grid size-6 place-items-center rounded-lg bg-track font-sans text-sm text-accent" aria-hidden>i</span>
+    <section className="mt-3 hand-box bg-[#fffdf8] p-3.5" aria-label="How to inject here">
+      <h3 className="mb-2 flex items-center gap-2 font-script text-2xl font-bold">
+        <span className="grid size-6 place-items-center rounded-full border-[1.5px] border-ink-blue text-sm text-ink-blue" aria-hidden>i</span>
         How to inject: {guide.title}
       </h3>
       <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
