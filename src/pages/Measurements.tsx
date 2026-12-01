@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
-import { PlusIcon } from '../components/icons';
+import { Tape } from '../components/journal';
 import TrendChart from '../components/TrendChart';
 import { Button, Card, Field, inputClass } from '../components/ui';
 import { deleteMeasurement, listMeasurements, listWeights, saveMeasurement, type Measurement, type Profile } from '../db/db';
@@ -26,23 +26,21 @@ export default function Measurements({ profile }: { profile: Profile }) {
   if (editing) return <MeasurementForm key={editing === 'new' ? 'new' : editing.id} initial={editing === 'new' ? undefined : editing} profile={profile} onDone={() => setEditing(null)} />;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="grid grid-cols-2 gap-2.5">
-        <div className="rounded-2xl bg-surface p-3 shadow-soft">
-          <p className="text-xs text-muted">BMI</p>
-          <p className="font-serif text-xl font-semibold">{bmiValue ? round1(bmiValue) : '—'}</p>
-          <p className="text-[11px] text-muted">{bmiValue ? bmiCategory(bmiValue) : 'Needs height and weight'}</p>
+        <div className="hand-box px-2.5 py-2">
+          <p className="text-pencil">BMI</p>
+          <p className="font-script text-[32px] leading-none font-bold">{bmiValue ? round1(bmiValue) : '—'}</p>
+          <p className="text-[15px] text-pencil">{bmiValue ? bmiCategory(bmiValue) : 'Needs height and weight'}</p>
         </div>
-        <div className="rounded-2xl bg-surface p-3 shadow-soft">
-          <p className="text-xs text-muted">Waist-to-height</p>
-          <p className="font-serif text-xl font-semibold">{whtr ? whtr.toFixed(2) : '—'}</p>
-          <p className="text-[11px] text-muted">{whtr ? 'waist ÷ height' : 'Log your waist to see it'}</p>
+        <div className="hand-box px-2.5 py-2">
+          <p className="text-pencil">Waist-to-height</p>
+          <p className="font-script text-[32px] leading-none font-bold">{whtr ? whtr.toFixed(2) : '—'}</p>
+          <p className="text-[15px] text-pencil">{whtr ? 'waist ÷ height' : 'Log your waist to see it'}</p>
         </div>
       </div>
 
-      <Button className="flex w-full items-center justify-center gap-2" onClick={() => setEditing('new')}>
-        <PlusIcon width={20} height={20} /> Log measurements
-      </Button>
+      <button type="button" onClick={() => setEditing('new')} className="min-h-11 w-full bg-pen text-lg text-paper">+ log measurements</button>
 
       {entries.length > 0 && (
         <>
@@ -65,20 +63,22 @@ export default function Measurements({ profile }: { profile: Profile }) {
                     type="button"
                     aria-pressed={selected === f.key}
                     onClick={() => setSelected(f.key)}
-                    className={`min-h-16 rounded-2xl border px-3 py-2.5 text-left transition ${selected === f.key ? 'border-accent bg-surface shadow-soft' : 'border-transparent bg-surface/70'}`}
+                    className={`min-h-16 px-3 py-2 text-left ${selected === f.key ? 'hand-box border-pen' : 'border-[1.5px] border-dashed border-[#c9bfae]'}`}
                   >
-                    <span className="block text-xs text-muted">{f.label}</span>
-                    <span className="block font-serif text-lg font-semibold">{fmt(f.key, c.latest)}</span>
-                    <span className="block text-[11px] text-muted">{changeText}</span>
+                    <span className="block text-pencil">{f.label}</span>
+                    <span className="block font-script text-[28px] leading-none font-bold">{fmt(f.key, c.latest)}</span>
+                    <span className="block text-[15px] text-pencil">{changeText}</span>
                   </button>
                 );
               })}
             </div>
           </section>
 
-          <Card title={`${fieldInfo.label} trend`}>
+          <section aria-labelledby="m-trend">
+            <Tape><span id="m-trend">{fieldInfo.label} trend</span></Tape>
+            <div className="mt-2">
             {selSeries.length === 0 ? (
-              <p className="text-sm text-muted">No {fieldInfo.label.toLowerCase()} entries yet.</p>
+              <p className="text-pencil">No {fieldInfo.label.toLowerCase()} entries yet.</p>
             ) : (
               <TrendChart
                 points={selSeries.map((p) => ({ date: p.date, value: selected === 'bodyFatPct' ? round1(p.value) : displayLength(p.value, u) }))}
@@ -86,25 +86,27 @@ export default function Measurements({ profile }: { profile: Profile }) {
                 unit={selected === 'bodyFatPct' ? '%' : lengthUnit(u)}
               />
             )}
-          </Card>
+            </div>
+          </section>
 
-          <Card title="Entries">
-            <ul className="-my-2 divide-y divide-line">
+          <section aria-labelledby="m-entries">
+            <Tape colour="blue" tilt={1}><span id="m-entries">Entries</span></Tape>
+            <ul className="mt-2">
               {[...entries].reverse().map((e) => (
                 <li key={e.id}>
                   <button className="flex min-h-12 w-full flex-col items-start py-2 text-left" onClick={() => setEditing(e)}>
-                    <span className="font-medium">{shortDate(fromDayKey(e.date))}</span>
-                    <span className="text-sm text-muted">
+                    <span className="font-script text-xl font-bold">• {shortDate(fromDayKey(e.date))}</span>
+                    <span className="pl-4 text-pencil">
                       {MEASURE_FIELDS.filter((f) => e[f.key] !== undefined).map((f) => `${f.label} ${fmt(f.key, e[f.key]!)}`).join(' · ')}
                     </span>
                   </button>
                 </li>
               ))}
             </ul>
-          </Card>
+          </section>
         </>
       )}
-      <p className="px-1 text-xs text-muted">BMI and waist-to-height are standard calculations, not a diagnosis. Discuss what they mean for you with your clinician.</p>
+      <p className="text-[15px] text-pencil">BMI and waist-to-height are standard calculations, not a diagnosis. Discuss what they mean for you with your clinician.</p>
     </div>
   );
 }
