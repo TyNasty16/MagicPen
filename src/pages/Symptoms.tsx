@@ -2,10 +2,9 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useState } from 'react';
 import AlertCards from '../components/AlertCards';
 import HelpPopup from '../components/HelpPopup';
-import { PlusIcon } from '../components/icons';
+import { JournalHeader, Tape } from '../components/journal';
 import SymptomMap from '../components/SymptomMap';
 import SymptomSheet from '../components/SymptomSheet';
-import { Button, Card, ScreenHeader } from '../components/ui';
 import { listInjections, listSymptoms, type Symptom } from '../db/db';
 import { dayKey, shortDate } from '../lib/dates';
 import { clearAddParam } from '../lib/route';
@@ -43,26 +42,24 @@ export default function Symptoms({ backHref, startAdding, detail }: { backHref?:
   const time = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 
   return (
-    <div className="space-y-4">
-      <ScreenHeader title="Symptoms" backHref={backHref} />
+    <div className="space-y-5 pt-1">
+      <JournalHeader title="Symptoms" backHref={backHref} />
       {/* Alert cards above Log symptoms; the red help row only when no card is showing (one help entry point at a time). */}
       <AlertCards
         symptoms={symptoms}
         layout={(cards, hasAlerts) => (
           <>
             {cards}
-            <Button className="flex w-full items-center justify-center gap-2" onClick={() => setEditing('new')}>
-              <PlusIcon width={20} height={20} /> Log symptoms
-            </Button>
+            <button type="button" onClick={() => setEditing('new')} className="min-h-11 w-full bg-pen text-lg text-paper">+ log symptoms</button>
             {!hasAlerts && (
             <button
               type="button"
               onClick={() => setHelpOpen(true)}
-              className="flex min-h-11 w-full items-center gap-2 rounded-2xl border border-danger/30 bg-[#fbeeea] px-3.5 text-left text-sm font-semibold text-danger"
+              className="hand-box flex min-h-11 w-full items-center gap-2 !border-rust px-3.5 text-left text-lg text-rust"
             >
-              <span className="grid size-6 flex-none place-items-center rounded-full bg-danger text-white" aria-hidden>!</span>
+              <span className="grid size-6 flex-none place-items-center rounded-full border-[1.5px] border-rust font-bold" aria-hidden>!</span>
               When to get help
-              <span className="ml-auto font-normal text-muted">Read</span>
+              <span className="ml-auto text-pencil">read</span>
             </button>
             )}
           </>
@@ -72,26 +69,29 @@ export default function Symptoms({ backHref, startAdding, detail }: { backHref?:
       <SymptomMap symptoms={symptoms} injections={injections} />
 
       {logged.length > 0 && (
-        <Card title="Recent">
-          <ul className="-my-2 divide-y divide-line">
+        <section aria-labelledby="sym-recent">
+          <Tape colour="sage" tilt={-1} id="sym-recent">Recent</Tape>
+          <ul className="mt-2">
             {(showAll ? logged : logged.slice(0, 10)).map((s) => (
               <li key={s.id}>
-                <button className="flex min-h-12 w-full items-center gap-3 py-2 text-left" onClick={() => setEditing(s)}>
+                <button className="flex min-h-12 w-full items-baseline gap-3 border-b border-dashed border-dot py-1.5 text-left text-lg" onClick={() => setEditing(s)}>
+                  <span aria-hidden className="w-3.5 shrink-0 font-bold">−</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-medium">{symptomLabel(s.type)}</span>
-                    <span className="block truncate text-sm text-muted">{shortDate(new Date(s.datetime))}, {time(s.datetime)}{s.notes ? ` · ${s.notes}` : ''}</span>
+                    <span className="block">{symptomLabel(s.type)}</span>
+                    <span className="block truncate text-[15px] text-pencil">{shortDate(new Date(s.datetime))}, {time(s.datetime)}{s.notes ? ` · ${s.notes}` : ''}</span>
                   </span>
-                  <span className="rounded-full bg-track px-3 py-1 text-sm font-semibold" aria-label={`Severity ${s.severity} of 5`}>{s.severity}/5</span>
+                  <span className="whitespace-nowrap font-script text-2xl font-bold"><span className="sr-only">Severity </span>{s.severity}/5</span>
                 </button>
               </li>
             ))}
           </ul>
           {logged.length > 10 && (
-            <button type="button" onClick={() => setShowAll(!showAll)} className="mt-2 min-h-11 w-full text-sm font-semibold text-accent">
-              {showAll ? 'Show fewer' : `Show all ${logged.length}`}
+            <button type="button" onClick={() => setShowAll(!showAll)} className="mt-1 min-h-11 w-full font-script text-xl text-ink-blue underline">
+              {showAll ? 'show fewer' : `show all ${logged.length}`}
             </button>
           )}
-        </Card>
+          <p className="mt-1 text-[15px] text-pencil">− = symptom · tap one to edit it</p>
+        </section>
       )}
 
       {help}

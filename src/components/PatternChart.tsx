@@ -1,9 +1,9 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
 import type { DayBucket } from '../lib/symptoms';
 
-const BAR = '#a85540';
-const GRID = '#eadfd3';
-const AXIS_TEXT = '#6f5b4c';
+const BAR = '#2f4f6f'; // ink blue
+const GRID = '#e2dace';
+const AXIS_TEXT = '#776c5e';
 
 /** Average severity (0–5) by days after an injection, with the number of entries per day. */
 export default function PatternChart({ buckets, label }: { buckets: DayBucket[]; label: string }) {
@@ -14,16 +14,16 @@ export default function PatternChart({ buckets, label }: { buckets: DayBucket[];
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={rows} margin={{ top: 18, right: 4, bottom: 0, left: -24 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
-          <XAxis dataKey="day" tickFormatter={(d) => `D${d}`} tick={{ fill: AXIS_TEXT, fontSize: 11 }} axisLine={{ stroke: GRID }} tickLine={false} />
-          <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fill: AXIS_TEXT, fontSize: 11 }} axisLine={false} tickLine={false} />
-          <Tooltip content={<Tip />} cursor={{ fill: 'rgb(168 85 64 / 0.08)' }} />
+          <XAxis dataKey="day" tickFormatter={(d) => `D${d}`} tick={{ fill: AXIS_TEXT, fontSize: 13 }} axisLine={{ stroke: GRID }} tickLine={false} />
+          <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fill: AXIS_TEXT, fontSize: 13 }} axisLine={false} tickLine={false} />
+          <Tooltip content={<Tip />} cursor={{ fill: 'rgb(47 79 111 / 0.08)' }} />
           <Bar
             dataKey="value"
             fill={BAR}
             radius={[4, 4, 0, 0]}
             maxBarSize={28}
             isAnimationActive={false}
-            label={{ position: 'top', fill: AXIS_TEXT, fontSize: 10, formatter: (v: number) => (v ? v : '') }}
+            label={{ position: 'top', fill: AXIS_TEXT, fontSize: 12, formatter: (v: number) => (v ? v : '') }}
           />
         </BarChart>
       </ResponsiveContainer>
