@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-01 (27 after-build) · Totals: 💡 112 · ✅ 72 · ⏭️ 36_
+_Last updated: 2026-12-01 (28 opening) · Totals: 💡 114 · ✅ 72 · ⏭️ 36_
 
 ---
 
@@ -124,6 +124,8 @@ _Last updated: 2026-12-01 (27 after-build) · Totals: 💡 112 · ✅ 72 · ⏭�
 | I-140 | Chart tooltips as small sticky notes with a hand-drawn tail | 27 after-build | Colours already match; facts only. |
 | I-141 | Bring the 7-day symptom grid back on Home | 27 after-build | Left out of 27b; Home shows only the last symptom as a log line. Optional. |
 | I-142 | Small handwritten meal tags on the flat "Eaten today" list | 27 after-build | Meal groups were dropped in 27c; tags keep the meal without headings. |
+| I-144 | Tiny handwritten "front" / "back" captions under the body figures | 28 opening | Optional. |
+| I-145 | Last-used date as a small pencil note beside each body-map zone | 28 opening | Facts only. Optional. |
 | I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build | Join the I-59 check list. |
 
 ## ✅ Done
