@@ -75,6 +75,16 @@ export function bmiRows(rows: Row[], toBmi: (v: number) => number, valueAt: (b: 
   return out;
 }
 
+/**
+ * Where to write "avg" (workflow 31): at the end of its line, unless the two ends would sit within 16px of each other;
+ * then about a fifth of the way back from the right, so "you" and "avg" never touch. Returns a point index.
+ */
+export function avgLabelIndex(count: number, endGap: number, span: number, plotPx = 160): number {
+  const last = count - 1;
+  if (count < 3 || span <= 0) return last;
+  return (Math.abs(endGap) / span) * plotPx < 16 ? Math.round(last * 0.8) : last;
+}
+
 const fmtDay = (t: number) => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
 /** A tick step from 1/2/5/10… giving at most ~6 ticks. */
@@ -118,6 +128,11 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
   // End-of-line names: the higher of the two ends is labelled above its point, the lower one below, so they don't touch.
   const endAvg = avgLabel && !single ? latest.avg : undefined;
   const youAbove = endAvg === undefined || latest.value >= endAvg;
+  const avgCand = endAvg === undefined ? undefined : rows[avgLabelIndex(rows.length, latest.value - endAvg, hi - lo)];
+  // A point with no average yet (early or sparse data) falls back to the end of the line.
+  const avgAt = endAvg === undefined ? undefined : avgCand?.avg !== undefined ? avgCand : latest;
+  // Moved back along its line, "avg" goes on the side away from the weight line there.
+  const avgAbove = avgAt === latest ? !youAbove : avgAt?.avg !== undefined && avgAt.avg >= avgAt.value;
 
   return (
     <figure>
@@ -174,7 +189,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
               isAnimationActive={false}
             />}
             <ReferenceDot x={latest.t} y={latest.value} r={0} label={<EndLabel text="you" colour={bmiOn ? PEN : VALUE} above={youAbove} bold />} />
-            {endAvg !== undefined && <ReferenceDot x={latest.t} y={endAvg} r={0} label={<EndLabel text="avg" colour={AXIS_TEXT} above={!youAbove} />} />}
+            {avgAt?.avg !== undefined && <ReferenceDot x={avgAt.t} y={avgAt.avg} r={0} label={<EndLabel text="avg" colour={AXIS_TEXT} above={avgAbove} centred={avgAt !== latest} />} />}
           </ComposedChart>
         </ResponsiveContainer>
       </div>
@@ -220,10 +235,10 @@ function DoseLabel({ text, nearRight, viewBox }: { text: string; nearRight: bool
 }
 
 /** A line's name written where it ends (workflow 30): above or below its last point, so "you" and "avg" never touch. */
-function EndLabel({ text, colour, above, bold, viewBox }: { text: string; colour: string; above: boolean; bold?: boolean; viewBox?: { x?: number; y?: number } }) {
+function EndLabel({ text, colour, above, bold, centred, viewBox }: { text: string; colour: string; above: boolean; bold?: boolean; centred?: boolean; viewBox?: { x?: number; y?: number } }) {
   if (viewBox?.x === undefined || viewBox.y === undefined) return null;
   return (
-    <text x={viewBox.x + 2} y={viewBox.y + (above ? -9 : 18)} textAnchor="end" fill={colour} fontSize={16} fontWeight={bold ? 700 : 400}>
+    <text x={viewBox.x + (centred ? 0 : 2)} y={viewBox.y + (above ? -9 : 18)} textAnchor={centred ? 'middle' : 'end'} fill={colour} fontSize={16} fontWeight={bold ? 700 : 400}>
       {text}
     </text>
   );

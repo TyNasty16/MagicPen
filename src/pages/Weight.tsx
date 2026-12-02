@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 import { BackIcon, CameraIcon } from '../components/icons';
-import { Circled, KeyButton, Tape } from '../components/journal';
+import { Circled, KeyButton, LogButton, Tape } from '../components/journal';
 import { ScaleDoodle, TapeMeasure, WeighInCalendar } from '../components/JournalBody';
 import PhotoViewer from '../components/PhotoViewer';
 import { Button, Card, Field, inputClass } from '../components/ui';
@@ -129,7 +129,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
               {points.length > 1 && BMI_HINT[bmiColourStatus(profile)] && <p className="mt-2 text-[15px] text-pencil">{BMI_HINT[bmiColourStatus(profile)]}</p>}
             </div>
           </section>
-          <button type="button" onClick={() => setEditing('new')} className="min-h-11 w-full bg-pen text-lg text-paper">+ log weight</button>
+          <LogButton look="circle" onClick={() => setEditing('new')}>+ log weight</LogButton>
           {entries.length > 0 && (
             <section aria-labelledby="body-weighins">
               <Tape colour="blue" tilt={1}><span id="body-weighins">Weigh-ins</span></Tape>

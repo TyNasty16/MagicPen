@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useState } from 'react';
 import AlertCards from '../components/AlertCards';
 import HelpPopup from '../components/HelpPopup';
-import { JournalHeader, KeyButton, Tape } from '../components/journal';
+import { JournalHeader, KeyButton, LogButton, Tape } from '../components/journal';
 import SymptomMap from '../components/SymptomMap';
 import SymptomSheet from '../components/SymptomSheet';
 import { listInjections, listSymptoms, type Symptom } from '../db/db';
@@ -50,7 +50,7 @@ export default function Symptoms({ backHref, startAdding, detail }: { backHref?:
         layout={(cards, hasAlerts) => (
           <>
             {cards}
-            <button type="button" onClick={() => setEditing('new')} className="min-h-11 w-full bg-pen text-lg text-paper">+ log symptoms</button>
+            <LogButton look="tape" onClick={() => setEditing('new')}>+ log symptoms</LogButton>
             {!hasAlerts && (
             <button
               type="button"

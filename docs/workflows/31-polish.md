@@ -1,5 +1,5 @@
 # Workflow 31 — Polish
-Status: Draft
+Status: Approved (owner, 2026-12-02)
 Milestone: Post-plan polish, look only (follows workflow 30 less AI feel)
 
 ## Ideas considered
@@ -59,4 +59,10 @@ Remove three small rough edges (colliding chart labels, an empty gap under the w
 On the weight chart, the "you" and "avg" labels no longer crowd each other; when they would touch, "avg" moves back along its own line. On the Home screen, the empty gap under the water glass goes away, and the Undo button now sits beside the glass. Each screen gets its own hand-drawn "+ log" button: Doses looks like a pen box, Body and Measurements use a circled plus, and Symptoms uses a strip of tape, while Food keeps its solid dark bar. Every button keeps the same words and the same easy-to-tap size. Once the changes are built, the AI-made-feel check is run again, and the before and after scores are shown.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-02
+
+## Build notes
+- I-157: `avgLabelIndex` in `TrendChart.tsx` (tested in `src/lib/trendLabels.test.ts`) moves "avg" about a fifth back along its line when the two ends would sit within 16px; it goes on the side away from the weight line, and falls back to the end if that point has no average yet.
+- I-158: the water tile's Undo is written over the kept "goal reached" line (`UndoChip inline`: only "undo" shows, 44px tap area without growing the tile); the empty space under "+ 8 fl oz" is gone. The glass and numbers are hidden from screen readers one by one, so Undo stays reachable.
+- I-159: `LogButton` in `journal.tsx`: pen box (Doses), circled + with underlined words (Body, Measurements), washi tape (Symptoms); Food keeps the dark bar.
+- Review fixes: "avg" fallback to the end; no double announcement of the added water.

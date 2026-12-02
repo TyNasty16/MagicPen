@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react';
 import BodyMap from '../components/BodyMap';
 import BodyThumb from '../components/BodyThumb';
 import BottomSheet from '../components/BottomSheet';
-import { JournalHeader, KeyButton, Tape, wobble } from '../components/journal';
+import { JournalHeader, KeyButton, LogButton, Tape, wobble } from '../components/journal';
 import { Button, Field, inputClass } from '../components/ui';
 import { db, listInjections, saveInjection, type Injection, type Profile, type Site } from '../db/db';
 import { fromLocalInput, shortDate, toLocalInput } from '../lib/dates';
@@ -50,7 +50,7 @@ export default function Injections({ profile, backHref, startAdding }: { profile
         )}
       </section>
 
-      <button type="button" onClick={() => setEditing('new')} className="min-h-11 w-full bg-pen text-lg text-paper">+ log injection</button>
+      <LogButton look="box" onClick={() => setEditing('new')}>+ log injection</LogButton>
 
       <CalendarReminder weekday={profile.injectionWeekday} />
 

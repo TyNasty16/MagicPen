@@ -111,3 +111,20 @@ export function InkFilters() {
     </svg>
   );
 }
+
+/**
+ * The main "+ log …" button, drawn differently on each screen so no two look stamped (workflow 31): a crooked pen box
+ * (Doses), a circled + beside underlined handwriting (Body), a strip of washi tape (Symptoms). Words and 44px stay.
+ */
+export function LogButton({ look, onClick, children }: { look: 'box' | 'circle' | 'tape'; onClick: () => void; children: string }) {
+  if (look === 'circle') {
+    return (
+      <button type="button" onClick={onClick} className="flex min-h-11 items-center gap-2.5 text-xl text-pen">
+        <span aria-hidden className="grid size-9 place-items-center rounded-[48%_52%_50%_46%] border-[1.8px] border-rust font-script text-[28px] leading-none font-bold text-rust">+</span>
+        <span className="border-b-[1.6px] border-pen leading-tight">{children.replace(/^\+ /, '')}</span>
+      </button>
+    );
+  }
+  const cls = look === 'box' ? 'hand-box !border-[1.8px] !border-pen -rotate-[0.6deg] bg-[#fffdf8] text-xl' : '-rotate-[1.2deg] bg-tape-sage font-script text-[22px] font-bold shadow-[0_1px_0_#b9c7a4]';
+  return <button type="button" onClick={onClick} className={`min-h-11 w-full text-pen ${cls}`}>{children}</button>;
+}

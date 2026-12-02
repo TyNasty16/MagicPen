@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
-import { Tape } from '../components/journal';
+import { LogButton, Tape } from '../components/journal';
 import TrendChart from '../components/TrendChart';
 import { Button, Card, Field, inputClass } from '../components/ui';
 import { deleteMeasurement, listMeasurements, listWeights, saveMeasurement, type Measurement, type Profile } from '../db/db';
@@ -40,7 +40,7 @@ export default function Measurements({ profile }: { profile: Profile }) {
         </div>
       </div>
 
-      <button type="button" onClick={() => setEditing('new')} className="min-h-11 w-full bg-pen text-lg text-paper">+ log measurements</button>
+      <LogButton look="circle" onClick={() => setEditing('new')}>+ log measurements</LogButton>
 
       {entries.length > 0 && (
         <>
