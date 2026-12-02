@@ -29,3 +29,13 @@ Request: do I-161, I-162, I-164, I-165 (I-163 dropped). Words only.
 - A quiet pen-scribble flourish when a checkbox is ticked (Reduce Motion respected).
 
 **Watch-outs:** no wording, data or cost changes; CSP blocks `data:` images; nothing may shrink below 44 px; all motion off under Reduce Motion.
+
+## After the build — 2026-12-02
+**What landed:** hand-drawn tick boxes and drop-downs, varied tape headings, a "+ log" outline that draws in, and Home tiles on one bottom line (I-161, I-162, I-164, I-165).
+
+**Follow-ups (max 3)**
+1. Finish the stock parts: range buttons, text boxes and date/time boxes were not touched (the build covered tick boxes and drop-downs). Re-score then. Lower is better for AI-feel, and "Standard parts" was 3. This pass was not re-scored.
+2. The "+ log" draw-in plays every time a screen opens. If that gets tiring, play it once per session or per day. Check it on a real phone (I-143).
+3. Small labels and sticky notes still look alike. Varying them like the tape headings (I-155) would help "Labels", which stayed at 3.
+
+**Felt off / to check:** the signed bit-shift crash on some titles shows that tape variety needs a look at odd headings, such as long or accented ones, on a real phone. Tick contrast and the focus ring should be eyeballed with the journal look off (I-135, I-151).
