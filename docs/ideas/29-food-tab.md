@@ -19,3 +19,13 @@
 - Five tabs stay five, so label widths do not change. Check the handwritten "food" label fits.
 - Old bookmarks and links to #/profile must still work.
 - Profile loses its tab highlight; decide it highlights nothing (or Home), since it opens from the Home menu.
+
+## After the build — 2026-12-02
+
+Landed: bar is doses, body, home (raised on yellow tape), symptoms, food; Profile moved into Home's menu with back arrows.
+
+Follow-ups:
+1. Narrow-phone check (320 px) of the raised tape and five labels; real-iPhone check joins I-143.
+2. Menu only on Home, so Profile is two taps from other tabs (I-148 covers it).
+3. Floating "Take a closer look" chip sits near the bar; check it never covers the raised Home tab.
+4. Wavy underline and tape: confirm they are clear in Plain mode / Reduce motion (pairs with I-135).

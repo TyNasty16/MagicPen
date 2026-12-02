@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-01 (29 opening) · Totals: 💡 117 · ✅ 72 · ⏭️ 36_
+_Last updated: 2026-12-02 (29 after-build) · Totals: 💡 120 · ✅ 73 · ⏭️ 36_
 
 ---
 
@@ -128,8 +128,11 @@ _Last updated: 2026-12-01 (29 opening) · Totals: 💡 117 · ✅ 72 · ⏭️ 3
 | I-145 | Last-used date as a small pencil note beside each body-map zone | 28 opening | Facts only. Optional. |
 | I-146 | Tiny "today's protein" number under the Food tab label | 29 opening | Facts only, no target colour. Optional. |
 | I-147 | Show your name as a small line on the menu's Profile row | 29 opening | Optional. |
-| I-148 | Let the ☰ menu open from Food and Body too, so Profile is not Home-only | 29 opening | Optional; menu is Home-only today. |
-| I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build | Join the I-59 check list. |
+| I-148 | Let the ☰ menu open from Food and Body too, so Profile is not Home-only | 29 opening, 29 after-build | Optional; menu is Home-only today. |
+| I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build, 29 after-build | Join the I-59 check list. |
+| I-149 | Narrow-phone (320 px) check of the raised Home tape and five tab labels | 29 after-build | Optional; join I-143. |
+| I-150 | Check the floating "Take a closer look" chip never covers the raised Home tab | 29 after-build | Optional. |
+| I-151 | Check the pen underline and tape are clear with the journal look off (Plain mode) | 29 after-build | Pairs with I-135. |
 
 ## ✅ Done
 
@@ -207,6 +210,7 @@ _Last updated: 2026-12-01 (29 opening) · Totals: 💡 117 · ✅ 72 · ⏭️ 3
 | D-70 | Home weight chart: 7-day average trend line, as on Body (25) | 25 opening (approach 1, recommended) | 25 |
 | D-71 | Symptoms: shot-day bands on the injection-week chart, clearer tucked-away note, tap the key to highlight a severity, numbers switch in Settings (26) (was I-02, I-03, I-04, I-05, I-06, and I-134: tap a dot on the injection-week chart) | 04c after-build, 04d opening + after-build, 26 opening | 26 — 441 tests pass; 3-day rule unchanged |
 | D-72 | Bullet-journal redesign, whole app: dot-grid pages, tape headings, signifiers, sticky notes, handwriting (Caveat, Kalam, self-hosted) (was I-82) | Owner, 2026-11-27 | 27a–27f — shared look, Home, Food and Body, Doses and Symptoms, Profile and Settings, sheets and pop-ups; wobble filter has an off switch; no data or wording changes; 467 tests pass |
+| D-73 | Food as its own tab; new bar (doses, body, home, symptoms, food) with Home raised on yellow tape and a pen underline; Profile moved into Home's menu with back arrows (29) | Owner request | 29 |
 
 ## ⏭️ Skipped
 
