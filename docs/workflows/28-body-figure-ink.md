@@ -1,5 +1,5 @@
 # Workflow 28 — Body figure in pen-outline style
-Status: Draft
+Status: Approved (owner, 2026-12-02: "start I-138")
 Milestone: Post-plan tweak (I-138), follow-up to workflow 27 (bullet-journal redesign) and the injection-site sheet
 
 ## Ideas considered
@@ -55,4 +55,9 @@ Make the body figure on the Log injection sheet (and the BodyMap wherever it app
 The body drawing on the Log injection screen will look like the hand-drawn pen pages of the rest of the journal, with a pen-style outline, a paper-coloured fill, and a slight wobble. Each injection spot keeps its place, its tap target, its name and all the wording on the screen. The spot states are told apart by pattern, not just colour: recent spots get hatching (close parallel pen lines), rested spots get a light wash, suggested spots get a dashed ring, and the chosen spot gets a thicker double ring. The small key beside the drawing is redrawn to match these patterns. The small navel mark on the front and the spine lines on the back, which are already there, are redrawn in light pencil.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-02
+
+## Build notes
+- `BodyMap.tsx` only: pen outline under the wobble filter with a skin-tone copy a little off the lines; navel and spine marks in pencil; used recently = rust hatching, rested = sage wash, suggested = dashed ink-blue ring, chosen = rust fill with an outer ring; legend redrawn to match.
+- `BODY_PATH`, `ZONES`, tap areas and wording unchanged. Pattern id from `useId`.
+- Review: no bugs; renamed the pattern id variable so it no longer shadows the grid's loop variable.

@@ -1,15 +1,21 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { Site } from '../db/db';
 import { daysBetween } from '../lib/dates';
 import { areaOf, BEFORE_EVERY_INJECTION, GUIDE_SOURCE, OZEMPIC_GUIDE, OZEMPIC_GUIDE_SOURCE, SITE_GUIDE } from '../lib/injectionGuide';
 import type { DrugId } from '../lib/drugs';
 import { siteLabel } from '../lib/injections';
 import { BODY_PATH, ZONES } from './bodyFigure';
+import { wobble } from './journal';
 
-const STROKE = '#b89c84';
-const FILL = '#f6ede3';
-const RECENT = { fill: '#e9b9a6', stroke: '#cf8f78' };
-const RESTED = { fill: '#bccfa9', stroke: '#8fa87a' };
+// Journal look (workflow 28): pen outline on paper, colour a little outside the lines. States differ by pattern, not only
+// colour: used recently = rust hatching, rested = a light sage wash, suggested = dashed ring, chosen = filled with a double ring.
+const PEN = '#4d4740';
+const PENCIL = '#776c5e';
+const PAPER = '#fffdf8';
+const SKIN = '#f3e9da';
+const RUST = '#9a3f27';
+const BLUE = '#2f4f6f';
+const RESTED = { fill: '#d9e3c9', stroke: '#6f8a5a' };
 const RECENT_DAYS = 14;
 
 // Buttons mirror the figures: front (person's right on the left), then back (person's left on the left).
@@ -29,37 +35,45 @@ export default function BodyMap({ value, suggested, lastUsed, onChange, now = ne
     return t !== undefined && daysBetween(new Date(t), now) < RECENT_DAYS;
   };
 
+  const uid = useId().replace(/:/g, '');
   const figure = (view: 'front' | 'back', x0: number) => (
     <g transform={`translate(${x0} 0)`}>
-      <path d={BODY_PATH} fill={FILL} stroke={STROKE} strokeWidth="1.4" strokeLinejoin="round" />
-      <ellipse cx="100" cy="27" rx="18" ry="22" fill={FILL} stroke={STROKE} strokeWidth="1.4" />
-      {view === 'front' ? (
-        <circle cx="100" cy="176" r="1.8" fill={STROKE} />
-      ) : (
-        <g fill="none" strokeWidth="1.2">
-          <path d="M100 74 V200 M100 214 V238" stroke="#dccab8" />
-          <path d="M84 92 q-8 18 2 34 M116 92 q8 18 -2 34" stroke="#e3d3c3" />
+      <g filter={wobble}>
+        <g transform="translate(1.8 -1.4)" fill={SKIN} opacity=".75">
+          <path d={BODY_PATH} />
+          <ellipse cx="100" cy="27" rx="18" ry="22" />
         </g>
-      )}
+        <path d={BODY_PATH} fill={PAPER} fillOpacity=".55" stroke={PEN} strokeWidth="1.6" strokeLinejoin="round" />
+        <ellipse cx="100" cy="27" rx="18" ry="22" fill={PAPER} fillOpacity=".55" stroke={PEN} strokeWidth="1.6" />
+        {view === 'front' ? (
+          <path d="M98.5 175 q1.5 3 3 0" stroke={PENCIL} strokeWidth="1.3" fill="none" strokeLinecap="round" />
+        ) : (
+          <g fill="none" strokeWidth="1.1" stroke={PENCIL} strokeLinecap="round" opacity=".7">
+            <path d="M100 74 V200 M100 214 V238" strokeDasharray="5 4" />
+            <path d="M84 92 q-8 18 2 34 M116 92 q8 18 -2 34" />
+          </g>
+        )}
+      </g>
       {(Object.keys(ZONES) as Site[])
         .filter((s) => ZONES[s].view === view)
         .map((s) => {
           const [cx, cy, rx, ry, rot] = ZONES[s].g;
           const t = `rotate(${rot} ${cx} ${cy})`;
-          const c = recent(s) ? RECENT : RESTED;
           return (
             <g key={s} onClick={() => onChange(s)} className="cursor-pointer">
               <ellipse transform={t} cx={cx} cy={cy} rx={rx + 10} ry={ry + 10} fill="transparent" />
               {s === value ? (
                 <>
-                  <ellipse transform={t} cx={cx} cy={cy} rx={rx + 5} ry={ry + 5} className="fill-accent" opacity="0.2" />
-                  <ellipse transform={t} cx={cx} cy={cy} rx={rx} ry={ry} className="fill-accent" />
+                  <ellipse transform={t} cx={cx} cy={cy} rx={rx + 5} ry={ry + 5} fill="none" stroke={RUST} strokeWidth="1.4" />
+                  <ellipse transform={t} cx={cx} cy={cy} rx={rx} ry={ry} fill={RUST} stroke={PEN} strokeWidth="1.4" />
                 </>
+              ) : recent(s) ? (
+                <ellipse transform={t} cx={cx} cy={cy} rx={rx} ry={ry} fill={`url(#${uid}hatch)`} stroke={RUST} strokeWidth="1.3" />
               ) : (
-                <ellipse transform={t} cx={cx} cy={cy} rx={rx} ry={ry} fill={c.fill} fillOpacity="0.8" stroke={c.stroke} strokeWidth="1.2" />
+                <ellipse transform={t} cx={cx} cy={cy} rx={rx} ry={ry} fill={RESTED.fill} fillOpacity=".9" stroke={RESTED.stroke} strokeWidth="1.2" />
               )}
               {s === suggested && (
-                <ellipse transform={t} cx={cx} cy={cy} rx={rx + 8} ry={ry + 8} fill="none" strokeWidth="1.6" strokeDasharray="4 3" className="stroke-accent" />
+                <ellipse transform={t} cx={cx} cy={cy} rx={rx + 8} ry={ry + 8} fill="none" stroke={BLUE} strokeWidth="1.6" strokeDasharray="4 3" />
               )}
             </g>
           );
@@ -67,23 +81,29 @@ export default function BodyMap({ value, suggested, lastUsed, onChange, now = ne
     </g>
   );
 
-  const label = 'text-[10px] font-semibold fill-muted';
+  const label = 'text-[13px] fill-pencil';
   return (
     <div>
       <svg viewBox="10 0 400 416" className="w-full" aria-hidden>
+        <defs>
+          <pattern id={`${uid}hatch`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="5" height="5" fill={PAPER} />
+            <path d="M0 0 V5" stroke={RUST} strokeWidth="1.6" />
+          </pattern>
+        </defs>
         {figure('front', 0)}
         {figure('back', 210)}
         <text x="22" y="250" textAnchor="middle" className={label}>Right</text>
         <text x="178" y="250" textAnchor="middle" className={label}>Left</text>
         <text x="232" y="250" textAnchor="middle" className={label}>Left</text>
         <text x="388" y="250" textAnchor="middle" className={label}>Right</text>
-        <text x="100" y="410" textAnchor="middle" className="fill-muted text-[11px] font-bold tracking-[0.1em]">FRONT</text>
-        <text x="310" y="410" textAnchor="middle" className="fill-muted text-[11px] font-bold tracking-[0.1em]">BACK</text>
+        <text x="100" y="410" textAnchor="middle" className="fill-pencil text-[13px] tracking-[0.1em]">FRONT</text>
+        <text x="310" y="410" textAnchor="middle" className="fill-pencil text-[13px] tracking-[0.1em]">BACK</text>
       </svg>
-      <div className="mt-1 flex justify-center gap-4 text-[11px] text-muted">
-        <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-sm" style={{ background: RECENT.fill }} />Used recently</span>
-        <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-sm" style={{ background: RESTED.fill }} />Rested</span>
-        <span className="inline-flex items-center gap-1.5"><i className="inline-block size-2.5 rounded-sm border border-dashed border-accent" />Suggested</span>
+      <div className="mt-1 flex flex-wrap justify-center gap-x-4 text-[15px] text-pencil">
+        <span className="inline-flex items-center gap-1.5"><svg width="14" height="12" viewBox="0 0 14 12" aria-hidden><ellipse cx="7" cy="6" rx="6" ry="5" fill={`url(#${uid}hatch)`} stroke={RUST} strokeWidth="1.2" /></svg>Used recently</span>
+        <span className="inline-flex items-center gap-1.5"><svg width="14" height="12" viewBox="0 0 14 12" aria-hidden><ellipse cx="7" cy="6" rx="6" ry="5" fill={RESTED.fill} stroke={RESTED.stroke} strokeWidth="1.2" /></svg>Rested</span>
+        <span className="inline-flex items-center gap-1.5"><svg width="14" height="12" viewBox="0 0 14 12" aria-hidden><ellipse cx="7" cy="6" rx="6" ry="5" fill="none" stroke={BLUE} strokeWidth="1.4" strokeDasharray="3 2" /></svg>Suggested</span>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-1.5" role="group" aria-label="Injection site">
         {GRID_ORDER.map((id) => (
