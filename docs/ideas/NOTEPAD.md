@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (28 after-build) · Totals: 💡 121 · ✅ 74 · ⏭️ 36_
+_Last updated: 2026-12-02 (30 opening) · Totals: 💡 124 · ✅ 74 · ⏭️ 36_
 
 ---
 
@@ -134,6 +134,9 @@ _Last updated: 2026-12-02 (28 after-build) · Totals: 💡 121 · ✅ 74 · ⏭�
 | I-151 | Check the pen underline and tape are clear with the journal look off (Plain mode) | 29 after-build | Pairs with I-135. |
 | I-152 | Add a "chosen" entry to the body-figure legend (rust fill with outer ring) | 28 after-build | Legend lists used, rested and suggested only. Optional. |
 | I-153 | Make the "rested" sage wash a little stronger on the paper | 28 after-build | Light on paper; check on a real phone first (join I-143). Optional. |
+| I-154 | Short handwritten empty-state lines ("nothing yet") in place of stock sentences | 30 opening | Optional. |
+| I-155 | Vary the tilt and ink of sticky notes so none look stamped | 30 opening | Optional. |
+| I-156 | Re-run the AI-feel review after the build and keep the score in the docs | 30 opening | Score went 62 to 39. Optional. |
 
 ## ✅ Done
 
