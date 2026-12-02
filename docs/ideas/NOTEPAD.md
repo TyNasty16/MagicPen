@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (32 after-build) · Totals: 💡 128 · ✅ 77 · ⏭️ 36_
+_Last updated: 2026-12-02 (33 after-build) · Totals: 💡 129 · ✅ 78 · ⏭️ 36_
 
 ---
 
@@ -97,7 +97,7 @@ _Last updated: 2026-12-02 (32 after-build) · Totals: 💡 128 · ✅ 77 · ⏭�
 | I-66 | Show "Last backed up" next to the Home Screen notice | 11 second look | Makes the real protection visible. |
 | I-57 | Password reminder: "write it down" check and optional hint | 10 after-build | A forgotten password cannot be recovered. A hint stored in the file header would be unencrypted, so the owner must be warned. Could also ask once, a week later, "Do you still have your password?" |
 | I-58 | Restore preview that compares the backup with what is on the phone | 10 after-build | e.g. "Backup: 12 injections, 40 weights. On this phone: 14 injections, 43 weights." Facts only. Helps avoid restoring over newer data. |
-| I-59 | Real-iPhone check that the Share sheet offers Calendar for the .ics reminder | 10 after-build, 11 after-build, 12 after-build, 15 after-build, 17 after-build, 22 after-build | (22: photo-dot taps still open the photo with the new chart touch.) (17: glass pour and drink smooth, Reduce Motion goes to the end state.) Owner check after release. If it does not, fall back to a download link or a "Copy to Files" step. Same check list covers Dropbox sign-in, Back up now and Restore, plus (from 11) barcode scan, photo pick, report share and a Home Screen update, since only mocked runs were done against the new CSP. From 12: confetti runs smoothly, Reduce Motion is respected, nothing repeats after reopening. |
+| I-59 | Real-iPhone check that the Share sheet offers Calendar for the .ics reminder | 10 after-build, 11 after-build, 12 after-build, 15 after-build, 17 after-build, 22 after-build, 33 after-build | (33: pen pour, splashes and Reduce Motion end state in the fill pop-up.) (22: photo-dot taps still open the photo with the new chart touch.) (17: glass pour and drink smooth, Reduce Motion goes to the end state.) Owner check after release. If it does not, fall back to a download link or a "Copy to Files" step. Same check list covers Dropbox sign-in, Back up now and Restore, plus (from 11) barcode scan, photo pick, report share and a Home Screen update, since only mocked runs were done against the new CSP. From 12: confetti runs smoothly, Reduce Motion is respected, nothing repeats after reopening. |
 | I-67 | SHA-pin the GitHub Actions | 11 after-build | Left out of Phase 1 on purpose. Dependabot can keep the hashes fresh. |
 | I-68 | Check the live site's CSP after deploy (no policy errors in the console) | 11 after-build | The CSP is a meta tag and does not cover sw.js (GitHub Pages cannot send headers). |
 | I-111 | Tap the weight-change line to see the two weigh-ins it used (dates and weights) | 21 after-build | Explains "over 28 days" under a "30 days" button. Facts only. |
@@ -141,6 +141,7 @@ _Last updated: 2026-12-02 (32 after-build) · Totals: 💡 128 · ✅ 77 · ⏭�
 | I-170 | Vary small labels the way tape headings now vary (width, tilt, ink, size) | 32 after-build | Labels stayed at 3. Pairs with I-155 and I-154. |
 | I-166 | One shared "hand-drawn part" file (check, select, input looks) so new screens stay in the journal style | 32 opening | Optional; keeps I-164 from drifting. |
 | I-167 | Quiet pen-scribble when a checkbox is ticked | 32 opening | Optional; Reduce Motion respected. |
+| I-171 | Remove the unused realistic shaker and glass variants now the pop-ups use the pen look | 33 opening, 33 after-build | Cleanup only; check nothing else still uses them first. |
 
 ## ✅ Done
 
@@ -223,6 +224,7 @@ _Last updated: 2026-12-02 (32 after-build) · Totals: 💡 128 · ✅ 77 · ⏭�
 | D-75 | Less AI feel: fewer explaining paragraphs, pen-style charts, one-line Quick add, varied headings (30) (was I-156, the AI-feel re-run) | 30 opening | 30 — I-156 done: re-scored after build at about 31/100, down from 39 (62 before). I-154 and I-155 still open |
 | D-76 | Polish pass: room for "you" / "avg" chart end labels, water-glass gap closed, "+ log" button varied per screen, AI-feel re-score (was I-157, I-158, I-159, I-160) | 30 after-build, 31 opening | 31 — re-scored about 28/100 (31 before, 62 at the start): Layout 7→6, Labels 3→3, Colour and type 5→5, Standard parts 4→3, Wording 4→4, Charts 2→2, Consistency 6→5 |
 | D-77 | Hand-drawn tick boxes and drop-downs; each tape heading varied from its words; "+ log" outline draws in; Home tiles on one bottom line (32) (was I-161, I-162, I-164 in part, I-165 for headings) | 31 opening, 31 after-build | 32 — real controls kept on top for VoiceOver and keyboard; `tapeLook` tested; Reduce Motion turns the draw-in off. Range buttons, text boxes, date/time and small labels remain (I-168, I-170) |
+| D-78 | Fill pop-ups use the pen shaker and glass; water pours as a blue pen stream with pen splashes and ripples (33) | 33 opening (approach A, recommended) | 33 |
 
 ## ⏭️ Skipped
 
