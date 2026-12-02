@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (30 after-build) · Totals: 💡 127 · ✅ 75 · ⏭️ 36_
+_Last updated: 2026-12-02 (31 opening) · Totals: 💡 129 · ✅ 75 · ⏭️ 36_
 
 ---
 
@@ -139,7 +139,9 @@ _Last updated: 2026-12-02 (30 after-build) · Totals: 💡 127 · ✅ 75 · ⏭�
 | I-157 | Give the "you" / "avg" end labels on 90-day weight charts room (nudge apart or drop one when they would touch) | 30 after-build | Labels sit close to crowded points. Keep a label, never colour alone. |
 | I-158 | Close the empty gap under the water glass on Home | 30 after-build | Still there after 30. Tighten the tile so it looks finished. |
 | I-159 | Vary the full-width dark "+ log ..." button per screen (pen-box, underlined word, tape label) | 30 after-build | Same button on every screen is one of the last repeated patterns. Keep 44 px targets. |
-| I-160 | Re-score AI feel again after I-154 and I-155 | 30 after-build | Next cheapest drops; last score about 31/100. |
+| I-160 | Re-score AI feel again after I-154 and I-155 | 30 after-build, 31 opening | Next cheapest drops; last score about 31/100. Owner asked 2026-12-02 for the re-score after 31 (I-154/I-155 not included). |
+| I-161 | Pen stroke "draws in" once on first open of a screen for the "+ log" button | 31 opening | Optional; Reduce Motion respected. |
+| I-162 | One shared tile-height rule on Home so future tiles never leave gaps | 31 opening | Optional; pairs with I-158. |
 
 ## ✅ Done
 
