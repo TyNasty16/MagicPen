@@ -26,3 +26,11 @@
 - Fill memory written by the tile: Food's glass and Home must not both write. Pick one owner of the writing.
 - Backup and restore must not replay a pour. Restored data should only set the level.
 - No medical wording, no new network calls, no cost.
+
+## After the build — 2026-12-02
+
+**What landed:** water pours in place on Home and Food with no pop-up (about 150 ms after the tap); "Fill animations" switch; protein pop-up unchanged.
+
+**Follow-up (1):** Check on a real iPhone that the pour feels instant and never flickers on fast taps (I-175), together with the existing phone check (I-143). Tests cannot judge feel, and the 150 ms hold is the one number worth confirming by hand.
+
+The three opening ideas (I-172 to I-174) stay open and optional.

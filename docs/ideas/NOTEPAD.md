@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (34 opening) · Totals: 💡 132 · ✅ 78 · ⏭️ 36_
+_Last updated: 2026-12-02 (34 after-build) · Totals: 💡 133 · ✅ 79 · ⏭️ 36_
 
 ---
 
@@ -144,6 +144,7 @@ _Last updated: 2026-12-02 (34 opening) · Totals: 💡 132 · ✅ 78 · ⏭️ 3
 | I-172 | Keep a big pop-up only for the day's goal; ordinary water pours stay small in the tile | 34 opening | Optional; follows from pouring in place. |
 | I-173 | Same in-place idea for protein: shaker shakes on the page after the food sheet closes | 34 opening | Optional; protein pop-up unchanged in 34. |
 | I-174 | Faint "+8 fl oz" flash by the water tile on each tap | 34 opening | Optional; helps count fast taps. |
+| I-175 | Check on a real iPhone that the water pour feels instant (150 ms hold) and never flickers on fast taps | 34 after-build | Optional; pair with the I-143 phone check. |
 | I-171 | Remove the unused realistic shaker and glass variants now the pop-ups use the pen look | 33 opening, 33 after-build | Cleanup only; check nothing else still uses them first. |
 
 ## ✅ Done
@@ -228,6 +229,7 @@ _Last updated: 2026-12-02 (34 opening) · Totals: 💡 132 · ✅ 78 · ⏭️ 3
 | D-76 | Polish pass: room for "you" / "avg" chart end labels, water-glass gap closed, "+ log" button varied per screen, AI-feel re-score (was I-157, I-158, I-159, I-160) | 30 after-build, 31 opening | 31 — re-scored about 28/100 (31 before, 62 at the start): Layout 7→6, Labels 3→3, Colour and type 5→5, Standard parts 4→3, Wording 4→4, Charts 2→2, Consistency 6→5 |
 | D-77 | Hand-drawn tick boxes and drop-downs; each tape heading varied from its words; "+ log" outline draws in; Home tiles on one bottom line (32) (was I-161, I-162, I-164 in part, I-165 for headings) | 31 opening, 31 after-build | 32 — real controls kept on top for VoiceOver and keyboard; `tapeLook` tested; Reduce Motion turns the draw-in off. Range buttons, text boxes, date/time and small labels remain (I-168, I-170) |
 | D-78 | Fill pop-ups use the pen shaker and glass; water pours as a blue pen stream with pen splashes and ripples (33) | 33 opening (approach A, recommended) | 33 |
+| D-79 | Water pours in place in Home's tile and Food's glass, no pop-up, about 150 ms after the tap; "Fill pop-ups" renamed "Fill animations"; protein pop-up unchanged (34) | 34 opening (approach B, recommended) | 34 — fast taps continue from the current level; undo settles quietly; Reduce Motion just changes the level |
 
 ## ⏭️ Skipped
 
