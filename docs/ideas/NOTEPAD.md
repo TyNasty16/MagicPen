@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (31 after-build) · Totals: 💡 127 · ✅ 76 · ⏭️ 36_
+_Last updated: 2026-12-02 (32 opening) · Totals: 💡 129 · ✅ 76 · ⏭️ 36_
 
 ---
 
@@ -140,6 +140,8 @@ _Last updated: 2026-12-02 (31 after-build) · Totals: 💡 127 · ✅ 76 · ⏭�
 | I-162 | One shared tile-height rule on Home so future tiles never leave gaps | 31 opening | Optional; pairs with I-158. |
 | I-164 | Restyle the remaining stock-looking parts (range buttons, switches, text boxes, drop-downs) in the journal style | 31 after-build | Standard parts scored 3 after 31. Keep 44 px targets and contrast; respect the journal-look off switch (I-135). |
 | I-165 | Vary tape headings and small labels (width, tilt, ink, handwriting size) so they stop reading as one template | 31 after-build | Labels and headings stayed at 3. Pairs with I-155. Re-score after I-154, I-155 and this. |
+| I-166 | One shared "hand-drawn part" file (check, select, input looks) so new screens stay in the journal style | 32 opening | Optional; keeps I-164 from drifting. |
+| I-167 | Quiet pen-scribble when a checkbox is ticked | 32 opening | Optional; Reduce Motion respected. |
 
 ## ✅ Done
 
