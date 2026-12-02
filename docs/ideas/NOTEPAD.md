@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (33 after-build) · Totals: 💡 129 · ✅ 78 · ⏭️ 36_
+_Last updated: 2026-12-02 (34 opening) · Totals: 💡 132 · ✅ 78 · ⏭️ 36_
 
 ---
 
@@ -83,7 +83,7 @@ _Last updated: 2026-12-02 (33 after-build) · Totals: 💡 129 · ✅ 78 · ⏭�
 | I-109 | Hide button on a "Recent" food you never want suggested | 21 opening | Optional; stored on the phone. |
 | I-110 | "Check for update" button next to the build version line in Settings | 21 opening | Optional; plain reload of the app files. |
 | I-95 | Share the "Goal reached ✓" line style between the shaker and the glass so they read as a pair | 17 opening | Optional. |
-| I-96 | Tiny ripple only (no full pour) for rapid repeat quick-adds | 17 opening | Optional; keeps rapid taps calm. |
+| I-96 | Tiny ripple only (no full pour) for rapid repeat quick-adds | 17 opening, 34 opening | Optional; keeps rapid taps calm. |
 | I-98 | Tap the glass on the Food screen for an "Added today" list to fix a mistake | 18 opening | Replaces the removed chips; optional. |
 | I-103 | After the target is raised past a reached goal, make Home and Food agree (Home keeps "Goal reached ✓" while Food fills from the new target) | 18 after-build | Known accepted limit from 18. Fix idea: end the "goal reached" state when the total falls below the new target. |
 | I-104 | Plain bonus-cup line on Food, e.g. "2 bonus cups, 64 fl oz past your goal" | 18 after-build | Facts only; the cup count is shown on Home only. No "drink more" wording. |
@@ -141,6 +141,9 @@ _Last updated: 2026-12-02 (33 after-build) · Totals: 💡 129 · ✅ 78 · ⏭�
 | I-170 | Vary small labels the way tape headings now vary (width, tilt, ink, size) | 32 after-build | Labels stayed at 3. Pairs with I-155 and I-154. |
 | I-166 | One shared "hand-drawn part" file (check, select, input looks) so new screens stay in the journal style | 32 opening | Optional; keeps I-164 from drifting. |
 | I-167 | Quiet pen-scribble when a checkbox is ticked | 32 opening | Optional; Reduce Motion respected. |
+| I-172 | Keep a big pop-up only for the day's goal; ordinary water pours stay small in the tile | 34 opening | Optional; follows from pouring in place. |
+| I-173 | Same in-place idea for protein: shaker shakes on the page after the food sheet closes | 34 opening | Optional; protein pop-up unchanged in 34. |
+| I-174 | Faint "+8 fl oz" flash by the water tile on each tap | 34 opening | Optional; helps count fast taps. |
 | I-171 | Remove the unused realistic shaker and glass variants now the pop-ups use the pen look | 33 opening, 33 after-build | Cleanup only; check nothing else still uses them first. |
 
 ## ✅ Done
