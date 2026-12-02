@@ -1,3 +1,4 @@
+import { HandCheck } from '../components/journal';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Segmented from '../components/Segmented';
@@ -160,7 +161,7 @@ function ReportBuilder({ data, backHref }: { data: ReportData; backHref?: string
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-script text-2xl font-bold text-rust">{s.title}</h3>
                       <label className="flex min-h-11 items-center gap-2 text-sm font-medium">
-                        <input type="checkbox" role="switch" aria-label={`Include ${s.title}`} className="size-5 accent-pen" checked={on} onChange={(e) => setIncluded(s.id, e.target.checked)} />
+                        <HandCheck role="switch" aria-label={`Include ${s.title}`} checked={on} onChange={(e) => setIncluded(s.id, e.target.checked)} />
                         <span aria-hidden>{on ? 'Included' : 'Left out'}</span>
                       </label>
                     </div>

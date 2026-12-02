@@ -1,5 +1,5 @@
 # Workflow 32 — Hand-drawn controls
-Status: Draft
+Status: Approved (owner, 2026-12-02)
 Milestone: Post-plan polish, look only (follows workflow 31 polish)
 
 ## Ideas considered
@@ -58,4 +58,11 @@ Token Steward trims: one grep for every checkbox and select, then edit from that
 Tick boxes and on/off switches become hand-drawn squares, and a ticked box shows a rust-coloured hand-drawn tick. Drop-down menus get the same hand-drawn box plus a pen-drawn arrow. They still work the same with VoiceOver (the iPhone's spoken screen reader) and with the keyboard. Each tape-style heading gets its own slightly different width, tilt, shade and torn ends, with the same words as before. The "+ log" button's outline draws itself in for half a second each time a screen opens, and it does not do this if Reduce Motion (a phone setting that turns off movement) is on. On Home, the shaker and water tiles now line up along the bottom edge with no gap.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-02
+
+## Build notes
+- `HandCheck` (journal.tsx) on every checkbox; `Select` (ui.tsx) on every drop-down; the real controls stay on top, invisible, so taps, keyboards and VoiceOver work as before.
+- `tapeLook` in `src/lib/tapeStyle.ts` (tested) varies each tape's tilt, width, shade and torn ends from its words. A crash from a signed bit shift on some titles was caught in the screenshot run and fixed (also in `ui.tsx`), with a test over real headings.
+- `.draw-in` in `index.css` reveals the "+ log" button over 0.5 s when a screen opens; the global Reduce Motion rule switches it off.
+- Home's shaker and water tiles share a bottom line (`items-end`).
+- Review fixes: the draw-in no longer clips the focus ring or tape shadow afterwards; the disabled box in Settings is dimmed once, not twice.

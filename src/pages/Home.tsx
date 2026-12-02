@@ -82,7 +82,7 @@ export default function Home({ profile }: { profile: Profile }) {
 
           <section aria-labelledby="todays-log" className="space-y-4">
             <Underlined id="todays-log">Today's log</Underlined>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 items-end gap-4">{/* tiles share a bottom line (workflow 32) */}
               <a href="#/food?from=home" className="block text-pen no-underline">
                 <CompactNutritionRings totals={totals} targets={targets} today={today} />
               </a>

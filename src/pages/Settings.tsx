@@ -1,3 +1,4 @@
+import { HandCheck } from '../components/journal';
 import { useState } from 'react';
 import { Card, ScreenHeader } from '../components/ui';
 import BottomSheet from '../components/BottomSheet';
@@ -95,28 +96,28 @@ function MilestoneSettings() {
         <div>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
             Show milestones
-            <input type="checkbox" role="switch" className="size-5 accent-accent" checked={all} onChange={(e) => void saveProfile({ showMilestones: e.target.checked })} />
+            <HandCheck role="switch" checked={all} onChange={(e) => void saveProfile({ showMilestones: e.target.checked })} />
           </label>
           <p className="leading-relaxed text-muted">A short pop-up at round numbers, such as 12 injections logged. Nothing leaves your phone.</p>
         </div>
         <div className={all ? '' : 'opacity-50'}>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
             Show weight milestones
-            <input type="checkbox" role="switch" className="size-5 accent-accent" disabled={!all} checked={weight} onChange={(e) => void saveProfile({ showWeightMilestones: e.target.checked })} />
+            <HandCheck role="switch" disabled={!all} checked={weight} onChange={(e) => void saveProfile({ showWeightMilestones: e.target.checked })} />
           </label>
           <p className="leading-relaxed text-muted">{all ? 'Includes weight lost since your starting weight. Turn this off to hide only those.' : 'Turn on Show milestones first.'}</p>
         </div>
         <div>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
             Fill pop-ups
-            <input type="checkbox" role="switch" className="size-5 accent-accent" checked={profile.showFillPopups !== false} onChange={(e) => void saveProfile({ showFillPopups: e.target.checked })} />
+            <HandCheck role="switch" checked={profile.showFillPopups !== false} onChange={(e) => void saveProfile({ showFillPopups: e.target.checked })} />
           </label>
           <p className="leading-relaxed text-muted">Shows your water or protein filling when you add some. Nothing leaves your phone.</p>
         </div>
         <div>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
             Numbers in squares
-            <input type="checkbox" role="switch" className="size-5 accent-accent" checked={profile.showSymptomNumbers !== false} onChange={(e) => void saveProfile({ showSymptomNumbers: e.target.checked })} />
+            <HandCheck role="switch" checked={profile.showSymptomNumbers !== false} onChange={(e) => void saveProfile({ showSymptomNumbers: e.target.checked })} />
           </label>
           <p className="leading-relaxed text-muted">Severity numbers (1–5) in the Symptoms map squares.</p>
         </div>

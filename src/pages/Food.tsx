@@ -5,7 +5,7 @@ import BottomSheet from '../components/BottomSheet';
 import FoodSheet from '../components/FoodSheet';
 import { ShakerDrawing } from '../components/ProteinShaker';
 import { CaloriePlate, ColourInRow, PeachDoodle } from '../components/JournalFood';
-import { KeyButton, Tape } from '../components/journal';
+import { HandCheck, KeyButton, Tape } from '../components/journal';
 import { BackIcon, ChevronIcon } from '../components/icons';
 import { Button } from '../components/ui';
 import {
@@ -175,7 +175,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
           <button type="button" onClick={() => setSheet({ kind: 'favourites' })} className="min-h-11 border-[1.5px] border-dashed border-pen text-lg">my foods</button>
         </div>
         <label className="mt-2 flex min-h-11 items-center gap-2.5 font-script text-[22px]">
-          <input type="checkbox" checked={marked} onChange={(ev) => setLowIntake(day, ev.target.checked)} className="size-5 accent-rust" />
+          <HandCheck checked={marked} onChange={(ev) => setLowIntake(day, ev.target.checked)} />
           barely ate {day === today ? 'today' : 'this day'}
         </label>
       </section>

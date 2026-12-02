@@ -1,3 +1,4 @@
+import { HandCheck } from './journal';
 import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { deleteFoodLog, listFoodLogSince, listFoods, saveFood, saveFoodLog, type FoodLogEntry, type FoodValues, type Meal } from '../db/db';
@@ -124,7 +125,7 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
           </div>
         </div>
         <label className="flex min-h-11 items-center gap-3 text-sm">
-          <input type="checkbox" className="size-5 accent-accent" checked={favourite} onChange={(e) => setFavourite(e.target.checked)} />
+          <HandCheck checked={favourite} onChange={(e) => setFavourite(e.target.checked)} />
           Save to My Foods
         </label>
         {initial && <button type="button" onClick={remove} className="min-h-11 w-full text-sm font-medium text-danger">Delete entry</button>}

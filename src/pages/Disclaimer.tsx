@@ -1,3 +1,4 @@
+import { HandCheck } from '../components/journal';
 import { useState } from 'react';
 import { Button } from '../components/ui';
 import { saveProfile } from '../db/db';
@@ -15,7 +16,7 @@ export default function Disclaimer() {
         {DISCLAIMER.map((p) => <p key={p}>{p}</p>)}
       </div>
       <label className="flex min-h-11 items-start gap-3 px-1">
-        <input type="checkbox" className="mt-1 size-5 accent-pen" checked={checked} onChange={(e) => setChecked(e.target.checked)} />
+        <HandCheck checked={checked} onChange={(e) => setChecked(e.target.checked)} />
         <span className="text-lg">I understand that Steady is not medical advice.</span>
       </label>
       <Button disabled={!checked} onClick={() => saveProfile({ disclaimerAcceptedAt: new Date().toISOString() })}>

@@ -63,6 +63,9 @@ body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 /* Older parts inside a journal page take the notebook colours: pencil for quiet text, ink blue for links, paper for boxes. */
 .journal { --color-ink: var(--color-pen); --color-muted: var(--color-pencil); --color-accent: var(--color-ink-blue); --color-bg: var(--color-paper); --color-surface: #fffdf8; --color-line: var(--color-dot); --color-track: #f1ebdf; }
 .journal .shadow-soft { box-shadow: none; }
+/* The "+ log" button draws itself in when a screen opens (workflow 32); Reduce Motion stops all animations above. */
+@keyframes draw-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.draw-in { animation: draw-in 0.5s ease-out backwards; }
 /* Chart labels in the handwriting too. */
 .journal .recharts-wrapper text { font-family: var(--font-hand); }
 /* A hand-drawn box: slightly uneven corners, as if drawn with a pen. */
