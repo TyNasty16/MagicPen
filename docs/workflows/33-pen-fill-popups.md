@@ -1,5 +1,5 @@
 # Workflow 33 — Pen-style pop-ups
-Status: Draft
+Status: Approved (owner, 2026-12-02: "Fix the water pouring into the glass")
 Milestone: Post-plan polish, look only (follows workflow 31)
 
 ## Ideas considered
@@ -48,4 +48,8 @@ The protein shaker and water pop-ups use the same hand-drawn pen look as Home an
 The pop-ups that appear when you add protein or water will show the same pen-drawn shaker and glass as the Home and Food screens, instead of the old realistic-looking ones. The pouring water, the splashes and the ripples will also be drawn in blue pen. The movements, timing and wording stay exactly the same.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-02
+
+## Build notes
+- `FillPopup.tsx` passes `ink`; `WaterGlass.tsx` in ink mode draws the pour stream as a pen-outlined ribbon of the water's hatching, with pen splash dots and ink-blue ripple rings. Movements, timings and fill memory unchanged.
+- Review fix: the ripple rings were hidden in ink mode; they now show.

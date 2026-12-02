@@ -130,8 +130,8 @@ function FillCard({ item, onClose }: { item: Item; onClose: () => void }) {
             <p className="font-script text-xl text-pencil">{name}</p>
             <div className="flex h-[310px] items-center justify-center">
               {kind === 'protein'
-                ? <ProteinShaker from={plan.from} level={plan.level} play={plan.play} goal={item.goal} width={160} onSettled={() => setSettled(true)} />
-                : <WaterGlass from={plan.from} level={plan.level} play={plan.play} width={150} onSettled={() => setSettled(true)} />}
+                ? <ProteinShaker from={plan.from} level={plan.level} play={plan.play} goal={item.goal} width={160} ink onSettled={() => setSettled(true)} />
+                : <WaterGlass from={plan.from} level={plan.level} play={plan.play} width={150} ink onSettled={() => setSettled(true)} />}
             </div>
             <p className="font-script text-5xl leading-none font-bold">{item.amount}</p>
             <p className="mt-1 text-sm text-muted">{item.of}</p>

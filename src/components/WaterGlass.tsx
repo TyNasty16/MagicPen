@@ -53,11 +53,12 @@ export function GlassDrawing({ pose, width = 66, ink = false, rough = false }: {
       const left = pts.map(([yy, o]) => `${STREAM_X - w + o},${yy}`).join(' L'), right = [...pts].reverse().map(([yy, o]) => `${STREAM_X + w + o},${yy}`).join(' L');
       streamEl = (
         <>
-          <path d={`M${left} L${right} Z`} fill={u('sw')} />
+          {/* Journal look (workflow 33): the stream is a pen-outlined ribbon of the water's hatching, splashes are pen dots. */}
+          <path d={`M${left} L${right} Z`} fill={ink ? u('h') : u('sw')} stroke={ink ? INK_BLUE : undefined} strokeWidth={ink ? 0.9 : undefined} strokeLinejoin="round" />
           {stream.bottom >= 1 && stream.top < 1 && (
             <>
-              {[0, 1, 2, 3, 4, 5].map((k) => { const a = ft * 9 + k * 1.1; return <circle key={k} cx={STREAM_X + Math.cos(a * 1.3 + k) * (4 + k)} cy={y - 1.5 - Math.abs(Math.sin(a)) * 4} r={0.8 + (k % 3) * 0.4} fill="#fff" opacity=".85" />; })}
-              <ellipse cx={STREAM_X} cy={y + 0.5} rx="8" ry="1.8" fill="#fff" opacity=".55" />
+              {[0, 1, 2, 3, 4, 5].map((k) => { const a = ft * 9 + k * 1.1; return <circle key={k} cx={STREAM_X + Math.cos(a * 1.3 + k) * (4 + k)} cy={y - 1.5 - Math.abs(Math.sin(a)) * 4} r={0.8 + (k % 3) * 0.4} fill={ink ? 'none' : '#fff'} stroke={ink ? INK_BLUE : undefined} strokeWidth={ink ? 0.7 : undefined} opacity=".85" />; })}
+              <ellipse cx={STREAM_X} cy={y + 0.5} rx="8" ry="1.8" fill={ink ? 'none' : '#fff'} stroke={ink ? INK_BLUE : undefined} strokeWidth={ink ? 0.8 : undefined} opacity={ink ? 0.8 : 0.55} />
             </>
           )}
         </>
@@ -65,7 +66,7 @@ export function GlassDrawing({ pose, width = 66, ink = false, rough = false }: {
     }
   }
   const rings = ripple > 0 && ripple < 1 && !drink
-    ? [0, 0.35].map((o) => { const k = Math.max(0, ripple - o) / (1 - o); return k > 0 ? <ellipse key={o} cx="48" cy={y} rx={4 + k * 26} ry={1 + k * 3} fill="none" stroke="#fff" strokeWidth={1.6 * (1 - k)} opacity={0.9 * (1 - k)} /> : null; })
+    ? [0, 0.35].map((o) => { const k = Math.max(0, ripple - o) / (1 - o); return k > 0 ? <ellipse key={o} cx="48" cy={y} rx={4 + k * 26} ry={1 + k * 3} fill="none" stroke={ink ? INK_BLUE : '#fff'} strokeWidth={(ink ? 1.1 : 1.6) * (1 - k)} opacity={0.9 * (1 - k)} /> : null; })
     : null;
   return (
     <svg width={width} height={(width * 162) / 96} viewBox="0 18 96 162" overflow="visible" className="shrink-0" aria-hidden>
@@ -98,7 +99,7 @@ export function GlassDrawing({ pose, width = 66, ink = false, rough = false }: {
           )}
           {level > 0.06 && !drink && ICE.filter(([, d]) => iceY(d) < BOT - 10).filter(([, d]) => !ink || d < 6).map(([x, d, s, r]) => <Cube key={x} x={x} y={iceY(d)} s={s} r={r + bob * 6} opacity={d < 0 ? 0.8 : 0.5} ink={ink} />)}
           {(level <= 0.06 || drink) && LEFTOVER.map(([x, s, r], k) => <Cube key={x} x={x} y={BOT - 8 - s - (k === 3 ? 9 : 0)} s={s} r={r} opacity={0.85} ink={ink} />)}
-          {!ink && rings}
+          {rings}
           {!ink && !drink && level > 0 && [[30, 0.5], [58, 0.3], [44, 0.78]].map(([x, k]) => <circle key={x} cx={x} cy={y + 12 + k * (BOT - y - 20)} r="1.4" fill="#fff" opacity=".6" />)}
         </g>
         <path d={OUTLINE} fill="none" stroke={ink ? PEN : '#2a4a60'} strokeOpacity={ink ? 1 : 0.3} strokeWidth={ink ? 2.2 : undefined} strokeLinejoin={ink ? 'round' : undefined} />
