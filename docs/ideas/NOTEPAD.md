@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (29 after-build) · Totals: 💡 120 · ✅ 73 · ⏭️ 36_
+_Last updated: 2026-12-02 (28 after-build) · Totals: 💡 121 · ✅ 74 · ⏭️ 36_
 
 ---
 
@@ -119,7 +119,6 @@ _Last updated: 2026-12-02 (29 after-build) · Totals: 💡 120 · ✅ 73 · ⏭�
 | I-135 | Plain mode / "Reduce wobble" switch for the journal look (no hand-drawn filter, no tape) | 27 opening | Pairs with I-80. Build the filter so it can be turned off. |
 | I-136 | Same ink look on the doctor-report PDF | 27 opening | Optional, later stage. |
 | I-137 | A switch in Settings to flip between the classic look and the journal look | Owner, 2026-11-30 | "Not yet." Until then the `classic` branch is the way back (docs/CLASSIC-VERSION.md). Doubles future build work. |
-| I-138 | Redraw the injection-sheet body figure and the BodyMap in the pen-outline journal style | 27 after-build | Still the older flat drawing; the one visible mismatch. |
 | I-139 | Hand-drawn stamp or ink circle on the milestone pop-up | 27 after-build | Pop-up never shot in the build (needs a round number); look it over when it first appears. |
 | I-140 | Chart tooltips as small sticky notes with a hand-drawn tail | 27 after-build | Colours already match; facts only. |
 | I-141 | Bring the 7-day symptom grid back on Home | 27 after-build | Left out of 27b; Home shows only the last symptom as a log line. Optional. |
@@ -133,6 +132,8 @@ _Last updated: 2026-12-02 (29 after-build) · Totals: 💡 120 · ✅ 73 · ⏭�
 | I-149 | Narrow-phone (320 px) check of the raised Home tape and five tab labels | 29 after-build | Optional; join I-143. |
 | I-150 | Check the floating "Take a closer look" chip never covers the raised Home tab | 29 after-build | Optional. |
 | I-151 | Check the pen underline and tape are clear with the journal look off (Plain mode) | 29 after-build | Pairs with I-135. |
+| I-152 | Add a "chosen" entry to the body-figure legend (rust fill with outer ring) | 28 after-build | Legend lists used, rested and suggested only. Optional. |
+| I-153 | Make the "rested" sage wash a little stronger on the paper | 28 after-build | Light on paper; check on a real phone first (join I-143). Optional. |
 
 ## ✅ Done
 
@@ -211,6 +212,7 @@ _Last updated: 2026-12-02 (29 after-build) · Totals: 💡 120 · ✅ 73 · ⏭�
 | D-71 | Symptoms: shot-day bands on the injection-week chart, clearer tucked-away note, tap the key to highlight a severity, numbers switch in Settings (26) (was I-02, I-03, I-04, I-05, I-06, and I-134: tap a dot on the injection-week chart) | 04c after-build, 04d opening + after-build, 26 opening | 26 — 441 tests pass; 3-day rule unchanged |
 | D-72 | Bullet-journal redesign, whole app: dot-grid pages, tape headings, signifiers, sticky notes, handwriting (Caveat, Kalam, self-hosted) (was I-82) | Owner, 2026-11-27 | 27a–27f — shared look, Home, Food and Body, Doses and Symptoms, Profile and Settings, sheets and pop-ups; wobble filter has an off switch; no data or wording changes; 467 tests pass |
 | D-73 | Food as its own tab; new bar (doses, body, home, symptoms, food) with Home raised on yellow tape and a pen underline; Profile moved into Home's menu with back arrows (29) | Owner request | 29 |
+| D-74 | Injection-sheet body figure and BodyMap redrawn in the pen-outline journal style (was I-138) | 27 after-build, 28 opening | 28 — pen outline on paper, colour a little outside the lines; used = rust hatching, rested = sage wash, suggested = dashed ink-blue ring, chosen = rust fill with outer ring; zones and tap areas unchanged |
 
 ## ⏭️ Skipped
 

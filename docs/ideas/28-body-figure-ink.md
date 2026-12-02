@@ -22,3 +22,13 @@
 - Meaning never by colour alone: keep hatch/dash/ring differences and the text labels in the grid.
 - The wobble filter must not shift the zones visibly; apply it to outlines, not to hit areas.
 - No new fonts or network calls; $0.
+
+## After the build — 2026-12-02
+
+**What landed:** the body figure and BodyMap now have a pen outline on paper with colour slightly outside the lines; zones and tap areas unchanged.
+
+**Follow-ups**
+- Add "chosen" (rust fill with outer ring) to the legend; it is the only state not listed (I-152).
+- Strengthen the sage "rested" wash a little; it is light on paper. Check on a real phone first (I-153).
+
+**Still open from opening:** front/back captions (I-144), last-used pencil note per zone (I-145).
