@@ -2,7 +2,7 @@ import { useState } from 'react';
 import InjectionWeekChart from '../components/InjectionWeekChart';
 import PatternChart from '../components/PatternChart';
 import SymptomSheet from '../components/SymptomSheet';
-import { JournalHeader, Tape } from '../components/journal';
+import { JournalHeader, KeyButton, Tape, Underlined } from '../components/journal';
 import type { Injection, Symptom } from '../db/db';
 import { shortDate } from '../lib/dates';
 import { tipFor } from '../lib/sideEffectText';
@@ -27,7 +27,7 @@ export default function SymptomDetail({ type, symptoms, injections, onOpenHelp }
 
   return (
     <div className="space-y-5 pt-1">
-      <JournalHeader title={label} backHref="#/symptoms" size={40} />
+      <JournalHeader title={label} backHref="#/symptoms" size={40}><KeyButton screen="detail" /></JournalHeader>
       <div className="grid grid-cols-3 gap-2">
         <Stat value={String(recentCount(symptoms, type))} label="entries · 8 wks" />
         <Stat value={peak ? `Day ${peak.day}` : '—'} label={peak ? 'usual peak' : 'not enough data'} />
@@ -49,13 +49,12 @@ export default function SymptomDetail({ type, symptoms, injections, onOpenHelp }
       </section>
 
       <section className="space-y-2" aria-labelledby="sd-weeks">
-        <Tape colour="blue" tilt={1} id="sd-weeks">Each injection week</Tape>
+        <div><Underlined id="sd-weeks">Each injection week</Underlined></div>
         {weeks.length === 0 ? (
           <p className="text-pencil">No injections logged in the last 8 weeks.</p>
         ) : (
           <>
             <InjectionWeekChart weeks={weeks} label={label} />
-            <p className="mt-1 text-[15px] leading-snug text-pencil">Average severity per week · dashed line = dose change · the trend above compares your last 2 injection weeks with the 2 before</p>
           </>
         )}
       </section>
@@ -71,7 +70,7 @@ export default function SymptomDetail({ type, symptoms, injections, onOpenHelp }
       </section>
 
       <section className="space-y-2" aria-labelledby="sd-entries">
-        <Tape colour="sage" tilt={1} id="sd-entries">Entries</Tape>
+        <div><Underlined id="sd-entries">Entries</Underlined></div>
         <ul>
           {(showAll ? entries : entries.slice(0, 10)).map((s) => (
             <li key={s.id}>

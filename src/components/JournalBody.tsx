@@ -95,7 +95,6 @@ export function WeighInCalendar<E extends { id?: number; date: string }>({ entri
           ))}
         </ul>
       )}
-      <p className="mt-1.5 text-[15px] text-pencil">circled = weigh-in · double circle = with a photo · tap a day to open it</p>
     </div>
   );
 }

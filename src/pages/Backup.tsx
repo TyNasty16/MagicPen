@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
-import { Button, Card, inputClass, ScreenHeader } from '../components/ui';
+import { Button, Card, ScreenHeader, Select, inputClass } from '../components/ui';
 import { connectWithRedirect, finishCodeSignIn, startCodeSignIn } from '../lib/backup/auth';
 import { checkNewPassword, counterText, PASSWORD_TEXT } from '../lib/backup/passwordRule';
 import { applyRestore, disconnect, ERROR_TEXT, getBackupState, listBackups, openBackup, runBackup, saveBackupState, setPassword } from '../lib/backup/run';
@@ -132,9 +132,9 @@ function Ready() {
         </p>
         {s.lastError && <p role="alert" className="mt-1 text-sm text-danger">{s.lastError}</p>}
         <label htmlFor="evening" className="mt-3 block text-sm font-medium">Back up each day after</label>
-        <select id="evening" className={`${inputClass} mt-1`} value={s.eveningTime ?? DEFAULT_EVENING} onChange={(e) => void saveBackupState({ eveningTime: e.target.value })}>
+        <Select id="evening" className="mt-1" value={s.eveningTime ?? DEFAULT_EVENING} onChange={(e) => void saveBackupState({ eveningTime: e.target.value })}>
           {EVENING_CHOICES.map((t) => <option key={t} value={t}>{new Date(`2000-01-01T${t}:00`).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</option>)}
-        </select>
+        </Select>
         <Button className="mt-3 w-full" disabled={busy} onClick={() => void backUp()}>{busy ? 'Backing up…' : 'Back up now'}</Button>
         {confirmSmall && (
           <div className="mt-2 border-l-4 border-rust py-1 pl-3">

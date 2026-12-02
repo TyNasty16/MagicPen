@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
-import { Banner, Button, Card, Field, inputClass, ScreenHeader } from '../components/ui';
+import { Banner, Button, Card, Field, ScreenHeader, Select, inputClass } from '../components/ui';
 import { listWeights, saveProfile, type Profile as ProfileRecord } from '../db/db';
 import { latestWeightKg } from '../lib/weight';
 import { WEEKDAYS } from '../lib/nextDose';
@@ -200,33 +200,32 @@ export default function Profile({ profile, backHref, section }: { profile: Profi
             <input id="birthYear" className={inputClass} inputMode="numeric" value={texts.birthYear} onChange={(e) => update({ birthYear: parseNum(e.target.value) }, { birthYear: e.target.value })} />
           </Field>
           <Field label="Sex" hint="Used only for the calorie formula." htmlFor="sex" error={errors.sex}>
-            <select id="sex" className={inputClass} value={draft.sex ?? ''} onChange={(e) => update({ sex: (e.target.value || undefined) as Sex | undefined })}>
+            <Select id="sex" value={draft.sex ?? ''} onChange={(e) => update({ sex: (e.target.value || undefined) as Sex | undefined })}>
               <option value="">Choose…</option>
               <option value="female">Female</option>
               <option value="male">Male</option>
-            </select>
+            </Select>
           </Field>
           <Field label="Activity level" htmlFor="activity" error={errors.activity}>
-            <select id="activity" className={inputClass} value={draft.activity ?? ''} onChange={(e) => update({ activity: (e.target.value || undefined) as Activity | undefined })}>
+            <Select id="activity" value={draft.activity ?? ''} onChange={(e) => update({ activity: (e.target.value || undefined) as Activity | undefined })}>
               <option value="">Choose…</option>
               {ACTIVITIES.map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}
-            </select>
+            </Select>
           </Field>
           <Field label="Injection day" htmlFor="injectionWeekday" error={errors.injectionWeekday}>
-            <select
+            <Select
               id="injectionWeekday"
-              className={inputClass}
               value={draft.injectionWeekday ?? ''}
               onChange={(e) => update({ injectionWeekday: e.target.value === '' ? undefined : Number(e.target.value) })}
             >
               <option value="">Choose…</option>
               {WEEKDAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}
-            </select>
+            </Select>
           </Field>
           <Field label="Protein goal" htmlFor="proteinPerKg" hint="Grams of protein per kg of goal weight (1.2–1.6).">
-            <select id="proteinPerKg" className={inputClass} value={draft.proteinPerKg ?? PROTEIN_PER_KG_DEFAULT} onChange={(e) => update({ proteinPerKg: Number(e.target.value) })}>
+            <Select id="proteinPerKg" value={draft.proteinPerKg ?? PROTEIN_PER_KG_DEFAULT} onChange={(e) => update({ proteinPerKg: Number(e.target.value) })}>
               {[1.2, 1.3, 1.4, 1.5, 1.6].map((v) => <option key={v} value={v}>{v.toFixed(1)} g/kg</option>)}
-            </select>
+            </Select>
           </Field>
         </div>
       </Card>

@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react';
 import BodyMap from '../components/BodyMap';
 import BodyThumb from '../components/BodyThumb';
 import BottomSheet from '../components/BottomSheet';
-import { JournalHeader, Tape, wobble } from '../components/journal';
+import { JournalHeader, KeyButton, LogButton, Tape, wobble } from '../components/journal';
 import { Button, Field, inputClass } from '../components/ui';
 import { db, listInjections, saveInjection, type Injection, type Profile, type Site } from '../db/db';
 import { fromLocalInput, shortDate, toLocalInput } from '../lib/dates';
@@ -30,7 +30,7 @@ export default function Injections({ profile, backHref, startAdding }: { profile
 
   return (
     <div className="space-y-5 pt-1">
-      <JournalHeader title="Doses" backHref={backHref}><PenDoodle /></JournalHeader>
+      <JournalHeader title="Doses" backHref={backHref}><span className="flex items-center gap-1"><PenDoodle /><KeyButton screen="doses" /></span></JournalHeader>
 
       <section aria-labelledby="dose-next" className="hand-box -rotate-[0.6deg] bg-tape-butter/40 px-4 py-3">
         <p id="dose-next" className="text-pencil">next injection</p>
@@ -50,7 +50,7 @@ export default function Injections({ profile, backHref, startAdding }: { profile
         )}
       </section>
 
-      <button type="button" onClick={() => setEditing('new')} className="min-h-11 w-full bg-pen text-lg text-paper">+ log injection</button>
+      <LogButton look="box" onClick={() => setEditing('new')}>+ log injection</LogButton>
 
       <CalendarReminder weekday={profile.injectionWeekday} />
 
@@ -71,7 +71,6 @@ export default function Injections({ profile, backHref, startAdding }: { profile
               </li>
             ))}
           </ul>
-          <p className="mt-1.5 text-[15px] text-pencil">× = injection · tap one to edit it</p>
         </section>
       )}
 
@@ -209,7 +208,7 @@ function CalendarReminder({ weekday }: { weekday?: number }) {
       <p className="mt-1 px-1 text-[15px] leading-snug text-pencil">
         {weekday === undefined
           ? 'Choose your injection day in Profile first.'
-          : 'Makes a repeating all-day event on your injection day. It has no dose or medicine in it. Tapping again adds another copy, and changing your injection day later does not change the event already in your Calendar.'}
+          : 'Repeats on your injection day, with no dose or medicine in it. Each tap adds another copy, and a later day change won’t update it.'}
       </p>
       <div aria-live="polite">{msg && <p className="mt-1 px-1">{msg}</p>}</div>
     </div>

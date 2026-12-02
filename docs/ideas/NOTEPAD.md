@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (28 after-build) · Totals: 💡 121 · ✅ 74 · ⏭️ 36_
+_Last updated: 2026-12-02 (32 after-build) · Totals: 💡 128 · ✅ 77 · ⏭️ 36_
 
 ---
 
@@ -134,6 +134,13 @@ _Last updated: 2026-12-02 (28 after-build) · Totals: 💡 121 · ✅ 74 · ⏭�
 | I-151 | Check the pen underline and tape are clear with the journal look off (Plain mode) | 29 after-build | Pairs with I-135. |
 | I-152 | Add a "chosen" entry to the body-figure legend (rust fill with outer ring) | 28 after-build | Legend lists used, rested and suggested only. Optional. |
 | I-153 | Make the "rested" sage wash a little stronger on the paper | 28 after-build | Light on paper; check on a real phone first (join I-143). Optional. |
+| I-154 | Short handwritten empty-state lines ("nothing yet") in place of stock sentences | 30 opening | Optional. |
+| I-155 | Vary the tilt and ink of sticky notes so none look stamped | 30 opening | Optional. |
+| I-168 | Draw the date and time boxes by hand (calendar and clock pickers) | 32 after-build | Range choices and text boxes are already hand-drawn. Keep 44 px targets and the native picker. |
+| I-169 | Play the "+ log" draw-in once per session or day, not on every screen open | 32 after-build | Optional; only if it gets tiring. Check on a real phone (I-143). |
+| I-170 | Vary small labels the way tape headings now vary (width, tilt, ink, size) | 32 after-build | Labels stayed at 3. Pairs with I-155 and I-154. |
+| I-166 | One shared "hand-drawn part" file (check, select, input looks) so new screens stay in the journal style | 32 opening | Optional; keeps I-164 from drifting. |
+| I-167 | Quiet pen-scribble when a checkbox is ticked | 32 opening | Optional; Reduce Motion respected. |
 
 ## ✅ Done
 
@@ -213,6 +220,9 @@ _Last updated: 2026-12-02 (28 after-build) · Totals: 💡 121 · ✅ 74 · ⏭�
 | D-72 | Bullet-journal redesign, whole app: dot-grid pages, tape headings, signifiers, sticky notes, handwriting (Caveat, Kalam, self-hosted) (was I-82) | Owner, 2026-11-27 | 27a–27f — shared look, Home, Food and Body, Doses and Symptoms, Profile and Settings, sheets and pop-ups; wobble filter has an off switch; no data or wording changes; 467 tests pass |
 | D-73 | Food as its own tab; new bar (doses, body, home, symptoms, food) with Home raised on yellow tape and a pen underline; Profile moved into Home's menu with back arrows (29) | Owner request | 29 |
 | D-74 | Injection-sheet body figure and BodyMap redrawn in the pen-outline journal style (was I-138) | 27 after-build, 28 opening | 28 — pen outline on paper, colour a little outside the lines; used = rust hatching, rested = sage wash, suggested = dashed ink-blue ring, chosen = rust fill with outer ring; zones and tap areas unchanged |
+| D-75 | Less AI feel: fewer explaining paragraphs, pen-style charts, one-line Quick add, varied headings (30) (was I-156, the AI-feel re-run) | 30 opening | 30 — I-156 done: re-scored after build at about 31/100, down from 39 (62 before). I-154 and I-155 still open |
+| D-76 | Polish pass: room for "you" / "avg" chart end labels, water-glass gap closed, "+ log" button varied per screen, AI-feel re-score (was I-157, I-158, I-159, I-160) | 30 after-build, 31 opening | 31 — re-scored about 28/100 (31 before, 62 at the start): Layout 7→6, Labels 3→3, Colour and type 5→5, Standard parts 4→3, Wording 4→4, Charts 2→2, Consistency 6→5 |
+| D-77 | Hand-drawn tick boxes and drop-downs; each tape heading varied from its words; "+ log" outline draws in; Home tiles on one bottom line (32) (was I-161, I-162, I-164 in part, I-165 for headings) | 31 opening, 31 after-build | 32 — real controls kept on top for VoiceOver and keyboard; `tapeLook` tested; Reduce Motion turns the draw-in off. Range buttons, text boxes, date/time and small labels remain (I-168, I-170) |
 
 ## ⏭️ Skipped
 

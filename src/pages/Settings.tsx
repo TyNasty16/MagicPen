@@ -1,3 +1,4 @@
+import { HandCheck } from '../components/journal';
 import { useState } from 'react';
 import { Card, ScreenHeader } from '../components/ui';
 import BottomSheet from '../components/BottomSheet';
@@ -41,7 +42,7 @@ export default function Settings() {
 
       <MilestoneSettings />
 
-      <Card title="Reset all data">
+      <Card title="Reset all data" minor>
         <p className="text-sm leading-relaxed text-muted">Erase everything you have entered and start again from the beginning.</p>
         <button type="button" onClick={() => setOpen(true)}
           className="mt-3 min-h-11 w-full border-[1.5px] border-dashed border-rust px-4 text-lg text-rust">
@@ -90,35 +91,35 @@ function MilestoneSettings() {
   const all = profile.showMilestones !== false;
   const weight = profile.showWeightMilestones !== false;
   return (
-    <Card title="Milestones">
+    <Card title="Milestones" minor>
       <div className="space-y-4 text-sm">
         <div>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
             Show milestones
-            <input type="checkbox" role="switch" className="size-5 accent-accent" checked={all} onChange={(e) => void saveProfile({ showMilestones: e.target.checked })} />
+            <HandCheck role="switch" checked={all} onChange={(e) => void saveProfile({ showMilestones: e.target.checked })} />
           </label>
-          <p className="leading-relaxed text-muted">A short pop-up with confetti when you pass a round number, such as 12 injections logged. It appears only inside the app, with no sound, and nothing leaves your phone.</p>
+          <p className="leading-relaxed text-muted">A short pop-up at round numbers, such as 12 injections logged. Nothing leaves your phone.</p>
         </div>
         <div className={all ? '' : 'opacity-50'}>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
             Show weight milestones
-            <input type="checkbox" role="switch" className="size-5 accent-accent" disabled={!all} checked={weight} onChange={(e) => void saveProfile({ showWeightMilestones: e.target.checked })} />
+            <HandCheck role="switch" disabled={!all} checked={weight} onChange={(e) => void saveProfile({ showWeightMilestones: e.target.checked })} />
           </label>
           <p className="leading-relaxed text-muted">{all ? 'Includes weight lost since your starting weight. Turn this off to hide only those.' : 'Turn on Show milestones first.'}</p>
         </div>
         <div>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
             Fill pop-ups
-            <input type="checkbox" role="switch" className="size-5 accent-accent" checked={profile.showFillPopups !== false} onChange={(e) => void saveProfile({ showFillPopups: e.target.checked })} />
+            <HandCheck role="switch" checked={profile.showFillPopups !== false} onChange={(e) => void saveProfile({ showFillPopups: e.target.checked })} />
           </label>
-          <p className="leading-relaxed text-muted">A short pop-up showing your water or protein filling when you add some. It appears only inside the app, and nothing leaves your phone.</p>
+          <p className="leading-relaxed text-muted">Shows your water or protein filling when you add some. Nothing leaves your phone.</p>
         </div>
         <div>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
             Numbers in squares
-            <input type="checkbox" role="switch" className="size-5 accent-accent" checked={profile.showSymptomNumbers !== false} onChange={(e) => void saveProfile({ showSymptomNumbers: e.target.checked })} />
+            <HandCheck role="switch" checked={profile.showSymptomNumbers !== false} onChange={(e) => void saveProfile({ showSymptomNumbers: e.target.checked })} />
           </label>
-          <p className="leading-relaxed text-muted">Shows the severity number (1–5) inside each square on the Symptoms map. The colours stay either way.</p>
+          <p className="leading-relaxed text-muted">Severity numbers (1–5) in the Symptoms map squares.</p>
         </div>
       </div>
     </Card>

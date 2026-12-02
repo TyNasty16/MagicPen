@@ -5,7 +5,7 @@ import BottomSheet from '../components/BottomSheet';
 import FoodSheet from '../components/FoodSheet';
 import { ShakerDrawing } from '../components/ProteinShaker';
 import { CaloriePlate, ColourInRow, PeachDoodle } from '../components/JournalFood';
-import { Tape } from '../components/journal';
+import { HandCheck, KeyButton, Tape } from '../components/journal';
 import { BackIcon, ChevronIcon } from '../components/icons';
 import { Button } from '../components/ui';
 import {
@@ -83,7 +83,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
           <a href={backHref} aria-label="Back" className="-ml-2 grid size-11 place-items-center text-pen"><BackIcon /></a>
         )}
         <h1 className="font-script text-[40px] leading-none font-bold">Food</h1>
-        <span className="ml-auto"><PeachDoodle /></span>
+        <span className="ml-auto flex items-center gap-1"><PeachDoodle /><KeyButton screen="food" /></span>
       </div>
 
       <div className="-mt-3 flex items-center justify-between">
@@ -123,7 +123,6 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
         </div>
         {targets && (
           <>
-            <p className="mt-2 text-[15px] text-pencil">colour one in for every tenth of your target</p>
             <dl className="mt-1 grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5">
               <dt>carbs</dt><dd><ColourInRow amount={totals.carbsG} target={targets.carbsG} shape="grain" /></dd><dd className="text-right font-script text-xl">{whole(totals.carbsG)} / {targets.carbsG} g</dd>
               <dt>fat</dt><dd><ColourInRow amount={totals.fatG} target={targets.fatG} shape="drop" /></dd><dd className="text-right font-script text-xl">{whole(totals.fatG)} / {targets.fatG} g</dd>
@@ -176,7 +175,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
           <button type="button" onClick={() => setSheet({ kind: 'favourites' })} className="min-h-11 border-[1.5px] border-dashed border-pen text-lg">my foods</button>
         </div>
         <label className="mt-2 flex min-h-11 items-center gap-2.5 font-script text-[22px]">
-          <input type="checkbox" checked={marked} onChange={(ev) => setLowIntake(day, ev.target.checked)} className="size-5 accent-rust" />
+          <HandCheck checked={marked} onChange={(ev) => setLowIntake(day, ev.target.checked)} />
           barely ate {day === today ? 'today' : 'this day'}
         </label>
       </section>

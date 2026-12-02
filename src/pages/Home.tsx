@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useState } from 'react';
 import GearMenu from '../components/GearMenu';
-import { Circled, LogLine, SignifierKey, Tape } from '../components/journal';
+import { Circled, KeyButton, LogLine, Tape, Underlined } from '../components/journal';
 import { CompactNutritionRings } from '../components/NutritionRings';
 import WaterTile from '../components/WaterTile';
 import VisitCard from '../components/VisitCard';
@@ -60,7 +60,10 @@ export default function Home({ profile }: { profile: Profile }) {
           <h1 className="font-script text-[40px] leading-none font-bold">{now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</h1>
           {injections[0] && <p className="mt-1 text-pencil">Week {week} · {formatDrugDose(injections[0])}</p>}
         </div>
-        <GearMenu />
+        <span className="flex items-center">
+          <KeyButton screen="home" />
+          <GearMenu />
+        </span>
       </header>
 
       {!targets ? (
@@ -78,8 +81,8 @@ export default function Home({ profile }: { profile: Profile }) {
           <WeightTile profile={profile} weights={weights} injections={injections} bmiNow={bmiNow} />
 
           <section aria-labelledby="todays-log" className="space-y-4">
-            <Tape colour="blue" tilt={1}><span id="todays-log">Today's log</span></Tape>
-            <div className="grid grid-cols-2 gap-4">
+            <Underlined id="todays-log">Today's log</Underlined>
+            <div className="grid grid-cols-2 items-end gap-4">{/* tiles share a bottom line (workflow 32) */}
               <a href="#/food?from=home" className="block text-pen no-underline">
                 <CompactNutritionRings totals={totals} targets={targets} today={today} />
               </a>
@@ -92,17 +95,18 @@ export default function Home({ profile }: { profile: Profile }) {
                 <LogLine mark="symptom"><a href="#/symptoms?from=home" className="text-pen no-underline">{symptomLabel(lastSymptom.type)}, {lastSymptom.severity} of 5 · {relDays(lastSymptom.datetime, now)}</a></LogLine>
               )}
             </ul>
-            <SignifierKey />
           </section>
 
-          <section aria-labelledby="quick-add">
-            <Tape colour="sage" tilt={-1}><span id="quick-add">Quick add</span></Tape>
-            <div className="mt-3 grid grid-cols-2 gap-2.5">
-              {QUICK_ADD.map((q) => (
-                <a key={q.label} href={q.href} className="grid min-h-11 place-items-center border-[1.5px] border-dashed border-pen text-lg text-pen no-underline">+ {q.label.toLowerCase()}</a>
-              ))}
-            </div>
-          </section>
+          {/* Quick add as one handwritten line (workflow 30). */}
+          <nav aria-label="Quick add" className="flex flex-wrap items-center gap-x-1 text-lg">
+            <span className="font-script text-2xl font-bold">log:</span>
+            {QUICK_ADD.map((q, i) => (
+              <span key={q.label} className="flex items-center">
+                {i > 0 && <span aria-hidden className="px-0.5 text-pencil">·</span>}
+                <a href={q.href} aria-label={`Log ${q.label.toLowerCase()}`} className="inline-flex min-h-11 items-center px-1 text-pen underline underline-offset-4">+ {q.label.toLowerCase()}</a>
+              </span>
+            ))}
+          </nav>
         </>
       )}
     </div>
