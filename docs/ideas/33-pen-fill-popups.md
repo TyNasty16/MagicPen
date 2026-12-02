@@ -18,3 +18,11 @@
 - Check ink-blue strokes keep enough contrast on the sand pop-up background.
 
 **Optional idea:** once the pop-up is pen style, the realistic ProteinShaker and WaterGlass variants may be unused. Removing them would be a later cleanup.
+
+## After-build ideas — 2026-12-02
+
+**What landed:** the fill pop-ups use the pen shaker and glass, and the water pours as a blue pen stream with pen splashes and ripples.
+
+**Follow-ups**
+- Remove the realistic shaker and glass variants if nothing uses them any more. Less code to keep in step. (Opening idea, still open.)
+- Look at the pop-up on a real phone: pen stream, splashes and Reduce Motion end state (joins the I-59 check list).
