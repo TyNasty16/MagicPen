@@ -34,3 +34,25 @@
 - Make the Home tile heights match by a shared tile-height rule, so future tiles never leave gaps.
 
 No medical wording, privacy or cost impact.
+
+## After the build — 2026-12-02
+
+**What landed:** end labels given room, water-glass gap closed, "+ log" button varied per screen, AI feel re-scored (about 28/100, from 31; 62 at the start).
+
+| Area | Before | After |
+|------|--------|-------|
+| Layout and cards | 7 | 6 |
+| Labels and headings | 3 | 3 |
+| Colour and type | 5 | 5 |
+| Standard parts | 4 | 3 |
+| Wording | 4 | 4 |
+| Charts and drawings | 2 | 2 |
+| Consistency and polish | 6 | 5 |
+| **Total** | **~31** | **~28** |
+
+Lower is better. The drop is small, as expected: I-154 and I-155 were not part of this change.
+
+**Follow-ups (max 3)**
+1. (Dropped: charts already score best at 2 of 15, so no chart follow-up.)
+2. I-164: restyle the remaining stock-looking parts (range buttons, switches, text boxes, drop-downs). Standard parts is now 3.
+3. I-165: vary tape headings and small labels. Labels and headings did not move; pairs with the open I-154 and I-155, then re-score.

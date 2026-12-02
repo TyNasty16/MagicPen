@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (31 opening) · Totals: 💡 129 · ✅ 75 · ⏭️ 36_
+_Last updated: 2026-12-02 (31 after-build) · Totals: 💡 127 · ✅ 76 · ⏭️ 36_
 
 ---
 
@@ -136,12 +136,10 @@ _Last updated: 2026-12-02 (31 opening) · Totals: 💡 129 · ✅ 75 · ⏭️ 3
 | I-153 | Make the "rested" sage wash a little stronger on the paper | 28 after-build | Light on paper; check on a real phone first (join I-143). Optional. |
 | I-154 | Short handwritten empty-state lines ("nothing yet") in place of stock sentences | 30 opening | Optional. |
 | I-155 | Vary the tilt and ink of sticky notes so none look stamped | 30 opening | Optional. |
-| I-157 | Give the "you" / "avg" end labels on 90-day weight charts room (nudge apart or drop one when they would touch) | 30 after-build | Labels sit close to crowded points. Keep a label, never colour alone. |
-| I-158 | Close the empty gap under the water glass on Home | 30 after-build | Still there after 30. Tighten the tile so it looks finished. |
-| I-159 | Vary the full-width dark "+ log ..." button per screen (pen-box, underlined word, tape label) | 30 after-build | Same button on every screen is one of the last repeated patterns. Keep 44 px targets. |
-| I-160 | Re-score AI feel again after I-154 and I-155 | 30 after-build, 31 opening | Next cheapest drops; last score about 31/100. Owner asked 2026-12-02 for the re-score after 31 (I-154/I-155 not included). |
 | I-161 | Pen stroke "draws in" once on first open of a screen for the "+ log" button | 31 opening | Optional; Reduce Motion respected. |
 | I-162 | One shared tile-height rule on Home so future tiles never leave gaps | 31 opening | Optional; pairs with I-158. |
+| I-164 | Restyle the remaining stock-looking parts (range buttons, switches, text boxes, drop-downs) in the journal style | 31 after-build | Standard parts scored 3 after 31. Keep 44 px targets and contrast; respect the journal-look off switch (I-135). |
+| I-165 | Vary tape headings and small labels (width, tilt, ink, handwriting size) so they stop reading as one template | 31 after-build | Labels and headings stayed at 3. Pairs with I-155. Re-score after I-154, I-155 and this. |
 
 ## ✅ Done
 
@@ -222,6 +220,7 @@ _Last updated: 2026-12-02 (31 opening) · Totals: 💡 129 · ✅ 75 · ⏭️ 3
 | D-73 | Food as its own tab; new bar (doses, body, home, symptoms, food) with Home raised on yellow tape and a pen underline; Profile moved into Home's menu with back arrows (29) | Owner request | 29 |
 | D-74 | Injection-sheet body figure and BodyMap redrawn in the pen-outline journal style (was I-138) | 27 after-build, 28 opening | 28 — pen outline on paper, colour a little outside the lines; used = rust hatching, rested = sage wash, suggested = dashed ink-blue ring, chosen = rust fill with outer ring; zones and tap areas unchanged |
 | D-75 | Less AI feel: fewer explaining paragraphs, pen-style charts, one-line Quick add, varied headings (30) (was I-156, the AI-feel re-run) | 30 opening | 30 — I-156 done: re-scored after build at about 31/100, down from 39 (62 before). I-154 and I-155 still open |
+| D-76 | Polish pass: room for "you" / "avg" chart end labels, water-glass gap closed, "+ log" button varied per screen, AI-feel re-score (was I-157, I-158, I-159, I-160) | 30 after-build, 31 opening | 31 — re-scored about 28/100 (31 before, 62 at the start): Layout 7→6, Labels 3→3, Colour and type 5→5, Standard parts 4→3, Wording 4→4, Charts 2→2, Consistency 6→5 |
 
 ## ⏭️ Skipped
 
