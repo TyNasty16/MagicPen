@@ -26,8 +26,8 @@ describe('planFill', () => {
     expect(planFill(D, 2700, 2662, 946, off.next, true).popup).toBeNull();
   });
 
-  it('timings: gathers water taps for 2 s; closes 3 s after a pour, 1.5 s after a drink', () => {
-    expect(WATER_WAIT_MS).toBe(2000);
+  it('timings: water pours almost at once (workflow 34); the protein pop-up closes 3 s after a pour, 1.5 s after a drink', () => {
+    expect(WATER_WAIT_MS).toBeLessThanOrEqual(200);
     expect([closeAfterMs('shake'), closeAfterMs('goal'), closeAfterMs('cup')]).toEqual([3000, 1500, 1500]);
   });
 });

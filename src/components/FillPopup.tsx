@@ -4,7 +4,7 @@ import ProteinShaker from './ProteinShaker';
 import WaterGlass from './WaterGlass';
 import { listFoodLogSince, listWaterSince, listWeights, type FoodLogEntry, type Profile, type WaterEntry } from '../db/db';
 import { dayKey } from '../lib/dates';
-import { onFill, type FillKind } from '../lib/fillEvents';
+import { onFill, sendPour, type FillKind } from '../lib/fillEvents';
 import { closeAfterMs, planFill, PROTEIN_WAIT_MS, WATER_WAIT_MS, type FillPlan } from '../lib/fillPopup';
 import { dayTotals, whole } from '../lib/nutrition';
 import { effectiveTargets } from '../lib/profileTargets';
@@ -13,8 +13,9 @@ import { useNow } from '../lib/useNow';
 import { bonusCupMl, waterAmount, waterUnit } from '../lib/water';
 import { latestWeightKg } from '../lib/weight';
 
-// Fill pop-up (workflow 20): protein and water fills play here, big and centred, instead of in the Home tiles.
-// This is the only place that updates the fill memory, so a fill shows once and never replays.
+// Fill pop-up (workflow 20): protein fills play here, big and centred. Water pours in place in the glass on screen
+// (workflow 34): this host works it out and sends it there. This is the only place that updates the fill memory, so a
+// fill shows once and never replays.
 
 interface Item { id: number; kind: FillKind; plan: FillPlan; amount: string; of: string; goal: number }
 const KEY: Record<FillKind, string> = { protein: SHAKER_KEY, water: WATER_GLASS_KEY };
@@ -54,6 +55,7 @@ export default function FillPopupHost({ profile }: { profile: Profile }) {
     const t = target(k);
     const { next, popup } = planFill(day, totals[k], t, cup(k), loadShakerMemory(KEY[k]), p.showFillPopups !== false);
     saveShakerMemory(next, KEY[k]);
+    if (k === 'water') { sendPour(popup); return; } // the glass on Home or Food pours it, or just settles (workflow 34)
     if (!popup) return;
     const u = p.units;
     const item: Item = k === 'protein'

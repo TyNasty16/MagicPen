@@ -14,7 +14,10 @@ export function planFill(today: string, total: number, target: number, cup: numb
 /** How long the pop-up stays once its animation has finished: longer after a plain pour, shorter after a drink. */
 export const closeAfterMs = (play: ShakerPlay) => (play === 'goal' || play === 'cup' ? 1500 : 3000);
 
-/** Water taps are gathered: the pop-up waits this long after the last tap (owner, 2026-11-29). */
-export const WATER_WAIT_MS = 2000;
+/**
+ * Water pours in place right away (workflow 34, owner 2026-12-02: the 2 s wait felt odd). The short wait only lets the
+ * new entry reach the database before the total is read.
+ */
+export const WATER_WAIT_MS = 150;
 /** Protein: a short wait after the food sheet closes, so the saved food has reached today's total. */
 export const PROTEIN_WAIT_MS = 600;
