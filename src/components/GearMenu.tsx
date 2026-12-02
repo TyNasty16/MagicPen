@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { MenuIcon } from './icons';
 
-const ITEMS = [
+export const ITEMS = [
   { href: '#/report?from=home', label: 'Doctor report' },
   { href: '#/appointments?from=home', label: 'Appointments' },
   { href: '#/backup?from=home', label: 'Backup' },
+  { href: '#/profile?from=home', label: 'Profile' },
   { href: '#/settings', label: 'Settings' },
 ];
 

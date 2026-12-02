@@ -107,7 +107,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
             </div>
           </div>
         ) : (
-          <p className="mt-2">{whole(totals.proteinG)} g protein · {whole(totals.carbsG)} g carbs · {whole(totals.fatG)} g fat · {whole(totals.fiberG)} g fiber. <a href="#/profile" className="text-ink-blue underline">Set up your profile</a> to see targets.</p>
+          <p className="mt-2">{whole(totals.proteinG)} g protein · {whole(totals.carbsG)} g carbs · {whole(totals.fatG)} g fat · {whole(totals.fiberG)} g fiber. <a href="#/profile?from=food" className="text-ink-blue underline">Set up your profile</a> to see targets.</p>
         )}
         {note && <p className="mt-1 text-[15px] text-pencil">{note}</p>}
       </section>
@@ -118,7 +118,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
           <CaloriePlate kcal={totals.kcal} target={targets?.calories ?? 0} width={160} />
           <div>
             <p className="font-script text-[34px] leading-none font-bold">{whole(totals.kcal)} <span className="text-[22px] font-medium">kcal</span></p>
-            {targets ? <p className="text-pencil">of {targets.calories.toLocaleString()}</p> : <a href="#/profile" className="text-ink-blue underline">Set a target</a>}
+            {targets ? <p className="text-pencil">of {targets.calories.toLocaleString()}</p> : <a href="#/profile?from=food" className="text-ink-blue underline">Set a target</a>}
           </div>
         </div>
         {targets && (

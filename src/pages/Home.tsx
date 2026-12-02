@@ -64,7 +64,7 @@ export default function Home({ profile }: { profile: Profile }) {
       </header>
 
       {!targets ? (
-        <a href="#/profile" className="block -rotate-1 bg-[#fff3b8] px-4 py-3.5 shadow-[0_1px_0_#e6d88f]">
+        <a href="#/profile?from=home" className="block -rotate-1 bg-[#fff3b8] px-4 py-3.5 shadow-[0_1px_0_#e6d88f]">
           <p className="font-script text-[26px] leading-tight font-bold">Set up your profile</p>
           <p className="mt-1">Add your details to see your daily targets and injection day.</p>
         </a>

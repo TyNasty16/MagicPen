@@ -1,5 +1,5 @@
 # Workflow 29 — Food tab, Profile in the menu
-Status: Draft
+Status: Approved (owner, 2026-12-02, with bottom-bar design A)
 Milestone: Post-plan tweak, navigation only (follows workflow 27 bullet-journal redesign; Nutrition is PLAN.md §5 item 5)
 
 ## Ideas considered
@@ -16,6 +16,8 @@ Make Food one tap away from anywhere by giving it the fifth tab, and move Profil
 - Back-link logic in `App.tsx` (`backHref`, currently only `from=home`) also accepts `from=food` giving `#/food`.
 - Food opened from the tab shows no back link; Home's links to Food (`?from=home`) keep theirs.
 - Old `#/profile` bookmarks keep working.
+
+- Added by the owner (2026-12-02): home moves to the middle of the bar — doses · body · home · symptoms · food — with bullet-journal flair, design A from the mockups: home on a strip of yellow washi tape with a small house doodle, raised above the bar; the current page gets a wavy pen underline (home: a pen outline round the tape).
 
 ## Out of scope
 - Any change to Profile or Food content, targets, or data.
@@ -57,4 +59,9 @@ Make Food one tap away from anywhere by giving it the fifth tab, and move Profil
 The bottom bar will show Home, Doses, Body, Symptoms and Food, with Food taking the place of Profile. Tapping Food opens your food page, and that button will be highlighted. Profile moves into the ☰ menu on Home, just above Settings, and opens with a back arrow to return you to Home. The yellow sticky note on Home and the "Set a target" link on Food still open Profile, each with a back arrow to the screen you came from. Nothing else changes.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-02 ("Go with A, approved")
+
+## Build notes
+- `src/lib/nav.ts` holds the tab list, `activeTabFor` and `backHrefFor` (tested in `nav.test.ts`); `src/components/BottomBar.tsx` draws design A.
+- Profile is in the ☰ menu before Settings; Home's sticky note and Food's two Profile links carry `from=` so Profile shows a back arrow.
+- Mockups: scratchpad only (`navmock/nav-mockups.png`), sent to the owner.

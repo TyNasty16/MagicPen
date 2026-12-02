@@ -14,6 +14,8 @@ import { InkFilters } from './components/journal';
 // Development-only sample of the journal parts (#/settings?sample=journal); dropped from the built app.
 import JournalSample from './pages/JournalSample';
 import FillPopupHost from './components/FillPopup';
+import BottomBar from './components/BottomBar';
+import { activeTabFor, backHrefFor, ROUTES, type Route } from './lib/nav';
 import Home from './pages/Home';
 import Injections from './pages/Injections';
 import Profile from './pages/Profile';
@@ -23,16 +25,6 @@ import Settings from './pages/Settings';
 const Weight = lazy(() => import('./pages/Weight'));
 const Symptoms = lazy(() => import('./pages/Symptoms'));
 
-// Tabs appear only once their milestone ships.
-const TABS: { route: Route; label: string }[] = [
-  { route: 'home', label: 'Home' },
-  { route: 'injections', label: 'Doses' },
-  { route: 'weight', label: 'Body' },
-  { route: 'symptoms', label: 'Symptoms' },
-  { route: 'profile', label: 'Profile' },
-];
-const ROUTES = ['home', 'injections', 'weight', 'symptoms', 'profile', 'settings', 'food', 'appointments', 'report', 'backup'] as const;
-type Route = (typeof ROUTES)[number];
 interface Location { route: Route; params: URLSearchParams }
 
 // Hash routing (#/profile?from=home&section=targets) works on any static host without server config.
@@ -87,11 +79,10 @@ export default function App() {
   if (profile === undefined) return null;
   if (!profile?.disclaimerAcceptedAt) return <div className="journal min-h-dvh"><Disclaimer /></div>;
 
-  const backHref = params.get('from') === 'home' ? '#/home' : undefined;
+  const backHref = backHrefFor(params.get('from'));
   const devSample = import.meta.env.DEV && params.get('sample') === 'journal';
   const startAdding = params.get('add') === '1';
-  // Food opens from Home's nutrition tile, so Home stays highlighted there.
-  const activeTab = route === 'settings' ? null : route === 'food' || route === 'appointments' || route === 'report' || route === 'backup' ? 'home' : route;
+  const activeTab = activeTabFor(route);
 
   return (
     <div className="journal mx-auto min-h-dvh max-w-md">
@@ -118,22 +109,7 @@ export default function App() {
         {route === 'backup' && <Backup key={params.toString()} backHref={backHref ?? '#/home'} signin={params.get('signin') ?? undefined} />}
         {route === 'food' && <Food key={params.toString()} profile={profile} backHref={backHref} startAdding={startAdding} />}
       </main>
-      {/* The tab bar in the journal look (workflow 27): handwritten words on paper, the current one underlined. */}
-      <nav className="fixed inset-x-0 bottom-0 border-t-[1.5px] border-pen bg-paper pb-[env(safe-area-inset-bottom)]">
-        <ul className="mx-auto flex max-w-md">
-          {TABS.map(({ route: r, label }) => (
-            <li key={r} className="flex-1">
-              <a
-                href={`#/${r}`}
-                aria-current={activeTab === r ? 'page' : undefined}
-                className={`flex min-h-14 items-center justify-center font-script text-[21px] lowercase ${activeTab === r ? 'font-bold text-pen underline underline-offset-4' : 'text-pencil'}`}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <BottomBar active={activeTab} />
     </div>
   );
 }
