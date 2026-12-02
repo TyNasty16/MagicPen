@@ -1,5 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { JournalHeader, Tape, type TapeColour } from './journal';
+import { JournalHeader, Tape, Underlined, type TapeColour } from './journal';
 
 // Section tapes vary by title, so a page of cards looks hand-made rather than stamped out (same title, same tape).
 const TAPES: TapeColour[] = ['rose', 'blue', 'sage', 'butter'];
@@ -18,10 +18,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
   return <button ref={ref} className={`min-h-11 px-5 text-lg transition disabled:opacity-50 ${styles} ${className}`} {...props} />;
 });
 
-export function Card({ title, children, id }: { title?: string; children: ReactNode; id?: string }) {
+export function Card({ title, children, id, minor }: { title?: string; children: ReactNode; id?: string; minor?: boolean }) {
   return (
     <section id={id} className="scroll-mt-20">
-      {title && <div className="mb-2"><Tape colour={tapeFor(title)} tilt={tiltFor(title)}>{title}</Tape></div>}
+      {title && <div className="mb-2">{minor ? <Underlined>{title}</Underlined> : <Tape colour={tapeFor(title)} tilt={tiltFor(title)}>{title}</Tape>}</div>}
       {children}
     </section>
   );

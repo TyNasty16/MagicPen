@@ -116,9 +116,6 @@ export default function SymptomMap({ symptoms, injections }: { symptoms: Symptom
           {only === 0 ? 'Showing days with none' : `Showing severity ${only}`} · <button type="button" className="min-h-11 text-ink-blue underline" onClick={() => setOnly(undefined)}>clear</button>
         </p>
       )}
-      <p className="mt-2 text-[15px] leading-snug text-pencil">
-        💉 = injection day. Numbers = highest severity that day (1–5). Trend: these {MAP_DAYS} days vs the {MAP_DAYS} before. Tap a symptom for details.
-      </p>
     </section>
   );
 }

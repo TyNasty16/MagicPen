@@ -1,11 +1,10 @@
-import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
+import { Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
 import { fromDayKey } from '../lib/dates';
 import { formatDose } from '../lib/injections';
 import type { InjectionWeek } from '../lib/symptomMap';
 import { usePinnedDetails } from '../lib/usePinnedDetails';
 
 const LINE = '#4d4740'; // pen
-const GRID = '#e2dace'; // dot
 const AXIS = '#776c5e'; // pencil
 const DOSE = '#776c5e';
 const SHOT = '#9a3f27'; // faint band behind each shot day (workflow 26)
@@ -24,11 +23,10 @@ export default function InjectionWeekChart({ weeks, label }: { weeks: InjectionW
     <div ref={box} className="h-44 touch-pan-y select-none [-webkit-touch-callout:none]" {...handlers} role="img" aria-label={`${label}, average severity per injection week: ${summary}.`}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={rows} margin={{ top: 22, right: 18, bottom: 0, left: -24 }}>
-          <CartesianGrid vertical={false} stroke={GRID} />
           {/* Each point is a week's shot day: a faint band behind it (workflow 26). */}
           {rows.map((r) => <ReferenceLine key={`band-${r.start}`} x={r.name} stroke={SHOT} strokeOpacity={0.1} strokeWidth={16} />)}
-          <XAxis dataKey="name" height={34} tick={<ShotTick count={rows.length} />} axisLine={{ stroke: GRID }} tickLine={false} interval={0} />
-          <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fill: AXIS, fontSize: 13 }} axisLine={false} tickLine={false} />
+          <XAxis dataKey="name" height={34} tick={<ShotTick count={rows.length} />} axisLine={{ stroke: '#4d4740', strokeWidth: 1.4 }} tickLine={false} interval={0} />
+          <YAxis domain={[0, 5]} ticks={[1, 3, 5]} tick={{ fill: AXIS, fontSize: 14 }} axisLine={{ stroke: '#4d4740', strokeWidth: 1.4 }} tickLine={{ stroke: '#4d4740' }} tickSize={4} />
           {rows.filter((r) => r.changed).map((r) => (
             <ReferenceLine key={r.name} x={r.name} stroke={DOSE} strokeDasharray="3 3" strokeWidth={1.5} label={{ value: formatDose(r.doseMg), position: 'top', fill: AXIS, fontSize: 12, fontWeight: 600 }} />
           ))}

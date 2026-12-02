@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { KEYS, type KeyScreen } from '../lib/keys';
+import BottomSheet from './BottomSheet';
 import { BackIcon } from './icons';
 
 // Shared parts of the journal look (workflow 27): washi-tape headings, circled choices, bullet-journal signifiers,
@@ -61,9 +63,33 @@ export function LogLine({ mark, children }: { mark: Signifier; children: ReactNo
   );
 }
 
-/** The key that explains the signifiers. */
-export function SignifierKey() {
-  return <p className="text-[15px] text-pencil">• done · × injection · − symptom · ○ coming up</p>;
+/** A minor heading: handwriting with a pen underline (workflow 30), so washi tape is kept for the main sections. */
+export function Underlined({ children, id, as: Tag = 'h2', className = '' }: { children: ReactNode; id?: string; as?: 'h2' | 'h3'; className?: string }) {
+  return (
+    <Tag id={id} className={`relative inline-block pb-1.5 font-script text-[23px] leading-tight font-bold text-pen ${className}`}>
+      {children}
+      <svg aria-hidden viewBox="0 0 120 8" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-[7px] w-full">
+        <path d="M2 5 C30 2 60 7 90 4 S110 3 118 5" stroke="#776c5e" strokeWidth="1.6" fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      </svg>
+    </Tag>
+  );
+}
+
+/** The circled "?" by a screen's title (workflow 30): opens that screen's short key, so the page itself explains less. */
+export function KeyButton({ screen }: { screen: KeyScreen }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" aria-label="How to read this page" onClick={() => setOpen(true)} className="grid size-11 shrink-0 place-items-center">
+        <span aria-hidden className="grid size-8 place-items-center rounded-[48%_52%_50%_46%] border-[1.5px] border-pen font-script text-[22px] leading-none font-bold">?</span>
+      </button>
+      {open && (
+        <BottomSheet title="How to read this page" onClose={() => setOpen(false)} footer={<button type="button" onClick={() => setOpen(false)} className="min-h-11 w-full bg-pen text-lg text-paper">Got it</button>}>
+          <ul className="space-y-2.5 text-lg leading-snug">{KEYS[screen].map((k) => <li key={k}>{k}</li>)}</ul>
+        </BottomSheet>
+      )}
+    </>
+  );
 }
 
 /**

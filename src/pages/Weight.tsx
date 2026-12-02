@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 import { BackIcon, CameraIcon } from '../components/icons';
-import { Circled, Tape } from '../components/journal';
+import { Circled, KeyButton, Tape } from '../components/journal';
 import { ScaleDoodle, TapeMeasure, WeighInCalendar } from '../components/JournalBody';
 import PhotoViewer from '../components/PhotoViewer';
 import { Button, Card, Field, inputClass } from '../components/ui';
@@ -29,6 +29,7 @@ export default function Body(props: { profile: Profile; backHref?: string; start
         {props.backHref && <a href={props.backHref} aria-label="Back" className="-ml-2 grid size-11 place-items-center text-pen"><BackIcon /></a>}
         <h1 className="font-script text-[44px] leading-none font-bold">Body</h1>
         <ScaleDoodle />
+        <KeyButton screen="body" />
         <span className="ml-auto">
           <Circled label="Body section" value={view} onChange={setView} options={[{ id: 'weight', label: 'weight' }, { id: 'measurements', label: 'measure', aria: 'Measurements' }]} />
         </span>

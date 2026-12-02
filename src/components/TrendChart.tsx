@@ -1,18 +1,18 @@
-import { CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
+import { ComposedChart, Line, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
 import { fromDayKey } from '../lib/dates';
 import { usePinnedDetails } from '../lib/usePinnedDetails';
 import { doseNotesByPoint, placeDoseMarks } from '../lib/range';
 import { BMI_BOUNDARIES, BMI_CATS, bmiCat, bmiCategory, bmiColoursOn, type BmiCat } from '../lib/body';
 
-// Validated pair (dataviz validator, light surface #fffaf5): terracotta values, blue 7-day average.
-const VALUE = '#a85540';
-const AVERAGE = '#2a6fb8';
-const GRID = '#eadfd3';
-const AXIS_TEXT = '#6f5b4c';
-const DOSE = '#8a7464';
+// Drawn in pen (workflow 30): rust values, a dashed pencil 7-day average, pen axes and handwritten labels.
+// The lines are named where they end ("you", "avg") instead of in a key above; only the BMI colours keep a key.
+const VALUE = '#9a3f27';
+const PEN = '#4d4740';
+const AXIS_TEXT = '#776c5e';
+const DOSE = '#776c5e';
 const DAY = 864e5;
-const AVERAGE_WITH_BMI = '#6f5b4c'; // blue means Overweight when BMI colours are on, so the average turns neutral
-export const BMI_NOTE = 'Line colour shows adult BMI category for your height (CDC). BMI is a screening measure, not a diagnosis.';
+const AVERAGE = '#776c5e'; // pencil; blue would read as Overweight when BMI colours are on
+export const BMI_NOTE = 'Line colour = adult BMI category for your height (CDC); a screening measure, not a diagnosis.';
 
 export interface TrendPoint {
   date: string; // YYYY-MM-DD
@@ -114,24 +114,18 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
   // Classes 2 and 3 share a colour, so they share one key entry ("Obesity, class 2 and above"); keep whichever is shown first.
   const keyEntries = catsShown.filter((c) => c.id !== 'ob3' || !catsShown.some((d) => d.id === 'ob2')).map((c) => ({ colour: c.colour, label: c.id === 'ob2' || c.id === 'ob3' ? 'Obesity, class 2 and above' : c.label }));
   const bmiLines = bmiOn ? [25, 30].map((b) => ({ b, y: round1(bmi!.valueAt(b)) })) : [];
-  const avgColour = bmiOn ? AVERAGE_WITH_BMI : AVERAGE;
+  const avgColour = AVERAGE;
+  // End-of-line names: the higher of the two ends is labelled above its point, the lower one below, so they don't touch.
+  const endAvg = avgLabel && !single ? latest.avg : undefined;
+  const youAbove = endAvg === undefined || latest.value >= endAvg;
 
   return (
     <figure>
-      <div className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-        {bmiOn ? (
-          keyEntries.map((k) => <LegendItem key={k.label} label={k.label}><svg width="18" height="10" aria-hidden><line x1="0" y1="5" x2="18" y2="5" stroke={k.colour} strokeWidth="3" strokeLinecap="round" /></svg></LegendItem>)
-        ) : (
-          <LegendItem label={seriesLabel}><svg width="18" height="10" aria-hidden><line x1="0" y1="5" x2="18" y2="5" stroke={VALUE} strokeWidth="1.5" /><circle cx="9" cy="5" r="4" fill={VALUE} stroke="#fffaf5" strokeWidth="2" /></svg></LegendItem>
-        )}
-        {avgLabel && <LegendItem label={avgLabel}><svg width="18" height="10" aria-hidden><line x1="0" y1="5" x2="18" y2="5" stroke={avgColour} strokeWidth="2.5" strokeDasharray={bmiOn ? '4 3' : undefined} /></svg></LegendItem>}
-        {marks.length > 0 && <LegendItem label="Dose change"><svg width="10" height="12" aria-hidden><line x1="5" y1="0" x2="5" y2="12" stroke={DOSE} strokeWidth="1.5" strokeDasharray="2 2" /></svg></LegendItem>}
-        {goal !== undefined && (
-          <LegendItem label={`Goal ${goal} ${unit}${goalNear ? '' : ' (below chart)'}`}>
-            {goalNear && <svg width="18" height="10" aria-hidden><line x1="0" y1="5" x2="18" y2="5" stroke={AXIS_TEXT} strokeWidth="1.5" strokeDasharray="4 3" /></svg>}
-          </LegendItem>
-        )}
-      </div>
+      {bmiOn && (
+        <div className="mb-1 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-pencil">
+          {keyEntries.map((k) => <LegendItem key={k.label} label={k.label}><svg width="18" height="10" aria-hidden><line x1="0" y1="5" x2="18" y2="5" stroke={k.colour} strokeWidth="3" strokeLinecap="round" /></svg></LegendItem>)}
+        </div>
+      )}
       <div
         ref={box}
         className="h-56 touch-pan-y select-none [-webkit-touch-callout:none]"
@@ -140,11 +134,10 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
         aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}${latest.avg !== undefined ? `, 7-day average ${latest.avg} ${unit}` : ''}.${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}
       >
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={chartRows} margin={{ top: 30, right: 12, bottom: 0, left: -12 }}>
-            <CartesianGrid vertical={false} stroke={GRID} />
-            <XAxis dataKey="t" type="number" scale="time" domain={domain} tickFormatter={fmtDay} tick={{ fill: AXIS_TEXT, fontSize: 11 }} axisLine={{ stroke: GRID }} tickLine={false} minTickGap={24} />
-            <YAxis domain={[lo, hi]} ticks={ticks} tick={{ fill: AXIS_TEXT, fontSize: 11 }} axisLine={false} tickLine={false} width={44} />
-            {goalNear && <ReferenceLine y={goal} stroke={AXIS_TEXT} strokeDasharray="4 3" strokeWidth={1.5} />}
+          <ComposedChart data={chartRows} margin={{ top: 30, right: 22, bottom: 0, left: -12 }}>
+            <XAxis dataKey="t" type="number" scale="time" domain={domain} tickFormatter={fmtDay} tick={{ fill: AXIS_TEXT, fontSize: 13 }} axisLine={{ stroke: PEN, strokeWidth: 1.4 }} tickLine={false} minTickGap={24} />
+            <YAxis domain={[lo, hi]} ticks={ticks} tick={{ fill: AXIS_TEXT, fontSize: 13 }} axisLine={{ stroke: PEN, strokeWidth: 1.4 }} tickLine={{ stroke: PEN }} tickSize={4} width={44} />
+            {goalNear && <ReferenceLine y={goal} stroke={AXIS_TEXT} strokeDasharray="4 3" strokeWidth={1.5} label={{ value: 'goal', position: 'insideBottomLeft', fill: AXIS_TEXT, fontSize: 14 }} />}
             {bmiLines.filter((l) => l.y >= lo && l.y <= hi).map((l) => (
               <ReferenceLine key={l.b} y={l.y} stroke={AXIS_TEXT} strokeDasharray="1 3" strokeWidth={1} label={{ value: `BMI ${l.b}`, position: 'insideTopRight', fill: AXIS_TEXT, fontSize: 10 }} />
             ))}
@@ -159,7 +152,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
               />
             ))}
             <Tooltip active={details ? undefined : false} content={<ChartTooltip unit={unit} seriesLabel={pointLabel ?? seriesLabel} avgLabel={avgLabel} toBmi={bmiOn ? bmi!.toBmi : undefined} weighIns={rows} />} cursor={details ? { stroke: AXIS_TEXT, strokeWidth: 1 } : false} />
-            {avgLabel && !single && <Line dataKey="avg" stroke={avgColour} strokeWidth={bmiOn ? 2 : 2.5} strokeDasharray={bmiOn ? '4 3' : undefined} dot={false} activeDot={false} isAnimationActive={false} connectNulls={bmiOn} />}
+            {avgLabel && !single && <Line dataKey="avg" stroke={avgColour} strokeWidth={1.8} strokeDasharray="5 4" dot={false} activeDot={false} isAnimationActive={false} connectNulls={bmiOn} />}
             {bmiOn && BMI_CATS.filter((c) => chartRows.some((r) => r[c.id] !== undefined)).map((c) => (
               <Line
                 key={c.id}
@@ -180,10 +173,13 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
               activeDot={details ? { r: 6, fill: VALUE, stroke: '#fffaf5', strokeWidth: 2 } : false}
               isAnimationActive={false}
             />}
+            <ReferenceDot x={latest.t} y={latest.value} r={0} label={<EndLabel text="you" colour={bmiOn ? PEN : VALUE} above={youAbove} bold />} />
+            {endAvg !== undefined && <ReferenceDot x={latest.t} y={endAvg} r={0} label={<EndLabel text="avg" colour={AXIS_TEXT} above={!youAbove} />} />}
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      {bmiOn && <figcaption className="mt-2 text-[11px] leading-snug text-muted">{BMI_NOTE}</figcaption>}
+      {goal !== undefined && !goalNear && <p className="mt-1 text-[14px] text-pencil">Goal {goal} {unit} is below the chart.</p>}
+      {bmiOn && <figcaption className="mt-1 text-[14px] leading-snug text-pencil">{BMI_NOTE}</figcaption>}
     </figure>
   );
 }
@@ -217,7 +213,17 @@ function ValueDot({ cx, cy, date, photoDays, onPhoto, colour = VALUE }: { cx?: n
 function DoseLabel({ text, nearRight, viewBox }: { text: string; nearRight: boolean; viewBox?: { x?: number; y?: number } }) {
   if (viewBox?.x === undefined || viewBox.y === undefined) return null;
   return (
-    <text x={viewBox.x + (nearRight ? -4 : 4)} y={viewBox.y - 8} textAnchor={nearRight ? 'end' : 'start'} fill={AXIS_TEXT} fontSize={10} fontWeight={600}>
+    <text x={viewBox.x + (nearRight ? -4 : 4)} y={viewBox.y - 8} textAnchor={nearRight ? 'end' : 'start'} fill={PEN} fontSize={14} fontWeight={700}>
+      {text}
+    </text>
+  );
+}
+
+/** A line's name written where it ends (workflow 30): above or below its last point, so "you" and "avg" never touch. */
+function EndLabel({ text, colour, above, bold, viewBox }: { text: string; colour: string; above: boolean; bold?: boolean; viewBox?: { x?: number; y?: number } }) {
+  if (viewBox?.x === undefined || viewBox.y === undefined) return null;
+  return (
+    <text x={viewBox.x + 2} y={viewBox.y + (above ? -9 : 18)} textAnchor="end" fill={colour} fontSize={16} fontWeight={bold ? 700 : 400}>
       {text}
     </text>
   );

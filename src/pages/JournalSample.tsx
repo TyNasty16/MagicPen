@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Circled, LogLine, SignifierKey, Tape, wobble } from '../components/journal';
+import { Circled, LogLine, Tape, wobble } from '../components/journal';
 
 /** Development only (#/settings?sample=journal): every shared part of the journal look on one page (workflow 27a). */
 export default function JournalSample() {
@@ -20,7 +20,6 @@ export default function JournalSample() {
         <LogLine mark="symptom">Constipation, 2 of 5</LogLine>
         <LogLine mark="upcoming">Next shot Mon, Dec 7</LogLine>
       </ul>
-      <SignifierKey />
       <div className="grid grid-cols-3 gap-2.5">
         <div className="hand-box px-2.5 py-2"><p className="text-pencil">now</p><p className="font-script text-4xl leading-none font-bold">272.9</p></div>
         <div className="hand-box px-2.5 py-2"><p className="text-pencil">lost</p><p className="font-script text-4xl leading-none font-bold text-rust">7.1</p></div>

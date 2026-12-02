@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useState } from 'react';
 import AlertCards from '../components/AlertCards';
 import HelpPopup from '../components/HelpPopup';
-import { JournalHeader, Tape } from '../components/journal';
+import { JournalHeader, KeyButton, Tape } from '../components/journal';
 import SymptomMap from '../components/SymptomMap';
 import SymptomSheet from '../components/SymptomSheet';
 import { listInjections, listSymptoms, type Symptom } from '../db/db';
@@ -43,7 +43,7 @@ export default function Symptoms({ backHref, startAdding, detail }: { backHref?:
 
   return (
     <div className="space-y-5 pt-1">
-      <JournalHeader title="Symptoms" backHref={backHref} />
+      <JournalHeader title="Symptoms" backHref={backHref}><KeyButton screen="symptoms" /></JournalHeader>
       {/* Alert cards above Log symptoms; the red help row only when no card is showing (one help entry point at a time). */}
       <AlertCards
         symptoms={symptoms}
@@ -90,7 +90,6 @@ export default function Symptoms({ backHref, startAdding, detail }: { backHref?:
               {showAll ? 'show fewer' : `show all ${logged.length}`}
             </button>
           )}
-          <p className="mt-1 text-[15px] text-pencil">− = symptom · tap one to edit it</p>
         </section>
       )}
 

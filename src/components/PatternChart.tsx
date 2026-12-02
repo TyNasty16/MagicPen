@@ -1,29 +1,38 @@
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
+import { useId } from 'react';
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
 import type { DayBucket } from '../lib/symptoms';
 
+// Drawn in pen (workflow 30): hatched ink-blue bars with the number written on top; the shot day reads "shot".
 const BAR = '#2f4f6f'; // ink blue
-const GRID = '#e2dace';
+const PEN = '#4d4740';
 const AXIS_TEXT = '#776c5e';
 
 /** Average severity (0–5) by days after an injection, with the number of entries per day. */
 export default function PatternChart({ buckets, label }: { buckets: DayBucket[]; label: string }) {
+  const hatch = `${useId().replace(/:/g, '')}hatch`;
   const rows = buckets.map((b) => ({ ...b, name: `Day ${b.day}`, value: b.average ?? 0 }));
   const summary = buckets.filter((b) => b.count).map((b) => `day ${b.day}: ${b.average} from ${b.count}`).join('; ');
   return (
     <div className="h-48" role="img" aria-label={`${label} by days after injection. ${summary || 'No entries yet.'}`}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={rows} margin={{ top: 18, right: 4, bottom: 0, left: -24 }}>
-          <CartesianGrid vertical={false} stroke={GRID} />
-          <XAxis dataKey="day" tickFormatter={(d) => `D${d}`} tick={{ fill: AXIS_TEXT, fontSize: 13 }} axisLine={{ stroke: GRID }} tickLine={false} />
-          <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fill: AXIS_TEXT, fontSize: 13 }} axisLine={false} tickLine={false} />
+        <BarChart data={rows} margin={{ top: 24, right: 4, bottom: 0, left: 4 }}>
+          <defs>
+            <pattern id={hatch} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="6" height="6" fill="#fffdf8" />
+              <path d="M0 0 V6" stroke={BAR} strokeWidth="1.8" />
+            </pattern>
+          </defs>
+          <XAxis dataKey="day" tickFormatter={(d) => (d === 0 ? 'shot' : String(d))} tick={{ fill: AXIS_TEXT, fontSize: 14 }} axisLine={{ stroke: PEN, strokeWidth: 1.4 }} tickLine={false} />
+          <YAxis domain={[0, 5]} hide />
           <Tooltip content={<Tip />} cursor={{ fill: 'rgb(47 79 111 / 0.08)' }} />
           <Bar
             dataKey="value"
-            fill={BAR}
-            radius={[4, 4, 0, 0]}
+            fill={`url(#${hatch})`}
+            stroke={BAR}
+            strokeWidth={1.6}
             maxBarSize={28}
             isAnimationActive={false}
-            label={{ position: 'top', fill: AXIS_TEXT, fontSize: 12, formatter: (v: number) => (v ? v : '') }}
+            label={{ position: 'top', fill: PEN, fontSize: 17, fontWeight: 700, formatter: (v: number) => (v ? v : '') }}
           />
         </BarChart>
       </ResponsiveContainer>
