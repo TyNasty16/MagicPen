@@ -109,10 +109,10 @@ function MilestoneSettings() {
         </div>
         <div>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
-            Fill pop-ups
+            Fill animations
             <HandCheck role="switch" checked={profile.showFillPopups !== false} onChange={(e) => void saveProfile({ showFillPopups: e.target.checked })} />
           </label>
-          <p className="leading-relaxed text-muted">Shows your water or protein filling when you add some. Nothing leaves your phone.</p>
+          <p className="leading-relaxed text-muted">Water pours into the glass and protein fills the shaker when you add some. Nothing leaves your phone.</p>
         </div>
         <div>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">

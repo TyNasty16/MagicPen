@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNow } from '../lib/useNow';
 import BottomSheet from '../components/BottomSheet';
 import FoodSheet from '../components/FoodSheet';
@@ -18,7 +18,8 @@ import { effectiveTargets } from '../lib/profileTargets';
 import { clearAddParam } from '../lib/route';
 import { announceFill, holdFill, undoFill } from '../lib/fillEvents';
 import UndoChip from '../components/UndoChip';
-import { GlassDrawing, REST } from '../components/WaterGlass';
+import WaterGlass, { GlassDrawing, REST } from '../components/WaterGlass';
+import { usePour } from '../lib/usePour';
 import { bonusCupMl, waterAmount, waterStep, waterUnit } from '../lib/water';
 import { latestWeightKg } from '../lib/weight';
 
@@ -35,6 +36,8 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
     if (day === shownToday) setDay(today);
   }
   const [lastWater, setLastWater] = useState<{ tap: number; id?: number; day?: string }>({ tap: 0 });
+  const { pour, pending, done } = usePour(day === today);
+  const heldRef = useRef<number>(); // the glass's last level, held while a pour is on its way (workflow 34)
   const [sheet, setSheet] = useState<Sheet | undefined>(startAdding ? { kind: 'log' } : undefined);
   useEffect(() => {
     if (startAdding) clearAddParam();
@@ -67,6 +70,8 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
   // Below the goal: the share of it; past it: how far into the current bonus cup (as on Home).
   const waterOver = Math.max(0, Math.round(waterMl) - waterTarget);
   const waterLevel = waterTarget <= 0 ? 0 : Math.round(waterMl) < waterTarget ? waterMl / waterTarget : (waterOver % bonusCupMl(u)) / bonusCupMl(u);
+  if (!pending || heldRef.current === undefined) heldRef.current = waterLevel;
+  const heldWater = heldRef.current;
   const marked = marks.some((m) => m.date === day);
   const pl = targets ? proteinLowDays(entries, marks.map((m) => m.date), targets.proteinG, now) : undefined;
   const note = pl ? proteinNote(pl.low, pl.logged) : null;
@@ -137,7 +142,8 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
         {/* Workflow 18: the same glass as Home, shown still, with one "−" and one "+" step. */}
         <p className="sr-only" aria-live="polite">{`Water ${waterAmount(waterMl, u)} ${waterOf}.`}</p>
         <div className="mt-2 flex items-end gap-4">
-          <span aria-hidden><GlassDrawing pose={REST(waterLevel)} width={62} ink rough /></span>
+          {/* Water pours in here when you tap "+" today (workflow 34). */}
+          <span aria-hidden>{pour ? <WaterGlass key={pour.n} from={pour.from} level={pour.level} play={pour.play} width={62} ink onSettled={done} /> : <GlassDrawing pose={REST(heldWater)} width={62} ink rough />}</span>
           <div className="min-w-0 flex-1 pb-1">
             <p aria-hidden className="font-script text-[44px] leading-[0.9] font-bold">{waterAmount(waterMl, u)} <span className="text-[22px] font-medium">{waterUnit(u)}</span></p>
             <p aria-hidden className="text-pencil">{waterOf}</p>

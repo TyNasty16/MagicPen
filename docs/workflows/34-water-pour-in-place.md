@@ -1,5 +1,5 @@
 # Workflow 34 — Water pours in place
-Status: Draft
+Status: Approved (owner, 2026-12-02: "Option 2 approved")
 Milestone: Post-plan polish (follows workflows 20 and 33)
 
 ## Ideas considered
@@ -67,4 +67,10 @@ Tapping "+" on water pours the glass right away, in Home's water tile and Food's
 When you tap "+ 8 fl oz" on Home or Food, the water now pours straight into the glass right away, with no 2-second wait and no pop-up. Tapping again while it is pouring just keeps it pouring, so quick taps add up in one smooth fill. Reaching your goal or a bonus cup also plays its moment in the glass itself. The protein pop-up stays exactly as it is, and the Settings switch is renamed "Fill animations"; turning it off stops both the water pour and the protein pop-up.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-02
+
+## Build notes
+- The host (`FillPopupHost`) still works out every fill and is the only writer of the fill memory. For water it now sends the pour to the glass on screen (`sendPour` in `fillEvents.ts`) instead of showing a pop-up; `null` means "just settle" (an undo, "−", or animations off).
+- `usePour` (new, `src/lib/usePour.ts`) plays the pour in Home's water tile and Food's glass (today only). Between a tap and its pour (`WATER_WAIT_MS` = 150 ms, only so the new entry is saved first) the glass holds its last level, so it never jumps ahead and back; a guard releases the hold after 1 s whatever happens.
+- Settings: "Fill pop-ups" is now "Fill animations" (stored setting unchanged). Protein pop-up unchanged. Reduce Motion: the level just changes.
+- Review fixes: the hold above (no flicker, no early "goal reached"), pours ignored while Food shows another day.
