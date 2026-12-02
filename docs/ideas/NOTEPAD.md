@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (30 opening) · Totals: 💡 124 · ✅ 74 · ⏭️ 36_
+_Last updated: 2026-12-02 (30 after-build) · Totals: 💡 127 · ✅ 75 · ⏭️ 36_
 
 ---
 
@@ -136,7 +136,10 @@ _Last updated: 2026-12-02 (30 opening) · Totals: 💡 124 · ✅ 74 · ⏭️ 3
 | I-153 | Make the "rested" sage wash a little stronger on the paper | 28 after-build | Light on paper; check on a real phone first (join I-143). Optional. |
 | I-154 | Short handwritten empty-state lines ("nothing yet") in place of stock sentences | 30 opening | Optional. |
 | I-155 | Vary the tilt and ink of sticky notes so none look stamped | 30 opening | Optional. |
-| I-156 | Re-run the AI-feel review after the build and keep the score in the docs | 30 opening | Score went 62 to 39. Optional. |
+| I-157 | Give the "you" / "avg" end labels on 90-day weight charts room (nudge apart or drop one when they would touch) | 30 after-build | Labels sit close to crowded points. Keep a label, never colour alone. |
+| I-158 | Close the empty gap under the water glass on Home | 30 after-build | Still there after 30. Tighten the tile so it looks finished. |
+| I-159 | Vary the full-width dark "+ log ..." button per screen (pen-box, underlined word, tape label) | 30 after-build | Same button on every screen is one of the last repeated patterns. Keep 44 px targets. |
+| I-160 | Re-score AI feel again after I-154 and I-155 | 30 after-build | Next cheapest drops; last score about 31/100. |
 
 ## ✅ Done
 
@@ -216,6 +219,7 @@ _Last updated: 2026-12-02 (30 opening) · Totals: 💡 124 · ✅ 74 · ⏭️ 3
 | D-72 | Bullet-journal redesign, whole app: dot-grid pages, tape headings, signifiers, sticky notes, handwriting (Caveat, Kalam, self-hosted) (was I-82) | Owner, 2026-11-27 | 27a–27f — shared look, Home, Food and Body, Doses and Symptoms, Profile and Settings, sheets and pop-ups; wobble filter has an off switch; no data or wording changes; 467 tests pass |
 | D-73 | Food as its own tab; new bar (doses, body, home, symptoms, food) with Home raised on yellow tape and a pen underline; Profile moved into Home's menu with back arrows (29) | Owner request | 29 |
 | D-74 | Injection-sheet body figure and BodyMap redrawn in the pen-outline journal style (was I-138) | 27 after-build, 28 opening | 28 — pen outline on paper, colour a little outside the lines; used = rust hatching, rested = sage wash, suggested = dashed ink-blue ring, chosen = rust fill with outer ring; zones and tap areas unchanged |
+| D-75 | Less AI feel: fewer explaining paragraphs, pen-style charts, one-line Quick add, varied headings (30) (was I-156, the AI-feel re-run) | 30 opening | 30 — I-156 done: re-scored after build at about 31/100, down from 39 (62 before). I-154 and I-155 still open |
 
 ## ⏭️ Skipped
 

@@ -34,3 +34,13 @@
 - I-154: Replace a few stock empty-state sentences with a short handwritten line ("nothing yet").
 - I-155: Slightly vary the tilt and ink of sticky notes so no two look stamped.
 - I-156: Re-run the AI-feel review after the build and keep the score in the docs.
+
+## After the build - 2026-12-02
+
+**What landed:** Fewer explaining paragraphs, pen-style charts, a one-line Quick add and varied headings. The AI-feel re-score is about 31/100, down from 39 (62 at the start).
+
+### Follow-ups (optional, nothing is built without a new request)
+1. **Give the 90-day chart end labels room.** The "you" and "avg" labels sit close to crowded points. Nudge them apart or drop one when they would touch. Helps readability; keeps the labels as the non-colour cue.
+2. **Close the gap under the water glass on Home.** It is still there. Tighten the tile or let the "+ 8 fl oz" line sit closer, so the tile looks finished.
+3. **Vary the log buttons.** Every screen still uses the same full-width dark "+ log ..." button. A different treatment per screen (pen-box, underlined word, tape label) would remove one of the last repeated patterns. Keep a 44 px target.
+4. **Re-score again after I-154 and I-155** (handwritten empty states, varied sticky notes). They are the next cheapest drops.
