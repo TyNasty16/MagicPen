@@ -54,3 +54,11 @@ Rule used: shorten, never drop the "what to do next" part.
 ### Fresh ideas (optional)
 - One "hand" helper file holding tapeLook, stickyLook and labelLook so all share a hash.
 - A dev-only sample page showing each look side by side for checking contrast.
+
+## After the build — 2026-12-03
+
+**What landed:** inked milestone stamp, varied sticky notes and small labels, and short handwritten empty-state lines, with instructions kept whole. Delivers I-139, I-154, I-155, I-170.
+
+**Follow-ups**
+- I-178: let the stamp's tilt and ink vary by milestone kind (weight, injections, streaks), so repeat pop-ups do not look identical. Helps the pop-up feel earned, not stamped out.
+- I-179: give the stamp's look a real-phone check with the longest titles and Reduce Motion, since the pop-up was never shot live (needs a round number). Prevents squeezed or clipped titles reaching you first.
