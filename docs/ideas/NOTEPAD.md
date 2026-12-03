@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (34 after-build) · Totals: 💡 133 · ✅ 79 · ⏭️ 36_
+_Last updated: 2026-12-03 (35 opening) · Totals: 💡 135 · ✅ 79 · ⏭️ 36_
 
 ---
 
@@ -145,6 +145,8 @@ _Last updated: 2026-12-02 (34 after-build) · Totals: 💡 133 · ✅ 79 · ⏭�
 | I-173 | Same in-place idea for protein: shaker shakes on the page after the food sheet closes | 34 opening | Optional; protein pop-up unchanged in 34. |
 | I-174 | Faint "+8 fl oz" flash by the water tile on each tap | 34 opening | Optional; helps count fast taps. |
 | I-175 | Check on a real iPhone that the water pour feels instant (150 ms hold) and never flickers on fast taps | 34 after-build | Optional; pair with the I-143 phone check. |
+| I-176 | One shared "hand" helper file for tapeLook, sticky look and label look (one hash, one test) | 35 opening | Optional; keeps the looks from drifting. |
+| I-177 | Dev-only sample page showing every tape, sticky and label look side by side, to check contrast | 35 opening | Optional; never shown in the app's menus. |
 | I-171 | Remove the unused realistic shaker and glass variants now the pop-ups use the pen look | 33 opening, 33 after-build | Cleanup only; check nothing else still uses them first. |
 
 ## ✅ Done
