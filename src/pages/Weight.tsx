@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 import { BackIcon, CameraIcon } from '../components/icons';
-import { Circled, KeyButton, LogButton, Tape } from '../components/journal';
+import { Circled, EmptyNote, KeyButton, LogButton, PencilLabel, Tape } from '../components/journal';
 import { ScaleDoodle, TapeMeasure, WeighInCalendar } from '../components/JournalBody';
 import PhotoViewer from '../components/PhotoViewer';
 import { Button, Card, Field, inputClass } from '../components/ui';
@@ -107,7 +107,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
             )}
             <div className="mt-2">
               {daily.length === 0 ? (
-                <p className="text-pencil">Log your first weigh-in to start your graph.</p>
+                <EmptyNote>log your first weigh-in to start your graph</EmptyNote>
               ) : points.length === 0 ? (
                 <p className="py-8 text-center text-pencil">No weigh-ins in the last {range === '7d' ? '7' : range === '30d' ? '30' : '90'} days. Choose “all” to see earlier ones.</p>
               ) : (
@@ -148,7 +148,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
 function Stat({ label, value, note, accent, tilt }: { label: string; value: number; note: string; accent?: boolean; tilt?: boolean }) {
   return (
     <div className={`hand-box px-2.5 py-2 ${tilt ? '-rotate-1' : ''}`}>
-      <p className="text-pencil">{label}</p>
+      <p><PencilLabel>{label}</PencilLabel></p>
       <p className={`font-script text-[34px] leading-none font-bold ${accent ? 'text-rust' : ''}`}>{value}</p>
       <p className="text-[15px] text-pencil">{note}</p>
     </div>

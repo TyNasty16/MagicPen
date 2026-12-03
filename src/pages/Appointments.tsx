@@ -1,3 +1,4 @@
+import { EmptyNote } from '../components/journal';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 import BottomSheet from '../components/BottomSheet';
@@ -25,7 +26,7 @@ export default function Appointments({ backHref, startAdding }: { backHref?: str
         <PlusIcon width={20} height={20} /> Add appointment
       </Button>
       {sorted.length === 0 ? (
-        <p className="px-1 text-sm text-muted">No appointments yet. Add a visit to keep notes and questions for next time.</p>
+        <EmptyNote doodle="calendar" className="px-1">no visits yet · add one to keep notes and questions for next time</EmptyNote>
       ) : (
         <ul className="space-y-2.5">
           {sorted.map((a) => (

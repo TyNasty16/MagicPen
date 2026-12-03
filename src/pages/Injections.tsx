@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react';
 import BodyMap from '../components/BodyMap';
 import BodyThumb from '../components/BodyThumb';
 import BottomSheet from '../components/BottomSheet';
-import { JournalHeader, KeyButton, LogButton, Tape, wobble } from '../components/journal';
+import { EmptyNote, JournalHeader, KeyButton, LogButton, PencilLabel, Sticky, Tape, wobble } from '../components/journal';
 import { Button, Field, inputClass } from '../components/ui';
 import { db, listInjections, saveInjection, type Injection, type Profile, type Site } from '../db/db';
 import { fromLocalInput, shortDate, toLocalInput } from '../lib/dates';
@@ -32,8 +32,8 @@ export default function Injections({ profile, backHref, startAdding }: { profile
     <div className="space-y-5 pt-1">
       <JournalHeader title="Doses" backHref={backHref}><span className="flex items-center gap-1"><PenDoodle /><KeyButton screen="doses" /></span></JournalHeader>
 
-      <section aria-labelledby="dose-next" className="hand-box -rotate-[0.6deg] bg-tape-butter/40 px-4 py-3">
-        <p id="dose-next" className="text-pencil">next injection</p>
+      <Sticky seed="next injection" label="Next injection">
+        <p><PencilLabel>next injection</PencilLabel></p>
         <p className="font-script text-[32px] leading-tight font-bold">
           {next ? (next.daysAway === 0 ? 'Today' : `${shortDate(next.date)} · ${next.label}`) : 'Set your injection day in Profile'}
         </p>
@@ -46,9 +46,9 @@ export default function Injections({ profile, backHref, startAdding }: { profile
             </p>
           </div>
         ) : (
-          <p className="mt-1 text-pencil">No injections logged yet.</p>
+          <EmptyNote className="mt-1">no doses logged yet</EmptyNote>
         )}
-      </section>
+      </Sticky>
 
       <LogButton look="box" onClick={() => setEditing('new')}>+ log injection</LogButton>
 

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { KEYS, type KeyScreen } from '../lib/keys';
-import { tapeLook } from '../lib/tapeStyle';
+import { labelLook, stickyLook, tapeLook } from '../lib/tapeStyle';
 import BottomSheet from './BottomSheet';
 import { BackIcon } from './icons';
 
@@ -150,5 +150,47 @@ export function HandCheck({ checked, onChange, disabled, role, 'aria-label': ari
         {checked && <path d="M8 14 C10 16 11.5 18.5 12.5 20 C15 13 19 8 25 3" fill="none" stroke="#9a3f27" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />}
       </svg>
     </span>
+  );
+}
+
+/**
+ * A sticky note (workflow 35): its angle, paper shade and a strip of tape or a folded corner come from `seed` (the
+ * note's label), so no two notes look stamped. With `href` the whole note is a link.
+ */
+export function Sticky({ seed, href, label, className = '', children }: { seed: string; href?: string; label?: string; className?: string; children: ReactNode }) {
+  const look = stickyLook(seed);
+  const fold = look.extra === 'fold';
+  // Pencil text is a shade darker on the coloured papers, so small labels keep 4.5:1 or better.
+  const style = { transform: `rotate(${look.tilt}deg)`, background: look.shade, '--color-pencil': '#5f5549', ...(fold ? { clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%)' } : {}) } as React.CSSProperties;
+  const deco = look.extra === 'tape'
+    ? <span aria-hidden className="absolute -top-2 left-[42%] h-4 w-14 rotate-3 bg-tape-blue/80" />
+    : <span aria-hidden className="absolute right-0 bottom-0 size-4 bg-[linear-gradient(135deg,#e5cfc2_50%,transparent_50%)]" />;
+  // A folded corner sits in extra bottom padding, so it never cuts a button; the clip would hide a shadow, so none there.
+  const cls = `relative block px-4 pt-3.5 text-pen no-underline ${fold ? 'pb-6' : 'pb-3.5 shadow-[0_1px_0_#d9cfbf]'} ${className}`;
+  return href
+    ? <a href={href} className={cls} style={style}>{deco}{children}</a>
+    : <section aria-label={label} className={cls} style={style}>{deco}{children}</section>;
+}
+
+/** A small pencil label that leans and sizes a touch differently from its neighbours (workflow 35). */
+export function PencilLabel({ children, className = '' }: { children: string; className?: string }) {
+  const look = labelLook(children);
+  return <span className={`inline-block text-pencil ${className}`} style={{ transform: `rotate(${look.tilt}deg)`, fontSize: look.size }}>{children}</span>;
+}
+
+const DOODLES = {
+  page: <><path d="M3 4 H21 V18 H3 Z" fill="#fffdf8" stroke="#776c5e" strokeWidth="1.3" /><path d="M6 9 H17 M6 13 H13" stroke="#cfc6b8" strokeWidth="1.2" /></>,
+  plate: <><circle cx="13" cy="11" r="8" fill="#fffdf8" stroke="#776c5e" strokeWidth="1.3" /><circle cx="13" cy="11" r="5" fill="none" stroke="#cfc6b8" strokeWidth="1" /></>,
+  calm: <path d="M4 15 C8 6 14 6 22 12" fill="none" stroke="#776c5e" strokeWidth="1.3" strokeLinecap="round" />,
+  calendar: <><rect x="4" y="5" width="18" height="14" fill="#fffdf8" stroke="#776c5e" strokeWidth="1.3" /><path d="M4 9 H22 M9 3 V7 M17 3 V7" stroke="#776c5e" strokeWidth="1.2" /></>,
+};
+
+/** A "nothing yet" line, written in pencil with a tiny doodle (workflow 35). The words carry the meaning. */
+export function EmptyNote({ doodle = 'page', children, className = '' }: { doodle?: keyof typeof DOODLES; children: ReactNode; className?: string }) {
+  return (
+    <p className={`flex items-center gap-2.5 font-script text-[22px] leading-tight text-pencil ${className}`}>
+      <svg aria-hidden width="26" height="22" viewBox="0 0 26 22" className="shrink-0">{DOODLES[doodle]}</svg>
+      <span>{children}</span>
+    </p>
   );
 }

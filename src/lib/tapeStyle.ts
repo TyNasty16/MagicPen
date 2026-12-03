@@ -29,3 +29,21 @@ export function tapeLook(text: string): TapeLook {
     torn: tornPath(h),
   };
 }
+
+export interface StickyLook { tilt: number; shade: string; extra: 'tape' | 'fold' }
+/** Sticky notes (workflow 35): each note's angle, paper shade and a strip of tape or a folded corner come from its words. */
+export function stickyLook(text: string): StickyLook {
+  const h = hash(text);
+  return {
+    tilt: [-1.4, 0.9, -0.7, 1.3][h % 4],
+    shade: ['#fff3b8', '#f9e6c8', '#f6dfd6', '#f0f0d4'][(h >>> 2) % 4], // light papers: pen ink 7:1+; Sticky darkens pencil text
+    extra: (h >>> 4) % 2 ? 'tape' : 'fold',
+  };
+}
+
+export interface LabelLook { tilt: number; size: number }
+/** Small pencil labels ("now", "lost", "to goal"…) lean and size a touch differently (workflow 35). */
+export function labelLook(text: string): LabelLook {
+  const h = hash(text);
+  return { tilt: [-2.5, -1, 1.2, 2.2][h % 4], size: [15, 16, 17, 16][(h >>> 3) % 4] };
+}

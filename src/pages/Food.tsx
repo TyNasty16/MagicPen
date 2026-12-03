@@ -5,7 +5,7 @@ import BottomSheet from '../components/BottomSheet';
 import FoodSheet from '../components/FoodSheet';
 import { ShakerDrawing } from '../components/ProteinShaker';
 import { CaloriePlate, ColourInRow, PeachDoodle } from '../components/JournalFood';
-import { HandCheck, KeyButton, Tape } from '../components/journal';
+import { EmptyNote, HandCheck, KeyButton, Tape } from '../components/journal';
 import { BackIcon, ChevronIcon } from '../components/icons';
 import { Button } from '../components/ui';
 import {
@@ -159,7 +159,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
       <section aria-labelledby="food-eaten">
         <Tape colour="sage" tilt={-1}><span id="food-eaten">{day === today ? 'Eaten today' : 'Eaten this day'}</span></Tape>
         {eaten.length === 0 ? (
-          <p className="mt-2 text-pencil">{day === today ? 'Nothing logged yet today.' : 'Nothing logged on this day.'}</p>
+          <EmptyNote doodle="plate" className="mt-2">{day === today ? 'an empty plate so far today' : 'nothing logged this day'}</EmptyNote>
         ) : (
           <ul className="mt-2">
             {eaten.map((e) => {
@@ -209,7 +209,7 @@ function MyFoods({ day, onDone }: { day: string; onDone: () => void }) {
   return (
     <BottomSheet title="My Foods" onClose={onDone} footer={<Button className="w-full" onClick={onDone}>Done</Button>}>
       <p role="status" className="mb-2 min-h-5 text-sm text-muted">{added ? `Added ${added} (1 serving). Tap it in the list to change meal or servings.` : 'Tap a food to log 1 serving.'}</p>
-      {foods && foods.length === 0 && <p className="text-sm text-muted">No saved foods yet. When logging a food, tick “Save to My Foods”.</p>}
+      {foods && foods.length === 0 && <EmptyNote>nothing saved yet · tick “Save to My Foods” when you log one</EmptyNote>}
       <ul className="divide-y divide-line">
         {foods?.map((f) => (
           <li key={f.id} className="flex items-center gap-2">

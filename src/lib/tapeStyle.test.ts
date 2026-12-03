@@ -27,3 +27,28 @@ describe('tape look for any words', () => {
     }
   });
 });
+
+import { labelLook, stickyLook } from './tapeStyle';
+
+describe('sticky and label looks (workflow 35)', () => {
+  const words = ['next injection', 'Visit tomorrow', 'Weekly weigh-in', 'Set up your profile', 'now', 'lost', 'to goal', 'x'.repeat(30), ''];
+  it('are the same for the same words and never undefined', () => {
+    for (const w of words) {
+      expect(stickyLook(w)).toEqual(stickyLook(w));
+      expect(Object.values(stickyLook(w)).every((v) => v !== undefined)).toBe(true);
+      expect(Object.values(labelLook(w)).every((v) => v !== undefined)).toBe(true);
+    }
+  });
+  it('use both decorations and only the four papers', () => {
+    const many = Array.from({ length: 40 }, (_, i) => stickyLook(`note ${i}`));
+    expect(new Set(many.map((l) => l.extra)).size).toBe(2);
+    for (const l of many) expect(['#fff3b8', '#f9e6c8', '#f6dfd6', '#f0f0d4']).toContain(l.shade);
+  });
+  it('vary between notes and stay small', () => {
+    expect(new Set(words.map((w) => JSON.stringify(stickyLook(w)))).size).toBeGreaterThan(3);
+    for (const w of words) {
+      expect(Math.abs(stickyLook(w).tilt)).toBeLessThanOrEqual(1.5);
+      expect(Math.abs(labelLook(w).tilt)).toBeLessThanOrEqual(3);
+    }
+  });
+});

@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useState } from 'react';
 import GearMenu from '../components/GearMenu';
-import { Circled, KeyButton, LogLine, Tape, Underlined } from '../components/journal';
+import { Circled, KeyButton, LogLine, PencilLabel, Sticky, Tape, Underlined } from '../components/journal';
 import { CompactNutritionRings } from '../components/NutritionRings';
 import WaterTile from '../components/WaterTile';
 import VisitCard from '../components/VisitCard';
@@ -67,10 +67,10 @@ export default function Home({ profile }: { profile: Profile }) {
       </header>
 
       {!targets ? (
-        <a href="#/profile?from=home" className="block -rotate-1 bg-[#fff3b8] px-4 py-3.5 shadow-[0_1px_0_#e6d88f]">
+        <Sticky seed="Set up your profile" href="#/profile?from=home">
           <p className="font-script text-[26px] leading-tight font-bold">Set up your profile</p>
           <p className="mt-1">Add your details to see your daily targets and injection day.</p>
-        </a>
+        </Sticky>
       ) : (
         <>
           <AlertCards symptoms={symptoms} now={now} mode="popup" />
@@ -208,8 +208,8 @@ function WeighInCard({ dayKeys, now }: { dayKeys: string[]; now: Date }) {
     },
   }[s.state];
   return (
-    <section className="-rotate-1 bg-[#fff3b8] px-4 py-3.5 shadow-[0_1px_0_#e6d88f]" aria-label="Weekly weigh-in">
-      <p className="text-[15px] text-pencil">{copy.label}</p>
+    <Sticky seed="Weekly weigh-in" label="Weekly weigh-in">
+      <p><PencilLabel>{copy.label}</PencilLabel></p>
       <p className="font-script text-[26px] leading-tight font-bold">{copy.title}</p>
       <p className="mt-1 leading-snug">{copy.body}</p>
       {s.weeks.length > 0 && (
@@ -229,7 +229,7 @@ function WeighInCard({ dayKeys, now }: { dayKeys: string[]; now: Date }) {
         <a href="#/weight?from=home&add=1" className="grid min-h-11 place-items-center bg-pen text-lg text-paper no-underline">log weigh-in</a>
         <a href="#/weight?from=home&add=1&photo=1" className="grid min-h-11 place-items-center border-[1.5px] border-dashed border-pen text-lg text-pen no-underline">+ add photo</a>
       </div>
-    </section>
+    </Sticky>
   );
 }
 

@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-02 (34 after-build) · Totals: 💡 133 · ✅ 79 · ⏭️ 36_
+_Last updated: 2026-12-03 (35 after-build) · Totals: 💡 133 · ✅ 80 · ⏭️ 36_
 
 ---
 
@@ -119,7 +119,6 @@ _Last updated: 2026-12-02 (34 after-build) · Totals: 💡 133 · ✅ 79 · ⏭�
 | I-135 | Plain mode / "Reduce wobble" switch for the journal look (no hand-drawn filter, no tape) | 27 opening | Pairs with I-80. Build the filter so it can be turned off. |
 | I-136 | Same ink look on the doctor-report PDF | 27 opening | Optional, later stage. |
 | I-137 | A switch in Settings to flip between the classic look and the journal look | Owner, 2026-11-30 | "Not yet." Until then the `classic` branch is the way back (docs/CLASSIC-VERSION.md). Doubles future build work. |
-| I-139 | Hand-drawn stamp or ink circle on the milestone pop-up | 27 after-build | Pop-up never shot in the build (needs a round number); look it over when it first appears. |
 | I-140 | Chart tooltips as small sticky notes with a hand-drawn tail | 27 after-build | Colours already match; facts only. |
 | I-141 | Bring the 7-day symptom grid back on Home | 27 after-build | Left out of 27b; Home shows only the last symptom as a log line. Optional. |
 | I-142 | Small handwritten meal tags on the flat "Eaten today" list | 27 after-build | Meal groups were dropped in 27c; tags keep the meal without headings. |
@@ -134,18 +133,19 @@ _Last updated: 2026-12-02 (34 after-build) · Totals: 💡 133 · ✅ 79 · ⏭�
 | I-151 | Check the pen underline and tape are clear with the journal look off (Plain mode) | 29 after-build | Pairs with I-135. |
 | I-152 | Add a "chosen" entry to the body-figure legend (rust fill with outer ring) | 28 after-build | Legend lists used, rested and suggested only. Optional. |
 | I-153 | Make the "rested" sage wash a little stronger on the paper | 28 after-build | Light on paper; check on a real phone first (join I-143). Optional. |
-| I-154 | Short handwritten empty-state lines ("nothing yet") in place of stock sentences | 30 opening | Optional. |
-| I-155 | Vary the tilt and ink of sticky notes so none look stamped | 30 opening | Optional. |
 | I-168 | Draw the date and time boxes by hand (calendar and clock pickers) | 32 after-build | Range choices and text boxes are already hand-drawn. Keep 44 px targets and the native picker. |
 | I-169 | Play the "+ log" draw-in once per session or day, not on every screen open | 32 after-build | Optional; only if it gets tiring. Check on a real phone (I-143). |
-| I-170 | Vary small labels the way tape headings now vary (width, tilt, ink, size) | 32 after-build | Labels stayed at 3. Pairs with I-155 and I-154. |
 | I-166 | One shared "hand-drawn part" file (check, select, input looks) so new screens stay in the journal style | 32 opening | Optional; keeps I-164 from drifting. |
 | I-167 | Quiet pen-scribble when a checkbox is ticked | 32 opening | Optional; Reduce Motion respected. |
 | I-172 | Keep a big pop-up only for the day's goal; ordinary water pours stay small in the tile | 34 opening | Optional; follows from pouring in place. |
 | I-173 | Same in-place idea for protein: shaker shakes on the page after the food sheet closes | 34 opening | Optional; protein pop-up unchanged in 34. |
 | I-174 | Faint "+8 fl oz" flash by the water tile on each tap | 34 opening | Optional; helps count fast taps. |
 | I-175 | Check on a real iPhone that the water pour feels instant (150 ms hold) and never flickers on fast taps | 34 after-build | Optional; pair with the I-143 phone check. |
+| I-176 | One shared "hand" helper file for tapeLook, sticky look and label look (one hash, one test) | 35 opening | Optional; keeps the looks from drifting. |
+| I-177 | Dev-only sample page showing every tape, sticky and label look side by side, to check contrast | 35 opening | Optional; never shown in the app's menus. |
 | I-171 | Remove the unused realistic shaker and glass variants now the pop-ups use the pen look | 33 opening, 33 after-build | Cleanup only; check nothing else still uses them first. |
+| I-178 | Vary the milestone stamp's tilt and ink by milestone kind (weight, injections, streaks) | 35 after-build | Optional; repeat pop-ups would not look identical. |
+| I-179 | Real-phone look check of the milestone stamp with the longest titles and Reduce Motion | 35 after-build | Pop-up was never shot live (needs a round number). Join the I-143 phone check. |
 
 ## ✅ Done
 
@@ -230,6 +230,7 @@ _Last updated: 2026-12-02 (34 after-build) · Totals: 💡 133 · ✅ 79 · ⏭�
 | D-77 | Hand-drawn tick boxes and drop-downs; each tape heading varied from its words; "+ log" outline draws in; Home tiles on one bottom line (32) (was I-161, I-162, I-164 in part, I-165 for headings) | 31 opening, 31 after-build | 32 — real controls kept on top for VoiceOver and keyboard; `tapeLook` tested; Reduce Motion turns the draw-in off. Range buttons, text boxes, date/time and small labels remain (I-168, I-170) |
 | D-78 | Fill pop-ups use the pen shaker and glass; water pours as a blue pen stream with pen splashes and ripples (33) | 33 opening (approach A, recommended) | 33 |
 | D-79 | Water pours in place in Home's tile and Food's glass, no pop-up, about 150 ms after the tap; "Fill pop-ups" renamed "Fill animations"; protein pop-up unchanged (34) | 34 opening (approach B, recommended) | 34 — fast taps continue from the current level; undo settles quietly; Reduce Motion just changes the level |
+| D-80 | Journal finishing touches: inked stamp on the milestone pop-up, varied sticky notes, varied small labels, short handwritten empty-state lines (was I-139, I-154, I-155, I-170) | 27 after-build, 30 opening, 32 after-build, 35 opening | 35 — `stickyLook` and `labelLook` tested; instruction lines kept whole; stamp is inline SVG, also in screen-reader text |
 
 ## ⏭️ Skipped
 

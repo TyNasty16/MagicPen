@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
-import { Tape } from './journal';
+import { EmptyNote, Tape } from './journal';
 import { getProfile, type Injection, type Symptom } from '../db/db';
 import { fromDayKey, dayKey } from '../lib/dates';
 import { symptomLabel } from '../lib/symptoms';
@@ -33,7 +33,7 @@ export default function SymptomMap({ symptoms, injections }: { symptoms: Symptom
       <Tape colour="rose" tilt={-1.5}>Last {MAP_DAYS} days</Tape>
       <div className="mt-2" />
       {shown.length === 0 ? (
-        <p className="py-2 text-pencil">Nothing logged in the last 3 days.</p>
+        <EmptyNote doodle="calm" className="py-2">a quiet 3 days, nothing logged</EmptyNote>
       ) : (
         <>
           <div className="grid items-end gap-1" style={{ gridTemplateColumns: cols }} aria-hidden>
