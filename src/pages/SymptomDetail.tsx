@@ -2,7 +2,7 @@ import { useState } from 'react';
 import InjectionWeekChart from '../components/InjectionWeekChart';
 import PatternChart from '../components/PatternChart';
 import SymptomSheet from '../components/SymptomSheet';
-import { JournalHeader, KeyButton, Tape, Underlined } from '../components/journal';
+import { EmptyNote, JournalHeader, KeyButton, Tape, Underlined } from '../components/journal';
 import type { Injection, Symptom } from '../db/db';
 import { shortDate } from '../lib/dates';
 import { tipFor } from '../lib/sideEffectText';
@@ -51,7 +51,7 @@ export default function SymptomDetail({ type, symptoms, injections, onOpenHelp }
       <section className="space-y-2" aria-labelledby="sd-weeks">
         <div><Underlined id="sd-weeks">Each injection week</Underlined></div>
         {weeks.length === 0 ? (
-          <p className="text-pencil">No injections logged in the last 8 weeks.</p>
+          <EmptyNote>no injections in the last 8 weeks</EmptyNote>
         ) : (
           <>
             <InjectionWeekChart weeks={weeks} label={label} />

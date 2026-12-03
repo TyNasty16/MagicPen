@@ -1,3 +1,4 @@
+import { Sticky } from './journal';
 import { useState } from 'react';
 import type { Appointment } from '../db/db';
 import { upcomingVisit, VISIT_DISMISS_KEY as DISMISS_KEY } from '../lib/appointments';
@@ -17,7 +18,7 @@ export default function VisitCard({ appointments, now }: { appointments: Appoint
     try { localStorage.setItem(DISMISS_KEY, today); } catch { /* storage blocked: hidden for this visit only */ }
   };
   return (
-    <section className="rotate-1 bg-[#fff3b8] px-4 py-3.5 shadow-[0_1px_0_#e6d88f]" aria-label="Appointment reminder">
+    <Sticky seed="Appointment reminder" label="Appointment reminder">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-script text-[26px] leading-tight font-bold">{visit.when === 'today' ? 'Appointment today' : 'Appointment tomorrow'}</h2>
@@ -26,6 +27,6 @@ export default function VisitCard({ appointments, now }: { appointments: Appoint
         <button type="button" onClick={dismiss} className="-mt-2 -mr-2 min-h-11 px-2 text-pencil underline">Dismiss</button>
       </div>
       <a href="#/report?from=home" className="mt-3 grid min-h-11 place-items-center bg-pen text-lg text-paper no-underline">Make report for this visit</a>
-    </section>
+    </Sticky>
   );
 }

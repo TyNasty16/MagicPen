@@ -1,5 +1,5 @@
 # Workflow 35 — Journal finishing touches
-Status: Draft
+Status: Approved (owner, 2026-12-03)
 Milestone: Post-plan polish, look only (follows workflow 32 hand-drawn controls)
 
 ## Ideas considered
@@ -61,4 +61,11 @@ Token Steward trims: sticky notes take props on their existing components (tape 
 The milestone pop-up's big block-letter title becomes a red rubber stamp pressed on slightly crooked, with the same words and the confetti still in place. The "nothing yet" messages become short handwritten pencil notes with a tiny doodle, and they still tell you what to do next, as they did before. Each sticky note gets its own tilt, paper shade, and either a strip of tape or a folded corner. Small labels like "now", "lost" and "to goal" lean slightly and vary a little in size. This changes only how the screen looks: no data, dose wording or app behaviour changes.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-03
+
+## Build notes
+- `stickyLook` and `labelLook` in `src/lib/tapeStyle.ts` (tested); `Sticky`, `PencilLabel` and `EmptyNote` in `journal.tsx`.
+- Sticky notes: Doses next injection, Home visit, weekly weigh-in and "Set up your profile". Pencil text inside a note is a shade darker (#5f5549) so small labels keep 4.5:1 on every paper; a folded corner sits in extra bottom padding so it never cuts a button.
+- Empty lines now handwritten with a doodle: Doses, Food (a day and My Foods), Symptoms map, Symptom detail weeks, Body first weigh-in, Appointments. Instructions kept; Backup, food search and chart screen-reader text unchanged.
+- Milestone pop-up: the title is an inked stamp (inline SVG, also in screen-reader text); long titles are squeezed to fit; the slam-in and confetti stay.
+- Review fixes: pencil contrast on coloured papers, fold padding, no clipped shadow, stamp font set through style.
