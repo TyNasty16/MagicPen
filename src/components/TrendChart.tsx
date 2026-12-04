@@ -1,6 +1,6 @@
 import { Area, ComposedChart, Line, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
 import { useId } from 'react';
-import { fitTrend, forecastBand, forecastReady, paceText, SHORT_HISTORY_DAYS } from '../lib/trend';
+import { fitTrend, forecastBand, forecastReady, lookAheadDays, paceText, SHORT_HISTORY_DAYS } from '../lib/trend';
 import { dayKey as dayKeyOf, fromDayKey } from '../lib/dates';
 import { usePinnedDetails } from '../lib/usePinnedDetails';
 import { doseNotesByPoint, placeDoseMarks } from '../lib/range';
@@ -94,11 +94,12 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
   // On 7 days the trend is fitted on the last 30 days (workflow 37), so the pace matches the other ranges.
   const fit = trend ? fitTrend(trend.fitPoints ?? points) : null;
   const todayMs = fromDayKey(dayKeyOf(new Date())).getTime();
-  const band = trend?.forecast && forecastReady(fit) ? forecastBand(fit, todayMs, trend.minHalf, trend.horizonDays) : [];
+  const band = trend?.forecast && forecastReady(fit) ? forecastBand(fit, todayMs, trend.minHalf, lookAheadDays(fit, trend.horizonDays ?? 28)) : [];
   if (fit) for (const r of rows) r.trend = fit.at(r.t);
   // BMI colours need at least 2 points and believable BMIs (a typing slip leaves the plain line).
   const bmiOn = bmiColoursOn(rows.map((r) => r.value), bmi?.toBmi);
-  const data = rows.map((r) => r.value).concat(band.flatMap((b) => [b.lo, b.hi]));
+  // The scale fits the weigh-ins and the dotted line's end (workflow 39); the band may run off the edge rather than squash them.
+  const data = rows.map((r) => r.value).concat(band.length ? [band.at(-1)!.mid] : []);
   const goalNear = goal !== undefined && goal >= Math.min(...data) - goalNearWithin;
   const values = goalNear ? data.concat(goal) : data;
   const step = niceStep(Math.max(...values) - Math.min(...values) + 2);
@@ -109,7 +110,8 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
   const domain: [number, number] = window
     ? [fromDayKey(window[0]).getTime(), fromDayKey(window[1]).getTime()]
     : single ? [rows[0].t - 3 * DAY, rows[0].t + 3 * DAY] : [rows[0].t, rows[rows.length - 1].t];
-  if (band.length) domain[1] = band.at(-1)!.t; // room for the next 4 weeks
+  if (band.length) domain[1] = band.at(-1)!.t; // room for the look ahead
+  if (window && !single) domain[0] = Math.max(domain[0], rows[0].t); // start at the first weigh-in in range (workflow 39)
   const marks = placeDoseMarks(doseMarks, domain[0], domain[1]);
   // Visible dose changes also appear in the tap details of the first point on or after them.
   const notes = doseNotesByPoint(rows.map((r) => r.date), marks);
@@ -140,12 +142,12 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
         className="h-56 touch-pan-y select-none [-webkit-touch-callout:none]"
         {...handlers}
         role="img"
-        aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}.${pace ? ` A straight ${pace.replace('trend about', 'trend line, about')}.` : ''}${band.length ? ` Past today it continues for ${(trend?.horizonDays ?? 28) === 7 ? 'a week' : '4 weeks'} inside a widening band, if this pace continued.` : ''}${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}
+        aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}.${pace ? ` A straight ${pace.replace('trend about', 'trend line, about')}.` : ''}${band.length ? ` Past today it continues for ${Math.round((band.at(-1)!.t - todayMs) / DAY)} days inside a widening band, if this pace continued.` : ''}${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}
       >
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartRows} margin={{ top: 30, right: 22, bottom: 0, left: -12 }}>
             <XAxis dataKey="t" type="number" scale="time" domain={domain} tickFormatter={fmtDay} tick={{ fill: AXIS_TEXT, fontSize: 13 }} axisLine={{ stroke: PEN, strokeWidth: 1.4 }} tickLine={false} minTickGap={24} />
-            <YAxis domain={[lo, hi]} ticks={ticks} tick={{ fill: AXIS_TEXT, fontSize: 13 }} axisLine={{ stroke: PEN, strokeWidth: 1.4 }} tickLine={{ stroke: PEN }} tickSize={4} width={44} />
+            <YAxis domain={[lo, hi]} allowDataOverflow ticks={ticks} tick={{ fill: AXIS_TEXT, fontSize: 13 }} axisLine={{ stroke: PEN, strokeWidth: 1.4 }} tickLine={{ stroke: PEN }} tickSize={4} width={44} />
             {goalNear && <ReferenceLine y={goal} stroke={AXIS_TEXT} strokeDasharray="4 3" strokeWidth={1.5} label={{ value: 'goal', position: 'insideBottomLeft', fill: AXIS_TEXT, fontSize: 14 }} />}
             {bmiLines.filter((l) => l.y >= lo && l.y <= hi).map((l) => (
               <ReferenceLine key={l.b} y={l.y} stroke={AXIS_TEXT} strokeDasharray="1 3" strokeWidth={1} label={{ value: `BMI ${l.b}`, position: 'insideTopRight', fill: AXIS_TEXT, fontSize: 10 }} />
