@@ -196,7 +196,12 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
           {keyEntries.map((k) => <LegendItem key={k.label} label={k.label}><svg width="18" height="10" aria-hidden><line x1="0" y1="5" x2="18" y2="5" stroke={k.colour} strokeWidth="3" strokeLinecap="round" /></svg></LegendItem>)}
         </div>
       )}
-      {trend && <p className="font-script text-[17px] leading-none text-pencil">{monthText}</p>}
+      {trend && (
+        <div className="flex items-baseline justify-between gap-3 font-script text-[17px] leading-none">
+          <span className="text-pencil">{monthText}</span>
+          {patchText && <span style={{ color: falling ? SAGE_TEXT : PEN }}>{patchText}</span>}
+        </div>
+      )}
       <div
         ref={box}
         className="h-56 touch-pan-y select-none [-webkit-touch-callout:none]"
@@ -232,9 +237,6 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
               <pattern id={`${hatch}g`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke={AXIS_TEXT} strokeWidth="1" opacity=".45" /></pattern>
             </defs>
             {curve && <Area dataKey="patch" type="monotone" stroke={falling ? SAGE : AXIS_TEXT} strokeOpacity={0.6} strokeWidth={0.8} fill={`url(#${hatch}${falling ? 's' : 'g'})`} isAnimationActive={false} activeDot={false} connectNulls={false} />}
-            {curve && startLevel !== undefined && patchText && (
-              <ReferenceDot x={(firstT + lastT) / 2} y={startLevel} r={0} label={<EndLabel text={patchText} colour={falling ? SAGE_TEXT : PEN} above={false} centred />} />
-            )}
             {short && guessRows.length > 0 && <Area dataKey="band" stroke={TREND} strokeOpacity={0.2} strokeWidth={0.8} fill={`url(#${hatch}b)`} fillOpacity={1} isAnimationActive={false} activeDot={false} connectNulls={false} />}
             {curve && <Line dataKey="value" stroke="none" dot={false} activeDot={false} isAnimationActive={false} legendType="none" tooltipType="none"><ErrorBar dataKey="stem" direction="y" width={0} stroke={PEN} strokeWidth={1} /></Line>}
             {guessRows.length > 0 && <Line dataKey="guess" stroke={TREND} strokeWidth={2} strokeDasharray="7 5" dot={false} activeDot={false} isAnimationActive={false} connectNulls />}
