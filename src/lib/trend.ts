@@ -5,6 +5,8 @@ import { fromDayKey } from './dates';
 
 const DAY = 864e5;
 export const FORECAST_DAYS = 28;
+/** How far ahead the chart looks (workflow 38): as far as the range looks back, capped at 4 weeks (owner). */
+export const horizonFor = (range: string) => (range === '7d' ? 7 : FORECAST_DAYS);
 
 export interface TrendFit { slope: number; at: (t: number) => number; sd: number; n: number; spanDays: number }
 export interface TrendPointIn { date: string; value: number }
@@ -37,10 +39,11 @@ export const SHORT_HISTORY_DAYS = 21;
  * The "maybe" band, from today out 4 weeks: about 80% of weigh-ins fall inside today's width, and it widens with time.
  * A short or sparse history widens it more (workflow 37), because early guesses move more.
  */
-export function forecastBand(fit: TrendFit, todayMs: number, minHalf: number, stepDays = 2): { t: number; mid: number; lo: number; hi: number }[] {
+export function forecastBand(fit: TrendFit, todayMs: number, minHalf: number, horizonDays = FORECAST_DAYS): { t: number; mid: number; lo: number; hi: number }[] {
+  const stepDays = horizonDays <= 7 ? 1 : 2;
   const base = Math.max(minHalf, 1.28 * fit.sd) * Math.max(1, Math.sqrt(14 / fit.spanDays)) * Math.max(1, Math.sqrt(6 / fit.n));
   const out = [];
-  for (let k = 0; k <= FORECAST_DAYS; k += stepDays) {
+  for (let k = 0; k <= horizonDays; k += stepDays) {
     const t = todayMs + k * DAY, mid = fit.at(t), half = base * (1 + k / FORECAST_DAYS);
     out.push({ t, mid, lo: mid - half, hi: mid + half });
   }
@@ -79,8 +82,8 @@ export function goalText(fit: TrendFit | null, latest: number | undefined, goal:
 }
 
 /** "Jan 1: about 268.1 lb" — where the trend line ends, 4 weeks from today (short form, owner 2026-12-04). */
-export function fourWeekText(fit: TrendFit | null, unit: string, today: Date): string | null {
+export function fourWeekText(fit: TrendFit | null, unit: string, today: Date, horizonDays = FORECAST_DAYS): string | null {
   if (!forecastReady(fit) || steep(fit, unit)) return null;
-  const end = new Date(today.getTime() + FORECAST_DAYS * DAY);
+  const end = new Date(today.getTime() + horizonDays * DAY);
   return `${end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}: about ${r1(fit.at(end.getTime()))} ${unit}`;
 }

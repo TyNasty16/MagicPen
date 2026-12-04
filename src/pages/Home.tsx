@@ -1,3 +1,4 @@
+import { horizonFor } from '../lib/trend';
 import { TrendNotes } from '../components/TrendNotes';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useState } from 'react';
@@ -130,6 +131,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
   const points = filterRange(all, range);
   // The trend uses at least the last 30 days, so a 7-day view still has a steady pace (workflow 37).
   const fitPoints = range === '7d' ? filterRange(all, '30d') : undefined;
+  const horizonDays = horizonFor(range); // 7 days ahead on 7d, else 4 weeks (workflow 38)
   const from = rangeStart(range);
   const changeLine = rangeChange(daily, range, u);
   const fns = status === 'ok' ? bmiChart(profile.heightCm!, u) : undefined;
@@ -158,7 +160,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
           {daily.length > 1 && (
             <div className="mt-3">
               <Circled label="Graph range" value={range} onChange={setRange} options={RANGES.map((r) => ({ id: r.id, label: r.id === 'all' ? 'all' : r.id, aria: r.label }))} />
-              <TrendNotes changeLine={changeLine} points={points} fitPoints={fitPoints} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
+              <TrendNotes changeLine={changeLine} points={points} fitPoints={fitPoints} horizonDays={horizonDays} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
             </div>
           )}
           <div className="mt-3">
@@ -169,7 +171,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
                 <TrendChart
                   points={points}
                   seriesLabel="Weigh-ins"
-                  trend={{ forecast: true, minHalf: u === 'imperial' ? 0.5 : 0.25, fitPoints }}
+                  trend={{ forecast: true, minHalf: u === 'imperial' ? 0.5 : 0.25, fitPoints, horizonDays }}
                   pointLabel="Weigh-in"
                   unit={unit}
                   goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)}
