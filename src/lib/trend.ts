@@ -51,7 +51,10 @@ export function paceText(fit: TrendFit | null, unit: string): string | null {
 
 const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 
-/** The goal line above the chart. The pace ±20% gives a month range; nothing past a year; never a single day. */
+/**
+ * The goal line above the chart: the most likely month, then the range from the pace ±20% (owner, 2026-12-04: a date
+ * reads better than "more than a year"). Months only, never a single day; a plain line past 3 years.
+ */
 export function goalText(fit: TrendFit | null, latest: number | undefined, goal: number | undefined, unit: string, today: Date): string | null {
   if (goal === undefined || latest === undefined) return null;
   if (latest <= goal) return 'You’re at or below your goal weight.';
@@ -60,8 +63,16 @@ export function goalText(fit: TrendFit | null, latest: number | undefined, goal:
   if (perWeek > -0.1) return 'No goal estimate right now: your trend isn’t heading down.';
   const weeks = (rate: number) => (latest - goal) / rate;
   const soon = weeks(-perWeek * 1.2), late = weeks(-perWeek * 0.8);
-  if (late * 7 > 365) return 'At this pace, your goal is more than a year away.';
+  const likely = weeks(-perWeek);
+  if (likely * 7 > 3 * 365) return 'At this pace, your goal is more than 3 years away.';
   const at = (w: number) => new Date(today.getTime() + w * 7 * DAY);
-  const a = month(at(soon)), b = month(at(late));
-  return `At this pace, your goal (${goal} ${unit}) is around ${a === b ? a : `${a} – ${b}`}.`;
+  const m = month(at(likely)), a = month(at(soon)), b = month(at(late));
+  return `At this pace, your goal (${goal} ${unit}) is around ${m}${a === b ? '' : ` (${a} – ${b})`}.`;
+}
+
+/** "If this pace continued: about 268.1 lb by Jan 1" — where the trend line ends, 4 weeks from today. */
+export function fourWeekText(fit: TrendFit | null, unit: string, today: Date): string | null {
+  if (!forecastReady(fit)) return null;
+  const end = new Date(today.getTime() + FORECAST_DAYS * DAY);
+  return `If this pace continued: about ${r1(fit.at(end.getTime()))} ${unit} by ${end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
 }

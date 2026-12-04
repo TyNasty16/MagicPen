@@ -1,4 +1,4 @@
-import { fitTrend, goalText, paceText } from '../lib/trend';
+import { fitTrend, fourWeekText, goalText, paceText } from '../lib/trend';
 import type { Range } from '../lib/range';
 
 /**
@@ -9,10 +9,12 @@ export function TrendNotes({ points, range, unit, goal }: { points: { date: stri
   const fit = fitTrend(points);
   const pace = paceText(fit, unit);
   const goalLine = range === '7d' ? null : goalText(fit, points.at(-1)?.value, goal, unit, new Date());
-  if (!pace && !goalLine) return null;
+  const soon = range === '7d' ? null : fourWeekText(fit, unit, new Date());
+  if (!pace && !goalLine && !soon) return null;
   return (
     <>
       {pace && <p className="text-pencil">{pace}</p>}
+      {soon && <p className="text-pen">{soon}</p>}
       {goalLine && <p className="font-script text-[22px] leading-tight">{goalLine}</p>}
     </>
   );

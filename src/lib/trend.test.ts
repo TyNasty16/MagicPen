@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitTrend, forecastBand, forecastReady, goalText, paceText } from './trend';
+import { fitTrend, forecastBand, forecastReady, fourWeekText, goalText, paceText } from './trend';
 
 const series = (days: number, start: number, perDay: number, wiggle = 0) =>
   Array.from({ length: days / 2 + 1 }, (_, i) => {
@@ -31,12 +31,17 @@ describe('weight trend (workflow 36)', () => {
   });
   it('gives a month range for the goal, or a plain reason why not', () => {
     const fit = fitTrend(series(30, 278, -0.17, 0.4));
-    expect(goalText(fit, 272.9, 260, 'lb', today)).toMatch(/^At this pace, your goal \(260 lb\) is around \w{3} 2027( – \w{3} 2027)?\.$/);
-    expect(goalText(fit, 272.9, 220.5, 'lb', today)).toBe('At this pace, your goal is more than a year away.');
+    expect(goalText(fit, 272.9, 260, 'lb', today)).toMatch(/^At this pace, your goal \(260 lb\) is around \w{3} 2027( \(\w{3} 20\d\d – \w{3} 2027\))?\.$/);
+    expect(goalText(fit, 272.9, 220.5, 'lb', today)).toMatch(/^At this pace, your goal \(220\.5 lb\) is around \w{3} 2027 \(\w{3} 2027 – \w{3} 2028\)\.$/);
+    expect(goalText(fit, 500, 220.5, 'lb', today)).toBe('At this pace, your goal is more than 3 years away.');
     expect(goalText(fit, 219, 220.5, 'lb', today)).toBe('You’re at or below your goal weight.');
     expect(goalText(fitTrend(series(30, 200, 0.05)), 205, 190, 'lb', today)).toBe('No goal estimate right now: your trend isn’t heading down.');
     expect(goalText(fitTrend(series(10, 200, -0.2)), 198, 190, 'lb', today)).toBe('Log 3 weeks of weigh-ins to see where your trend is heading.');
     expect(goalText(fit, 272.9, undefined, 'lb', today)).toBeNull();
+  });
+  it('gives the 4-week point with a date, only when ready', () => {
+    expect(fourWeekText(fitTrend(series(30, 278, -0.17)), 'lb', today)).toMatch(/^If this pace continued: about \d+(\.\d)? lb by Dec 30$/);
+    expect(fourWeekText(fitTrend(series(10, 278, -0.17)), 'lb', today)).toBeNull();
   });
   it('never mentions doses', () => {
     const fit = fitTrend(series(30, 278, -0.17));
