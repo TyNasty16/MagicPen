@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-04 (39 after-build) · Totals: 💡 139 · ✅ 84 · ⏭️ 38_
+_Last updated: 2026-12-04 (40 opening) · Totals: 💡 142 · ✅ 84 · ⏭️ 38_
 
 ---
 
@@ -152,6 +152,9 @@ _Last updated: 2026-12-04 (39 after-build) · Totals: 💡 139 · ✅ 84 · ⏭�
 | I-187 | Add a small "4 weeks ahead" label at the end of the dotted forecast on 30d, 90d and All, so the shorter reach is clear | 38 after-build | Facts only. Optional. |
 | I-185 | Look at the wide early band (3 to 4 weigh-ins) on a real phone with real data | 37 after-build | Check it reads as a loose guess, not a broken chart. Join the I-143 phone check. |
 | I-188 | Keep dose-change marks that fall before the first weigh-in in range visible (e.g. a small "earlier dose change" note at the left edge) | 39 after-build | Known from 39: those marks now drop out of view. Facts only. Optional. |
+| I-189 | Dashed part of the curve drawn with a slight pen wobble so the guess looks sketched | 40 opening | Optional; off with Plain mode (I-135). |
+| I-190 | Tap the "lost" patch to see the two trend values it measures | 40 opening | Facts only; pairs with I-111. Optional. |
+| I-191 | Tiny "curve based on N weigh-ins" note when the chart has under 5 points | 40 opening | Keeps a thin curve from reading as certain. Optional. |
 
 ## ✅ Done
 

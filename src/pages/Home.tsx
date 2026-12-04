@@ -1,4 +1,4 @@
-import { horizonFor } from '../lib/trend';
+import { chartStyleFor } from '../lib/trend';
 import { TrendNotes } from '../components/TrendNotes';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useState } from 'react';
@@ -21,7 +21,6 @@ import { effectiveTargets } from '../lib/profileTargets';
 import { displayWeight, round1, weightUnit } from '../lib/units';
 import { BMI_HINT, bmiCategory, bmiChart, bmiColourStatus, bmiCat, bmiColour, bmiColoursOn, currentBmi, plausibleBmi } from '../lib/body';
 import { doseChanges, doseMarkLabel, filterRange, rangeStart, RANGES, type Range } from '../lib/range';
-import { rangeChange } from '../lib/weightChange';
 
 // The chart library loads only when the chart is drawn, so Home opens fast.
 const TrendChart = lazy(() => import('../components/TrendChart'));
@@ -131,9 +130,8 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
   const points = filterRange(all, range);
   // The trend uses at least the last 30 days, so a 7-day view still has a steady pace (workflow 37).
   const fitPoints = range === '7d' ? filterRange(all, '30d') : undefined;
-  const horizonDays = horizonFor(range); // 7 days ahead on 7d, else 4 weeks (workflow 38)
+  const style = chartStyleFor(range); // curve smoothness and look-ahead per range (workflows 38, change 40)
   const from = rangeStart(range);
-  const changeLine = rangeChange(daily, range, u);
   const fns = status === 'ok' ? bmiChart(profile.heightCm!, u) : undefined;
   // The coloured category shows only when the chart below shows colours too (with the CDC note).
   const showBmi = bmiNow !== undefined && plausibleBmi(bmiNow) && bmiColoursOn(points.map((p) => p.value), fns?.toBmi);
@@ -160,7 +158,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
           {daily.length > 1 && (
             <div className="mt-3">
               <Circled label="Graph range" value={range} onChange={setRange} options={RANGES.map((r) => ({ id: r.id, label: r.id === 'all' ? 'all' : r.id, aria: r.label }))} />
-              <TrendNotes changeLine={changeLine} points={points} fitPoints={fitPoints} horizonDays={horizonDays} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
+              <TrendNotes points={points} fitPoints={fitPoints} style={style} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
             </div>
           )}
           <div className="mt-3">
@@ -171,7 +169,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
                 <TrendChart
                   points={points}
                   seriesLabel="Weigh-ins"
-                  trend={{ forecast: true, minHalf: u === 'imperial' ? 0.5 : 0.25, fitPoints, horizonDays }}
+                  trend={{ forecast: true, minHalf: u === 'imperial' ? 0.5 : 0.25, fitPoints, style }}
                   pointLabel="Weigh-in"
                   unit={unit}
                   goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)}
