@@ -17,6 +17,7 @@ Replace the straight trend line with a smooth curve through the weigh-ins, plus 
 - Hatched sage "lost" patch labelled with the amount (e.g. "−0.9 lb this week"). If the trend rose: plain pencil-grey "+" label, no red.
 - Light day columns with dates along the top (no overlapping labels), a month label, finer ticks on 7d, weight beside each dot on 7d only.
 - Pace text and 4-week point use the curve's end slope and today's trend value; the goal date stays on the straight fit. "Lost" label replaces the "weight change in the last N days" line.
+- Touch: tapping a weigh-in pins its details, as today. Sliding across the line moves the highlight dot to dot, and each stop shows that weigh-in's date and weight. Tapping away or tapping the same dot again clears the pin. The curve, stems and patch do not move when touched.
 - Kept as they are: dose lines, goal line, BMI colour, tap-to-pin, aria text, "?" key.
 
 ## Out of scope
@@ -42,9 +43,11 @@ Replace the straight trend line with a smooth curve through the weigh-ins, plus 
 - The goal date is unchanged from before.
 
 ## Tests
+- Automatic: pin and highlight logic for tap and slide, if it can be unit-tested; otherwise covered by the by-hand check below.
 - Automatic (smoothing function): curve passes near the data; a plateau stays flat; fewer than 3 weigh-ins gives the straight line; end slope is negative for a falling series and positive for a rising one.
 
 ## Risks & open questions
+- Tap and slide behaviour is taken from the current chart, not redesigned.
 - Owner to confirm with approval: faint band only under 3 weeks; label reads "−X lb this week" when down and "+X lb this week" when up.
 
 ## In plain English
