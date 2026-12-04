@@ -1,5 +1,5 @@
 # Workflow 40 — Curved trend chart
-Status: Awaiting approval
+Status: Approved (owner, 2026-12-04)
 Milestone: Post-plan polish, weight chart only
 
 ## Ideas considered
@@ -55,4 +55,4 @@ Replace the straight trend line with a smooth curve through the weigh-ins, plus 
 The weight chart's straight "trend" line (one straight line drawn as close as possible to all your weigh-ins) becomes a gently curved line that follows your weigh-ins more closely. A short thin line links each weigh-in dot to the curve, so you can see how far each day sat from the trend. If your trend has gone down over the past week, a soft green-grey striped block shows the amount lost, such as "−0.9 lb this week" (or "in 30 days" on the longer views). If it has gone up, a plain grey "+" label appears instead, with no red. Faint day columns with dates run along the top, and the 7-day view also shows each dot's weight. Your goal date, dose markers and goal line stay as they are. With fewer than three weigh-ins, the chart still draws a straight line. Nothing new is sent off the phone, and no dose advice is added.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-04 ("Approved"), with both details as suggested
