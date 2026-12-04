@@ -25,3 +25,11 @@
 - No dose wording anywhere, no "you should" advice. Any "what's a healthy pace" text needs sourced wording; leave it out.
 - No new data leaves the device; $0.
 - Update tests in `src/lib/trend.ts` callers (`TrendNotes.tsx`, `TrendChart.tsx`) that assume the 21-day gate and the 7d exclusion.
+
+## After the build — 2026-12-04
+
+**What landed:** the trend line, pace, 4-week point and goal estimate now show from the weigh-ins you already have, with no 3-week wait.
+
+**Follow-ups**
+1. **Goal date from the trend's value today** (I-184). It counts from your last weigh-in, so an old last weigh-in makes the date a little optimistic. Counting from where the trend stands today fixes it. Found in review.
+2. **Check the wide early band on a real phone** (I-185). With only 3 or 4 weigh-ins the band is wide by design. Look at it with real data to see it reads as "loose guess", not as a broken chart.
