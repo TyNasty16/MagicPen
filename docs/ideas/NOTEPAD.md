@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-03 (35 after-build) · Totals: 💡 133 · ✅ 80 · ⏭️ 36_
+_Last updated: 2026-12-04 (36 opening) · Totals: 💡 133 · ✅ 80 · ⏭️ 38_
 
 ---
 
@@ -111,8 +111,6 @@ _Last updated: 2026-12-03 (35 after-build) · Totals: 💡 133 · ✅ 80 · ⏭�
 | I-123 | Same 5-second Undo chip after other quick logs (weigh-in, "barely ate" already has one) | 23 after-build | Reuses the water Undo chip pattern. Optional. |
 | I-124 | Show the pinned chart point with a slightly larger dot, and let arrow keys move it | 24 opening | Optional; pairs with I-116. |
 | I-125 | Let a mouse click keep the chart details on a computer (today only hover shows them) | 24 after-build | A click does not pin because the chart drops its point when the mouse leaves. Optional. |
-| I-127 | One shared "average, then cut to range" helper used by both the Home and Body weight charts | 25 opening | Optional; keeps the two charts from drifting apart. |
-| I-128 | Quiet line "Average needs 2 or more weigh-ins" when a short range hides the 7-day average line | 25 after-build | Facts only. Optional. |
 | I-126 | Check pinned chart details are read out by screen readers (polite live region) | 24 after-build | Details now stay up, so this matters more. Pairs with I-116. |
 | I-129 | Add the date to dose-change labels on the weight chart ("Start 0.25 mg · Nov 24") | Owner, 2026-11-30 | Your idea after the 7-day chart looked off: the line was on the right day, but the chart did not say which. |
 | I-130 | Show the date on the bottom axis under each dose-change line | Owner, 2026-11-30 | Same reason as I-129; pairs with it. |
@@ -146,6 +144,8 @@ _Last updated: 2026-12-03 (35 after-build) · Totals: 💡 133 · ✅ 80 · ⏭�
 | I-171 | Remove the unused realistic shaker and glass variants now the pop-ups use the pen look | 33 opening, 33 after-build | Cleanup only; check nothing else still uses them first. |
 | I-178 | Vary the milestone stamp's tilt and ink by milestone kind (weight, injections, streaks) | 35 after-build | Optional; repeat pop-ups would not look identical. |
 | I-179 | Real-phone look check of the milestone stamp with the longest titles and Reduce Motion | 35 after-build | Pop-up was never shot live (needs a round number). Join the I-143 phone check. |
+| I-180 | Touch the dotted forecast to read "If this pace continued: about 168 lb around Jan 12" | 36 opening | Facts only, same touch rule as chart details; also a screen-reader route. Optional. |
+| I-181 | "Show trend forecast" on/off switch in Settings (goal estimate and dotted line together) | 36 opening | Some people find predictions stressful; on by default, stored on the phone. Optional. |
 
 ## ✅ Done
 
@@ -272,6 +272,8 @@ _Last updated: 2026-12-03 (35 after-build) · Totals: 💡 133 · ✅ 80 · ⏭�
 | S-34 | Report-only questions, not saved (approach 3) | 09 opening | Not a real option: text would be lost after the PDF or a reload |
 | S-35 | Edit older visits' questions from the report with custom dates | 09 plan question | Owner decision: "No" — the box shows only for "Since last appointment" |
 | S-36 | Opt-in photo backup to Dropbox (was I-56) | 10 after-build | Owner decision 2026-11-27 (11): photos stay out of backups; the "never photos" rule stands |
+| S-37 | One shared "average, then cut to range" helper for the weight charts (was I-127) | 25 opening | Superseded: owner dropped the 7-day average (36); the trend line replaces it |
+| S-38 | "Average needs 2 or more weigh-ins" line (was I-128) | 25 after-build | Superseded: owner dropped the 7-day average (36) |
 
 ---
 
