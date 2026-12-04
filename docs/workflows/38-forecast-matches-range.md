@@ -1,5 +1,5 @@
 # Workflow 38 — Forecast follows the date range
-Status: Draft
+Status: Approved (owner, 2026-12-04, with a cap: "Let's cap it at 4 weeks")
 Milestone: Post-plan polish (follows workflows 36 and 37)
 
 ## Ideas considered
@@ -52,4 +52,11 @@ Token Steward trims: screenshots of 7d and 90d only; one looped test over the fo
 The weight chart now matches the range you pick. On 7 days it shows the last 7 days of weigh-ins plus a guess for 7 days ahead, 30 days shows 30 back and 30 ahead, and 90 days shows 90 back and 90 ahead. "All" stays as it is. The date line above the chart uses the same span, so on 7 days it reads something like "Dec 11: about 272 lb." The shaded band still gets wider the further ahead it goes, because guesses far in the future are less certain.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-04
+
+## Owner decision after mockups
+- 90 days back and 90 ahead was too hard to read. The owner capped the look ahead at 4 weeks: 7d → 7 days ahead; 30d, 90d and all → 28 days ahead. The chart's x-axis follows: the chosen range back from today plus that span ahead.
+
+## Build notes
+- `horizonFor(range)` in `src/lib/trend.ts` (7d → 7 days, otherwise 4 weeks); `forecastBand` and the dated line take the horizon; Home and Body pass it. The band widens on the same scale whatever the horizon. Tested over all four ranges.
+- Review fix: the chart's screen-reader summary says "a week" on 7 days instead of "4 weeks".

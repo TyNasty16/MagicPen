@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitTrend, forecastBand, forecastReady, fourWeekText, goalText, paceText } from './trend';
+import { fitTrend, forecastBand, forecastReady, fourWeekText, goalText, horizonFor, paceText } from './trend';
 
 const series = (days: number, start: number, perDay: number, wiggle = 0) =>
   Array.from({ length: days / 2 + 1 }, (_, i) => {
@@ -51,6 +51,15 @@ describe('weight trend (workflow 36)', () => {
   it('gives the 4-week point with a date, only when ready', () => {
     expect(fourWeekText(fitTrend(series(30, 278, -0.17)), 'lb', today)).toMatch(/^Dec 30: about \d+(\.\d)? lb$/);
     expect(fourWeekText(fitTrend(series(2, 278, -0.17)), 'lb', today)).toBeNull();
+  });
+  it('looks ahead as far as the range, capped at 4 weeks (workflow 38)', () => {
+    const fit = fitTrend(series(30, 278, -0.17))!;
+    for (const [range, days, last] of [['7d', 7, 'Dec 9'], ['30d', 28, 'Dec 30'], ['90d', 28, 'Dec 30'], ['all', 28, 'Dec 30']] as const) {
+      expect(horizonFor(range)).toBe(days);
+      const band = forecastBand(fit, today.getTime(), 0.5, days);
+      expect(Math.round((band.at(-1)!.t - today.getTime()) / 864e5)).toBe(days);
+      expect(fourWeekText(fit, 'lb', today, days)).toMatch(new RegExp(`^${last}: about`));
+    }
   });
   it('never mentions doses', () => {
     const fit = fitTrend(series(30, 278, -0.17));

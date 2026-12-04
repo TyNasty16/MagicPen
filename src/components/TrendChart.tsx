@@ -33,7 +33,7 @@ interface Props {
   pointLabel?: string; // tap details for one point: "Weigh-in"; defaults to seriesLabel
   unit: string;
   /** Weight chart only (workflow 36): draw the trend, and the 4-week forecast band when there is enough data. */
-  trend?: { forecast: boolean; minHalf: number; fitPoints?: TrendPoint[] };
+  trend?: { forecast: boolean; minHalf: number; fitPoints?: TrendPoint[]; horizonDays?: number };
   goal?: number;
   goalNearWithin?: number; // draw the goal line only when within this distance of the data
   window?: [string, string]; // fixed x range (range toggle); data-fitted when omitted
@@ -94,7 +94,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
   // On 7 days the trend is fitted on the last 30 days (workflow 37), so the pace matches the other ranges.
   const fit = trend ? fitTrend(trend.fitPoints ?? points) : null;
   const todayMs = fromDayKey(dayKeyOf(new Date())).getTime();
-  const band = trend?.forecast && forecastReady(fit) ? forecastBand(fit, todayMs, trend.minHalf) : [];
+  const band = trend?.forecast && forecastReady(fit) ? forecastBand(fit, todayMs, trend.minHalf, trend.horizonDays) : [];
   if (fit) for (const r of rows) r.trend = fit.at(r.t);
   // BMI colours need at least 2 points and believable BMIs (a typing slip leaves the plain line).
   const bmiOn = bmiColoursOn(rows.map((r) => r.value), bmi?.toBmi);
@@ -140,7 +140,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
         className="h-56 touch-pan-y select-none [-webkit-touch-callout:none]"
         {...handlers}
         role="img"
-        aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}.${pace ? ` A straight ${pace.replace('trend about', 'trend line, about')}.` : ''}${band.length ? ' Past today it continues for 4 weeks inside a widening band, if this pace continued.' : ''}${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}
+        aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}.${pace ? ` A straight ${pace.replace('trend about', 'trend line, about')}.` : ''}${band.length ? ` Past today it continues for ${(trend?.horizonDays ?? 28) === 7 ? 'a week' : '4 weeks'} inside a widening band, if this pace continued.` : ''}${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}
       >
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartRows} margin={{ top: 30, right: 22, bottom: 0, left: -12 }}>
