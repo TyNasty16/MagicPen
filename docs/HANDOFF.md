@@ -1,0 +1,161 @@
+# Steady — handoff
+
+Read this first in any new session. It says what the app is, where things live, how changes are made, and what is still open. For full detail, follow the links; this file does not repeat the workflow documents.
+
+Last updated: 2026-12-04, after change 40 went live (PR #47, merged).
+
+## 1. What the app is
+
+Steady is a personal GLP-1 tracker (weekly semaglutide: Wegovy, with Ozempic also loggable). It is an installable web app (PWA).
+
+- Live: https://tynasty16.github.io/MagicPen/ (GitHub Pages, deployed from `main` by `.github/workflows/deploy-pages.yml`).
+- Repo: `TyNasty16/MagicPen`, public (made public for Pages, owner decision 2026-11-25).
+- Stack: Vite, React 18, TypeScript, Tailwind v4, Dexie (IndexedDB), Recharts, vite-plugin-pwa, Vitest.
+- Cost target: $0 a month. No paid services.
+
+## 2. Product rules (never break these)
+
+These come from `CLAUDE.md` and the owner's plan (`docs/PLAN.md`).
+
+1. **The app logs. It never recommends.** No dose advice, no dose increases, no "best" dose. Doses are shown as logged. Dose wording comes only from cited official sources (label text).
+2. **Health data stays on the device.** It leaves the phone only as:
+   - an encrypted backup, made on the phone with the owner's password, sent to the owner's own Dropbox app folder (never photos, never the password);
+   - files the owner chooses to share (for example the doctor report).
+   The Dropbox App secret is never used.
+3. **No analytics.** No third-party calls except Open Food Facts (food search) and Dropbox (sign-in and backup only).
+4. **Style is clinical and calm.** Medical wording is cited. Safety wording (disclaimer, About, When to get help, alert footer, backup and password wording, report-sharing warning) does not change without the owner's say-so.
+5. **Cost stays at $0.**
+
+## 3. How to work on this repo (the required process)
+
+Every change follows these steps, in order. Do not skip one without the owner's say-so. Agent definitions are in `.claude/agents/`.
+
+0. **ideas** (opening pass): brainstorm options → `docs/ideas/NN-slug.md`. Words only; mockups only when the owner asks.
+1. **workflow-planner**: picks a direction → `docs/workflows/NN-slug.md`, linking the ideas file.
+2. **token-steward** reviews the plan; apply its trims.
+3. **plain-explainer** fills the plan's "In plain English" section.
+4. Send the plan to the owner. **Do not build until the owner approves**; then set `Status: Approved` and tick the approval line.
+5. Build on the working branch.
+6. **code-reviewer** (model: sonnet) reviews the diff before commit; fix what it finds.
+7. Commit and push. **plain-explainer** writes the short completion summary for the owner.
+8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
+9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
+
+Numbering: workflow and ideas files use the next number (currently 41 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last done row is D-84 and the notepad lists 142 open, 84 done, 38 skipped.
+
+Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
+
+### Git and PR rules
+- Work on `claude/glp1-tracker-planning-egjfyq`. Push only to this branch.
+- After a PR merges, restart the branch from `main`: `git fetch origin main && git checkout -B claude/glp1-tracker-planning-egjfyq origin/main`, then push with `--force-with-lease` if needed.
+- Do not create a PR unless the owner asks ("Go online"). Do not poll or sleep on PR activity; use PR subscriptions.
+- After merge, check the deploy. Use `gh api "repos/TyNasty16/MagicPen/actions/workflows/deploy-pages.yml/runs?per_page=1"`.
+- Commit trailers (end every commit message with these, and no model names elsewhere):
+  ```
+  Co-Authored-By: <model> <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/<session>
+  ```
+- PR bodies end with the "Generated with Claude Code" line and the session URL.
+- No `gh` porcelain (`gh pr`, `gh issue`, `gh repo view`) in this environment. Use `gh api` REST. The GitHub MCP is retired for this repo.
+
+### Commands
+- `npm test` — Vitest (495 tests at change 40).
+- `npx tsc --noEmit -p .` — typecheck. `npm run build` runs typecheck then the production build.
+- `npx vite --port 5173` — dev server, used for mocked iPhone screenshots (Playwright, `devices['iPhone 13']`, `deviceScaleFactor` 2 for screenshots the owner will see).
+- The app reads data from IndexedDB, so mocked screenshot scripts seed it with `db` from `/src/db/db.ts`.
+
+## 4. Where things live
+
+| Area | Files |
+|---|---|
+| Pages | `src/pages/`: Home, Injections (doses), Weight (weight & body), Measurements, Symptoms, SymptomDetail, Food, Profile, Settings, Backup, Appointments, DoctorReport, Disclaimer |
+| Shared look | `src/components/journal.tsx` (tape, circled "?" keys, underlines, pen fills), `ui.tsx` (Button, Card, Field, Select), `BottomBar.tsx`, `BottomSheet`, `HelpBox`, `AlertCards`, `GearMenu` |
+| Charts | `TrendChart.tsx` (weight), `TrendNotes.tsx`, `PatternChart`, `InjectionWeekChart`, `SymptomMap`, `BodyMap` and `bodyFigure.ts` |
+| Maths and rules | `src/lib/trend.ts` (curve, straight fit, pace, goal, 4-week point), `nextDose.ts`, `targets.ts`, `nutrition.ts`, `symptomAlerts.ts`, `milestones.ts`, `range.ts` |
+| Data | `src/db/db.ts` (Dexie, schema versions), `src/lib/backup/`, `src/lib/appointments.ts` |
+| Drugs | `src/lib/drugs.ts` (Wegovy and Ozempic dose strengths, logging only) |
+| Food | `src/lib/offSearch.ts`, `offClient.ts` (Open Food Facts) |
+| Dropbox | backup and restore flow in `src/lib/backup/` (workflow 10a) |
+| Notes and fills | `src/lib/fillEvents.ts`, `fillPopup.ts`, `useFillAnimation.ts` (pop-ups and the water pour) |
+| Navigation | `src/lib/nav.ts` (tabs, active tab, back links) |
+| Styles | `src/index.css` (journal token remaps inside `.journal`), `src/lib/tapeStyle.ts` |
+| Plan and history | `docs/PLAN.md` (approved plan), `docs/workflows/` (one file per change, with "In plain English" and build notes), `docs/ideas/` (ideas per change) and `NOTEPAD.md` |
+| Deploy | `.github/workflows/deploy-pages.yml`, `.github/dependabot.yml` |
+
+## 5. Current state of the app
+
+Live features, in brief (see `docs/workflows/` for the detail of each):
+
+- **Home:** weight chart first, with the curved trend (change 40), a quick-add line, the water glass and protein shaker, a "?" key, a ☰ menu (Doctor report, Appointments, Backup, Profile, Settings), and the bottom bar (doses · body · home · symptoms · food).
+- **Doses:** log injections (Wegovy and Ozempic), body-map site picker with rotation, next-dose card (label text only), calendar reminder (no dose or medicine in it).
+- **Body:** weight log, chart with ranges (7d, 30d, 90d, all), measurements, BMI colours (CDC adult categories, "not a diagnosis"), progress photos.
+- **Symptoms:** quick log with severity, symptom map, detail pages, red-flag alerts always visible.
+- **Food:** Open Food Facts search, My Foods, recent foods, daily totals against targets, water.
+- **Profile, Settings, Backup:** profile and targets, units (lb/in default; kg/cm), fill animations toggle, encrypted Dropbox backup and restore, reset data.
+- **Doctor report and appointments:** PDF report with open questions, shared only when the owner chooses.
+- **Milestones:** celebrations with a rubber-stamp title.
+- **Journal look:** the whole app is styled as a bullet-journal notebook (tape, pen, handwritten labels).
+
+Weight chart (change 40, live): a smooth curve through the weigh-ins, stems to the curve, a lost patch (sage) or a grey "+" label above the chart, day columns along the top, a dotted guess from the curve's end, and a faint band only under 3 weeks of data.
+
+## 6. Decisions the owner has made (do not revisit without asking)
+
+- Weekly injections only; Wegovy is the main medicine, Ozempic is loggable.
+- The app never recommends doses or increases; there is no escalation planning.
+- No analytics. Data stays on the device except the backup and files the owner shares.
+- No 7-day moving average on the weight chart. The owner dropped it (notepad S-38). The curve is a time-weighted fit, not a rolling average.
+- The forecast reach follows the chart range: 7 days ahead on 7d; 4 weeks on 30d, 90d and all (capped so the chart stays readable; D-83).
+- The chart starts at the first weigh-in in range, and the scale fits the weigh-ins (D-84).
+- The trend and guess work from the weigh-ins already logged, with no waiting period (D-82). A very steep early pace shows no dated numbers and no dotted guess.
+- Journal style and pen charts; "?" key holds the wording, so the screens stay short.
+- Dates for the goal are shown as months with a range, never a single day, and beyond 3 years a plain line.
+- Mockups are approved before building; nothing is built before the owner approves the plan.
+
+## 7. Gotchas we hit (avoid repeating)
+
+- **Auto-mode classifier** blocked code edits made before approval, even for a "preview". Use HTML mockups until the plan is approved.
+- **CSP** forbids `data:` images. Use inline SVG for small graphics.
+- **Signed shifts in index maths** (`>>`) gave negative indexes; use `>>>`.
+- **Mockup pages rendering blank** happened when a variable was named `top` (it shadows `window.top`). Use other names.
+- **SVG pattern ids with spaces** rendered black. Keep ids plain.
+- **Hooks after an early return** (Food.tsx) broke rendering; use a ref or move the return.
+- **Recharts ErrorBar and array ranges:** the patch and bands use `[low, high]` arrays in Area data. Keys in mapped dots must be unique (use the index, not the time, when two rows share a time).
+- **Time zones:** day keys come from `fromDayKey`/`dayKey` in `src/lib/dates.ts`. Step days by calendar date (`setDate`), not by 24-hour multiples, or daylight saving moves columns by an hour.
+- **Screenshot seeding:** a mocked screenshot run writes to IndexedDB, so clear the tables it uses before seeding each new scenario.
+- **Mocked screenshot scripts** live in the session scratchpad, not the repo. Recreate them from this file's description if needed (Playwright, iPhone 13 emulation, the Weight page, the range button, `figure` element).
+- **Code review** catches real bugs most times (time-zone rounding, steep pace, NaN on long gaps). Do not skip it.
+- **The site cannot be fetched from some sessions** (egress proxy). Check the workflow run instead.
+
+## 8. Owner-facing outputs and the pinned notepad
+
+- The pinned notepad page is an artifact: https://claude.ai/artifact/X4yUw8t1ytboZTBGGV3MUL. Publish with its URL from a new session. Its source file is a local HTML page (rebuild it from `docs/ideas/NOTEPAD.md` if the scratchpad is gone). Rows are `["I-xx", title, source, note]` and `["D-xx", …]`; the footer reads "Last updated … (…)".
+- Send plans, mockups and summaries to the owner with `SendUserFile`. Keep them short; render images inline.
+
+## 9. Open items
+
+### Owed for change 40 (not yet done when this file was written)
+- Ideas closing pass for change 40: record change 40 as done in `docs/ideas/NOTEPAD.md` (a new D- row) and append follow-ups to `docs/ideas/40-curved-trend-chart.md`. The new open items I-189, I-190 and I-191 are already in the notepad.
+- plain-explainer completion summary for change 40, sent to the owner.
+- Republish the pinned notepad page so it matches `NOTEPAD.md`.
+
+### Known layout limits on the weight chart
+- On 90 days, a dose label leaves few column dates on the right.
+- A two-week flat spell shows as a shelf, not a dead-flat line (medium bend, by design).
+- Helpers `horizonFor` and `rangeChange` are now used only by tests; they can be removed in a tidy-up.
+
+### Open requests and ideas (summary; full list in `docs/ideas/NOTEPAD.md`)
+- I-184: work out the goal date from the trend's value today, not from the last weigh-in. Known from review: an old last weigh-in makes the goal date slightly optimistic.
+- I-189: a slight pen wobble on the dotted guess (optional; off with Plain mode, I-135).
+- I-190: tap the "lost" patch to see the two trend values it measures (optional).
+- I-191: a small "curve based on N weigh-ins" note when the chart has under 5 points.
+- I-154, I-155, I-156: ideas-file extras that were explicitly left out of change 30.
+
+There are about 140 open items. Ask the owner which to take next; do not start from the notepad without a request.
+
+## 10. Starting a new session
+
+1. Read this file, then `CLAUDE.md`, then `docs/PLAN.md` only if the scope is unclear.
+2. Check the branch: `git status -sb`, then `git fetch origin main`. If the working branch has merged, restart it from `origin/main` (§3).
+3. Ask the owner what they want. For any change, start at step 0 of the process (§3). Do not build from the notepad without a request.
+4. Run `npm test` and `npx tsc --noEmit -p .` before touching code, so you know the baseline.
+5. Check the last deploy after any merge.
