@@ -1,5 +1,5 @@
 # Workflow 37 — Trend from what exists
-Status: Draft
+Status: Approved (owner, 2026-12-04: "Build it")
 Milestone: Post-plan polish (follows workflow 33)
 
 ## Ideas considered
@@ -54,4 +54,10 @@ Token Steward trims: checks run once in a single verification pass; the gate is 
 As soon as you have three weigh-ins spread over at least two days, the app shows your trend line, how fast it is moving each week, a 4-week estimate, a goal date estimate, and a shaded range of likely outcomes, on every chart range including 7 days, instead of making you wait three weeks. With only a short history, that shaded range is wider and the note under the chart says "based on N days of weigh-ins", because a few early readings can shift the estimate a lot. If your early pace is faster than 5 lb (2.3 kg) a week, the goal line says your trend is still settling instead of giving a date. These are guesses about where your trend is heading, not advice about your dose.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-04
+
+## Build notes
+- `src/lib/trend.ts`: `forecastReady` is now "a trend can be fitted"; no weekly-pace floor; the band widens for a short or sparse history; new `steep()` (over 5 lb / 2.3 kg a week); "Log a few more weigh-ins…" when no trend yet. Tests updated (lb and kg).
+- On 7 days the trend is fitted on the last 30 days (`fitPoints` from Home and Body); every range shows the pace, 4-week point, goal estimate and band. Under 3 weeks the note adds "Based on N days of weigh-ins, so it will firm up as you log more."
+- Everything is worked out again from the saved weigh-ins each time the chart shows, so it moves with every new, edited or deleted weigh-in (owner asked).
+- Review fix, a small change from the plan: while the pace is "still settling", the 4-week number is hidden as well as the goal date (the wide band still shows), so no dated number comes from a very steep early guess.

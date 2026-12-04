@@ -26,12 +26,19 @@ export function fitTrend(points: TrendPointIn[]): TrendFit | null {
   return { slope, at, sd, n, spanDays };
 }
 
-/** Enough for a forecast: at least 3 weeks between the first and last weigh-in, and 6 or more weigh-ins. */
-export const forecastReady = (fit: TrendFit | null): fit is TrendFit => !!fit && fit.spanDays >= 21 && fit.n >= 6;
+/** A forecast shows as soon as a trend can be fitted (workflow 37, owner: build off what exists, no 3-week wait). */
+export const forecastReady = (fit: TrendFit | null): fit is TrendFit => !!fit;
+/** A very steep early pace (often water weight in the first days): no dated numbers, only the wide band (workflow 37). */
+export const steep = (fit: TrendFit, unit: string) => -fit.slope * 7 > (unit === 'kg' ? 2.3 : 5);
+/** Under 3 weeks the chart says how many days the guess is based on. */
+export const SHORT_HISTORY_DAYS = 21;
 
-/** The "maybe" band, from today out 4 weeks: about 80% of weigh-ins fall inside today's width, and it widens with time. */
+/**
+ * The "maybe" band, from today out 4 weeks: about 80% of weigh-ins fall inside today's width, and it widens with time.
+ * A short or sparse history widens it more (workflow 37), because early guesses move more.
+ */
 export function forecastBand(fit: TrendFit, todayMs: number, minHalf: number, stepDays = 2): { t: number; mid: number; lo: number; hi: number }[] {
-  const base = Math.max(minHalf, 1.28 * fit.sd);
+  const base = Math.max(minHalf, 1.28 * fit.sd) * Math.max(1, Math.sqrt(14 / fit.spanDays)) * Math.max(1, Math.sqrt(6 / fit.n));
   const out = [];
   for (let k = 0; k <= FORECAST_DAYS; k += stepDays) {
     const t = todayMs + k * DAY, mid = fit.at(t), half = base * (1 + k / FORECAST_DAYS);
@@ -41,9 +48,9 @@ export function forecastBand(fit: TrendFit, todayMs: number, minHalf: number, st
 }
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
-/** "trend about −1.2 lb a week", or "trend about flat" under 0.1 a week either way; none under a week of weigh-ins. */
+/** "trend about −1.2 lb a week", or "trend about flat" under 0.1 a week either way. */
 export function paceText(fit: TrendFit | null, unit: string): string | null {
-  if (!fit || fit.spanDays < 7) return null; // a weekly pace needs at least a week of weigh-ins
+  if (!fit) return null;
   const w = r1(fit.slope * 7);
   if (Math.abs(w) < 0.1) return 'trend about flat';
   return `trend about ${w > 0 ? '+' : '−'}${Math.abs(w).toFixed(1)} ${unit} a week`;
@@ -58,9 +65,10 @@ const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year:
 export function goalText(fit: TrendFit | null, latest: number | undefined, goal: number | undefined, unit: string, today: Date): string | null {
   if (goal === undefined || latest === undefined) return null;
   if (latest <= goal) return 'You’re at or below your goal weight.';
-  if (!forecastReady(fit)) return 'Log 3 weeks of weigh-ins to see where your trend is heading.';
+  if (!forecastReady(fit)) return 'Log a few more weigh-ins to see where your trend is heading.';
   const perWeek = fit.slope * 7;
   if (perWeek > -0.1) return 'No goal estimate right now: your trend isn’t heading down.';
+  if (steep(fit, unit)) return 'Too early to estimate a goal date: your trend is still settling.';
   const weeks = (rate: number) => (latest - goal) / rate;
   const soon = weeks(-perWeek * 1.2), late = weeks(-perWeek * 0.8);
   const likely = weeks(-perWeek);
@@ -72,7 +80,7 @@ export function goalText(fit: TrendFit | null, latest: number | undefined, goal:
 
 /** "If this pace continued: about 268.1 lb by Jan 1" — where the trend line ends, 4 weeks from today. */
 export function fourWeekText(fit: TrendFit | null, unit: string, today: Date): string | null {
-  if (!forecastReady(fit)) return null;
+  if (!forecastReady(fit) || steep(fit, unit)) return null;
   const end = new Date(today.getTime() + FORECAST_DAYS * DAY);
   return `If this pace continued: about ${r1(fit.at(end.getTime()))} ${unit} by ${end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
 }
