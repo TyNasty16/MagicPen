@@ -7,7 +7,7 @@ export const KEYS: Record<KeyScreen, string[]> = {
   home: ['• done   × injection   − symptom   ○ coming up', 'Tap the weight, the shaker, the glass or a line to open it.'],
   doses: ['× an injection you logged.', 'Tap a line to edit or delete it.'],
   body: [
-    'On a chart, “you” is your latest reading; on the weight chart “avg” is the 7-day average and a dashed line marks a dose change.',
+    'On a chart, “you” is your latest reading. On the weight chart, the straight dashed blue line is your trend; past “today” it carries on faintly inside a shaded band, a guess at where it would go if this pace continued. A dotted line marks a dose change.',
     'On the calendar, a circled day has a weigh-in; a double circle has a photo too.',
     'Tap a day or a point to open it.',
   ],

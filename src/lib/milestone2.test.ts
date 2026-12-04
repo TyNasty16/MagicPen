@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { suggestSite } from './injections';
 import { nextDose, dueLabel } from './nextDose';
-import { dailyWeights, movingAverage7, weightStats } from './weight';
+import { dailyWeights, weightStats } from './weight';
 import { displayWeight, lbToKg, weightToKg } from './units';
 import { addDays, daysBetween, fromLocalInput, toLocalInput } from './dates';
 
@@ -67,18 +67,6 @@ describe('weights', () => {
       { date: '2026-11-02', kg: 91 },
     ]);
   });
-  it('7-day average uses only the 7 calendar days ending that day', () => {
-    const daily = [
-      { date: '2026-11-01', kg: 100 },
-      { date: '2026-11-07', kg: 94 },
-      { date: '2026-11-08', kg: 92 },
-    ];
-    const avg = movingAverage7(daily);
-    expect(avg[0].kg).toBe(100);
-    expect(avg[1].kg).toBe(97); // Nov 1–7
-    expect(avg[2].kg).toBe(93); // Nov 2–8 excludes Nov 1
-  });
-  it('single entry', () => expect(movingAverage7([{ date: '2026-11-01', kg: 80 }])).toEqual([{ date: '2026-11-01', kg: 80 }]));
   it('stats: 200 → 180 lb with goal 160', () => {
     const s = weightStats([{ date: '2026-11-01', kg: lbToKg(180) }], lbToKg(200), lbToKg(160))!;
     expect(displayWeight(s.lostKg!, 'imperial')).toBe(20);

@@ -1,0 +1,67 @@
+// The weight chart's trend (workflow 36): a straight line through the weigh-ins in the chosen range, where it would go
+// over the next 4 weeks if the same pace continued, and a rough goal range in months. Facts and maths only: it never
+// says anything about doses, and it calls itself a guess.
+import { fromDayKey } from './dates';
+
+const DAY = 864e5;
+export const FORECAST_DAYS = 28;
+
+export interface TrendFit { slope: number; at: (t: number) => number; sd: number; n: number; spanDays: number }
+export interface TrendPointIn { date: string; value: number }
+
+const dayNum = (date: string) => Math.round(fromDayKey(date).getTime() / DAY);
+
+/** Least-squares line through the points (value per day). Null with fewer than 3 weigh-ins or under 2 days. */
+export function fitTrend(points: TrendPointIn[]): TrendFit | null {
+  const xs = points.map((p) => dayNum(p.date)), ys = points.map((p) => p.value);
+  const n = xs.length;
+  if (n < 3) return null;
+  const spanDays = Math.max(...xs) - Math.min(...xs);
+  if (spanDays < 2) return null;
+  const mx = xs.reduce((a, x) => a + x, 0) / n, my = ys.reduce((a, y) => a + y, 0) / n;
+  const sxx = xs.reduce((a, x) => a + (x - mx) ** 2, 0);
+  const slope = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0) / sxx;
+  const at = (t: number) => my + slope * (Math.round(t / DAY) - mx); // whole days, as the fit, in any time zone
+  const sd = Math.sqrt(xs.reduce((a, x, i) => a + (ys[i] - (my + slope * (x - mx))) ** 2, 0) / Math.max(1, n - 2));
+  return { slope, at, sd, n, spanDays };
+}
+
+/** Enough for a forecast: at least 3 weeks between the first and last weigh-in, and 6 or more weigh-ins. */
+export const forecastReady = (fit: TrendFit | null): fit is TrendFit => !!fit && fit.spanDays >= 21 && fit.n >= 6;
+
+/** The "maybe" band, from today out 4 weeks: about 80% of weigh-ins fall inside today's width, and it widens with time. */
+export function forecastBand(fit: TrendFit, todayMs: number, minHalf: number, stepDays = 2): { t: number; mid: number; lo: number; hi: number }[] {
+  const base = Math.max(minHalf, 1.28 * fit.sd);
+  const out = [];
+  for (let k = 0; k <= FORECAST_DAYS; k += stepDays) {
+    const t = todayMs + k * DAY, mid = fit.at(t), half = base * (1 + k / FORECAST_DAYS);
+    out.push({ t, mid, lo: mid - half, hi: mid + half });
+  }
+  return out;
+}
+
+const r1 = (v: number) => Math.round(v * 10) / 10;
+/** "trend about −1.2 lb a week", or "trend about flat" under 0.1 a week either way; none under a week of weigh-ins. */
+export function paceText(fit: TrendFit | null, unit: string): string | null {
+  if (!fit || fit.spanDays < 7) return null; // a weekly pace needs at least a week of weigh-ins
+  const w = r1(fit.slope * 7);
+  if (Math.abs(w) < 0.1) return 'trend about flat';
+  return `trend about ${w > 0 ? '+' : '−'}${Math.abs(w).toFixed(1)} ${unit} a week`;
+}
+
+const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+
+/** The goal line above the chart. The pace ±20% gives a month range; nothing past a year; never a single day. */
+export function goalText(fit: TrendFit | null, latest: number | undefined, goal: number | undefined, unit: string, today: Date): string | null {
+  if (goal === undefined || latest === undefined) return null;
+  if (latest <= goal) return 'You’re at or below your goal weight.';
+  if (!forecastReady(fit)) return 'Log 3 weeks of weigh-ins to see where your trend is heading.';
+  const perWeek = fit.slope * 7;
+  if (perWeek > -0.1) return 'No goal estimate right now: your trend isn’t heading down.';
+  const weeks = (rate: number) => (latest - goal) / rate;
+  const soon = weeks(-perWeek * 1.2), late = weeks(-perWeek * 0.8);
+  if (late * 7 > 365) return 'At this pace, your goal is more than a year away.';
+  const at = (w: number) => new Date(today.getTime() + w * 7 * DAY);
+  const a = month(at(soon)), b = month(at(late));
+  return `At this pace, your goal (${goal} ${unit}) is around ${a === b ? a : `${a} – ${b}`}.`;
+}

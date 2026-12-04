@@ -5,6 +5,7 @@ import { Circled, EmptyNote, KeyButton, LogButton, PencilLabel, Tape } from '../
 import { ScaleDoodle, TapeMeasure, WeighInCalendar } from '../components/JournalBody';
 import PhotoViewer from '../components/PhotoViewer';
 import { Button, Card, Field, inputClass } from '../components/ui';
+import { TrendNotes } from '../components/TrendNotes';
 import TrendChart from '../components/TrendChart';
 import { BMI_HINT, bmiChart, bmiColourStatus } from '../lib/body';
 import Measurements from './Measurements';
@@ -15,7 +16,7 @@ import { rangeChange } from '../lib/weightChange';
 import { resizeToJpeg } from '../lib/image';
 import { clearAddParam } from '../lib/route';
 import { displayWeight, weightToKg, weightUnit } from '../lib/units';
-import { dailyWeights, movingAverage7, weightStats } from '../lib/weight';
+import { dailyWeights, weightStats } from '../lib/weight';
 
 type View = 'weight' | 'measurements';
 
@@ -56,10 +57,8 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
   for (const e of entries) if (photoIds.has(e.id!) && !photoDays.has(e.date)) photoDays.set(e.date, e.id!);
   const caption = (e: WeightEntry) => `${shortDate(fromDayKey(e.date))} · ${displayWeight(e.weightKg, u)} ${unit}`;
 
-  // Average over all data first, then cut to the range, so the first points in range have a true 7-day average.
-  const avg = movingAverage7(daily);
   const points = filterRange(
-    daily.map((d, i) => ({ date: d.date, value: displayWeight(d.kg, u), avg: displayWeight(avg[i].kg, u) })),
+    daily.map((d) => ({ date: d.date, value: displayWeight(d.kg, u) })),
     range,
   );
   const today = dayKey(new Date());
@@ -103,6 +102,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
               <div className="mt-1">
                 <Circled label="Graph range" value={range} onChange={setRange} options={RANGES.map((r) => ({ id: r.id, label: r.id === 'all' ? 'all' : r.id, aria: r.label }))} />
                 {changeLine && <p className="text-pencil">{changeLine}</p>}
+                <TrendNotes points={points} range={range} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
               </div>
             )}
             <div className="mt-2">
@@ -115,7 +115,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
                   points={points}
                   seriesLabel="Weigh-ins"
                   pointLabel="Weigh-in"
-                  avgLabel="7-day average"
+                  trend={{ forecast: range !== '7d', minHalf: u === 'imperial' ? 0.5 : 0.25 }}
                   unit={unit}
                   goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)}
                   goalNearWithin={u === 'imperial' ? 15 : 7}

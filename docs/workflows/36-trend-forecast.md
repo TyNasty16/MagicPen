@@ -1,5 +1,5 @@
 # Workflow 36 — Weight trend line and pace forecast
-Status: Draft
+Status: Approved (owner, 2026-12-04)
 Milestone: Post-plan polish (follows workflow 34)
 
 ## Ideas considered
@@ -65,4 +65,10 @@ Token Steward trims: steps 2 to 4 are one editing pass; `movingAverage7` is grep
 The grey 7-day average line is removed from the weight chart. A straight dashed line shows which way your weight is heading over the range you picked, with your pace written above it, such as "trend about −1.2 lb a week." Past today, that line carries on faintly for about 4 weeks inside a widening "maybe" band, and once you have at least 3 weeks of weigh-ins and your trend is heading down, a goal range in months also appears. On the 7-day view only the trend line shows. The screen says the forecast is a guess, not a promise, and that it updates with every weigh-in; nothing on the chart gives dose advice. Dose-change lines and everything else on the chart stay as they are.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-04
+
+## Build notes
+- `src/lib/trend.ts` (tested, also in a non-UTC time zone): `fitTrend`, `forecastReady` (3 weeks, 6 weigh-ins), `forecastBand` (about 80% of weigh-ins inside, widening to double over 4 weeks), `paceText`, `goalText`.
+- `TrendChart`: the 7-day average is gone; with the `trend` prop it draws the dashed trend line, and when ready (not on 7d) the dotted continuation inside a hatched band, a "today" mark, and the note under the chart. The "if this pace continued" words moved into that note, because a label on the band was cut off on narrow charts.
+- `TrendNotes` above the chart on Home and Body: pace, then the goal line or the reason there isn't one. `movingAverage7` and its tests removed. Body's "?" key updated.
+- Review fixes: the line uses whole days like the fit (no shift outside UTC); no weekly pace from under a week of weigh-ins.

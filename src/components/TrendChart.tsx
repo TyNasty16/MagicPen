@@ -1,23 +1,25 @@
-import { ComposedChart, Line, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
-import { fromDayKey } from '../lib/dates';
+import { Area, ComposedChart, Line, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
+import { useId } from 'react';
+import { fitTrend, forecastBand, forecastReady, paceText } from '../lib/trend';
+import { dayKey as dayKeyOf, fromDayKey } from '../lib/dates';
 import { usePinnedDetails } from '../lib/usePinnedDetails';
 import { doseNotesByPoint, placeDoseMarks } from '../lib/range';
 import { BMI_BOUNDARIES, BMI_CATS, bmiCat, bmiCategory, bmiColoursOn, type BmiCat } from '../lib/body';
 
-// Drawn in pen (workflow 30): rust values, a dashed pencil 7-day average, pen axes and handwritten labels.
-// The lines are named where they end ("you", "avg") instead of in a key above; only the BMI colours keep a key.
+// Drawn in pen (workflow 30): rust values, pen axes and handwritten labels; "you" is written where the line ends.
+// Trend (workflow 36): a straight dashed line through the weigh-ins in range, and with enough data it carries on
+// faintly for 4 weeks past today inside a widening hatched band: "if this pace continued". Only the BMI colours keep a key.
 const VALUE = '#9a3f27';
 const PEN = '#4d4740';
 const AXIS_TEXT = '#776c5e';
 const DOSE = '#776c5e';
 const DAY = 864e5;
-const AVERAGE = '#776c5e'; // pencil; blue would read as Overweight when BMI colours are on
+const TREND = '#2f4f6f'; // ink blue
 export const BMI_NOTE = 'Line colour = adult BMI category for your height (CDC); a screening measure, not a diagnosis.';
 
 export interface TrendPoint {
   date: string; // YYYY-MM-DD
   value: number; // already in display units
-  avg?: number;
 }
 
 export interface DoseMark {
@@ -30,7 +32,8 @@ interface Props {
   seriesLabel: string; // legend: "Weigh-ins", "Waist"…
   pointLabel?: string; // tap details for one point: "Weigh-in"; defaults to seriesLabel
   unit: string;
-  avgLabel?: string;
+  /** Weight chart only (workflow 36): draw the trend, and the 4-week forecast band when there is enough data. */
+  trend?: { forecast: boolean; minHalf: number };
   goal?: number;
   goalNearWithin?: number; // draw the goal line only when within this distance of the data
   window?: [string, string]; // fixed x range (range toggle); data-fitted when omitted
@@ -41,7 +44,7 @@ interface Props {
   bmi?: { toBmi: (value: number) => number; valueAt: (bmi: number) => number };
 }
 
-type Row = { t: number; date: string; value: number; avg?: number; dose?: string; cat?: BmiCat; cross?: boolean } & Partial<Record<BmiCat, number>>;
+type Row = { t: number; date: string; value: number; trend?: number; fmid?: number; band?: [number, number]; dose?: string; cat?: BmiCat; cross?: boolean } & Partial<Record<BmiCat, number>>;
 
 const round1 = (v: number) => Math.round(v * 10) / 10;
 /** The two categories meeting at a boundary: just below it and from it upwards (categories use BMI rounded to 1 decimal). */
@@ -75,16 +78,6 @@ export function bmiRows(rows: Row[], toBmi: (v: number) => number, valueAt: (b: 
   return out;
 }
 
-/**
- * Where to write "avg" (workflow 31): at the end of its line, unless the two ends would sit within 16px of each other;
- * then about a fifth of the way back from the right, so "you" and "avg" never touch. Returns a point index.
- */
-export function avgLabelIndex(count: number, endGap: number, span: number, plotPx = 160): number {
-  const last = count - 1;
-  if (count < 3 || span <= 0) return last;
-  return (Math.abs(endGap) / span) * plotPx < 16 ? Math.round(last * 0.8) : last;
-}
-
 const fmtDay = (t: number) => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
 /** A tick step from 1/2/5/10… giving at most ~6 ticks. */
@@ -93,13 +86,18 @@ function niceStep(span: number): number {
   return 100;
 }
 
-export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgLabel, goal, goalNearWithin = Infinity, window, doseMarks = [], photoDays, onPhoto, bmi }: Props) {
+export default function TrendChart({ points, seriesLabel, pointLabel, unit, trend, goal, goalNearWithin = Infinity, window, doseMarks = [], photoDays, onPhoto, bmi }: Props) {
   // Details show while a finger is on the chart or a mouse hovers (22), and stay after a tap until you tap away (24).
   const { details, box, handlers } = usePinnedDetails(`${points[0]?.date}|${points.length}`);
-  const rows: Row[] = points.map((p) => ({ t: fromDayKey(p.date).getTime(), date: p.date, value: p.value, avg: p.avg }));
+  const hatch = `${useId().replace(/:/g, '')}fc`;
+  const rows: Row[] = points.map((p) => ({ t: fromDayKey(p.date).getTime(), date: p.date, value: p.value }));
+  const fit = trend ? fitTrend(points) : null;
+  const todayMs = fromDayKey(dayKeyOf(new Date())).getTime();
+  const band = trend?.forecast && forecastReady(fit) ? forecastBand(fit, todayMs, trend.minHalf) : [];
+  if (fit) for (const r of rows) r.trend = fit.at(r.t);
   // BMI colours need at least 2 points and believable BMIs (a typing slip leaves the plain line).
   const bmiOn = bmiColoursOn(rows.map((r) => r.value), bmi?.toBmi);
-  const data = rows.flatMap((r) => (r.avg === undefined ? [r.value] : [r.value, r.avg]));
+  const data = rows.map((r) => r.value).concat(band.flatMap((b) => [b.lo, b.hi]));
   const goalNear = goal !== undefined && goal >= Math.min(...data) - goalNearWithin;
   const values = goalNear ? data.concat(goal) : data;
   const step = niceStep(Math.max(...values) - Math.min(...values) + 2);
@@ -110,6 +108,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
   const domain: [number, number] = window
     ? [fromDayKey(window[0]).getTime(), fromDayKey(window[1]).getTime()]
     : single ? [rows[0].t - 3 * DAY, rows[0].t + 3 * DAY] : [rows[0].t, rows[rows.length - 1].t];
+  if (band.length) domain[1] = band.at(-1)!.t; // room for the next 4 weeks
   const marks = placeDoseMarks(doseMarks, domain[0], domain[1]);
   // Visible dose changes also appear in the tap details of the first point on or after them.
   const notes = doseNotesByPoint(rows.map((r) => r.date), marks);
@@ -118,21 +117,15 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
     if (n) r.dose = n.join('; ');
   }
   const latest = rows[rows.length - 1];
-  const chartRows = bmiOn ? bmiRows(rows, bmi!.toBmi, bmi!.valueAt) : rows;
+  const chartRows: Row[] = [...(bmiOn ? bmiRows(rows, bmi!.toBmi, bmi!.valueAt) : rows)];
+  // The forecast starts at today: the trend carries on dotted inside the band (rows with no weigh-in).
+  for (const b of band) chartRows.push({ t: b.t, date: '', trend: b.t === todayMs ? b.mid : undefined, fmid: b.mid, band: [b.lo, b.hi] } as unknown as Row); // no weigh-in here
   const latestBmi = bmiOn ? bmi!.toBmi(latest.value) : undefined;
   const catsShown = bmiOn ? BMI_CATS.filter((c) => rows.some((r) => bmiCat(bmi!.toBmi(r.value)) === c.id)) : [];
   // Classes 2 and 3 share a colour, so they share one key entry ("Obesity, class 2 and above"); keep whichever is shown first.
   const keyEntries = catsShown.filter((c) => c.id !== 'ob3' || !catsShown.some((d) => d.id === 'ob2')).map((c) => ({ colour: c.colour, label: c.id === 'ob2' || c.id === 'ob3' ? 'Obesity, class 2 and above' : c.label }));
   const bmiLines = bmiOn ? [25, 30].map((b) => ({ b, y: round1(bmi!.valueAt(b)) })) : [];
-  const avgColour = AVERAGE;
-  // End-of-line names: the higher of the two ends is labelled above its point, the lower one below, so they don't touch.
-  const endAvg = avgLabel && !single ? latest.avg : undefined;
-  const youAbove = endAvg === undefined || latest.value >= endAvg;
-  const avgCand = endAvg === undefined ? undefined : rows[avgLabelIndex(rows.length, latest.value - endAvg, hi - lo)];
-  // A point with no average yet (early or sparse data) falls back to the end of the line.
-  const avgAt = endAvg === undefined ? undefined : avgCand?.avg !== undefined ? avgCand : latest;
-  // Moved back along its line, "avg" goes on the side away from the weight line there.
-  const avgAbove = avgAt === latest ? !youAbove : avgAt?.avg !== undefined && avgAt.avg >= avgAt.value;
+  const pace = paceText(fit, unit);
 
   return (
     <figure>
@@ -146,7 +139,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
         className="h-56 touch-pan-y select-none [-webkit-touch-callout:none]"
         {...handlers}
         role="img"
-        aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}${latest.avg !== undefined ? `, 7-day average ${latest.avg} ${unit}` : ''}.${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}
+        aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}.${pace ? ` A straight ${pace.replace('trend about', 'trend line, about')}.` : ''}${band.length ? ' Past today it continues for 4 weeks inside a widening band, if this pace continued.' : ''}${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}
       >
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartRows} margin={{ top: 30, right: 22, bottom: 0, left: -12 }}>
@@ -166,8 +159,16 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
                 label={m.showLabel ? <DoseLabel text={m.label} nearRight={(m.t - domain[0]) / (domain[1] - domain[0] || 1) > 0.75} /> : undefined}
               />
             ))}
-            <Tooltip active={details ? undefined : false} content={<ChartTooltip unit={unit} seriesLabel={pointLabel ?? seriesLabel} avgLabel={avgLabel} toBmi={bmiOn ? bmi!.toBmi : undefined} weighIns={rows} />} cursor={details ? { stroke: AXIS_TEXT, strokeWidth: 1 } : false} />
-            {avgLabel && !single && <Line dataKey="avg" stroke={avgColour} strokeWidth={1.8} strokeDasharray="5 4" dot={false} activeDot={false} isAnimationActive={false} connectNulls={bmiOn} />}
+            <Tooltip active={details ? undefined : false} content={<ChartTooltip unit={unit} seriesLabel={pointLabel ?? seriesLabel} toBmi={bmiOn ? bmi!.toBmi : undefined} weighIns={rows} />} cursor={details ? { stroke: AXIS_TEXT, strokeWidth: 1 } : false} />
+            {band.length > 0 && (
+              <defs>
+                <pattern id={hatch} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke={TREND} strokeWidth="1" opacity=".45" /></pattern>
+              </defs>
+            )}
+            {band.length > 0 && <Area dataKey="band" stroke={TREND} strokeOpacity={0.35} strokeWidth={0.8} fill={`url(#${hatch})`} fillOpacity={1} isAnimationActive={false} activeDot={false} connectNulls={false} />}
+            {band.length > 0 && <ReferenceLine x={todayMs} stroke="#b5a796" strokeWidth={1} label={{ value: 'today', position: 'insideTopLeft', fill: AXIS_TEXT, fontSize: 13 }} />}
+            {fit && <Line dataKey="trend" stroke={TREND} strokeWidth={2} strokeDasharray="7 5" dot={false} activeDot={false} isAnimationActive={false} connectNulls />}
+            {band.length > 0 && <Line dataKey="fmid" stroke={TREND} strokeWidth={1.6} strokeDasharray="2 4" strokeOpacity={0.8} dot={false} activeDot={false} isAnimationActive={false} connectNulls />}
             {bmiOn && BMI_CATS.filter((c) => chartRows.some((r) => r[c.id] !== undefined)).map((c) => (
               <Line
                 key={c.id}
@@ -188,12 +189,12 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, avgL
               activeDot={details ? { r: 6, fill: VALUE, stroke: '#fffaf5', strokeWidth: 2 } : false}
               isAnimationActive={false}
             />}
-            <ReferenceDot x={latest.t} y={latest.value} r={0} label={<EndLabel text="you" colour={bmiOn ? PEN : VALUE} above={youAbove} bold />} />
-            {avgAt?.avg !== undefined && <ReferenceDot x={avgAt.t} y={avgAt.avg} r={0} label={<EndLabel text="avg" colour={AXIS_TEXT} above={avgAbove} centred={avgAt !== latest} />} />}
+            <ReferenceDot x={latest.t} y={latest.value} r={0} label={<EndLabel text="you" colour={bmiOn ? PEN : VALUE} above={fit ? latest.value >= fit.at(latest.t) : true} bold />} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
       {goal !== undefined && !goalNear && <p className="mt-1 text-[14px] text-pencil">Goal {goal} {unit} is below the chart.</p>}
+      {band.length > 0 && <p className="mt-1 text-[14px] leading-snug text-pencil">Past today, the dotted line and shaded band show where your trend would go if this pace continued. A guess from your recent weigh-ins, not a promise. Weight loss on these medicines isn’t a straight line; this updates with every weigh-in.</p>}
       {bmiOn && <figcaption className="mt-1 text-[14px] leading-snug text-pencil">{BMI_NOTE}</figcaption>}
     </figure>
   );
@@ -248,9 +249,10 @@ function LegendItem({ label, children }: { label: string; children: React.ReactN
   return <span className="inline-flex items-center gap-1.5">{children}{label}</span>;
 }
 
-function ChartTooltip({ active, payload, unit, seriesLabel, avgLabel, toBmi, weighIns }: TooltipProps<number, string> & { unit: string; seriesLabel: string; avgLabel?: string; toBmi?: (v: number) => number; weighIns: Row[] }) {
+function ChartTooltip({ active, payload, unit, seriesLabel, toBmi, weighIns }: TooltipProps<number, string> & { unit: string; seriesLabel: string; toBmi?: (v: number) => number; weighIns: Row[] }) {
   if (!active || !payload?.length) return null;
   let row = payload[0].payload as Row;
+  if ((row as Partial<Row>).value === undefined) return null; // a forecast point, not a weigh-in
   // A boundary point isn't a weigh-in: show the nearest weigh-in instead.
   if (row.cross) row = weighIns.reduce((best, r) => (Math.abs(r.t - row.t) < Math.abs(best.t - row.t) ? r : best), weighIns[0]);
   const b = toBmi?.(row.value);
@@ -259,7 +261,6 @@ function ChartTooltip({ active, payload, unit, seriesLabel, avgLabel, toBmi, wei
       <p className="mb-1 font-semibold">{fmtDay(row.t)}</p>
       <p>{seriesLabel}: {row.value} {unit}</p>
       {b !== undefined && <p>BMI {round1(b).toFixed(1)} · {bmiCategory(b)}</p>}
-      {avgLabel && row.avg !== undefined && <p>{avgLabel}: {row.avg} {unit}</p>}
       {row.dose && <p className="mt-1 text-muted">Dose changed: {row.dose}</p>}
     </div>
   );
