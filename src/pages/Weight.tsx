@@ -57,10 +57,10 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
   for (const e of entries) if (photoIds.has(e.id!) && !photoDays.has(e.date)) photoDays.set(e.date, e.id!);
   const caption = (e: WeightEntry) => `${shortDate(fromDayKey(e.date))} · ${displayWeight(e.weightKg, u)} ${unit}`;
 
-  const points = filterRange(
-    daily.map((d) => ({ date: d.date, value: displayWeight(d.kg, u) })),
-    range,
-  );
+  const all = daily.map((d) => ({ date: d.date, value: displayWeight(d.kg, u) }));
+  const points = filterRange(all, range);
+  // The trend uses at least the last 30 days, so a 7-day view still has a steady pace (workflow 37).
+  const fitPoints = range === '7d' ? filterRange(all, '30d') : undefined;
   const today = dayKey(new Date());
   const from = rangeStart(range);
   const changeLine = rangeChange(daily, range, u);
@@ -101,8 +101,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
             {daily.length > 0 && (
               <div className="mt-1">
                 <Circled label="Graph range" value={range} onChange={setRange} options={RANGES.map((r) => ({ id: r.id, label: r.id === 'all' ? 'all' : r.id, aria: r.label }))} />
-                {changeLine && <p className="text-pencil">{changeLine}</p>}
-                <TrendNotes points={points} range={range} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
+                <TrendNotes changeLine={changeLine} points={points} fitPoints={fitPoints} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
               </div>
             )}
             <div className="mt-2">
@@ -115,7 +114,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
                   points={points}
                   seriesLabel="Weigh-ins"
                   pointLabel="Weigh-in"
-                  trend={{ forecast: range !== '7d', minHalf: u === 'imperial' ? 0.5 : 0.25 }}
+                  trend={{ forecast: true, minHalf: u === 'imperial' ? 0.5 : 0.25, fitPoints }}
                   unit={unit}
                   goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)}
                   goalNearWithin={u === 'imperial' ? 15 : 7}

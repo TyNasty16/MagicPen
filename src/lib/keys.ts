@@ -4,10 +4,16 @@
 export type KeyScreen = 'home' | 'doses' | 'body' | 'symptoms' | 'detail' | 'food';
 
 export const KEYS: Record<KeyScreen, string[]> = {
-  home: ['• done   × injection   − symptom   ○ coming up', 'Tap the weight, the shaker, the glass or a line to open it.'],
+  home: [
+    '• done   × injection   − symptom   ○ coming up',
+    'Weight chart: the dashed line is your trend; past “today” the dotted line and band are a guess at where it would go if this pace continued, not a promise. The colour is the adult BMI category for your height (CDC), a screening measure, not a diagnosis.',
+    'Tap the weight, the shaker, the glass or a line to open it.',
+  ],
   doses: ['× an injection you logged.', 'Tap a line to edit or delete it.'],
   body: [
-    'On a chart, “you” is your latest reading. On the weight chart, the straight dashed blue line is your trend; past “today” it carries on faintly inside a shaded band, a guess at where it would go if this pace continued. A dotted line marks a dose change.',
+    'On a chart, “you” is your latest reading. On the weight chart, the straight dashed blue line is your trend. Past “today” it carries on, dotted, inside a shaded band: a guess at where it would go if this pace continued. The band is wider while you have only a few weeks of weigh-ins.',
+    'The goal date is a guess from your recent weigh-ins, not a promise. Weight loss on these medicines isn’t a straight line; everything updates with every weigh-in.',
+    'The line’s colour shows the adult BMI category for your height (CDC). BMI is a screening measure, not a diagnosis. A dotted upright line marks a dose change.',
     'On the calendar, a circled day has a weigh-in; a double circle has a photo too.',
     'Tap a day or a point to open it.',
   ],

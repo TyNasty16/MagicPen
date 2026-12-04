@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-04 (36 after-build) · Totals: 💡 135 · ✅ 81 · ⏭️ 38_
+_Last updated: 2026-12-04 (37 after-build) · Totals: 💡 137 · ✅ 82 · ⏭️ 38_
 
 ---
 
@@ -148,6 +148,8 @@ _Last updated: 2026-12-04 (36 after-build) · Totals: 💡 135 · ✅ 81 · ⏭�
 | I-181 | "Show trend forecast" on/off switch in Settings (goal estimate and dotted line together) | 36 opening, 36 after-build | Some people find predictions stressful; on by default, stored on the phone. Optional. Also helps if the far-goal line feels blunt (I-183). |
 | I-182 | Start the 90-day weight chart at the first weigh-in, so there is no empty space before it | 36 after-build | Seen in screenshots. Facts only. Optional. |
 | I-183 | Soften the "more than a year away" goal line when the goal is far (e.g. add the pace it is based on, or show it quieter) | 36 after-build | Seen in screenshots with the sample goal. No advice or target wording. Optional. |
+| I-184 | Work out the goal date from the trend's value today, not from the last weigh-in | 37 after-build | Known from review: an old last weigh-in makes the goal date slightly optimistic. |
+| I-185 | Look at the wide early band (3 to 4 weigh-ins) on a real phone with real data | 37 after-build | Check it reads as a loose guess, not a broken chart. Join the I-143 phone check. |
 
 ## ✅ Done
 
@@ -234,6 +236,7 @@ _Last updated: 2026-12-04 (36 after-build) · Totals: 💡 135 · ✅ 81 · ⏭�
 | D-79 | Water pours in place in Home's tile and Food's glass, no pop-up, about 150 ms after the tap; "Fill pop-ups" renamed "Fill animations"; protein pop-up unchanged (34) | 34 opening (approach B, recommended) | 34 — fast taps continue from the current level; undo settles quietly; Reduce Motion just changes the level |
 | D-80 | Journal finishing touches: inked stamp on the milestone pop-up, varied sticky notes, varied small labels, short handwritten empty-state lines (was I-139, I-154, I-155, I-170) | 27 after-build, 30 opening, 32 after-build, 35 opening | 35 — `stickyLook` and `labelLook` tested; instruction lines kept whole; stamp is inline SVG, also in screen-reader text |
 | D-81 | Weight trend line and forecast replace the 7-day average: dashed trend line, 4-week dotted forecast with a hatched "maybe" band, goal-date range, "trend about X a week" (36) | 36 opening, Owner request | 36 — Home and Body; dose-change lines kept; I-127 and I-128 superseded (S-37, S-38) |
+| D-82 | Trend line, pace, 4-week point and goal estimate show from the weigh-ins you already have, no 3-week wait; wide band when data is short (37) | 37 opening (approach 2, recommended), Owner request | 37 — I-184 and I-185 follow |
 
 ## ⏭️ Skipped
 

@@ -1,6 +1,6 @@
 import { Area, ComposedChart, Line, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
 import { useId } from 'react';
-import { fitTrend, forecastBand, forecastReady, paceText } from '../lib/trend';
+import { fitTrend, forecastBand, forecastReady, paceText, SHORT_HISTORY_DAYS } from '../lib/trend';
 import { dayKey as dayKeyOf, fromDayKey } from '../lib/dates';
 import { usePinnedDetails } from '../lib/usePinnedDetails';
 import { doseNotesByPoint, placeDoseMarks } from '../lib/range';
@@ -15,7 +15,7 @@ const AXIS_TEXT = '#776c5e';
 const DOSE = '#776c5e';
 const DAY = 864e5;
 const TREND = '#2f4f6f'; // ink blue
-export const BMI_NOTE = 'Line colour = adult BMI category for your height (CDC); a screening measure, not a diagnosis.';
+export const BMI_NOTE = 'colour = adult BMI category (CDC), not a diagnosis';
 
 export interface TrendPoint {
   date: string; // YYYY-MM-DD
@@ -33,7 +33,7 @@ interface Props {
   pointLabel?: string; // tap details for one point: "Weigh-in"; defaults to seriesLabel
   unit: string;
   /** Weight chart only (workflow 36): draw the trend, and the 4-week forecast band when there is enough data. */
-  trend?: { forecast: boolean; minHalf: number };
+  trend?: { forecast: boolean; minHalf: number; fitPoints?: TrendPoint[] };
   goal?: number;
   goalNearWithin?: number; // draw the goal line only when within this distance of the data
   window?: [string, string]; // fixed x range (range toggle); data-fitted when omitted
@@ -91,7 +91,8 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
   const { details, box, handlers } = usePinnedDetails(`${points[0]?.date}|${points.length}`);
   const hatch = `${useId().replace(/:/g, '')}fc`;
   const rows: Row[] = points.map((p) => ({ t: fromDayKey(p.date).getTime(), date: p.date, value: p.value }));
-  const fit = trend ? fitTrend(points) : null;
+  // On 7 days the trend is fitted on the last 30 days (workflow 37), so the pace matches the other ranges.
+  const fit = trend ? fitTrend(trend.fitPoints ?? points) : null;
   const todayMs = fromDayKey(dayKeyOf(new Date())).getTime();
   const band = trend?.forecast && forecastReady(fit) ? forecastBand(fit, todayMs, trend.minHalf) : [];
   if (fit) for (const r of rows) r.trend = fit.at(r.t);
@@ -193,9 +194,15 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      {goal !== undefined && !goalNear && <p className="mt-1 text-[14px] text-pencil">Goal {goal} {unit} is below the chart.</p>}
-      {band.length > 0 && <p className="mt-1 text-[14px] leading-snug text-pencil">Past today, the dotted line and shaded band show where your trend would go if this pace continued. A guess from your recent weigh-ins, not a promise. Weight loss on these medicines isn’t a straight line; this updates with every weigh-in.</p>}
-      {bmiOn && <figcaption className="mt-1 text-[14px] leading-snug text-pencil">{BMI_NOTE}</figcaption>}
+      {/* One short line under the chart (owner: less text); the full explanation is in the "?" key. */}
+      {(() => {
+        const notes = [
+          band.length > 0 && `Dotted = a guess if this pace continued${fit && fit.spanDays < SHORT_HISTORY_DAYS ? ` (${fit.spanDays} days of weigh-ins)` : ''}`,
+          goal !== undefined && !goalNear && `goal ${goal} ${unit} is below the chart`,
+          bmiOn && BMI_NOTE,
+        ].filter(Boolean);
+        return notes.length ? <figcaption className="mt-1 text-[14px] leading-snug text-pencil">{(([t]) => t.charAt(0).toUpperCase() + t.slice(1))([notes.join(' · ')])}.</figcaption> : null;
+      })()}
     </figure>
   );
 }

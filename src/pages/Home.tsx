@@ -126,7 +126,10 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
   const daily = dailyWeights(weights);
   const latest = daily.at(-1);
   const status = bmiColourStatus(profile);
-  const points = filterRange(daily.map((d) => ({ date: d.date, value: displayWeight(d.kg, u) })), range);
+  const all = daily.map((d) => ({ date: d.date, value: displayWeight(d.kg, u) }));
+  const points = filterRange(all, range);
+  // The trend uses at least the last 30 days, so a 7-day view still has a steady pace (workflow 37).
+  const fitPoints = range === '7d' ? filterRange(all, '30d') : undefined;
   const from = rangeStart(range);
   const changeLine = rangeChange(daily, range, u);
   const fns = status === 'ok' ? bmiChart(profile.heightCm!, u) : undefined;
@@ -155,8 +158,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
           {daily.length > 1 && (
             <div className="mt-3">
               <Circled label="Graph range" value={range} onChange={setRange} options={RANGES.map((r) => ({ id: r.id, label: r.id === 'all' ? 'all' : r.id, aria: r.label }))} />
-              {changeLine && <p className="mt-1 text-pencil">{changeLine}</p>}
-              <TrendNotes points={points} range={range} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
+              <TrendNotes changeLine={changeLine} points={points} fitPoints={fitPoints} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
             </div>
           )}
           <div className="mt-3">
@@ -167,7 +169,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
                 <TrendChart
                   points={points}
                   seriesLabel="Weigh-ins"
-                  trend={{ forecast: range !== '7d', minHalf: u === 'imperial' ? 0.5 : 0.25 }}
+                  trend={{ forecast: true, minHalf: u === 'imperial' ? 0.5 : 0.25, fitPoints }}
                   pointLabel="Weigh-in"
                   unit={unit}
                   goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)}
