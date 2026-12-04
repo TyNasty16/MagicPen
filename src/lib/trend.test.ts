@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitTrend, forecastBand, forecastReady, fourWeekText, goalText, horizonFor, lookAheadDays, paceText } from './trend';
+import { chartStyleFor, curveFit, fitTrend, forecastBand, forecastReady, fourWeekText, goalText, horizonFor, lookAheadDays, paceText } from './trend';
 
 const series = (days: number, start: number, perDay: number, wiggle = 0) =>
   Array.from({ length: days / 2 + 1 }, (_, i) => {
@@ -74,5 +74,54 @@ describe('weight trend (workflow 36)', () => {
   it('never mentions doses', () => {
     const fit = fitTrend(series(30, 278, -0.17));
     expect([paceText(fit, 'lb'), goalText(fit, 272.9, 260, 'lb', today)].join(' ')).not.toMatch(/dose|mg/i);
+  });
+});
+
+// Curve (change 40): daily-style sample built from [day offset, value] pairs starting 1 Nov 2026.
+const dated = (pairs: [number, number][]) => pairs.map(([o, v]) => {
+  const d = new Date(2026, 10, 1 + o);
+  return { date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, value: v };
+});
+const DAYMS = 864e5;
+const at = (fit: { at: (t: number) => number }, o: number) => fit.at(new Date(2026, 10, 1 + o).getTime());
+
+describe('curved trend (change 40)', () => {
+  it('stays within about the size of the day-to-day wiggle at every weigh-in', () => {
+    const pts = series(30, 278, -0.17, 0.4);
+    const c = curveFit(pts, chartStyleFor('30d').bw)!;
+    for (const p of pts) expect(Math.abs(c.at(new Date(p.date + 'T00:00:00').getTime()) - p.value)).toBeLessThan(0.6);
+  });
+  it('shows a plateau as flat, not a slope', () => {
+    const pts = dated([...Array.from({ length: 10 }, (_, i): [number, number] => [i, 280 - i * 0.3]), ...Array.from({ length: 14 }, (_, i): [number, number] => [10 + i, 277 - (i % 2) * 0.1]), ...Array.from({ length: 10 }, (_, i): [number, number] => [24 + i, 277 - i * 0.3])]);
+    const c = curveFit(pts, chartStyleFor('90d').bw)!;
+    // At medium bend a two-week flat spell shows as a shelf: the line slows to well under half its fall rate, it does not go dead flat.
+    const fall = at({ at: c.at }, 4) - at({ at: c.at }, 5), shelf = at({ at: c.at }, 17) - at({ at: c.at }, 18);
+    expect(shelf).toBeLessThan(fall * 0.5);
+    expect(shelf).toBeGreaterThan(0);
+  });
+  it('falls back to a straight line under 3 weigh-ins', () => {
+    const c = curveFit(dated([[0, 280], [4, 279]]), 1.6)!;
+    expect(c.slope).toBeCloseTo(-0.25, 3);
+    expect(at(c, 2)).toBeCloseTo(279.5, 3);
+    expect(curveFit(dated([[0, 280]]), 1.6)).toBeNull();
+    expect(curveFit(dated([[0, 280], [1, 279]]), 1.6)).toBeNull();
+  });
+  it('has a negative end slope for a falling trend and positive for a rising one', () => {
+    expect(curveFit(series(30, 278, -0.17, 0.4), 4)!.slope).toBeLessThan(0);
+    expect(curveFit(series(30, 270, 0.12, 0.4), 4)!.slope).toBeGreaterThan(0);
+  });
+  it('carries on past the last weigh-in along the end slope', () => {
+    const c = curveFit(series(30, 278, -0.17, 0), 4)!;
+    const end = c.at(new Date(2026, 10, 30).getTime());
+    expect(c.at(new Date(2026, 10, 30).getTime() + 7 * DAYMS)).toBeCloseTo(end + c.slope * 7, 1);
+  });
+  it('gives per-range settings, with the 7-day view as the week view', () => {
+    expect(chartStyleFor('7d')).toEqual({ horizonDays: 7, bw: 1.6, week: true });
+    expect(chartStyleFor('30d').week).toBe(false);
+    expect(chartStyleFor('90d').horizonDays).toBe(28);
+  });
+  it('does not break across a long gap between weigh-ins', () => {
+    const c = curveFit(dated([[0, 280], [1, 279.5], [2, 279], [300, 270], [301, 269.5]]), 1.6)!;
+    expect(Number.isFinite(c.at(new Date(2026, 10, 1 + 150).getTime()))).toBe(true);
   });
 });

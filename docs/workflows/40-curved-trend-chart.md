@@ -1,5 +1,5 @@
 # Workflow 40 — Curved trend chart
-Status: Approved (owner, 2026-12-04)
+Status: Built, awaiting owner review (2026-12-04)
 Milestone: Post-plan polish, weight chart only
 
 ## Ideas considered
@@ -56,3 +56,19 @@ The weight chart's straight "trend" line (one straight line drawn as close as po
 
 ## Approval
 - [x] Approved by owner — date: 2026-12-04 ("Approved"), with both details as suggested
+
+## Build notes
+- `trend.ts`: `curveFit` (local straight-line fits, Gaussian-weighted by time, bandwidths 1.6 / 4 / 7 days via `chartStyleFor`), past the last weigh-in along the end slope; straight line for 2 weigh-ins, nothing under 2. Long gaps fall back to the nearest value (no NaN).
+- `TrendChart.tsx`: curve, stems, lost patch, guess and columns use Recharts pieces (Line, Area range, ErrorBar, ReferenceLine) on the chart's own scales, not a separate custom SVG layer. This departs from the plan's 4C wording; the result is the same look and keeps tap-to-pin and the tooltip intact.
+- The faint band shows only under 3 weeks of history. A steep early pace (`steep`) gets no dotted guess, matching the dated text.
+- Day columns step by calendar day, at most 5 across the range; 7 days is daily. Labels near a dose label are skipped.
+- `TrendNotes.tsx`: pace and 4-week point come from the curve; goal date stays on the straight fit; the "weight change" line is gone (the patch label replaces it).
+- Tests: 495 pass. Typecheck clean.
+- Screenshots (mocked iPhone, 2x): 90 days, 30 days, 7 days falling, 7 days rising. No console errors.
+
+## Known layout limits (for owner review)
+- The patch label sits in the patch below the start line. On 7 days it can cross the weigh-in value labels; on 30 days it crosses the dots.
+- On 90 days the "Start 0.25 mg" label leaves few column dates on the right.
+- The 90-day curve shows a two-week flat spell as a shelf, not a dead-flat line.
+- Helpers `horizonFor` and `rangeChange` are now used only by tests; kept for now.
+

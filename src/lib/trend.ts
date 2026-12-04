@@ -89,3 +89,53 @@ export function fourWeekText(fit: TrendFit | null, unit: string, today: Date, ho
   const end = new Date(today.getTime() + lookAheadDays(fit, horizonDays) * DAY);
   return `${end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}: about ${r1(fit.at(end.getTime()))} ${unit}`;
 }
+
+/** Per-range look of the weight chart (change 40): how smooth the curve is and whether it is the 7-day week view. */
+export interface ChartStyle { horizonDays: number; bw: number; week: boolean }
+export function chartStyleFor(range: string): ChartStyle {
+  if (range === '7d') return { horizonDays: 7, bw: 1.6, week: true };
+  if (range === '30d') return { horizonDays: FORECAST_DAYS, bw: 4, week: false };
+  return { horizonDays: FORECAST_DAYS, bw: 7, week: false };
+}
+
+/**
+ * A smooth curve through the weigh-ins (change 40, design A). Each point is a straight-line fit weighted by how close
+ * the weigh-in is in time, so the curve bends for real plateaus but not for one-day spikes. It is returned in the
+ * same shape as the straight fit, so pace and 4-week text can use it. The curve carries on past the last weigh-in
+ * along its end slope. Under 3 weigh-ins it is a straight line (2 weigh-ins 2+ days apart), otherwise null.
+ */
+export function curveFit(points: TrendPointIn[], bw: number): TrendFit | null {
+  if (points.length < 2) return null;
+  const xs0 = points.map((p) => dayNum(p.date)), ys = points.map((p) => p.value);
+  const last = Math.max(...xs0);
+  const xs = xs0.map((x) => x - last); // days relative to the last weigh-in, for numeric accuracy
+  const n = xs.length;
+  const spanDays = Math.max(...xs) - Math.min(...xs);
+  if (spanDays < 2) return null;
+  const local = (x0: number): [number, number] => { // [curve value, slope per day] at x0
+    if (n === 2) {
+      const a = xs[0] < xs[1] ? 0 : 1, b = 1 - a;
+      const s = (ys[b] - ys[a]) / (xs[b] - xs[a]);
+      return [ys[a] + s * (x0 - xs[a]), s];
+    }
+    let S = 0, Sx = 0, Sy = 0, Sxx = 0, Sxy = 0;
+    xs.forEach((x, i) => {
+      const w = Math.exp(-0.5 * ((x - x0) / bw) ** 2);
+      S += w; Sx += w * x; Sy += w * ys[i]; Sxx += w * x * x; Sxy += w * x * ys[i];
+    });
+    if (S < 1e-12) { const j = xs.reduce((b, x, i) => (Math.abs(x - x0) < Math.abs(xs[b] - x0) ? i : b), 0); return [ys[j], 0]; } // far from every weigh-in: nearest value
+    const mx = Sx / S, my = Sy / S, v = Sxx / S - mx * mx;
+    const s = v > 1e-9 ? (Sxy / S - mx * my) / v : 0;
+    return [my + s * (x0 - mx), s];
+  };
+  // Inside the data the curve is the local fit; past the last weigh-in it carries on along the end slope.
+  const at = (t: number) => {
+    const x0 = Math.round(t / DAY) - last;
+    const anchor = Math.min(0, x0);
+    const [v, s] = local(anchor);
+    return v + s * (x0 - anchor);
+  };
+  const endSlope = local(0)[1];
+  const sd = Math.sqrt(xs.reduce((a, x, i) => a + (ys[i] - local(x)[0]) ** 2, 0) / Math.max(1, n - 2));
+  return { slope: endSlope, at, sd, n, spanDays };
+}

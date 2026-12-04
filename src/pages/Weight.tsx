@@ -1,4 +1,4 @@
-import { horizonFor } from '../lib/trend';
+import { chartStyleFor } from '../lib/trend';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 import { BackIcon, CameraIcon } from '../components/icons';
@@ -13,7 +13,6 @@ import Measurements from './Measurements';
 import { deleteWeight, getPhoto, listInjections, listWeights, saveWeighIn, weightIdsWithPhotos, type Profile, type WeightEntry } from '../db/db';
 import { dayKey, fromDayKey, shortDate } from '../lib/dates';
 import { doseChanges, doseMarkLabel, filterRange, rangeStart, RANGES, type Range } from '../lib/range';
-import { rangeChange } from '../lib/weightChange';
 import { resizeToJpeg } from '../lib/image';
 import { clearAddParam } from '../lib/route';
 import { displayWeight, weightToKg, weightUnit } from '../lib/units';
@@ -62,10 +61,9 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
   const points = filterRange(all, range);
   // The trend uses at least the last 30 days, so a 7-day view still has a steady pace (workflow 37).
   const fitPoints = range === '7d' ? filterRange(all, '30d') : undefined;
-  const horizonDays = horizonFor(range); // 7 days ahead on 7d, else 4 weeks (workflow 38)
+  const style = chartStyleFor(range); // curve smoothness and look-ahead per range (workflows 38, change 40)
   const today = dayKey(new Date());
   const from = rangeStart(range);
-  const changeLine = rangeChange(daily, range, u);
   const doseMarks = doseChanges(injections).map((c) => ({ date: c.date, label: doseMarkLabel(c) }));
 
   return (
@@ -103,7 +101,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
             {daily.length > 0 && (
               <div className="mt-1">
                 <Circled label="Graph range" value={range} onChange={setRange} options={RANGES.map((r) => ({ id: r.id, label: r.id === 'all' ? 'all' : r.id, aria: r.label }))} />
-                <TrendNotes changeLine={changeLine} points={points} fitPoints={fitPoints} horizonDays={horizonDays} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
+                <TrendNotes points={points} fitPoints={fitPoints} style={style} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
               </div>
             )}
             <div className="mt-2">
@@ -116,7 +114,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
                   points={points}
                   seriesLabel="Weigh-ins"
                   pointLabel="Weigh-in"
-                  trend={{ forecast: true, minHalf: u === 'imperial' ? 0.5 : 0.25, fitPoints, horizonDays }}
+                  trend={{ forecast: true, minHalf: u === 'imperial' ? 0.5 : 0.25, fitPoints, style }}
                   unit={unit}
                   goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)}
                   goalNearWithin={u === 'imperial' ? 15 : 7}
