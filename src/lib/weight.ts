@@ -1,5 +1,4 @@
 import type { WeightEntry } from '../db/db';
-import { addDays, dayKey, fromDayKey } from './dates';
 
 export interface DailyWeight {
   date: string; // YYYY-MM-DD
@@ -13,15 +12,6 @@ export function dailyWeights(entries: Pick<WeightEntry, 'date' | 'weightKg'>[]):
   return [...byDay.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, kgs]) => ({ date, kg: kgs.reduce((s, k) => s + k, 0) / kgs.length }));
-}
-
-/** For each day with data: average of the days within the 7 calendar days ending that day. */
-export function movingAverage7(daily: DailyWeight[]): DailyWeight[] {
-  return daily.map(({ date }) => {
-    const from = dayKey(addDays(fromDayKey(date), -6));
-    const window = daily.filter((d) => d.date >= from && d.date <= date);
-    return { date, kg: window.reduce((s, d) => s + d.kg, 0) / window.length };
-  });
 }
 
 export interface WeightStats {
