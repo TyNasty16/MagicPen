@@ -32,3 +32,13 @@
 - **I-181** Settings switch to hide the forecast and goal estimate.
 
 Cost/privacy: all on-device maths, no new libraries or calls.
+
+## After the build — 2026-12-04
+
+**What landed:** the 7-day average is replaced by a dashed trend line, a 4-week dotted forecast in a hatched band, a goal-date range and "trend about X a week" on Home and Body.
+
+**Follow-ups**
+1. **Start the 90-day chart at the first weigh-in.** On 90d the chart leaves empty space before the first point. Trimming the left edge to the first weigh-in (when it is later than the range start) would give the line more room. Facts only; no wording change.
+2. **Softer "more than a year away" for a far goal.** With the sample goal far off, the goal line reads bluntly. Options: keep the wording and add the pace it is based on ("at about -0.4 lb a week"), or show it quieter. Never a target or advice. Pairs with I-181 for anyone who finds it stressful.
+
+**Felt off:** nothing wrong in the forecast itself. The blank left edge on 90d and the blunt far-goal line are the two things seen in the screenshots.

@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-04 (36 opening) · Totals: 💡 133 · ✅ 80 · ⏭️ 38_
+_Last updated: 2026-12-04 (36 after-build) · Totals: 💡 135 · ✅ 81 · ⏭️ 38_
 
 ---
 
@@ -144,8 +144,10 @@ _Last updated: 2026-12-04 (36 opening) · Totals: 💡 133 · ✅ 80 · ⏭️ 3
 | I-171 | Remove the unused realistic shaker and glass variants now the pop-ups use the pen look | 33 opening, 33 after-build | Cleanup only; check nothing else still uses them first. |
 | I-178 | Vary the milestone stamp's tilt and ink by milestone kind (weight, injections, streaks) | 35 after-build | Optional; repeat pop-ups would not look identical. |
 | I-179 | Real-phone look check of the milestone stamp with the longest titles and Reduce Motion | 35 after-build | Pop-up was never shot live (needs a round number). Join the I-143 phone check. |
-| I-180 | Touch the dotted forecast to read "If this pace continued: about 168 lb around Jan 12" | 36 opening | Facts only, same touch rule as chart details; also a screen-reader route. Optional. |
-| I-181 | "Show trend forecast" on/off switch in Settings (goal estimate and dotted line together) | 36 opening | Some people find predictions stressful; on by default, stored on the phone. Optional. |
+| I-180 | Touch the dotted forecast to read "If this pace continued: about 168 lb around mid-January" | 36 opening | Facts only, same touch rule as chart details; also a screen-reader route. Optional. |
+| I-181 | "Show trend forecast" on/off switch in Settings (goal estimate and dotted line together) | 36 opening, 36 after-build | Some people find predictions stressful; on by default, stored on the phone. Optional. Also helps if the far-goal line feels blunt (I-183). |
+| I-182 | Start the 90-day weight chart at the first weigh-in, so there is no empty space before it | 36 after-build | Seen in screenshots. Facts only. Optional. |
+| I-183 | Soften the "more than a year away" goal line when the goal is far (e.g. add the pace it is based on, or show it quieter) | 36 after-build | Seen in screenshots with the sample goal. No advice or target wording. Optional. |
 
 ## ✅ Done
 
@@ -231,6 +233,7 @@ _Last updated: 2026-12-04 (36 opening) · Totals: 💡 133 · ✅ 80 · ⏭️ 3
 | D-78 | Fill pop-ups use the pen shaker and glass; water pours as a blue pen stream with pen splashes and ripples (33) | 33 opening (approach A, recommended) | 33 |
 | D-79 | Water pours in place in Home's tile and Food's glass, no pop-up, about 150 ms after the tap; "Fill pop-ups" renamed "Fill animations"; protein pop-up unchanged (34) | 34 opening (approach B, recommended) | 34 — fast taps continue from the current level; undo settles quietly; Reduce Motion just changes the level |
 | D-80 | Journal finishing touches: inked stamp on the milestone pop-up, varied sticky notes, varied small labels, short handwritten empty-state lines (was I-139, I-154, I-155, I-170) | 27 after-build, 30 opening, 32 after-build, 35 opening | 35 — `stickyLook` and `labelLook` tested; instruction lines kept whole; stamp is inline SVG, also in screen-reader text |
+| D-81 | Weight trend line and forecast replace the 7-day average: dashed trend line, 4-week dotted forecast with a hatched "maybe" band, goal-date range, "trend about X a week" (36) | 36 opening, Owner request | 36 — Home and Body; dose-change lines kept; I-127 and I-128 superseded (S-37, S-38) |
 
 ## ⏭️ Skipped
 
