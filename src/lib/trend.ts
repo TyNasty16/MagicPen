@@ -64,23 +64,23 @@ const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year:
  */
 export function goalText(fit: TrendFit | null, latest: number | undefined, goal: number | undefined, unit: string, today: Date): string | null {
   if (goal === undefined || latest === undefined) return null;
-  if (latest <= goal) return 'You’re at or below your goal weight.';
-  if (!forecastReady(fit)) return 'Log a few more weigh-ins to see where your trend is heading.';
+  if (latest <= goal) return 'at or below your goal';
+  if (!forecastReady(fit)) return 'log a few more weigh-ins for a goal date';
   const perWeek = fit.slope * 7;
-  if (perWeek > -0.1) return 'No goal estimate right now: your trend isn’t heading down.';
-  if (steep(fit, unit)) return 'Too early to estimate a goal date: your trend is still settling.';
+  if (perWeek > -0.1) return 'no goal date while the trend isn’t heading down';
+  if (steep(fit, unit)) return 'goal date once your trend settles';
   const weeks = (rate: number) => (latest - goal) / rate;
   const soon = weeks(-perWeek * 1.2), late = weeks(-perWeek * 0.8);
   const likely = weeks(-perWeek);
-  if (likely * 7 > 3 * 365) return 'At this pace, your goal is more than 3 years away.';
+  if (likely * 7 > 3 * 365) return `goal (${goal} ${unit}) over 3 years away at this pace`;
   const at = (w: number) => new Date(today.getTime() + w * 7 * DAY);
   const m = month(at(likely)), a = month(at(soon)), b = month(at(late));
-  return `At this pace, your goal (${goal} ${unit}) is around ${m}${a === b ? '' : ` (${a} – ${b})`}.`;
+  return `goal (${goal} ${unit}) around ${m}${a === b ? '' : ` (${a} – ${b})`}`;
 }
 
-/** "If this pace continued: about 268.1 lb by Jan 1" — where the trend line ends, 4 weeks from today. */
+/** "Jan 1: about 268.1 lb" — where the trend line ends, 4 weeks from today (short form, owner 2026-12-04). */
 export function fourWeekText(fit: TrendFit | null, unit: string, today: Date): string | null {
   if (!forecastReady(fit) || steep(fit, unit)) return null;
   const end = new Date(today.getTime() + FORECAST_DAYS * DAY);
-  return `If this pace continued: about ${r1(fit.at(end.getTime()))} ${unit} by ${end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+  return `${end.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}: about ${r1(fit.at(end.getTime()))} ${unit}`;
 }

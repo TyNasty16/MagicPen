@@ -15,7 +15,7 @@ const AXIS_TEXT = '#776c5e';
 const DOSE = '#776c5e';
 const DAY = 864e5;
 const TREND = '#2f4f6f'; // ink blue
-export const BMI_NOTE = 'Line colour = adult BMI category for your height (CDC); a screening measure, not a diagnosis.';
+export const BMI_NOTE = 'colour = adult BMI category (CDC), not a diagnosis';
 
 export interface TrendPoint {
   date: string; // YYYY-MM-DD
@@ -194,9 +194,15 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      {goal !== undefined && !goalNear && <p className="mt-1 text-[14px] text-pencil">Goal {goal} {unit} is below the chart.</p>}
-      {band.length > 0 && <p className="mt-1 text-[14px] leading-snug text-pencil">Past today, the dotted line and shaded band show where your trend would go if this pace continued. A guess from your recent weigh-ins, not a promise.{fit && fit.spanDays < SHORT_HISTORY_DAYS ? ` Based on ${fit.spanDays} days of weigh-ins, so it will firm up as you log more.` : ''} Weight loss on these medicines isn’t a straight line; this updates with every weigh-in.</p>}
-      {bmiOn && <figcaption className="mt-1 text-[14px] leading-snug text-pencil">{BMI_NOTE}</figcaption>}
+      {/* One short line under the chart (owner: less text); the full explanation is in the "?" key. */}
+      {(() => {
+        const notes = [
+          band.length > 0 && `Dotted = a guess if this pace continued${fit && fit.spanDays < SHORT_HISTORY_DAYS ? ` (${fit.spanDays} days of weigh-ins)` : ''}`,
+          goal !== undefined && !goalNear && `goal ${goal} ${unit} is below the chart`,
+          bmiOn && BMI_NOTE,
+        ].filter(Boolean);
+        return notes.length ? <figcaption className="mt-1 text-[14px] leading-snug text-pencil">{(([t]) => t.charAt(0).toUpperCase() + t.slice(1))([notes.join(' · ')])}.</figcaption> : null;
+      })()}
     </figure>
   );
 }

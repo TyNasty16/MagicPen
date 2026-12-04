@@ -1,21 +1,20 @@
 import { fitTrend, fourWeekText, goalText, paceText } from '../lib/trend';
 
 /**
- * The lines above the weight chart (workflow 36): the trend's pace, and on 30 days or more a rough goal range in
- * months, or a plain reason why there isn't one. A guess from the weigh-ins shown; nothing about doses.
+ * The two short lines above the weight chart (workflows 36–37, shortened at the owner's ask): what changed and the
+ * pace, then where the trend would be in 4 weeks and the goal date. The full explanation is in the "?" key.
+ * A guess from the weigh-ins there are; nothing about doses.
  */
-export function TrendNotes({ points, fitPoints, unit, goal }: { points: { date: string; value: number }[]; fitPoints?: { date: string; value: number }[]; unit: string; goal?: number }) {
+export function TrendNotes({ changeLine, points, fitPoints, unit, goal }: { changeLine?: string | null; points: { date: string; value: number }[]; fitPoints?: { date: string; value: number }[]; unit: string; goal?: number }) {
   const fit = fitTrend(fitPoints ?? points);
   const pace = paceText(fit, unit);
-  // Every range, 7 days included, from the weigh-ins there are (workflow 37).
-  const goalLine = goalText(fit, points.at(-1)?.value, goal, unit, new Date());
-  const soon = fourWeekText(fit, unit, new Date());
-  if (!pace && !goalLine && !soon) return null;
+  const top = [changeLine, pace?.replace('trend about', 'about')].filter(Boolean).join(' · ');
+  const bottom = [fourWeekText(fit, unit, new Date()), goalText(fit, points.at(-1)?.value, goal, unit, new Date())].filter(Boolean).join(' · ');
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   return (
     <>
-      {pace && <p className="text-pencil">{pace}</p>}
-      {soon && <p className="text-pen">{soon}</p>}
-      {goalLine && <p className="font-script text-[22px] leading-tight">{goalLine}</p>}
+      {top && <p className="text-pencil">{cap(top)}</p>}
+      {bottom && <p className="font-script text-[21px] leading-tight">{cap(bottom)}</p>}
     </>
   );
 }

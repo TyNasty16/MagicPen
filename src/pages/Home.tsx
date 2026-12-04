@@ -158,8 +158,7 @@ function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile
           {daily.length > 1 && (
             <div className="mt-3">
               <Circled label="Graph range" value={range} onChange={setRange} options={RANGES.map((r) => ({ id: r.id, label: r.id === 'all' ? 'all' : r.id, aria: r.label }))} />
-              {changeLine && <p className="mt-1 text-pencil">{changeLine}</p>}
-              <TrendNotes points={points} fitPoints={fitPoints} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
+              <TrendNotes changeLine={changeLine} points={points} fitPoints={fitPoints} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
             </div>
           )}
           <div className="mt-3">

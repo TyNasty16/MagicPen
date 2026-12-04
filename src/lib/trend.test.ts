@@ -36,20 +36,20 @@ describe('weight trend (workflow 36)', () => {
   });
   it('gives a month range for the goal, or a plain reason why not', () => {
     const fit = fitTrend(series(30, 278, -0.17, 0.4));
-    expect(goalText(fit, 272.9, 260, 'lb', today)).toMatch(/^At this pace, your goal \(260 lb\) is around \w{3} 2027( \(\w{3} 20\d\d – \w{3} 2027\))?\.$/);
-    expect(goalText(fit, 272.9, 220.5, 'lb', today)).toMatch(/^At this pace, your goal \(220\.5 lb\) is around \w{3} 2027 \(\w{3} 2027 – \w{3} 2028\)\.$/);
-    expect(goalText(fit, 500, 220.5, 'lb', today)).toBe('At this pace, your goal is more than 3 years away.');
-    expect(goalText(fit, 219, 220.5, 'lb', today)).toBe('You’re at or below your goal weight.');
-    expect(goalText(fitTrend(series(30, 200, 0.05)), 205, 190, 'lb', today)).toBe('No goal estimate right now: your trend isn’t heading down.');
-    expect(goalText(fitTrend(series(2, 200, -0.2)), 198, 190, 'lb', today)).toBe('Log a few more weigh-ins to see where your trend is heading.');
-    expect(goalText(fitTrend(series(6, 200, -1)), 194, 150, 'lb', today)).toBe('Too early to estimate a goal date: your trend is still settling.');
-    expect(goalText(fitTrend(series(6, 100, -0.4)), 97.6, 80, 'kg', today)).toBe('Too early to estimate a goal date: your trend is still settling.');
+    expect(goalText(fit, 272.9, 260, 'lb', today)).toMatch(/^goal \(260 lb\) around \w{3} 2027( \(\w{3} 20\d\d – \w{3} 2027\))?$/);
+    expect(goalText(fit, 272.9, 220.5, 'lb', today)).toMatch(/^goal \(220\.5 lb\) around \w{3} 2027 \(\w{3} 2027 – \w{3} 2028\)$/);
+    expect(goalText(fit, 500, 220.5, 'lb', today)).toBe('goal (220.5 lb) over 3 years away at this pace');
+    expect(goalText(fit, 219, 220.5, 'lb', today)).toBe('at or below your goal');
+    expect(goalText(fitTrend(series(30, 200, 0.05)), 205, 190, 'lb', today)).toBe('no goal date while the trend isn’t heading down');
+    expect(goalText(fitTrend(series(2, 200, -0.2)), 198, 190, 'lb', today)).toBe('log a few more weigh-ins for a goal date');
+    expect(goalText(fitTrend(series(6, 200, -1)), 194, 150, 'lb', today)).toBe('goal date once your trend settles');
+    expect(goalText(fitTrend(series(6, 100, -0.4)), 97.6, 80, 'kg', today)).toBe('goal date once your trend settles');
     expect(fourWeekText(fitTrend(series(6, 200, -1)), 'lb', today)).toBeNull(); // no dated number while settling
-    expect(goalText(fitTrend(series(10, 200, -0.2)), 198, 190, 'lb', today)).toMatch(/^At this pace, your goal \(190 lb\) is around/);
+    expect(goalText(fitTrend(series(10, 200, -0.2)), 198, 190, 'lb', today)).toMatch(/^goal \(190 lb\) around/);
     expect(goalText(fit, 272.9, undefined, 'lb', today)).toBeNull();
   });
   it('gives the 4-week point with a date, only when ready', () => {
-    expect(fourWeekText(fitTrend(series(30, 278, -0.17)), 'lb', today)).toMatch(/^If this pace continued: about \d+(\.\d)? lb by Dec 30$/);
+    expect(fourWeekText(fitTrend(series(30, 278, -0.17)), 'lb', today)).toMatch(/^Dec 30: about \d+(\.\d)? lb$/);
     expect(fourWeekText(fitTrend(series(2, 278, -0.17)), 'lb', today)).toBeNull();
   });
   it('never mentions doses', () => {
