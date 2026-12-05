@@ -1,5 +1,5 @@
 # Workflow 41 — Calmer weight chart
-Status: Draft, awaiting owner approval (2026-12-05)
+Status: Approved (2026-12-05)
 Milestone: Post-plan polish, weight chart only
 
 ## Ideas considered
@@ -72,4 +72,9 @@ Make the trend curve the one clear line on the weight chart by quieting the dots
 - Can we decide after seeing the pictures whether to add a soft backing behind the trend line, only if the chart still looks busy? (yes/no)
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-05 (after the before/after mockup; no halo needed)
+
+## Build notes (2026-12-05)
+- Built as in the approved mockup, all in `src/components/TrendChart.tsx`: curve 2.8 px in a darker ink blue (`TREND_STRONG`); dots r 2.6 at 60% with no paper ring; joining lines 1 px at 45%; lost-patch hatch and edge about half as strong; stems 30%; dose lines 1 px at 55%. The "you" label, `EndLabel` and the `ReferenceDot` import are removed. No halo (step 6 not needed).
+- `npm test` (495) and `tsc` pass. After shots on 30d and 90d match the mockup.
+- Code review: no bugs. Suggestions left for the owner: if BMI colours are too faint on the phone, raise the joining line to about 60% and dots to r 3; the latest weigh-in could get a slightly stronger dot now that "you" is gone.
