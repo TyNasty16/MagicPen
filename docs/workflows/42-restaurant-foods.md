@@ -1,5 +1,5 @@
 # Workflow 42 — Restaurant foods
-Status: Draft, awaiting owner approval
+Status: Approved (2026-12-05)
 Milestone: Post-plan polish, built-in food search
 
 ## Ideas considered
@@ -64,4 +64,11 @@ Let the built-in food search find fast-food and restaurant items, such as the Mc
 - Are you OK with no Starbucks or Dunkin items for now? (yes/no)
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-05 (note wording, name style and no Starbucks/Dunkin as written)
+
+## Build notes (2026-12-05)
+- `scripts/build-usda-foods.py --restaurants <SR Legacy dir>` adds a separate `restaurant` list (421 rows, same row format) to `public/data/usda-foods.json`; the FNDDS list is untouched. Brand names tidied with a fixed map ("McDONALD'S, Hash Brown" → "McDonald's, hash brown"); portions like "1 item (4.9 oz)" and "1 serving (1 patty)". File: 650 → 698 KB raw, 123 → 134 KB gzipped.
+- `foodSearch.ts`: `combineFoods` tags restaurant rows; `fromUsda` adds the note "USDA 2018 — menus change"; ranking puts generic foods before restaurant items on ties, so "hash brown" still lists generic foods first, while "mcdonald hash brown" puts the McDonald's item first. `FoodSheet.tsx` shows the note in results and above the portion chips; credit line says "restaurant items from 2018".
+- Tests: new `src/lib/restaurant42.test.ts` (data checks and the three spellings). `npm test` 504 passed; `tsc` clean.
+- Code review: no bugs. Applied: generic "Fast Foods, Fried Chicken, …" rows lower-cased, comment on the row tags, row count asserted as > 400, safe argument check in the script.
+- Screenshot: "mcdonald hash brown" → McDonald's, hash brown, 1 patty (53 g) = 144 kcal.
