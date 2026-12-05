@@ -2,7 +2,7 @@
 
 Read this first in any new session. It says what the app is, where things live, how changes are made, and what is still open. For full detail, follow the links; this file does not repeat the workflow documents.
 
-Last updated: 2026-12-04, after change 40 went live (PR #47, merged).
+Last updated: 2026-12-05, after change 41 (calmer weight chart) was built on `claude/intelligent-davinci-s72gdb`; not yet online.
 
 ## 1. What the app is
 
@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (currently 41 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last done row is D-84 and the notepad lists 142 open, 84 done, 38 skipped.
+Numbering: workflow and ideas files use the next number (currently 42 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-200, D-86 and S-39, and the notepad lists 147 open, 86 done, 39 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -96,7 +96,7 @@ Live features, in brief (see `docs/workflows/` for the detail of each):
 - **Milestones:** celebrations with a rubber-stamp title.
 - **Journal look:** the whole app is styled as a bullet-journal notebook (tape, pen, handwritten labels).
 
-Weight chart (change 40, live): a smooth curve through the weigh-ins, stems to the curve, a lost patch (sage) or a grey "+" label above the chart, day columns along the top, a dotted guess from the curve's end, and a faint band only under 3 weeks of data.
+Weight chart (change 40, live; calmer styling in change 41: curve leads, dots and lines quieter, no "you" label): a smooth curve through the weigh-ins, stems to the curve, a lost patch (sage) or a grey "+" label above the chart, day columns along the top, a dotted guess from the curve's end, and a faint band only under 3 weeks of data.
 
 ## 6. Decisions the owner has made (do not revisit without asking)
 
@@ -133,10 +133,9 @@ Weight chart (change 40, live): a smooth curve through the weigh-ins, stems to t
 
 ## 9. Open items
 
-### Owed for change 40 (not yet done when this file was written)
-- Ideas closing pass for change 40: record change 40 as done in `docs/ideas/NOTEPAD.md` (a new D- row) and append follow-ups to `docs/ideas/40-curved-trend-chart.md`. The new open items I-189, I-190 and I-191 are already in the notepad.
-- plain-explainer completion summary for change 40, sent to the owner.
-- Republish the pinned notepad page so it matches `NOTEPAD.md`.
+### Change 41 (calmer weight chart)
+- Built and committed on `claude/intelligent-davinci-s72gdb`; closing pass and notepad page done. Not online until the owner says "go online" (then open a PR to `main`).
+- Owner wants to keep focusing on the graph. Follow-ups: I-199 (stronger BMI colours if faint on the phone), I-200 (stronger latest dot), I-124 (pinned-dot size jump).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.
