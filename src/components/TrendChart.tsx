@@ -1,4 +1,4 @@
-import { Area, ComposedChart, ErrorBar, Line, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
+import { Area, ComposedChart, ErrorBar, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
 import { useId } from 'react';
 import { curveFit, forecastBand, lookAheadDays, paceText, steep, SHORT_HISTORY_DAYS, type ChartStyle } from '../lib/trend';
 import { dayKey as dayKeyOf, fromDayKey } from '../lib/dates';
@@ -6,7 +6,7 @@ import { usePinnedDetails } from '../lib/usePinnedDetails';
 import { doseNotesByPoint, placeDoseMarks } from '../lib/range';
 import { BMI_BOUNDARIES, BMI_CATS, bmiCat, bmiCategory, bmiColoursOn, type BmiCat } from '../lib/body';
 
-// Drawn in pen (workflow 30): rust values, pen axes and handwritten labels; "you" is written where the line ends.
+// Drawn in pen (workflow 30): rust values, pen axes and handwritten labels; the trend curve is the strongest line; dots, joining line, patch and dose lines are kept quiet (workflow 41).
 // Weight chart (change 40, design A): a smooth curve through the weigh-ins, a thin stem from each weigh-in to the curve,
 // a hatched "lost" patch since the start of the range (plain grey "+" when it rose), faint day columns with dates along
 // the top, and a dotted guess that carries on from the curve's end. Only the BMI colours keep a key.
@@ -16,6 +16,7 @@ const AXIS_TEXT = '#776c5e';
 const DOSE = '#776c5e';
 const DAY = 864e5;
 const TREND = '#2f4f6f'; // ink blue
+const TREND_STRONG = '#1d3b5a'; // the curve itself, darker so it leads (workflow 41)
 const SAGE = '#6f8a5a';
 const SAGE_TEXT = '#4f6b3f';
 const COLUMN = '#e2dace';
@@ -225,27 +226,29 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
                 key={m.date + m.label}
                 x={m.t}
                 stroke={DOSE}
+                strokeOpacity={0.55}
                 strokeDasharray="2 3"
-                strokeWidth={1.5}
+                strokeWidth={1}
                 label={m.showLabel ? <DoseLabel text={m.label} nearRight={(m.t - domain[0]) / (domain[1] - domain[0] || 1) > 0.75} /> : undefined}
               />
             ))}
             <Tooltip active={details ? undefined : false} content={<ChartTooltip unit={unit} seriesLabel={pointLabel ?? seriesLabel} toBmi={bmiOn ? bmi!.toBmi : undefined} weighIns={rows} />} cursor={details ? { stroke: AXIS_TEXT, strokeWidth: 1 } : false} />
             <defs>
               <pattern id={`${hatch}b`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke={TREND} strokeWidth="1" opacity=".25" /></pattern>
-              <pattern id={`${hatch}s`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke={SAGE} strokeWidth="1.4" opacity=".55" /></pattern>
-              <pattern id={`${hatch}g`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke={AXIS_TEXT} strokeWidth="1" opacity=".45" /></pattern>
+              <pattern id={`${hatch}s`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke={SAGE} strokeWidth="1.4" opacity=".25" /></pattern>
+              <pattern id={`${hatch}g`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke={AXIS_TEXT} strokeWidth="1" opacity=".2" /></pattern>
             </defs>
-            {curve && <Area dataKey="patch" type="monotone" stroke={falling ? SAGE : AXIS_TEXT} strokeOpacity={0.6} strokeWidth={0.8} fill={`url(#${hatch}${falling ? 's' : 'g'})`} isAnimationActive={false} activeDot={false} connectNulls={false} />}
+            {curve && <Area dataKey="patch" type="monotone" stroke={falling ? SAGE : AXIS_TEXT} strokeOpacity={0.3} strokeWidth={0.8} fill={`url(#${hatch}${falling ? 's' : 'g'})`} isAnimationActive={false} activeDot={false} connectNulls={false} />}
             {short && guessRows.length > 0 && <Area dataKey="band" stroke={TREND} strokeOpacity={0.2} strokeWidth={0.8} fill={`url(#${hatch}b)`} fillOpacity={1} isAnimationActive={false} activeDot={false} connectNulls={false} />}
-            {curve && <Line dataKey="value" stroke="none" dot={false} activeDot={false} isAnimationActive={false} legendType="none" tooltipType="none"><ErrorBar dataKey="stem" direction="y" width={0} stroke={PEN} strokeWidth={1} /></Line>}
+            {curve && <Line dataKey="value" stroke="none" dot={false} activeDot={false} isAnimationActive={false} legendType="none" tooltipType="none"><ErrorBar dataKey="stem" direction="y" width={0} stroke={PEN} strokeOpacity={0.3} strokeWidth={1} /></Line>}
             {guessRows.length > 0 && <Line dataKey="guess" stroke={TREND} strokeWidth={2} strokeDasharray="7 5" dot={false} activeDot={false} isAnimationActive={false} connectNulls />}
             {bmiOn && BMI_CATS.filter((c) => chartRows.some((r) => r[c.id] !== undefined)).map((c) => (
               <Line
                 key={c.id}
                 dataKey={c.id}
                 stroke={c.colour}
-                strokeWidth={3}
+                strokeOpacity={0.45}
+                strokeWidth={1}
                 connectNulls={false}
                 dot={(p: { cx?: number; cy?: number; payload?: Row; index?: number }) => (p.payload?.cross || p.payload?.cat !== c.id ? <g key={`${c.id}-${p.index}`} /> : <ValueDot key={`${c.id}-${p.payload?.date}`} cx={p.cx} cy={p.cy} date={p.payload?.date} photoDays={photoDays} onPhoto={onPhoto} colour={c.colour} weight={style?.week ? p.payload?.value : undefined} />)}
                 activeDot={(p: { cx?: number; cy?: number; payload?: Row; index?: number }) => (!details || p.payload?.cross || p.payload?.cat !== c.id || p.cx === undefined ? <g key={`a-${c.id}-${p.index}`} /> : <circle key={`a-${c.id}`} cx={p.cx} cy={p.cy} r={6} fill={c.colour} stroke="#fffaf5" strokeWidth={2} />)}
@@ -255,13 +258,13 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
             {!bmiOn && <Line
               dataKey="value"
               stroke={VALUE}
-              strokeWidth={1.5}
+              strokeOpacity={0.45}
+              strokeWidth={1}
               dot={(p: { cx?: number; cy?: number; payload?: Row; index?: number }) => <ValueDot key={p.payload?.date} cx={p.cx} cy={p.cy} date={p.payload?.date} photoDays={photoDays} onPhoto={onPhoto} weight={style?.week ? p.payload?.value : undefined} />}
               activeDot={details ? { r: 6, fill: VALUE, stroke: '#fffaf5', strokeWidth: 2 } : false}
               isAnimationActive={false}
             />}
-            {curve && <Line dataKey="curve" type="monotone" stroke={TREND} strokeWidth={1.8} dot={false} activeDot={false} isAnimationActive={false} connectNulls />}
-            <ReferenceDot x={latest.t} y={latest.value} r={0} label={<EndLabel text="you" colour={bmiOn ? PEN : VALUE} above={curve ? latest.value >= curve.at(latest.t) : true} bold />} />
+            {curve && <Line dataKey="curve" type="monotone" stroke={TREND_STRONG} strokeWidth={2.8} dot={false} activeDot={false} isAnimationActive={false} connectNulls />}
           </ComposedChart>
         </ResponsiveContainer>
       </div>
@@ -286,7 +289,7 @@ function ValueDot({ cx, cy, date, photoDays, onPhoto, colour = VALUE, weight }: 
   const photoId = date ? photoDays?.get(date) : undefined;
   return (
     <g>
-      <circle cx={cx} cy={cy} r={4} fill={colour} stroke="#fffaf5" strokeWidth={2} />
+      <circle cx={cx} cy={cy} r={2.6} fill={colour} fillOpacity={0.6} />
       {weight !== undefined && <text x={cx + 7} y={cy - 7} fontSize={13} fill={PEN}>{weight.toFixed(1)}</text>}
       {photoId !== undefined && date && (
         <g
@@ -311,16 +314,6 @@ function DoseLabel({ text, nearRight, viewBox }: { text: string; nearRight: bool
   if (viewBox?.x === undefined || viewBox.y === undefined) return null;
   return (
     <text x={viewBox.x + (nearRight ? -4 : 4)} y={viewBox.y - 8} textAnchor={nearRight ? 'end' : 'start'} fill={PEN} fontSize={14} fontWeight={700}>
-      {text}
-    </text>
-  );
-}
-
-/** A line's name written where it ends (workflow 30): above or below its last point, so "you" and "avg" never touch. */
-function EndLabel({ text, colour, above, bold, centred, viewBox }: { text: string; colour: string; above: boolean; bold?: boolean; centred?: boolean; viewBox?: { x?: number; y?: number } }) {
-  if (viewBox?.x === undefined || viewBox.y === undefined) return null;
-  return (
-    <text x={viewBox.x + (centred ? 0 : 2)} y={viewBox.y + (above ? -9 : 18)} textAnchor={centred ? 'middle' : 'end'} fill={colour} fontSize={16} fontWeight={bold ? 700 : 400}>
       {text}
     </text>
   );
