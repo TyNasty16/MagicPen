@@ -2,7 +2,7 @@
 
 Read this first in any new session. It says what the app is, where things live, how changes are made, and what is still open. For full detail, follow the links; this file does not repeat the workflow documents.
 
-Last updated: 2026-12-05, after change 41 (calmer weight chart) was built on `claude/intelligent-davinci-s72gdb`; not yet online.
+Last updated: 2026-12-05, after change 41 (calmer weight chart) went live (PR #50, merged).
 
 ## 1. What the app is
 
@@ -134,7 +134,7 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 ## 9. Open items
 
 ### Change 41 (calmer weight chart)
-- Built and committed on `claude/intelligent-davinci-s72gdb`; closing pass and notepad page done. Not online until the owner says "go online" (then open a PR to `main`).
+- Live (PR #50, merged 2026-12-05; deploy succeeded). Closing pass and notepad page done.
 - Owner wants to keep focusing on the graph. Follow-ups: I-199 (stronger BMI colours if faint on the phone), I-200 (stronger latest dot), I-124 (pinned-dot size jump).
 
 ### Known layout limits on the weight chart
