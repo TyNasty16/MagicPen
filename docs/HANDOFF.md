@@ -138,7 +138,7 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - Owner wants to keep focusing on the graph. Follow-ups: I-199 (stronger BMI colours if faint on the phone), I-200 (stronger latest dot), I-124 (pinned-dot size jump).
 
 ### Change 42 (restaurant foods)
-- About 420 USDA SR Legacy 2018 fast-food and restaurant items added to the built-in list as a separate `restaurant` list in `public/data/usda-foods.json` (`scripts/build-usda-foods.py --restaurants <dir>`), shown with the note "USDA 2018 — menus change". Built on `claude/intelligent-davinci-s72gdb`; ask before going online.
+- About 420 USDA SR Legacy 2018 fast-food and restaurant items added to the built-in list as a separate `restaurant` list in `public/data/usda-foods.json` (`scripts/build-usda-foods.py --restaurants <dir>`), shown with the note "USDA 2018 — menus change". Live (PR #51, merged 2026-12-05; deploy succeeded).
 - The owner looked at Food Info (food-info.org) first: its API is server-only (CORS off), needs a key and sits behind a Cloudflare bot check. Not used. The environment allows food-info.org and api.food-info.org since 2026-12-05.
 
 ### Known layout limits on the weight chart

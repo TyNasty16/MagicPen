@@ -254,8 +254,8 @@ _Last updated: 2026-12-05 (42 closing) · Totals: 💡 151 · ✅ 88 · ⏭️ 3
 | D-83 | Forecast reach follows the chart range: 7d looks 7 days ahead, 30d/90d/All look 4 weeks (owner capped it after a 90-day mockup was hard to read) (38) | 38 opening, Owner request | 38 — I-182 still open; I-186 and I-187 follow |
 | D-84 | Weight chart starts at the first weigh-in in range, scale fits the weigh-ins, the guess runs no further than the history (was I-182) | 36 after-build, Owner request | 39 — dose-change marks before the first weigh-in in range drop out of view (I-188) |
 | D-85 | The weight trend is a smooth curve through your weigh-ins, with stems to the curve, a lost or gained label above the chart, day columns along the top, and a dotted guess from the curve's end (design A) | Your request, 4–5 Dec | Live (change 40, PR #47). |
-| D-87 | Restaurant and fast-food items in the built-in food search: about 420 USDA 2018 items from McDonald's, KFC, Burger King and more, with a "menus change" note (was I-27) | Your request, 5 Dec | Built (change 42); not online yet |
-| D-88 | Test that every restaurant row has all five numbers and calories fit the macros (was I-203) | 42 opening | 42 — data checks in `restaurant42.test.ts`; not online yet |
+| D-87 | Restaurant and fast-food items in the built-in food search: about 420 USDA 2018 items from McDonald's, KFC, Burger King and more, with a "menus change" note (was I-27) | Your request, 5 Dec | Live (change 42, PR #51). |
+| D-88 | Test that every restaurant row has all five numbers and calories fit the macros (was I-203) | 42 opening | 42 — data checks in `restaurant42.test.ts`; live (PR #51). |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
