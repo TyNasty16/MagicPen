@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (currently 42 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-200, D-86 and S-39, and the notepad lists 147 open, 86 done, 39 skipped.
+Numbering: workflow and ideas files use the next number (currently 43 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-206, D-88 and S-39, and the notepad lists 151 open, 88 done, 39 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -74,7 +74,7 @@ Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent wit
 | Maths and rules | `src/lib/trend.ts` (curve, straight fit, pace, goal, 4-week point), `nextDose.ts`, `targets.ts`, `nutrition.ts`, `symptomAlerts.ts`, `milestones.ts`, `range.ts` |
 | Data | `src/db/db.ts` (Dexie, schema versions), `src/lib/backup/`, `src/lib/appointments.ts` |
 | Drugs | `src/lib/drugs.ts` (Wegovy and Ozempic dose strengths, logging only) |
-| Food | `src/lib/offSearch.ts`, `offClient.ts` (Open Food Facts) |
+| Food | `src/lib/foodSearch.ts` (built-in USDA list incl. restaurant items), `offSearch.ts`, `offClient.ts` (Open Food Facts) |
 | Dropbox | backup and restore flow in `src/lib/backup/` (workflow 10a) |
 | Notes and fills | `src/lib/fillEvents.ts`, `fillPopup.ts`, `useFillAnimation.ts` (pop-ups and the water pour) |
 | Navigation | `src/lib/nav.ts` (tabs, active tab, back links) |
@@ -136,6 +136,10 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 ### Change 41 (calmer weight chart)
 - Live (PR #50, merged 2026-12-05; deploy succeeded). Closing pass and notepad page done.
 - Owner wants to keep focusing on the graph. Follow-ups: I-199 (stronger BMI colours if faint on the phone), I-200 (stronger latest dot), I-124 (pinned-dot size jump).
+
+### Change 42 (restaurant foods)
+- About 420 USDA SR Legacy 2018 fast-food and restaurant items added to the built-in list as a separate `restaurant` list in `public/data/usda-foods.json` (`scripts/build-usda-foods.py --restaurants <dir>`), shown with the note "USDA 2018 — menus change". Built on `claude/intelligent-davinci-s72gdb`; ask before going online.
+- The owner looked at Food Info (food-info.org) first: its API is server-only (CORS off), needs a key and sits behind a Cloudflare bot check. Not used. The environment allows food-info.org and api.food-info.org since 2026-12-05.
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.

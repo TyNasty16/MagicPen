@@ -31,3 +31,18 @@
 - Source is CC0, but still credit USDA FoodData Central SR Legacy (2018-04) in the file header and credit line.
 - Values are old; never present them as current menu facts.
 - Does not cover Starbucks-type items, so I-27 stays partly open.
+
+## After-build ideas — 2026-12-05
+
+**What landed:** 421 USDA 2018 fast-food and restaurant items are now in the built-in search, tagged "USDA 2018 — menus change"; "mcdonald hash brown" finds the hash brown (1 patty, 144 kcal). File grew 123 to 134 KB gzipped.
+
+**Quick wins**
+- Coffee chains (Starbucks, Dunkin) are still missing. The "Add to My Foods" link after an empty search (I-202) is the simplest way round, with no new source.
+- Tidy the School Lunch rows that came in with the fast-food category; they are not restaurant items (I-205).
+- You could check a few real McDonald's figures against a wrapper or the chain's own page (I-206).
+
+**Follow-ups**
+- Newer menu items will not be found. There is no free current source, so My Foods stays the answer; the "menus change" note says so.
+- The separate "restaurant" tag (I-201) may be unneeded now the note shows on those rows.
+
+**Felt off:** nothing serious. Kcal in some old recipes may differ from today's menus, which the note already says. "Menus change" does not say "check the label"; consider adding it if you want the stronger hint.
