@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-05 (41 closing) · Totals: 💡 147 · ✅ 86 · ⏭️ 39_
+_Last updated: 2026-12-05 (42 opening) · Totals: 💡 150 · ✅ 86 · ⏭️ 39_
 
 ---
 
@@ -30,7 +30,10 @@ _Last updated: 2026-12-05 (41 closing) · Totals: 💡 147 · ✅ 86 · ⏭️ 3
 | I-21 | Custom water amount | 05 after-build, 18 after-build | Water is now one 8 fl oz / 250 ml step with −/+ (18); custom was deferred. Long-press for a bigger step is one option. |
 | I-22 | 7-day protein strip on the Food screen | 05 after-build | Small bars per day vs target, so the protein note can be seen. |
 | I-25 | Warn when an online product's calories don't match its protein/carbs/fat | 05b after-build | Volunteer entries can be wrong (one shake was about 3x off). Simple arithmetic check, no medical wording. |
-| I-27 | Add common café and restaurant items to the built-in list | 05b after-build | Online search mostly misses Starbucks-type items. Needs a sourced data list. |
+| I-27 | Add common café and restaurant items to the built-in list | 05b after-build, 42 opening | Online search mostly misses Starbucks-type items. 42 plans USDA SR Legacy fast-food and restaurant items (McDonald's, KFC and more); Starbucks and Dunkin still missing. |
+| I-201 | Tiny "restaurant" tag on branded results | 42 opening | Optional. |
+| I-202 | "Not in the list? Add to My Foods" link after an empty search | 42 opening | Optional. |
+| I-203 | Test that every brand row has all five numbers and calories fit the macros | 42 opening | Pairs with I-25. Optional. |
 | I-28 | Keep the barcode on a saved food (and on "not found" hand entry) so the next scan finds it offline | 05c opening, 05c after-build | Needs a new stored field. Deliberately left out of 05c. |
 | I-29 | Upgrade the dev-only tools flagged by npm audit (Vitest major upgrade, vite-plugin-pwa / Workbox) | 05c after-build, 11 after-build | Vitest done in 11 (2 critical findings gone). Left: 4 moderate build-time findings in workbox-build; wait for a vite-plugin-pwa fix instead of downgrading. |
 | I-30 | Re-try the torch toggle, and "scan another" without closing the scanner | 05c after-build | Torch was left out (iPhone support unreliable). Needs a real-phone check first. |
