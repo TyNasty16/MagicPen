@@ -4,7 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { deleteFoodLog, listFoodLogSince, listFoods, saveFood, saveFoodLog, type FoodLogEntry, type FoodValues, type Meal } from '../db/db';
 import { addDays, dayKey } from '../lib/dates';
 import { recentFoods, RECENT_DAYS, type RecentFood } from '../lib/recentFoods';
-import { fromUsda, loadFoods, pickValues, searchFoods, statesAmount, type Pickable, type PickedValues, type UsdaFood } from '../lib/foodSearch';
+import { RESTAURANT_NOTE, fromUsda, isRestaurant, loadFoods, pickValues, searchFoods, statesAmount, type Pickable, type PickedValues, type UsdaFood } from '../lib/foodSearch';
 import { lookupBarcode, searchOnline } from '../lib/offClient';
 import { BARCODE_TEXT, type ShortFormat } from '../lib/barcode';
 import BarcodeScanner from './BarcodeScanner';
@@ -315,7 +315,7 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
           {results.map((f, i) => (
             <li key={i}>
               <button type="button" onClick={() => pick(fromUsda(f), false)} className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm">
-                <span>{f[0]}</span>
+                <span>{f[0]}{isRestaurant(f) && <span className="block text-xs text-muted">{RESTAURANT_NOTE}</span>}</span>
                 <span className="flex-none text-xs text-muted">{Math.round(f[1])} kcal/100 g</span>
               </button>
             </li>
@@ -368,6 +368,7 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
         <div className="mt-3">
           {picked.online && <p className="mb-2 rounded-xl bg-warn/10 px-3 py-2 text-sm font-medium">{OFF_WARNING}</p>}
           <p className="mb-1 text-sm font-medium" id="portion-label">Portion · {picked.food.name}</p>
+          {picked.food.note && <p className="mb-1 text-xs text-muted">{picked.food.note}</p>}
           <div className="flex flex-wrap gap-1.5" role="group" aria-labelledby="portion-label">
             {picked.food.portions.map((p) => (
               <button key={p[0]} type="button" aria-pressed={portion === p[0]} onClick={() => choose(picked.food, picked.online, p)} className={chip(portion === p[0])}>
@@ -383,7 +384,7 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
           {picked.online && <p className="mt-2 text-xs text-muted">{OFF_CREDIT}</p>}
         </div>
       )}
-      <p className="mt-2 text-xs text-muted">Food data: USDA FoodData Central (public domain). {usedOnline ? 'Built-in list searches stay on this phone.' : 'Searches stay on this phone.'}</p>
+      <p className="mt-2 text-xs text-muted">Food data: USDA FoodData Central (public domain; restaurant items from 2018). {usedOnline ? 'Built-in list searches stay on this phone.' : 'Searches stay on this phone.'}</p>
     </div>
   );
 }

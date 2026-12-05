@@ -2,7 +2,20 @@ import type { FoodValues } from '../db/db';
 
 /** One USDA food: name, then kcal, protein, carbs, fat, fiber per 100 g, then household portions [description, grams]. */
 export type UsdaFood = [string, number, number, number, number, number, ...[string, number][]];
-export interface UsdaFile { source: string; release: string; license: string; foods: UsdaFood[] }
+/** `restaurant`: fast-food and restaurant items from USDA SR Legacy 2018 (workflow 42), same row format. */
+export interface UsdaFile { source: string; release: string; license: string; foods: UsdaFood[]; restaurant?: UsdaFood[] }
+
+/** Note shown with a restaurant item: the figures are from 2018 and menus change (owner-approved wording, workflow 42). */
+export const RESTAURANT_NOTE = 'USDA 2018 — menus change';
+// Tags the row objects themselves: loadFoods caches one list, so rows must not be cloned (a copy loses the tag).
+const restaurantRows = new WeakSet<UsdaFood>();
+/** True for a fast-food or restaurant item (from the file's `restaurant` list). */
+export const isRestaurant = (f: UsdaFood) => restaurantRows.has(f);
+/** The searchable list: the survey foods, then the restaurant items (marked so they show the note and rank after generic foods). */
+export function combineFoods(f: UsdaFile): UsdaFood[] {
+  (f.restaurant ?? []).forEach((r) => restaurantRows.add(r));
+  return [...f.foods, ...(f.restaurant ?? [])];
+}
 
 export const MAX_RESULTS = 20;
 
@@ -14,7 +27,7 @@ export function loadFoods(): Promise<UsdaFood[]> {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json() as Promise<UsdaFile>;
     })
-    .then((f) => f.foods)
+    .then(combineFoods)
     .catch((err) => {
       cache = undefined;
       throw err;
@@ -32,7 +45,8 @@ const matches = (word: string, typed: string) =>
 
 /**
  * Foods whose name has a word starting with each typed word (any order; plurals match the singular).
- * Ranked: name begins with the first typed word, then shorter names, then A–Z.
+ * Ranked: name begins with the first typed word, then generic foods before restaurant items, then shorter names, then A–Z.
+ * So "hash brown" lists generic foods first, while "mcdonalds hash brown" puts the McDonald's item first (its name begins with the brand).
  */
 export function searchFoods(foods: UsdaFood[], query: string, max = MAX_RESULTS): UsdaFood[] {
   const q = words(query);
@@ -42,7 +56,7 @@ export function searchFoods(foods: UsdaFood[], query: string, max = MAX_RESULTS)
     const w = words(f[0]);
     if (q.every((x) => w.some((y) => matches(y, x)))) hits.push({ f, rank: matches(w[0], q[0]) ? 0 : 1 });
   }
-  hits.sort((a, b) => a.rank - b.rank || a.f[0].length - b.f[0].length || a.f[0].localeCompare(b.f[0]));
+  hits.sort((a, b) => a.rank - b.rank || Number(isRestaurant(a.f)) - Number(isRestaurant(b.f)) || a.f[0].length - b.f[0].length || a.f[0].localeCompare(b.f[0]));
   return hits.slice(0, max).map((h) => h.f);
 }
 
@@ -55,6 +69,7 @@ export interface Pickable {
   unit: 'g' | 'ml';
   per100: { kcal: number; proteinG: number; carbsG?: number; fatG?: number; fiberG?: number };
   portions: [string, number][]; // [label, amount in `unit`], always ending with "100 g" / "100 ml"
+  note?: string; // shown with the portion choice, e.g. RESTAURANT_NOTE
 }
 
 /** Food values with any number OFF does not list left undefined (the form shows those boxes empty). */
@@ -71,6 +86,7 @@ export const fromUsda = (f: UsdaFood): Pickable => ({
   unit: 'g',
   per100: { kcal: f[1], proteinG: f[2], carbsG: f[3], fatG: f[4], fiberG: f[5] },
   portions: portionsOf(f),
+  ...(isRestaurant(f) ? { note: RESTAURANT_NOTE } : {}),
 });
 
 /** Household portions of a USDA food, plus "100 g". */

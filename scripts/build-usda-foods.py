@@ -3,8 +3,97 @@
 Usage: python3 -I scripts/build-usda-foods.py <unzipped FoodData_Central_survey_food_csv_DIR> <release-date>
 Download: https://fdc.nal.usda.gov/download-datasets (Survey Foods, CSV). Public domain (CC0).
 Each row: [name, kcal, protein g, carbs g, fat g, fiber g] per 100 g, then up to 4 [portion, grams].
+
+Restaurant foods (workflow 42): python3 -I scripts/build-usda-foods.py --restaurants <unzipped SR Legacy CSV DIR>
+Download: https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip (public domain, CC0).
+Adds the "Fast Foods" and "Restaurant Foods" categories to the existing file as a separate `restaurant` list
+(same row format), with brand names tidied. The FNDDS `foods` list is left as it is.
 """
-import collections, csv, json, os, sys
+import collections, csv, json, os, re, sys
+
+if len(sys.argv) > 1 and sys.argv[1] == '--restaurants':
+    sr = sys.argv[2]
+    BRANDS = {"McDONALD'S": "McDonald's", 'BURGER KING': 'Burger King', 'KFC': 'KFC', 'PIZZA HUT': 'Pizza Hut', 'POPEYES': 'Popeyes',
+              "WENDY'S": "Wendy's", "WEND'YS": "Wendy's", "DENNY'S": "Denny's", 'TACO BELL': 'Taco Bell', 'SUBWAY': 'Subway',
+              "APPLEBEE'S": "Applebee's", "DOMINO'S": "Domino's", 'CRACKER BARREL': 'Cracker Barrel', 'DIGIORNO': 'DiGiorno',
+              "T.G.I. FRIDAY'S": "T.G.I. Friday's", 'LITTLE CAESARS': 'Little Caesars', 'ON THE BORDER': 'On The Border',
+              'OLIVE GARDEN': 'Olive Garden', "CARRABBA'S ITALIAN GRILL": "Carrabba's Italian Grill", "PAPA JOHN'S": "Papa John's",
+              'CHICK-FIL-A': 'Chick-fil-A', "ARBY'S": "Arby's"}
+    KEEP_UPPER = {'BBQ', 'KFC', 'BLT'}
+    KEEP_CAPITAL = {'Italian', 'Caesar', 'Buffalo', 'Alfredo', 'Parmesan', 'Cajun', 'Texas', 'Mexican', 'Philly', 'Hawaiian', 'Southern', 'Southwest', 'Original', 'Supreme'}
+
+    def caps_word(w):
+        """An all-caps product word in mixed case: BIG → Big, McGRIDDLES → McGriddles, M&M'S → M&M's, CROISSAN'WICH → Croissan'wich."""
+        core = re.sub(r"[^A-Za-z]", '', w)
+        if len(core) < 2 or not core.isupper() and not re.match(r"^Mc[A-Z]{2,}", w):
+            return None
+        if re.sub(r"[^A-Za-z]", '', w) in KEEP_UPPER:
+            return w
+        if '&' in w:
+            return w.replace("'S", "'s")
+        if w.startswith('Mc'):
+            return 'Mc' + w[2].upper() + w[3:].lower()
+        return w[0] + w[1:].lower()
+
+    def tidy(name):
+        # Generic chain rows: "Fast Foods, Fried Chicken, Breast, …" → "Fast foods, fried chicken, breast, …"
+        name = re.sub(r'^Fast Foods?, (Fried Chicken|Pizza Chain), ([A-Z][a-z]+)?', lambda m: f'Fast foods, {m[1].lower()}, ' + (m[2] or '').lower(), name)
+        brand = next((b for b in sorted(BRANDS, key=len, reverse=True) if name.startswith(b)), None)
+        rest = name[len(brand):].lstrip(', ') if brand else name
+        out = []
+        for w in rest.split(' '):
+            c = caps_word(w)
+            if c is not None:
+                out.append(c)
+            elif brand and w[:1].isupper() and w[1:].islower() and re.sub(r"[^A-Za-z]", '', w) not in KEEP_CAPITAL:
+                out.append(w.lower())
+            else:
+                out.append(w)
+        rest = ' '.join(out)
+        return f'{BRANDS[brand]}, {rest}' if brand else rest
+
+    def label(amount, modifier):
+        n = amount.rstrip('0').rstrip('.') if '.' in amount else amount
+        m = modifier.strip()
+        if m.startswith('serving '):
+            return f'{n} serving ({m[8:]})'
+        m = re.sub(r'^([a-z]+) \(?(\d[\d.]* oz)\)?$', r'\1 (\2)', m)  # "item 4.9 oz" → "item (4.9 oz)"
+        return f'{n} {m}'
+
+    WANT_SR = {'1008': 0, '1003': 1, '1005': 2, '1004': 3, '1079': 4}
+    names = {r['fdc_id']: r['description'].strip() for r in csv.DictReader(open(os.path.join(sr, 'food.csv'), encoding='utf-8'))
+             if r['food_category_id'] in ('21', '25')}
+    nut = collections.defaultdict(lambda: [None] * 5)
+    for r in csv.DictReader(open(os.path.join(sr, 'food_nutrient.csv'), encoding='utf-8')):
+        i = WANT_SR.get(r['nutrient_id'])
+        if i is not None and r['fdc_id'] in names:
+            nut[r['fdc_id']][i] = float(r['amount'])
+    portions = collections.defaultdict(list)
+    for r in sorted(csv.DictReader(open(os.path.join(sr, 'food_portion.csv'), encoding='utf-8')), key=lambda r: int(r['seq_num'] or 0)):
+        g = round(float(r['gram_weight'] or 0), 1)
+        if r['fdc_id'] in names and g > 0 and r['modifier'].strip() and len(portions[r['fdc_id']]) < 4:
+            portions[r['fdc_id']].append([label(r['amount'], r['modifier']), g])
+    rows = []
+    for fid, name in names.items():
+        n = nut[fid]
+        if n[0] is None:
+            continue
+        rows.append([tidy(name)] + [round(x or 0, 1) for x in n] + portions[fid])
+    rows.sort(key=lambda r: r[0].lower())
+    for r in rows:
+        assert r[0] and not any(b in r[0] for b in BRANDS if b != 'KFC'), r
+        assert all(isinstance(x, (int, float)) and x >= 0 for x in r[1:6]), r
+        assert all(p[0] and p[1] > 0 for p in r[6:]), r
+    assert len(rows) > 400, len(rows)
+    assert len({r[0] for r in rows}) == len(rows), 'duplicate names'
+    path = 'public/data/usda-foods.json'
+    data = json.load(open(path, encoding='utf-8'))
+    data['restaurant'] = rows
+    data['restaurantSource'] = 'USDA FoodData Central, SR Legacy (2018), Fast Foods and Restaurant Foods'
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, separators=(',', ':'), ensure_ascii=False)
+    print(len(rows), 'restaurant foods written')
+    sys.exit(0)
 
 src, release = sys.argv[1], sys.argv[2]
 # FNDDS food_nutrient uses the legacy nutrient numbers.

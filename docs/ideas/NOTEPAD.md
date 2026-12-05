@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-05 (41 closing) · Totals: 💡 147 · ✅ 86 · ⏭️ 39_
+_Last updated: 2026-12-05 (42 closing) · Totals: 💡 151 · ✅ 88 · ⏭️ 39_
 
 ---
 
@@ -30,7 +30,11 @@ _Last updated: 2026-12-05 (41 closing) · Totals: 💡 147 · ✅ 86 · ⏭️ 3
 | I-21 | Custom water amount | 05 after-build, 18 after-build | Water is now one 8 fl oz / 250 ml step with −/+ (18); custom was deferred. Long-press for a bigger step is one option. |
 | I-22 | 7-day protein strip on the Food screen | 05 after-build | Small bars per day vs target, so the protein note can be seen. |
 | I-25 | Warn when an online product's calories don't match its protein/carbs/fat | 05b after-build | Volunteer entries can be wrong (one shake was about 3x off). Simple arithmetic check, no medical wording. |
-| I-27 | Add common café and restaurant items to the built-in list | 05b after-build | Online search mostly misses Starbucks-type items. Needs a sourced data list. |
+| I-201 | Tiny "restaurant" tag on branded results | 42 opening | Optional. 42 shows the "USDA 2018 — menus change" note on these rows; a separate tag may no longer be needed. |
+| I-202 | "Not in the list? Add to My Foods" link after an empty search | 42 opening, 42 after-build | Optional. Also the way round for coffee chains (I-204). |
+| I-204 | Starbucks, Dunkin and other coffee-chain drinks are still missing; point to My Foods (I-202) or a few owner-entered favourites | 42 after-build | USDA SR Legacy has no coffee chains. Values would be typed by you from the label; no new outside source. |
+| I-205 | Tidy the School Lunch rows that came in with the fast-food category (e.g. "School Lunch, pizza…") | 42 after-build | They are not restaurant items. Hide them or label them plainly. Optional. |
+| I-206 | Check a few real McDonald's figures (hash brown, fries, a burger) against today's wrapper or the chain's own page | 42 after-build | Values are 2018 recipes. Newer menu items will not be found; no free current source. Your check only. |
 | I-28 | Keep the barcode on a saved food (and on "not found" hand entry) so the next scan finds it offline | 05c opening, 05c after-build | Needs a new stored field. Deliberately left out of 05c. |
 | I-29 | Upgrade the dev-only tools flagged by npm audit (Vitest major upgrade, vite-plugin-pwa / Workbox) | 05c after-build, 11 after-build | Vitest done in 11 (2 critical findings gone). Left: 4 moderate build-time findings in workbox-build; wait for a vite-plugin-pwa fix instead of downgrading. |
 | I-30 | Re-try the torch toggle, and "scan another" without closing the scanner | 05c after-build | Torch was left out (iPhone support unreliable). Needs a real-phone check first. |
@@ -250,7 +254,9 @@ _Last updated: 2026-12-05 (41 closing) · Totals: 💡 147 · ✅ 86 · ⏭️ 3
 | D-83 | Forecast reach follows the chart range: 7d looks 7 days ahead, 30d/90d/All look 4 weeks (owner capped it after a 90-day mockup was hard to read) (38) | 38 opening, Owner request | 38 — I-182 still open; I-186 and I-187 follow |
 | D-84 | Weight chart starts at the first weigh-in in range, scale fits the weigh-ins, the guess runs no further than the history (was I-182) | 36 after-build, Owner request | 39 — dose-change marks before the first weigh-in in range drop out of view (I-188) |
 | D-85 | The weight trend is a smooth curve through your weigh-ins, with stems to the curve, a lost or gained label above the chart, day columns along the top, and a dotted guess from the curve's end (design A) | Your request, 4–5 Dec | Live (change 40, PR #47). |
-| D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Built (change 41); not online yet |
+| D-87 | Restaurant and fast-food items in the built-in food search: about 420 USDA 2018 items from McDonald's, KFC, Burger King and more, with a "menus change" note (was I-27) | Your request, 5 Dec | Built (change 42); not online yet |
+| D-88 | Test that every restaurant row has all five numbers and calories fit the macros (was I-203) | 42 opening | 42 — data checks in `restaurant42.test.ts`; not online yet |
+| D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
 
