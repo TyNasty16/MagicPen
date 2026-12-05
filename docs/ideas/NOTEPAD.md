@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-05 (40 closing) · Totals: 💡 146 · ✅ 85 · ⏭️ 38_
+_Last updated: 2026-12-05 (41 opening) · Totals: 💡 149 · ✅ 85 · ⏭️ 38_
 
 ---
 
@@ -148,7 +148,7 @@ _Last updated: 2026-12-05 (40 closing) · Totals: 💡 146 · ✅ 85 · ⏭️ 3
 | I-181 | "Show trend forecast" on/off switch in Settings (goal estimate and dotted line together) | 36 opening, 36 after-build | Some people find predictions stressful; on by default, stored on the phone. Optional. Also helps if the far-goal line feels blunt (I-183). |
 | I-183 | Soften the "more than a year away" goal line when the goal is far (e.g. add the pace it is based on, or show it quieter) | 36 after-build | Seen in screenshots with the sample goal. No advice or target wording. Optional. |
 | I-184 | Work out the goal date from the trend's value today, not from the last weigh-in | 37 after-build | Known from review: an old last weigh-in makes the goal date slightly optimistic. |
-| I-186 | Make the weigh-in dots smaller or fainter on the 90-day and All views so they read less crowded | 38 after-build | Seen in screenshots. Look only. Optional. |
+| I-186 | Make the weigh-in dots smaller or fainter on the 90-day and All views so they read less crowded | 38 after-build, 41 opening | Seen in screenshots. Look only. Optional. |
 | I-187 | Add a small "4 weeks ahead" label at the end of the dotted forecast on 30d, 90d and All, so the shorter reach is clear | 38 after-build | Facts only. Optional. |
 | I-185 | Look at the wide early band (3 to 4 weigh-ins) on a real phone with real data | 37 after-build | Check it reads as a loose guess, not a broken chart. Join the I-143 phone check. |
 | I-188 | Keep dose-change marks that fall before the first weigh-in in range visible (e.g. a small "earlier dose change" note at the left edge) | 39 after-build | Known from 39: those marks now drop out of view. Facts only. Optional. |
@@ -159,6 +159,9 @@ _Last updated: 2026-12-05 (40 closing) · Totals: 💡 146 · ✅ 85 · ⏭️ 3
 | I-193 | Make the small BMI 25 and 30 labels and the day dates at least 13px | 40 after-build (review), 5 Dec | Below the app's 13–14px text floor; check on the phone first. |
 | I-194 | Remove the unused helpers horizonFor and rangeChange, and their tests | 40 after-build (review), 5 Dec | Tidy-up only; both are used only by tests now. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
+| I-196 | Decide whether the BMI-coloured line joining the weigh-ins stays (thin and soft) or the colour moves to the dots only | 41 opening | The joining line is 3 px, thicker than the 1.8 px curve; the thick red segment on 90d is this line. |
+| I-197 | Paper-coloured halo under the curve so it stays clear where dots and stems cross it | 41 opening | Only if the calmer look still reads busy. |
+| I-198 | Lighter stems than dots, so stems read as texture | 41 opening | Optional. |
 
 ## ✅ Done
 
