@@ -26,3 +26,18 @@
 - Dots still need a sensible tap/hover area and the photo badge must stay reachable.
 - No wording or data changes. Wobble filter and Plain-mode ideas unaffected. $0, nothing leaves the phone.
 - Out of scope: text above the chart, bottom dates, goal-date maths (I-184), new tap features.
+
+## After-build ideas — 2026-12-05
+
+**What landed:** the trend curve (2.8 px, darker) now leads; dots, joining line, lost patch, stems and dose lines are quieter; "you" is gone. No halo needed.
+
+**Quick wins**
+- If BMI colours look too faint on the phone, raise the joining line to about 60% and the dots to r 3 (I-199).
+- Give the latest weigh-in a slightly stronger dot, since "you" no longer marks it (I-200).
+- Soften the pinned dot's size step: r 6 against 2.6 resting dots is a big jump (I-124).
+
+**Follow-ups**
+- Real-phone look check of the fainter colours, with colour-blind readability (join I-143, I-86). Why: only mocked shots were checked.
+- Give dose labels their own row (I-192), still open from 40.
+
+**Felt off:** nothing in the shots; the only risk is BMI colour on a 1 px line at 45%, so judge it on the phone before anything else.
