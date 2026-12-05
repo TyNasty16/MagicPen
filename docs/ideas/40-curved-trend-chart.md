@@ -38,3 +38,11 @@ Whichever is chosen, `fitTrend` stays for `sd`/`n`/`spanDays`, which the band an
 - 7d shows weights beside dots: keep them out of the dose-label and goal-label overlaps (I-34).
 - BMI colouring and dose lines must still work with no band; check I-188 and I-86 are not made worse.
 - No new network calls, no new fonts (Caveat only). Reduce Motion: no draw-in. Needs no medical text.
+
+## After the build (closing pass, 5 Dec)
+
+What changed from the plan, and what came out of the review and the screenshots:
+- Moved the "lost" or "gained" label above the chart, opposite the month range (owner's request). It no longer crosses the dots.
+- Columns step by calendar day, so daylight saving doesn't move a label onto the day before. A steep early pace gets no dotted guess, matching the text.
+- Known limits, kept as follow-ups: dose labels on the top edge hide some date labels on 90 days (I-192); the small BMI 25 and 30 labels are below the 13px text floor (I-193); the helpers `horizonFor` and `rangeChange` are used only by tests (I-194).
+- Optional: let the owner choose how much the curve bends (I-195). Medium is the default.

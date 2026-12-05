@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-04 (40 opening) · Totals: 💡 142 · ✅ 84 · ⏭️ 38_
+_Last updated: 2026-12-05 (40 closing) · Totals: 💡 146 · ✅ 85 · ⏭️ 38_
 
 ---
 
@@ -155,6 +155,10 @@ _Last updated: 2026-12-04 (40 opening) · Totals: 💡 142 · ✅ 84 · ⏭️ 3
 | I-189 | Dashed part of the curve drawn with a slight pen wobble so the guess looks sketched | 40 opening | Optional; off with Plain mode (I-135). |
 | I-190 | Tap the "lost" patch to see the two trend values it measures | 40 opening | Facts only; pairs with I-111. Optional. |
 | I-191 | Tiny "curve based on N weigh-ins" note when the chart has under 5 points | 40 opening | Keeps a thin curve from reading as certain. Optional. |
+| I-192 | Give the dose labels a row of their own, so the date labels on 90 days stay readable | 40 after-build, 5 Dec | Dose labels now sit on the top edge and hide some date labels; a separate row would fix it. |
+| I-193 | Make the small BMI 25 and 30 labels and the day dates at least 13px | 40 after-build (review), 5 Dec | Below the app's 13–14px text floor; check on the phone first. |
+| I-194 | Remove the unused helpers horizonFor and rangeChange, and their tests | 40 after-build (review), 5 Dec | Tidy-up only; both are used only by tests now. |
+| I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
 
 ## ✅ Done
 
@@ -244,6 +248,7 @@ _Last updated: 2026-12-04 (40 opening) · Totals: 💡 142 · ✅ 84 · ⏭️ 3
 | D-82 | Trend line, pace, 4-week point and goal estimate show from the weigh-ins you already have, no 3-week wait; wide band when data is short (37) | 37 opening (approach 2, recommended), Owner request | 37 — I-184 and I-185 follow |
 | D-83 | Forecast reach follows the chart range: 7d looks 7 days ahead, 30d/90d/All look 4 weeks (owner capped it after a 90-day mockup was hard to read) (38) | 38 opening, Owner request | 38 — I-182 still open; I-186 and I-187 follow |
 | D-84 | Weight chart starts at the first weigh-in in range, scale fits the weigh-ins, the guess runs no further than the history (was I-182) | 36 after-build, Owner request | 39 — dose-change marks before the first weigh-in in range drop out of view (I-188) |
+| D-85 | The weight trend is a smooth curve through your weigh-ins, with stems to the curve, a lost or gained label above the chart, day columns along the top, and a dotted guess from the curve's end (design A) | Your request, 4–5 Dec | Live (change 40, PR #47). |
 
 ## ⏭️ Skipped
 
