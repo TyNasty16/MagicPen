@@ -35,9 +35,9 @@ export function loadFoods(): Promise<UsdaFood[]> {
   return cache;
 }
 
-const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+export const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 /** A name word matches a typed word that starts it; a typed plural also matches the singular ("muffins" → "muffin", "berries" → "berry"). */
-const matches = (word: string, typed: string) =>
+export const matches = (word: string, typed: string) =>
   word.startsWith(typed) ||
   (typed.length > 3 && typed.endsWith('ies') && word.startsWith(typed.slice(0, -3) + 'y')) ||
   (typed.length > 3 && typed.endsWith('es') && word === typed.slice(0, -2)) ||

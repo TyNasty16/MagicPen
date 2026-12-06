@@ -39,3 +39,9 @@ Already decided by the owner: start it; fetch pieces on demand; no "download all
 - Search quality: branded names are shouty and messy ("CHOBANI GREEK YOGURT, VANILLA"); tidy case, drop codes.
 - Credit USDA in the credit line; the data is public domain.
 - Data covers US products; barcodes from elsewhere will still fall to OFF.
+
+## Measured (step 1, 2026-12-06)
+USDA release 2026-10-29 (CSV zip 452 MB). After trimming: 436,297 foods (436,204 with a barcode).
+- 2-letter keys: 329 MB name pieces + 52 MB barcode pieces; biggest piece "ch" 16.8 MB. Too slow for a first search.
+- 3-letter keys (chosen): about 385 MB raw, 105 MB gzipped, 6,389 files; biggest piece "che" 6.4 MB (about 1.5 MB to download). Build: 95 s.
+- Fits GitHub Pages (1 GB). Search picks the smallest piece among typed words of 3+ letters.

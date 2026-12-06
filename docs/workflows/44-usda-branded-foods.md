@@ -1,5 +1,5 @@
 # Workflow 44 — USDA Branded Foods
-Status: Draft
+Status: Approved (2026-12-06)
 Milestone: Post-plan polish, Food search (follows workflow 42, restaurant foods)
 
 ## Ideas considered
@@ -75,4 +75,4 @@ You need to decide (yes or no):
 - Should the first release show the USDA release date on branded foods?
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-06. Answers: pieces as you search, with one plain privacy line (after discussing download-all and decoys); tens of MB on the phone is fine; if over 500 MB, ship it whole as long as it fits GitHub's limits; no release date on branded rows (label is just "USDA Branded").
