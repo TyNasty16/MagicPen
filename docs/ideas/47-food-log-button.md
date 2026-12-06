@@ -36,3 +36,12 @@ Mockups: [`47-options.png`](mockups/47-options.png) (first round), [`47-shaker-o
 - **Bottom: keep one** after Eaten today, beside the "my foods" button (my foods stays a button).
 - **No profile (no shaker):** the same sticky note sits under the date.
 - Eaten today keeps its place.
+
+## After build — 6 Dec 2026
+**What landed:** a taped yellow "+ log food" note right of the shaker (under the date with no profile); wraps below at 320 px; bottom button kept.
+
+1. **Open the sheet on search** from the note, keyboard up (I-233).
+2. **Retire the bottom button later** if two feel doubled; leave "my foods" (I-234).
+3. **Real-phone look** at tilt, tape and the 320 px wrap (I-235).
+
+**Felt off:** nothing wrong in the screenshots. Two same-named buttons on one page is the one thing to watch.
