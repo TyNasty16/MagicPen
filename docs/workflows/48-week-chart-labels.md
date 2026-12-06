@@ -3,14 +3,14 @@ Status: Draft
 Milestone: Post-plan polish (owner request, not in PLAN.md §5), Weight page (small UI change)
 
 ## Ideas considered
-[docs/ideas/48-week-chart-labels.md](../ideas/48-week-chart-labels.md). Chosen: approach 1, label the first and last weigh-in only (recommended), with the placement rules from that file. Rejected: adding high and low labels (brings overlap back), moving the numbers into the header line. Owner request (6 Dec 2026): "only show the first weigh-in number and the last weigh-in number on the 7-day graph".
+[docs/ideas/48-week-chart-labels.md](../ideas/48-week-chart-labels.md). Chosen: approach 1, label the first and last weigh-in only. Mockups (`docs/ideas/mockups/48-*.png`): owner picked A (numbers only, no weekday), then asked that each number go wherever the graph has the most empty space instead of a fixed spot (C below, D ends, E one line were shown). Rejected: adding high and low labels (brings overlap back), moving the numbers into the header line. Owner request (6 Dec 2026): "only show the first weigh-in number and the last weigh-in number on the 7-day graph".
 
 ## Goal
 Make the 7-day weight graph easy to read by writing a number beside only the first and the last weigh-in, instead of every dot.
 
 ## In scope
-- In `ValueDot` (`src/components/TrendChart.tsx`), the weight text shows only on the first and last weigh-in of the shown week. Same size and colour as now.
-- First label: above and to the right of its dot (as now). Last label: above and to the left, right-aligned, so it does not clip at the right margin or sit on the dotted guess.
+- In `ValueDot` (`src/components/TrendChart.tsx`), the weight text shows only on the first and last weigh-in of the shown week. Same size and colour as now; numbers only, no weekday (owner, mockup A).
+- **Placement by empty space (owner, 6 Dec):** each of the two numbers is placed in whichever nearby spot has the most empty space. Candidate spots around its dot: above-right, above-left, below-right, below-left (the last number also right of its dot, over the start of the dotted guess). For each spot, measure how close the number's box would come to anything else drawn: the other dots and their line, the trend curve, the dotted guess, the date row, the axes, the chart edge and the other number. Pick the spot with the most clearance; on a tie, prefer above. A spot that would leave the chart is never chosen.
 - Both places that draw `ValueDot` with `weight` (the plain value line and the BMI-colour lines) use the same rule. "First" and "last" are decided by the weigh-in date, not by which line draws the dot.
 - One weigh-in only: one label. Two weigh-ins fewer than 3 day columns apart: keep the last label only.
 - Tapping a dot still shows every day's value in the details, unchanged.
@@ -21,14 +21,14 @@ Make the 7-day weight graph easy to read by writing a number beside only the fir
 - Changing the curve, patch, guess, photo badge, or the screen-reader summary.
 
 ## Steps
-1. `src/components/TrendChart.tsx`, in one pass: work out the first and last weigh-in dates from `rows`; pass `weight` (and an `end` side flag) to `ValueDot` only for those, from both call sites (lines 252 and 262). In `ValueDot`, anchor the last label with `textAnchor="end"` at `cx - 7`. Apply the close-together rule (under 3 day columns apart: drop the first label). If the rule is a small pure helper, add a test for it (one weigh-in, two close, many); if it is inline, no test.
+1. `src/components/TrendChart.tsx`, in one pass: work out the first and last weigh-in dates from `rows`; pass `weight` to `ValueDot` only for those, from both call sites (lines 252 and 262). Draw the two numbers in one place that knows the chart's pixel scales (for example a Recharts `Customized` layer), so the placement rule can measure the other marks; a small pure helper picks the spot from the dot positions, the curve/guess points and the chart box. Apply the close-together rule (under 3 day columns apart: drop the first label). Test the helper: a falling week (numbers go where the line is not), a flat week, one weigh-in, two close together, the last dot near the right edge.
 2. Run `tsc` and `npm test` once, after the last edit.
-3. One screenshot of the 7-day graph with several weigh-ins, for the owner.
+3. Screenshots of the 7-day graph for the owner: a falling week, a flat week, and a week with a high first day, to show the numbers moving to the open space.
 4. Code-reviewer on the diff only (no test re-run); fix what it finds.
 
 ## Acceptance criteria
 - With 5 weigh-ins in the 7 days, only the first and last show a number; the other dots are bare.
-- The last number sits left of and above its dot, fully visible, not on the dotted guess.
+- Each number sits in the emptiest nearby spot: not touching the line, the curve, the dotted guess, the dates, the axes or the other number, and fully inside the chart.
 - One weigh-in shows one number; two weigh-ins a day apart show only the last.
 - With BMI colours on, the same two numbers show, once each, even where the dot colour changes.
 - The camera badge on a photo day is not covered by a label.
@@ -36,7 +36,7 @@ Make the 7-day weight graph easy to read by writing a number beside only the fir
 - The 30-day view and Measurements are unchanged.
 
 ## Tests
-- `tsc` + `npm test` once; screenshot; tap a bare dot and see its value.
+- `tsc` + `npm test` once (with the helper test); screenshots; tap a bare dot and see its value.
 
 ## Risks & open questions
 - The label can differ from the "−1.3 this week" patch text by a tenth, because the patch uses the curve. This is normal.
@@ -51,7 +51,7 @@ Make the 7-day weight graph easy to read by writing a number beside only the fir
 ## In plain English
 
 - **What changes on screen:** On the 7-day weight graph, only the first and last weigh-ins of the week get a number. The other dots are plain.
-- **The last number** sits above and to the left of its dot, so it stays fully on screen.
+- **Where the numbers go:** each number is placed automatically in the emptiest spot near its dot (above or below, left or right), so it never sits on the line, the dotted guess, the dates or the other number, and always stays on screen. Just the weight, no weekday.
 - **One weigh-in in the week:** it gets one number.
 - **Two weigh-ins within 2 days of each other:** only the latest number shows, so the two numbers don't overlap.
 - **What stays the same:** the dots stay. Tapping any dot still shows that day's value. The 30-day view and other ranges are unchanged. Nothing about cost or privacy changes: it stays free ($0 a month), and nothing leaves the phone.
