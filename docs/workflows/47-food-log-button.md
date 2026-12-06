@@ -1,5 +1,5 @@
 # Workflow 47 — Food page "log food" sticky note
-Status: Draft
+Status: Built (2026-12-06)
 Milestone: Post-plan polish, Food page (small UI change)
 
 ## Ideas considered
@@ -63,4 +63,9 @@ Make "log food" easy to find on the Food page with a small sticky-note button be
 No decisions are open.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-06. Sticky note B beside the shaker; same note under the date with no profile; bottom button kept beside my foods.
+
+## Build notes
+- Built as planned in `src/pages/Food.tsx`: `LogNote` (butter note `#f6e6a8`, blue tape, 3° tilt, 44 px+) at the right of the shaker row (row now wraps; on a 320 px phone the note drops below the numbers), and under the date when there are no targets. Bottom "+ log food" kept beside "my foods".
+- Code review: accessible name now matches the visible "+ log food" (no aria-label); focus ring, contrast (about 7:1) and tap size checked fine. Two same-purpose buttons are intended (owner).
+- Checks: `tsc` clean, 536 tests pass; screenshots `docs/ideas/mockups/47-built-*.png` (profile, no profile, 320 px); tapping the note opens Log food.
