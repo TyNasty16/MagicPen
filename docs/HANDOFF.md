@@ -166,7 +166,7 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - `src/lib/weekLabels.ts`: `endIndexes` (first and last weigh-in; only the last when under 3 days apart) and `placeLabels` (six spots around the dot, most clearance from everything drawn and the plot edges, above wins a tie). `TrendChart.tsx` draws them in a `WeekNumbers` Recharts `Customized` layer on the 7-day view only; `ValueDot` no longer writes weights. Live (PR #58, merged 2026-12-06).
 
 ### Change 49 (Home weight lost ring)
-- `Home.tsx` `WeightTile`: the weight (60 px) and `SinceStartCircle` (since-start change in a tilted CSS-oval ring, colour by direction) share one wrapping row; the ring drops below on narrow phones. `ChangeLine` now only draws the small "this week" line. Built, not yet online.
+- `Home.tsx` `WeightTile`: the weight (60 px) and `SinceStartCircle` (since-start change in a tilted CSS-oval ring, colour by direction) share one wrapping row; the ring drops below on narrow phones. `ChangeLine` now only draws the small "this week" line. Live (PR #59, merged 2026-12-06).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.

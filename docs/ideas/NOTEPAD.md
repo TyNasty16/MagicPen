@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (Home weight lost ring, built) · Totals: 💡 185 · ✅ 103 · ⏭️ 49_
+_Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · ✅ 103 · ⏭️ 49_
 
 ---
 
@@ -304,7 +304,7 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, built) · Totals: 💡 185 · 
 | D-100 | Scan barcode is a small button beside the search box; one results list, no inner scroll boxes; "Search foods" label and "Built-in results" wording gone; Fiber in the number grid (was I-225) | 46 opening | Change 46 — live (PR #56). |
 | D-101 | Easier-to-find "log food" on Food: a taped butter-yellow sticky note "+ log food" right of the protein shaker (under the date when there is no profile), opens the same sheet for the day shown; bottom button kept beside "my foods" | 47 opening, Owner idea 6 Dec | Change 47 — live (PR #57). |
 | D-102 | 7-day weight graph shows a number only at the first and last weigh-in, numbers only (no weekday), each placed in the emptiest nearby spot; other dots bare, tapping still shows every value | 48 opening, Owner request 6 Dec | Change 48 — live (PR #58). |
-| D-103 | Home: weight lost since start moved beside the weight in a pen-drawn ring (green loss, red gain, pen for same as start), weight at 60 px, "this week" kept below; ring drops below on small phones | 49 opening, Owner request 6 Dec | Change 49 — built, not yet online. |
+| D-103 | Home: weight lost since start moved beside the weight in a pen-drawn ring (green loss, red gain, pen for same as start), weight at 60 px, "this week" kept below; ring drops below on small phones | 49 opening, Owner request 6 Dec | Change 49 — live (PR #59). |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
