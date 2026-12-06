@@ -29,3 +29,20 @@
 - Check that the label does not sit on the photo badge, which is drawn at cy−20 on days with a photo.
 - Check the screen-reader summary. It already says "Latest …", and it could also name the first value.
 - Rounding: the labels use `toFixed(1)` and the "this week" patch text uses the curve. The two can differ slightly (label gap against "−1.3"). That is normal, but be aware of it.
+
+## After-build ideas — 2026-12-06
+
+**Owner decisions:** approach 1 (first and last only). Mockup A chosen (numbers only, no weekday). Then each number goes in the emptiest nearby spot; fixed spots C (below), D (bold ends) and E (one line) rejected. High/low labels and header-line numbers not taken.
+
+**What landed:** the 7-day graph labels only the first and last weigh-in, auto-placed away from the line, curve, guess, dates and edges (commit fe4df35, not yet online).
+
+**Quick wins**
+1. Add a test for the `WeekNumbers` glue (the review left it out; placement itself is tested).
+2. Real-phone look at 320 px width and at photo days at either end (join I-143).
+3. Name the 0.1 difference between the end label and the "−1.3 this week" patch, or leave it as is.
+
+**Follow-ups**
+- First and last numbers on the 30 and 90-day views, reusing the same helper, if those feel bare.
+- Numbers that follow the unit shown, so a BMI view labels BMI.
+
+**Felt off:** nothing wrong seen in the three screenshots. One thing to watch: with auto-placement the numbers can sit on different sides week to week, which is right for clearance but may feel less predictable than a fixed spot. Worth a look on the phone after a few weeks of real data.
