@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (Home weight hero, live) · Totals: 💡 156 · ✅ 91 · ⏭️ 39_
+_Last updated: 6 Dec 2026 (change 44 opening) · Totals: 💡 161 · ✅ 91 · ⏭️ 39_
 
 ---
 
@@ -166,6 +166,11 @@ _Last updated: 6 Dec 2026 (Home weight hero, live) · Totals: 💡 156 · ✅ 91
 | I-209 | Remove the bottom "log: + food" link, now duplicated by the "log food" task line on Home | 43 after-build (review) | Small tidy-up; one way to add food on Home. |
 | I-210 | Check with VoiceOver that the hidden link over the protein numbers is not read twice | 43 after-build (review) | The link is doubled so Undo stays outside a link. Join I-143. |
 | I-211 | Real-phone look at the new Home: green and red on paper, 128 px shaker and glass, "+ N g" and "log food" tap sizes | 43 after-build | Join the I-143 phone check. |
+| I-212 | Show the USDA release date on branded rows or in the credit line, so staleness is visible | 44 opening | Pairs with the "labels change, check the pack" note. |
+| I-213 | Settings line "Food data on this phone: N MB" with a Clear button | 44 opening | Pieces are cached for offline use; owner should see and control the storage. |
+| I-214 | After a barcode miss in USDA and Open Food Facts, offer "Add to My Foods" with the barcode filled in | 44 opening | Pairs with I-202. |
+| I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
+| I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
 | I-199 | If the BMI colours look too faint on the phone, raise the joining line to about 60% and the dots to r 3 | 41 after-build (review) | Check on the real phone (I-143) first. Pairs with I-86. |
 | I-200 | A slightly stronger dot for the latest weigh-in, now that the "you" label is gone | 41 after-build (review) | Optional; look only. |
