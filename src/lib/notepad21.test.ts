@@ -8,7 +8,7 @@ import { rangeChange } from './weightChange';
 const food = (name: string, proteinG: number, createdAt: string, servings = 1, id = 0): FoodLogEntry => ({ id, date: createdAt.slice(0, 10), meal: 'none', name, kcal: 100, proteinG, carbsG: 1, fatG: 1, servings, createdAt });
 
 describe('recent foods', () => {
-  it('newest first, one per food, last servings kept, My Foods left out, at most 5', () => {
+  it('newest first, one per food, last servings kept, My Foods marked (workflow 46), at most 5', () => {
     const log = [
       food('Yogurt', 15, '2026-11-20T08:00:00Z', 1, 1),
       food('yogurt ', 15, '2026-11-28T08:00:00Z', 2, 2), // same food (name ignoring case), newer
@@ -17,7 +17,7 @@ describe('recent foods', () => {
       ...['A', 'B', 'C', 'D'].map((n, i) => food(n, 5, `2026-11-1${i}T08:00:00Z`, 1, 10 + i)),
     ];
     const r = recentFoods(log, [{ name: 'Bar', kcal: 100, proteinG: 20, carbsG: 1, fatG: 1 }]);
-    expect(r.map((f) => `${f.name}|${f.proteinG}|${f.servings}`)).toEqual(['yogurt |15|2', 'Yogurt|20|1', 'D|5|1', 'C|5|1', 'B|5|1']);
+    expect(r.map((f) => `${f.name}|${f.proteinG}|${f.servings}${f.mine ? '|mine' : ''}`)).toEqual(['yogurt |15|2', 'Yogurt|20|1', 'Bar|20|1|mine', 'D|5|1', 'C|5|1']);
   });
   it('nothing logged: an empty list', () => expect(recentFoods([], [])).toEqual([]));
 });

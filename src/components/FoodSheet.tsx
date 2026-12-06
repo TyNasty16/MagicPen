@@ -4,10 +4,11 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { deleteFoodLog, listFoodLogSince, listFoods, saveFood, saveFoodLog, type FoodLogEntry, type FoodValues, type Meal } from '../db/db';
 import { addDays, dayKey } from '../lib/dates';
 import { recentFoods, RECENT_DAYS, type RecentFood } from '../lib/recentFoods';
-import { RESTAURANT_NOTE, words, fromUsda, isRestaurant, loadFoods, pickValues, searchFoods, statesAmount, type Pickable, type PickedValues, type UsdaFood } from '../lib/foodSearch';
+import { RESTAURANT_NOTE, fromUsda, loadFoods, pickValues, statesAmount, type Pickable, type PickedValues, type UsdaFood } from '../lib/foodSearch';
+import { mergeResults, SOURCE_TAG, type FoodHit, type FoodSource } from '../lib/foodResults';
 import { lookupBarcode, searchOnline } from '../lib/offClient';
 import { BARCODE_TEXT, lookupCodes, type ShortFormat } from '../lib/barcode';
-import { BRANDED_LABEL, BRANDED_PRIVACY, brandedUnit, fromBranded, loadManifest, loadPiece, lookupBranded, pieceKey, searchBranded, type BrandedManifest, type BrandedRow } from '../lib/brandedFoods';
+import { BRANDED_PRIVACY_SHORT, brandedUnit, fromBranded, hasPieceWord, loadManifest, loadPiece, lookupBranded, pieceKey, type BrandedManifest, type BrandedRow } from '../lib/brandedFoods';
 import BarcodeScanner from './BarcodeScanner';
 import { hiddenLine, OFF_CREDIT, OFF_MESSAGES, OFF_NOTICE, OFF_WARNING, offSavedName, type OffProduct } from '../lib/offSearch';
 import { MEALS, validateFood, whole } from '../lib/nutrition';
@@ -16,13 +17,16 @@ import BottomSheet from './BottomSheet';
 import { Button, Field, inputClass } from './ui';
 
 type NumKey = 'kcal' | 'proteinG' | 'carbsG' | 'fatG' | 'fiberG';
-// Protein first (owner decision, workflow 05).
+// Protein first (owner decision, workflow 05); fiber (optional) joins the grid (workflow 46).
 const NUM_FIELDS: { key: NumKey; label: string }[] = [
   { key: 'proteinG', label: 'Protein g' },
   { key: 'kcal', label: 'Calories' },
   { key: 'carbsG', label: 'Carbs g' },
   { key: 'fatG', label: 'Fat g' },
+  { key: 'fiberG', label: 'Fiber g' },
 ];
+/** How long a search waits for brand foods before showing the rest (owner decision, workflow 46: show everything at once). */
+const BRAND_WAIT_MS = 4000;
 const QUICK_SERVINGS: [string, string][] = [['½', '0.5'], ['1', '1'], ['1½', '1.5']];
 const chip = (on: boolean) => `min-h-11 rounded-full border px-4 text-sm font-semibold transition ${on ? 'border-pen bg-tape-butter font-bold text-pen' : 'border-[#c9bfae] bg-[#fffdf8] text-pencil'}`;
 const num = (n?: number) => (n === undefined ? '' : String(Math.round(n * 10) / 10));
@@ -38,8 +42,12 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
   const [meal, setMeal] = useState<Meal>(initial?.meal ?? 'none');
   const [favourite, setFavourite] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  // Recent foods (workflow 21): read when the sheet opens (nothing else writes the log while it is open); not shown when editing.
-  const recent = useLiveQuery(async () => (initial ? [] : recentFoods(await listFoodLogSince(dayKey(addDays(new Date(), -RECENT_DAYS))), await listFoods())), []) ?? [];
+  // Recent foods (workflow 21) and My Foods (searchable here, workflow 46): read when the sheet opens; not used when editing.
+  const lists = useLiveQuery(async () => {
+    if (initial) return { mine: [], recent: [] };
+    const mine = await listFoods();
+    return { mine, recent: recentFoods(await listFoodLogSince(dayKey(addDays(new Date(), -RECENT_DAYS))), mine) };
+  }, []);
 
   // A new pick fills the name; changing grams keeps whatever name is in the box. Online picks pre-tick My Foods.
   const fill = (v: PickedValues, newPick: boolean, online: boolean) => {
@@ -91,11 +99,11 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
       footer={<Button className="w-full" onClick={save}>Save{preview}</Button>}
     >
       <div className="space-y-4">
-        {!initial && <FoodSearch onPick={fill} recent={recent} onRecent={(r) => { fill(r, true, false); setServings(String(r.servings)); }} />}
+        {!initial && <FoodSearch onPick={fill} recent={lists?.recent ?? []} mine={lists?.mine} onSaved={(f, n) => { fill(f, true, false); setServings(String(n)); }} />}
         <Field label="Name" htmlFor="fname" error={errors.name} hint={servingDesc ? `Per serving: ${servingDesc}` : undefined}>
           <input id="fname" className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
         </Field>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           {NUM_FIELDS.map((f) => (
             <div key={f.key}>
               <label htmlFor={`f-${f.key}`} className="mb-1 block text-[13px] font-medium whitespace-nowrap">{f.label}</label>
@@ -103,10 +111,7 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
             </div>
           ))}
         </div>
-        {NUM_FIELDS.some((f) => errors[f.key]) && <p role="alert" className="-mt-2 text-sm text-danger">Enter a number (0 or more) in each box.</p>}
-        <Field label="Fiber g (optional)" htmlFor="f-fiberG" error={errors.fiberG}>
-          <input id="f-fiberG" className={inputClass} inputMode="decimal" value={nums.fiberG} onChange={(e) => { setNums({ ...nums, fiberG: e.target.value }); setServingDesc(undefined); }} />
-        </Field>
+        {NUM_FIELDS.some((f) => errors[f.key]) && <p role="alert" className="-mt-2 text-sm text-danger">Enter a number (0 or more) in each box. Fiber can be left empty.</p>}
         <div>
           <p className="mb-1 text-sm font-medium" id="servings-label">Servings</p>
           <div className="flex flex-wrap gap-1.5" role="group" aria-labelledby="servings-label">
@@ -158,10 +163,11 @@ type Scan = { state: 'idle' } | { state: 'notice' } | { state: 'open' } | { stat
 type Online = { state: 'idle' } | { state: 'notice' } | { state: 'loading' } | { state: 'done'; shown: OffProduct[]; hidden: number } | { state: 'error'; message: string };
 
 /**
- * Search box: the built-in USDA list (on the phone) first; "Search online" sends the words to Open Food Facts only when tapped.
- * Picking a food and a portion fills the form.
+ * Search box with Scan beside it, Recent under it while the box is empty (workflow 46). Typing lists your saved foods,
+ * then USDA brand, generic and restaurant foods, shown together once every list has answered.
+ * "Search online" sends the words to Open Food Facts only when tapped. Picking a food and a portion fills the form.
  */
-function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, newPick: boolean, online: boolean) => void; recent: RecentFood[]; onRecent: (r: RecentFood) => void }) {
+function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValues, newPick: boolean, online: boolean) => void; recent: RecentFood[]; mine?: FoodValues[]; onSaved: (f: FoodValues, servings: number) => void }) {
   const [foods, setFoods] = useState<UsdaFood[]>();
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
@@ -172,19 +178,32 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
   const [coolingDown, setCoolingDown] = useState(false);
   const [scan, setScan] = useState<Scan>({ state: 'idle' });
   // USDA Branded piece for the typed word (workflow 44): fetched from our own site, kept for offline.
-  const [branded, setBranded] = useState<{ key?: string; rows?: BrandedRow[]; state: 'idle' | 'loading' | 'error' }>({ state: 'idle' });
+  // Pieces already loaded stay here, so going back to earlier letters shows results at once (no "Searching…" flash).
+  const [pieces, setPieces] = useState<Record<string, BrandedRow[]>>({});
+  const [branded, setBranded] = useState<{ key?: string; state: 'idle' | 'loading' | 'error' }>({ state: 'idle' });
   const [brandList, setBrandList] = useState<BrandedManifest | 'failed'>();
   const brandKey = picked || !brandList || brandList === 'failed' ? undefined : pieceKey(brandList, query);
   useEffect(() => {
-    if (!brandKey) return;
+    if (!brandKey || pieces[brandKey]) return;
     let live = true;
-    setBranded((b) => (b.key === brandKey && b.rows ? b : { key: brandKey, state: 'loading' }));
+    setBranded({ key: brandKey, state: 'loading' });
     loadPiece(brandKey).then(
-      (rows) => live && setBranded({ key: brandKey, rows, state: 'idle' }),
+      (rows) => { setPieces((p) => ({ ...p, [brandKey]: rows })); if (live) setBranded({ key: brandKey, state: 'idle' }); },
       () => live && setBranded({ key: brandKey, state: 'error' }),
     );
     return () => { live = false; };
-  }, [brandKey]);
+  }, [brandKey, pieces]);
+  // Brand foods are waited for, up to BRAND_WAIT_MS per search, so the list appears once and nothing jumps (owner decision).
+  const brandWait = brandList === undefined ? 'manifest' : brandKey;
+  const [gaveUp, setGaveUp] = useState<string>();
+  const [recentUsed, setRecentUsed] = useState(false);
+  const searching = !!query.trim() && !picked;
+  useEffect(() => {
+    setGaveUp(undefined); // each new set of letters gets its own wait
+    if (!brandWait || !searching) return;
+    const t = setTimeout(() => setGaveUp(brandWait), BRAND_WAIT_MS);
+    return () => clearTimeout(t);
+  }, [brandWait, searching]);
   const loading = useRef(false);
   const request = useRef(0); // ignores a late reply once the words changed or a newer search started
   const scanRequest = useRef(0); // the same for barcode lookups (typing in the search box doesn't cancel one)
@@ -274,21 +293,73 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
     pick({ ...r.product, name: offSavedName(r.product) }, true);
   };
 
-  const results = foods && !picked ? searchFoods(foods, query) : [];
-  const brandResults = !picked && branded.key === brandKey && branded.rows ? searchBranded(branded.rows, query) : [];
-  const brandLoading = !!brandKey && branded.key === brandKey && branded.state === 'loading';
+  const typed = searching;
+  const brandRows = brandKey ? pieces[brandKey] : undefined;
+  const brandReady = !!brandRows;
+  const brandFailed = (!!brandKey && branded.key === brandKey && branded.state === 'error') || (brandList === 'failed' && hasPieceWord(query));
+  // Waiting: the built-in list (unless it failed), the brand list of contents, and the brand piece for these letters.
+  const brandPending = typed && !brandFailed && !brandReady && gaveUp !== brandWait && (brandList === undefined ? hasPieceWord(query) : !!brandKey);
+  const waiting = typed && ((!foods && !failed) || brandPending);
+  const hits: FoodHit[] = typed && !waiting ? mergeResults(query, { mine, brand: brandRows, usda: foods }) : [];
+  const brandMissing = typed && !waiting && !brandReady && (brandFailed || (!!brandWait && gaveUp === brandWait && hasPieceWord(query)));
+  const pickHit = (h: FoodHit) => {
+    if (h.source === 'mine') {
+      setQuery('');
+      setRecentUsed(true);
+      setOnline({ state: 'idle' });
+      request.current++;
+      return onSaved(h.food, 1);
+    }
+    pick(h.source === 'brand' ? fromBranded(h.row) : fromUsda(h.food), false);
+  };
   const unit = picked?.food.unit ?? 'g';
-  const [recentUsed, setRecentUsed] = useState(false);
   return (
-    <div className="hand-box bg-[#fffdf8] p-3">
+    <div>
+      <div className="flex gap-2">
+        <input
+          id="fsearch"
+          type="search"
+          aria-label="Search foods"
+          className={`${inputClass} min-w-0 flex-1`}
+          placeholder="Search foods"
+          value={query}
+          autoComplete="off"
+          onFocus={start}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setPicked(undefined);
+            setOnline({ state: 'idle' });
+            request.current++;
+            start();
+          }}
+        />
+        {!picked && scan.state !== 'notice' && (
+          <button type="button" onClick={startScan} disabled={scan.state === 'looking' || coolingDown} className="min-h-11 flex-none border-[1.5px] border-dashed border-pen px-3 text-lg disabled:opacity-60">
+            {scan.state === 'looking' ? 'Looking…' : coolingDown ? 'Wait…' : <>Scan<span className="sr-only"> barcode</span></>}
+          </button>
+        )}
+      </div>
+      {!picked && scan.state === 'notice' && (
+        <div role="group" aria-label="Scan a barcode?" className="hand-box mt-2 bg-[#fffdf8] p-3">
+          <p>{BARCODE_TEXT.notice}</p>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => setScan({ state: 'idle' })} className="min-h-11 border-[1.5px] border-dashed border-pen text-lg">Cancel</button>
+            <button type="button" autoFocus onClick={acceptScanNotice} className="min-h-11 bg-pen text-lg text-paper">Scan</button>
+          </div>
+        </div>
+      )}
+      <div aria-live="polite">{scan.state === 'message' && <p className="mt-2 text-sm text-danger">{scan.text}</p>}</div>
+      {scan.state === 'open' && <BarcodeScanner onCode={(c, f) => void onCode(c, f)} onClose={() => setScan({ state: 'idle' })} />}
+      {failed && <p role="alert" className="mt-2 text-sm text-danger">The food list couldn’t load. You can still type the values below.</p>}
+
       {recent.length > 0 && !query && !picked && !recentUsed && (
-        <div className="mb-3">
+        <div className="mt-3">
           <p className="mb-1 text-sm font-medium" id="recent-label">Recent</p>
-          <ul role="list" className="divide-y divide-line overflow-hidden rounded-xl bg-surface" aria-labelledby="recent-label">
+          <ul role="list" className="divide-y divide-line" aria-labelledby="recent-label">
             {recent.map((r, i) => (
               <li key={`${r.name}-${i}`}>
-                <button type="button" onClick={() => { setRecentUsed(true); onRecent(r); }} className="flex min-h-11 w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm">
-                  <span className="min-w-0 truncate font-medium">{r.name}</span>
+                <button type="button" onClick={() => { setRecentUsed(true); onSaved(r, r.servings); }} className="flex min-h-11 w-full items-center justify-between gap-3 py-2 text-left text-sm">
+                  <span className="min-w-0 truncate font-medium">{r.name}{r.mine && <Tag source="mine" />}</span>
                   <span className="shrink-0 text-xs text-muted">{whole(r.proteinG)} g protein · {whole(r.kcal)} kcal</span>
                 </button>
               </li>
@@ -296,66 +367,27 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
           </ul>
         </div>
       )}
-      <label htmlFor="fsearch" className="mb-1 block text-sm font-medium">Search foods</label>
-      <input
-        id="fsearch"
-        type="search"
-        className={inputClass}
-        placeholder="e.g. chocolate chip muffin"
-        value={query}
-        autoComplete="off"
-        onFocus={start}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setPicked(undefined);
-          setOnline({ state: 'idle' });
-          request.current++;
-          start();
-        }}
-      />
-      {!picked && (
-        <div className="mt-2">
-          {scan.state === 'notice' ? (
-            <div role="group" aria-label="Scan a barcode?" className="hand-box bg-[#fffdf8] p-3">
-              <p>{BARCODE_TEXT.notice}</p>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <button type="button" onClick={() => setScan({ state: 'idle' })} className="min-h-11 border-[1.5px] border-dashed border-pen text-lg">Cancel</button>
-                <button type="button" autoFocus onClick={acceptScanNotice} className="min-h-11 bg-pen text-lg text-paper">Scan</button>
-              </div>
-            </div>
+
+      <div aria-live="polite">
+        {typed && (waiting ? (
+            <p className="mt-2 py-2 text-sm text-muted">Searching…</p>
           ) : (
-            <button type="button" onClick={startScan} disabled={scan.state === 'looking' || coolingDown} className="min-h-11 w-full border-[1.5px] border-dashed border-pen px-3 text-lg disabled:opacity-60">
-              {scan.state === 'looking' ? 'Looking up…' : coolingDown ? 'Wait…' : 'Scan barcode'}
-            </button>
-          )}
-          <div aria-live="polite">{scan.state === 'message' && <p className="mt-2 text-sm text-danger">{scan.text}</p>}</div>
-        </div>
-      )}
-      {scan.state === 'open' && <BarcodeScanner onCode={(c, f) => void onCode(c, f)} onClose={() => setScan({ state: 'idle' })} />}
-      {failed && <p role="alert" className="mt-2 text-sm text-danger">The food list couldn’t load. You can still type the values below.</p>}
-      {query.trim() && !picked && (foods || brandResults.length > 0 || brandLoading) && (
-        <ul className="mt-2 max-h-64 divide-y divide-line overflow-y-auto rounded-xl bg-surface" aria-label="Built-in results">
-          {foods && results.length === 0 && brandResults.length === 0 && !brandLoading && <li className="p-3 text-sm text-muted">No match. Try fewer words, or type the values below.</li>}
-          {results.map((f, i) => (
-            <li key={i}>
-              <button type="button" onClick={() => pick(fromUsda(f), false)} className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm">
-                <span>{f[0]}{isRestaurant(f) && <span className="block text-xs text-muted">{RESTAURANT_NOTE}</span>}</span>
-                <span className="flex-none text-xs text-muted">{Math.round(f[1])} kcal/100 g</span>
-              </button>
-            </li>
+            (foods || hits.length > 0) && (
+              <ul className="mt-2 divide-y divide-line" aria-label="Search results">
+                {hits.length === 0 && <li className="py-3 text-sm text-muted">No match. Try fewer words, or type the values below.</li>}
+                {hits.map((h, i) => (
+                  <li key={`${h.source}${i}`}>
+                    <button type="button" onClick={() => pickHit(h)} className="flex min-h-11 w-full items-center justify-between gap-2 py-2 text-left text-sm">
+                      <HitName h={h} />
+                      <span className="flex-none text-xs text-muted">{hitAmount(h)}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )
           ))}
-          {brandResults.map((r, i) => (
-            <li key={`b${i}`}>
-              <button type="button" onClick={() => pick(fromBranded(r), false)} className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm">
-                <span className="min-w-0">{r[0]}<span className="block text-xs text-muted">{r[1] ? `${r[1]} · ` : ''}{BRANDED_LABEL}</span></span>
-                <span className="flex-none text-xs text-muted">{Math.round(r[2])} kcal/100 {brandedUnit(r)}</span>
-              </button>
-            </li>
-          ))}
-          {brandLoading && <li className="p-3 text-sm text-muted">Searching brand foods…</li>}
-          {((brandKey && branded.key === brandKey && branded.state === 'error') || (brandList === 'failed' && words(query).some((w) => w.length >= 3))) && <li className="p-3 text-sm text-muted">Brand foods need a connection the first time you search these letters.</li>}
-        </ul>
-      )}
+        {brandMissing && <p className="mt-1 text-sm text-muted">Brand foods need a connection the first time you search these letters.</p>}
+      </div>
 
       {query.trim() && !picked && (
         <div className="mt-2">
@@ -376,11 +408,11 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
             {online.state === 'error' && <p className="mt-2 text-sm text-danger">{online.message}</p>}
             {online.state === 'done' && (
               <>
-                <ul className="mt-2 max-h-72 divide-y divide-line overflow-y-auto rounded-xl bg-surface" aria-label="Online results">
-                  {online.shown.length === 0 && <li className="p-3 text-sm text-muted">{OFF_MESSAGES.empty}</li>}
+                <ul className="mt-2 divide-y divide-line" aria-label="Online results">
+                  {online.shown.length === 0 && <li className="py-3 text-sm text-muted">{OFF_MESSAGES.empty}</li>}
                   {online.shown.map((p, i) => (
                     <li key={i}>
-                      <button type="button" onClick={() => pick({ ...p, name: offSavedName(p) }, true)} className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm">
+                      <button type="button" onClick={() => pick({ ...p, name: offSavedName(p) }, true)} className="flex min-h-11 w-full items-center justify-between gap-2 py-2 text-left text-sm">
                         <span className="min-w-0">
                           {p.name}
                           {p.brand && <span className="block text-xs text-muted">{p.brand}</span>}
@@ -418,7 +450,32 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
           {picked.online && <p className="mt-2 text-xs text-muted">{OFF_CREDIT}</p>}
         </div>
       )}
-      <p className="mt-2 text-xs text-muted">Food data: USDA FoodData Central (public domain; restaurant items from 2018; brand foods from labels). {BRANDED_PRIVACY}</p>
+      <p className="mt-2 text-xs text-muted">{BRANDED_PRIVACY_SHORT} <a href="#/settings" className="inline-block py-3 -my-3 px-1 text-ink-blue underline">More<span className="sr-only"> about food data</span></a></p>
     </div>
   );
 }
+
+const TAG_CLASS: Record<FoodSource, string> = {
+  mine: 'bg-tape-sage text-pen',
+  brand: 'bg-tape-blue text-pen',
+  generic: 'bg-tape-butter text-pen',
+  restaurant: 'bg-tape-rose text-pen',
+};
+/** Small source tag after a name (workflow 46). */
+function Tag({ source }: { source: FoodSource }) {
+  return <span className={`ml-1.5 inline-block rounded-md px-1.5 align-middle text-xs font-normal ${TAG_CLASS[source]}`}>{SOURCE_TAG[source]}</span>;
+}
+
+function HitName({ h }: { h: FoodHit }) {
+  const sub = h.source === 'brand' ? h.row[1] : h.source === 'restaurant' ? RESTAURANT_NOTE : h.source === 'mine' ? h.food.servingDesc : undefined;
+  const name = h.source === 'mine' ? h.food.name : h.source === 'brand' ? h.row[0] : h.food[0];
+  return (
+    <span className="min-w-0">
+      {name}<Tag source={h.source} />
+      {sub && <span className="block text-xs text-muted">{sub}</span>}
+    </span>
+  );
+}
+
+const hitAmount = (h: FoodHit) =>
+  h.source === 'mine' ? `${whole(h.food.kcal)} kcal` : h.source === 'brand' ? `${Math.round(h.row[2])} kcal/100 ${brandedUnit(h.row)}` : `${Math.round(h.food[1])} kcal/100 g`;

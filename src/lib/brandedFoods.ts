@@ -7,11 +7,18 @@ import { matches, words, type Pickable } from './foodSearch';
 export type BrandedRow = [string, string, number, number, number, number, number, string, string, number, 'g' | 'ml'];
 export interface BrandedManifest { release: string; count: number; pieces: Record<string, [number, number]>; upc: string[] }
 
-export const BRANDED_LABEL = 'USDA Branded';
 export const BRANDED_NOTE = 'USDA Branded — labels change, check the pack';
 export const BRANDED_MAX = 20;
 /** Plain privacy line (owner decision, workflow 44): what reaches our own site when brand foods are searched. */
 export const BRANDED_PRIVACY = 'Brand foods come from Steady’s own site (hosted by GitHub) in small parts: it sees the first three letters of a word you type, or part of a scanned barcode, the first time. Nothing else is sent.';
+/** Full text in Settings, "Food data" (workflow 46; moved from the Log food sheet). */
+export const FOOD_DATA_NOTE = [
+  'Food data: USDA FoodData Central (public domain; generic foods from the 2024 survey list, restaurant items from 2018, brand foods from labels).',
+  BRANDED_PRIVACY,
+  'Search online, and barcodes not in the USDA list, use Open Food Facts (ODbL), only when you tap or scan; it sees the words or barcode sent.',
+];
+/** The one line on the Log food sheet (workflow 46); the full text is in Settings, under "Food data". */
+export const BRANDED_PRIVACY_SHORT = 'Brand foods load from Steady’s own site, which sees the first three letters of a word you search, the first time.';
 // Must match SKIP_WORDS in the build script: these words get no piece of their own.
 const SKIP = new Set(['with', 'and', 'the', 'of', 'in', 'for', 'or', 'to', 'a', 'an', 'on', 'oz', 'lb', 'ct', 'pk', 'g', 'ml']);
 
@@ -47,6 +54,9 @@ export function pieceKey(m: BrandedManifest, query: string): string | undefined 
   }
   return best;
 }
+
+/** True when the words typed could have a brand piece (a word of 3+ letters that is not a skipped word). */
+export const hasPieceWord = (query: string) => words(query).some((w) => w.length >= KEY_LEN && !SKIP.has(w));
 
 /** File names of a piece (split into -1, -2… when large). */
 export function pieceFiles(m: BrandedManifest, key: string): string[] {
