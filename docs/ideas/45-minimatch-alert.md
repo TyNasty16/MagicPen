@@ -21,3 +21,8 @@ Context: build-time only (vite-plugin-pwa > workbox-build > glob@14 > minimatch)
 
 ### Optional idea
 - Run `npm audit` as a deploy-workflow step that only warns, so future alerts show up before Dependabot raises them.
+
+## After-build ideas — 6 Dec 2026
+
+- Nothing new. Built as planned: lockfile-only, npm audit 0, 531 tests pass, precache still 23. The two `"dev": true` flags on the @types packages are harmless.
+- Still open: the warn-only audit step (I-221) is the follow-up to this alert.
