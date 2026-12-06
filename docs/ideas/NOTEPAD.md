@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (7-day chart end numbers, live) · Totals: 💡 178 · ✅ 102 · ⏭️ 46_
+_Last updated: 6 Dec 2026 (49 opening: Home weight lost beside the weight) · Totals: 💡 181 · ✅ 102 · ⏭️ 46_
 
 ---
 
@@ -186,6 +186,9 @@ _Last updated: 6 Dec 2026 (7-day chart end numbers, live) · Totals: 💡 178 ·
 | I-238 | Make the gap between the end label and the "−1.3 this week" patch text clear (they can differ by 0.1 because the patch uses the curve) | 48 opening, 48 after-build | Optional; a tiny "trend" word on the patch, or leave it. |
 | I-239 | End-number labels that follow the unit shown, so a BMI view shows BMI beside the first and last dot | 48 after-build | Optional; today the numbers are always weight. |
 | I-240 | Real-phone look at the new end numbers: tight 320 px width, a photo day at either end, a week with a high first day | 48 after-build | Screenshots only so far. Join the I-143 phone check. |
+| I-241 | Home weight: baseline-align the "since start" block with the bottom of the weight digits so it reads as one line | 49 opening | Optional; look only. |
+| I-242 | Home weight: "since Oct 14" (a date) instead of "since start" | 49 opening | Optional; facts only. |
+| I-243 | Home weight: small "from 216 lb" under the lost amount | 49 opening | Optional; shows the start weight. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
