@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-06 (43 opening) · Totals: 💡 153 · ✅ 88 · ⏭️ 39_
+_Last updated: 6 Dec 2026 (Home weight hero, built) · Totals: 💡 156 · ✅ 91 · ⏭️ 39_
 
 ---
 
@@ -106,7 +106,7 @@ _Last updated: 2026-12-06 (43 opening) · Totals: 💡 153 · ✅ 88 · ⏭️ 3
 | I-59 | Real-iPhone check that the Share sheet offers Calendar for the .ics reminder | 10 after-build, 11 after-build, 12 after-build, 15 after-build, 17 after-build, 22 after-build, 33 after-build | (33: pen pour, splashes and Reduce Motion end state in the fill pop-up.) (22: photo-dot taps still open the photo with the new chart touch.) (17: glass pour and drink smooth, Reduce Motion goes to the end state.) Owner check after release. If it does not, fall back to a download link or a "Copy to Files" step. Same check list covers Dropbox sign-in, Back up now and Restore, plus (from 11) barcode scan, photo pick, report share and a Home Screen update, since only mocked runs were done against the new CSP. From 12: confetti runs smoothly, Reduce Motion is respected, nothing repeats after reopening. |
 | I-67 | SHA-pin the GitHub Actions | 11 after-build | Left out of Phase 1 on purpose. Dependabot can keep the hashes fresh. |
 | I-68 | Check the live site's CSP after deploy (no policy errors in the console) | 11 after-build | The CSP is a meta tag and does not cover sw.js (GitHub Pages cannot send headers). |
-| I-111 | Tap the weight-change line to see the two weigh-ins it used (dates and weights) | 21 after-build | Explains "over 28 days" under a "30 days" button. Facts only. |
+| I-111 | Tap the weight-change line to see the two weigh-ins it used (dates and weights) | 21 after-build, 43 after-build | Explains "over 28 days" under a "30 days" button. Facts only. 43: same for Home's "this week" and since-start numbers. |
 | I-112 | Pre-select the meal last used for a Recent food | 21 after-build | Numbers and servings already fill in; the meal is still picked each time. |
 | I-113 | Tap the "App updated" line in Settings to copy it | 21 after-build | Handy for problem reports. Pairs with I-110. |
 | I-116 | Keyboard and screen-reader way to read a weigh-in now that the chart details show only on touch (e.g. a plain list of recent weigh-ins under the chart, or arrow keys) | 22 after-build | The details box no longer stays up, so the chart label and text summary are the only route. Facts only. |
@@ -162,7 +162,10 @@ _Last updated: 2026-12-06 (43 opening) · Totals: 💡 153 · ✅ 88 · ⏭️ 3
 | I-191 | Tiny "curve based on N weigh-ins" note when the chart has under 5 points | 40 opening | Keeps a thin curve from reading as certain. Optional. |
 | I-192 | Give the dose labels a row of their own, so the date labels on 90 days stay readable | 40 after-build, 5 Dec | Dose labels now sit on the top edge and hide some date labels; a separate row would fix it. |
 | I-193 | Make the small BMI 25 and 30 labels and the day dates at least 13px | 40 after-build (review), 5 Dec | Below the app's 13–14px text floor; check on the phone first. |
-| I-194 | Remove the unused helpers horizonFor and rangeChange, and their tests | 40 after-build (review), 5 Dec | Tidy-up only; both are used only by tests now. |
+| I-194 | Remove the unused helpers horizonFor, rangeChange and plausibleBmi, and their tests | 40 after-build (review), 5 Dec, 43 after-build (review) | Tidy-up only; all are used only by tests now (plausibleBmi since 43). |
+| I-209 | Remove the bottom "log: + food" link, now duplicated by the "log food" task line on Home | 43 after-build (review) | Small tidy-up; one way to add food on Home. |
+| I-210 | Check with VoiceOver that the hidden link over the protein numbers is not read twice | 43 after-build (review) | The link is doubled so Undo stays outside a link. Join I-143. |
+| I-211 | Real-phone look at the new Home: green and red on paper, 128 px shaker and glass, "+ N g" and "log food" tap sizes | 43 after-build | Join the I-143 phone check. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
 | I-199 | If the BMI colours look too faint on the phone, raise the joining line to about 60% and the dots to r 3 | 41 after-build (review) | Check on the real phone (I-143) first. Pairs with I-86. |
 | I-200 | A slightly stronger dot for the latest weigh-in, now that the "you" label is gone | 41 after-build (review) | Optional; look only. |
@@ -258,6 +261,9 @@ _Last updated: 2026-12-06 (43 opening) · Totals: 💡 153 · ✅ 88 · ⏭️ 3
 | D-85 | The weight trend is a smooth curve through your weigh-ins, with stems to the curve, a lost or gained label above the chart, day columns along the top, and a dotted guess from the curve's end (design A) | Your request, 4–5 Dec | Live (change 40, PR #47). |
 | D-87 | Restaurant and fast-food items in the built-in food search: about 420 USDA 2018 items from McDonald's, KFC, Burger King and more, with a "menus change" note (was I-27) | Your request, 5 Dec | Live (change 42, PR #51). |
 | D-88 | Test that every restaurant row has all five numbers and calories fit the macros (was I-203) | 42 opening | 42 — data checks in `restaurant42.test.ts`; live (PR #51). |
+| D-89 | Home weight hero: big weight, green/red since-start change with sign and arrow, this-week line ("since Mon" variant), one tap to the Body chart; chart, BMI and goal off Home; shared `--color-sage-text` | Your request, 6 Dec | Built (change 43). |
+| D-90 | Protein quick add: "+ N g" under the shaker, N set in Settings (1–100 g, default 25), 4 kcal per gram, Undo; shaker and glass same height | Your request, 6 Dec | Built (change 43). |
+| D-91 | "log food" task line beside Today's log (your pick, style H) | Your request, 6 Dec | Built (change 43). |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped

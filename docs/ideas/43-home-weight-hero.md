@@ -46,3 +46,17 @@ Latest weigh-in minus the weigh-in closest to 7 days before the latest one. Use 
 - Nothing recommends doses. Data stays on the device. Cost: $0.
 - The BMI line and the pace/goal text leave Home but stay on Body. Make sure Home's tap target is labelled "Weight, open chart" for keyboard and screen-reader users.
 - Removing the chart makes Home lighter, so the lazy-loaded TrendChart import and the range storage key may become unused on Home. The builder should clean these up.
+
+## After the build — 2026-12-06
+
+**What landed.** Home leads with a big weight, a green or red since-start change with sign and arrow, a this-week line, and one tap to the Body chart. The shaker and glass match in height, there is a "+ N g" protein quick add, and "log food" sits beside Today's log.
+
+**Improvements and follow-ups**
+1. Remove the bottom "log: + food" link, now that the "log food" task line does the same job (I-209).
+2. Remove `plausibleBmi` from `lib/body.ts` and its test, since only the test uses it. Group with I-194.
+3. With VoiceOver, check the hidden link over the protein numbers is not read twice (I-210).
+4. Real-phone look at the new Home: green and red on paper, the 128 px shaker and glass, and the "+ N g" and "log food" tap sizes (I-211, join I-143).
+5. Tap "this week" or the since-start number to see the two weigh-ins behind it. Facts only; same as I-111.
+6. ~~Settings line under "Protein quick add" saying calories are counted at 4 per gram~~ — already in the built Settings text; not added to the notepad.
+
+**Felt off.** The two "add food" paths (task line and bottom link) now say nearly the same thing in two styles. The hidden link over the protein numbers is the one structural oddity, so it should be checked on a real phone.
