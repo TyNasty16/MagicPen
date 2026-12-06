@@ -1,5 +1,5 @@
 # Workflow 47 — Food page "log food" sticky note
-Status: Built (2026-12-06)
+Status: Live (2026-12-06, PR #57)
 Milestone: Post-plan polish, Food page (small UI change)
 
 ## Ideas considered

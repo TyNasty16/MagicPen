@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (Food log note, built) · Totals: 💡 173 · ✅ 101 · ⏭️ 43_
+_Last updated: 6 Dec 2026 (7-day chart end numbers, built) · Totals: 💡 178 · ✅ 102 · ⏭️ 46_
 
 ---
 
@@ -181,6 +181,11 @@ _Last updated: 6 Dec 2026 (Food log note, built) · Totals: 💡 173 · ✅ 101 
 | I-233 | Open the log sheet from the Food sticky note straight on search with the keyboard up (as `?add=1` does from Home) | 47 opening, 47 after-build | Optional; saves one tap. Pairs with I-112. |
 | I-234 | If the two "+ log food" buttons on Food feel doubled, retire the bottom one and leave "my foods" alone there | 47 after-build | Your call after living with it; the owner chose both for now. |
 | I-235 | Real-phone look at the Food sticky note: tilt and tape at the edge, 320 px wrap below the numbers, tap on a past day | 47 after-build | Screenshots only so far. Join the I-143 phone check. |
+| I-236 | Add a test for the `WeekNumbers` glue in the chart (placement itself is tested; the layer that measures dots, curve and guess is not) | 48 after-build | Code review left it out; catches a future chart change moving the numbers onto the line. |
+| I-237 | Show the first and last number on the 30 and 90-day views too, if they ever feel bare | 48 opening, 48 after-build | Optional; they show no numbers now. Reuse the same placement helper. |
+| I-238 | Make the gap between the end label and the "−1.3 this week" patch text clear (they can differ by 0.1 because the patch uses the curve) | 48 opening, 48 after-build | Optional; a tiny "trend" word on the patch, or leave it. |
+| I-239 | End-number labels that follow the unit shown, so a BMI view shows BMI beside the first and last dot | 48 after-build | Optional; today the numbers are always weight. |
+| I-240 | Real-phone look at the new end numbers: tight 320 px width, a photo day at either end, a week with a high first day | 48 after-build | Screenshots only so far. Join the I-143 phone check. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -290,7 +295,8 @@ _Last updated: 6 Dec 2026 (Food log note, built) · Totals: 💡 173 · ✅ 101 
 | D-98 | Shorter privacy line on the food sheet: one sentence with a "More" link; full text in a new Settings "Food data" note (was I-220) | 44 after-build (review), 46 opening | Change 46 — live (PR #56). |
 | D-99 | My Foods searchable and loggable in the Log food sheet, "Yours" first, also mixed into Recent (was I-223) | 46 opening | Change 46 — live (PR #56). Also: search first with Scan beside it, results order Yours, Brand, Generic, Restaurant, "Searching…" wait for brand foods. |
 | D-100 | Scan barcode is a small button beside the search box; one results list, no inner scroll boxes; "Search foods" label and "Built-in results" wording gone; Fiber in the number grid (was I-225) | 46 opening | Change 46 — live (PR #56). |
-| D-101 | Easier-to-find "log food" on Food: a taped butter-yellow sticky note "+ log food" right of the protein shaker (under the date when there is no profile), opens the same sheet for the day shown; bottom button kept beside "my foods" | 47 opening, Owner idea 6 Dec | Change 47 — built, not yet online; 536 tests pass, screenshots `47-built-*.png`. |
+| D-101 | Easier-to-find "log food" on Food: a taped butter-yellow sticky note "+ log food" right of the protein shaker (under the date when there is no profile), opens the same sheet for the day shown; bottom button kept beside "my foods" | 47 opening, Owner idea 6 Dec | Change 47 — live (PR #57). |
+| D-102 | 7-day weight graph shows a number only at the first and last weigh-in, numbers only (no weekday), each placed in the emptiest nearby spot; other dots bare, tapping still shows every value | 48 opening, Owner request 6 Dec | Change 48 — built, not yet online. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
@@ -340,6 +346,9 @@ _Last updated: 6 Dec 2026 (Food log note, built) · Totals: 💡 173 · ✅ 101 
 | S-41 | Food search source chips (Foods / Brands / Online) with a remembered last choice (was I-224) | 46 opening | Owner decision, 6 Dec: merged list with tags chosen instead; chips rejected |
 | S-42 | Make "my foods" a small link instead of a second big button (was I-231) | 47 opening | Owner decision, 6 Dec: "my foods" stays a button beside the bottom log food |
 | S-43 | Move "Eaten today" higher, above Calories and Water (was I-232) | 47 opening | Owner decision, 6 Dec: Eaten today keeps its place |
+| S-44 | Weekday in the end labels (for example "Mon 82.4") | 48 opening | Owner decision, 6 Dec: numbers only (mockup A) |
+| S-45 | Fixed spots for the end numbers: C below the dots, D bolder ends, E one line | 48 opening | Owner decision, 6 Dec: each number goes in the emptiest nearby spot instead |
+| S-46 | Also label the high and low, or move the numbers into the header line | 48 opening | Owner decision, 6 Dec: brings overlap back / numbers far from dots; first and last only |
 
 ---
 
