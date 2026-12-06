@@ -144,7 +144,7 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 ### Change 43 (Home weight hero)
 - Home: big current weight; change since start in green (`--color-sage-text`, loss) or rust (gain) with sign and arrow; a "this week" line (`src/lib/weekChange.ts`: weigh-in closest to 7 days back within 5–9 days, else hidden; "since Mon" when not 7). The block links to `#/weight`. The chart, range, BMI and goal notes are off Home (still on Body).
 - Shaker and glass are both 128 px tall (`src/lib/homeTiles.ts`). "+ N g" protein quick add under the shaker (`src/lib/proteinQuick.ts`; `profile.proteinQuickG`, 1–100 g, default 25; 4 kcal/g; Undo). Settings → "Protein quick add".
-- "log food" task line beside the Today's log heading opens `#/food?add=1&from=home`. Built 2026-12-06, pushed on the session branch; not online yet.
+- "log food" task line beside the Today's log heading opens `#/food?add=1&from=home`. Live (PR #52, merged 2026-12-06; deploy succeeded).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.

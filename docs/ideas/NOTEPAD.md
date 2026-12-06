@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (Home weight hero, built) · Totals: 💡 156 · ✅ 91 · ⏭️ 39_
+_Last updated: 6 Dec 2026 (Home weight hero, live) · Totals: 💡 156 · ✅ 91 · ⏭️ 39_
 
 ---
 
@@ -261,9 +261,9 @@ _Last updated: 6 Dec 2026 (Home weight hero, built) · Totals: 💡 156 · ✅ 9
 | D-85 | The weight trend is a smooth curve through your weigh-ins, with stems to the curve, a lost or gained label above the chart, day columns along the top, and a dotted guess from the curve's end (design A) | Your request, 4–5 Dec | Live (change 40, PR #47). |
 | D-87 | Restaurant and fast-food items in the built-in food search: about 420 USDA 2018 items from McDonald's, KFC, Burger King and more, with a "menus change" note (was I-27) | Your request, 5 Dec | Live (change 42, PR #51). |
 | D-88 | Test that every restaurant row has all five numbers and calories fit the macros (was I-203) | 42 opening | 42 — data checks in `restaurant42.test.ts`; live (PR #51). |
-| D-89 | Home weight hero: big weight, green/red since-start change with sign and arrow, this-week line ("since Mon" variant), one tap to the Body chart; chart, BMI and goal off Home; shared `--color-sage-text` | Your request, 6 Dec | Built (change 43). |
-| D-90 | Protein quick add: "+ N g" under the shaker, N set in Settings (1–100 g, default 25), 4 kcal per gram, Undo; shaker and glass same height | Your request, 6 Dec | Built (change 43). |
-| D-91 | "log food" task line beside Today's log (your pick, style H) | Your request, 6 Dec | Built (change 43). |
+| D-89 | Home weight hero: big weight, green/red since-start change with sign and arrow, this-week line ("since Mon" variant), one tap to the Body chart; chart, BMI and goal off Home; shared `--color-sage-text` | Your request, 6 Dec | Live (change 43, PR #52). |
+| D-90 | Protein quick add: "+ N g" under the shaker, N set in Settings (1–100 g, default 25), 4 kcal per gram, Undo; shaker and glass same height | Your request, 6 Dec | Live (change 43, PR #52). |
+| D-91 | "log food" task line beside Today's log (your pick, style H) | Your request, 6 Dec | Live (change 43, PR #52). |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
