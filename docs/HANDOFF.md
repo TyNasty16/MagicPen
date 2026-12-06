@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (currently 46 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-222, D-97 and S-40, and the notepad lists 166 open, 97 done, 40 skipped.
+Numbering: workflow and ideas files use the next number (currently 47 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-230, D-100 and S-41, and the notepad lists 170 open, 100 done, 41 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -154,6 +154,10 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 
 ### Change 45 (minimatch alert)
 - Lockfile only: minimatch 11.0.9 → 11.0.10 (build tool, under workbox-build > glob; see workflow 19's override). Dependabot's own PR #54 made the same bump and merged just before PR #55; alert #3 is fixed. Live 2026-12-06.
+
+### Change 46 (Log food tidy)
+- `src/lib/foodResults.ts`: `mergeResults` (Yours, Brand, Generic, Restaurant; caps 5/10/10/5; saved names hide same-name rows below), `searchMine` (name only), `SOURCE_TAG`. `recentFoods` keeps saved foods, marked `mine`.
+- `FoodSheet.tsx`: search plus compact Scan row; Recent below (hidden while typing); results shown only once every source answers (brand foods up to `BRAND_WAIT_MS` 4 s, per set of letters); loaded pieces kept in state. One-line `BRANDED_PRIVACY_SHORT` with More → `#/settings`; full `FOOD_DATA_NOTE` in a Settings "Food data" card. Fiber in a 3-column number grid.
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.

@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (46 opening) · Totals: 💡 169 · ✅ 97 · ⏭️ 40_
+_Last updated: 6 Dec 2026 (Log food tidy, built) · Totals: 💡 170 · ✅ 100 · ⏭️ 41_
 
 ---
 
@@ -171,12 +171,13 @@ _Last updated: 6 Dec 2026 (46 opening) · Totals: 💡 169 · ✅ 97 · ⏭️ 4
 | I-217 | Version the branded-pieces cache name (release id) and delete the old cache on update | 44 after-build (review) | Old-release files linger until evicted. Quick win. |
 | I-218 | Typing "cho..." fetches the 6 MB "cho" piece before a smaller second word: wait a moment after the last keystroke, or prefer the longest word | 44 after-build (review) | Quick win; saves mobile data. |
 | I-219 | Some USDA drinks are listed in grams (e.g. Fairlife 240 g): show ml when the label gives ml | 44 after-build (review) | No ml-to-g guessing; check the label unit field. |
-| I-220 | Shorten the privacy line under the food sheet to one sentence, full text behind "more" or in Settings (I-60) | 44 after-build (review), 46 opening | It is the longest text on the sheet. Wording is ours, not medical. |
 | I-221 | Add a warn-only `npm audit` step to the deploy workflow so security alerts show before Dependabot raises them | 45 opening | Build-time only, $0. Warn, never block a deploy. Still open after change 45. |
 | I-222 | Connect food to symptoms: show what you ate in the day or two before a symptom, so you can spot your own patterns (for example, nausea after fatty meals) | Owner, 6 Dec 2026 | Your idea. Facts from your own logs only, worded as "logged together", never as a cause or advice. Pairs with I-38 (Insights). |
-| I-223 | Make My Foods searchable and loggable inside the Log food sheet (Recent / My Foods / Search tabs, or "Yours" matches first when typing) | 46 opening | Today saved foods are left out of Recent and not searched in the sheet. Offline, instant. |
-| I-224 | Food search source chips (Foods / Brands / Online) with a remembered last choice | 46 opening | Follow-up if the merged list feels long; saves mobile data. |
-| I-225 | Scan barcode as a small button beside the search box, not a full-width dashed button; one results list instead of two scroll areas | 46 opening | Optional tidy of the sheet. |
+| I-226 | Keep what you typed when "More" opens Settings (for example open the food note in a small pop-up, or keep the sheet's draft and return to it) | 46 after-build | Today the sheet closes and typed values are lost. Owner chose Settings over a pop-up, so only if it bites. |
+| I-227 | Add a test for the 4-second brand-food wait (pull the wait rule into a small function and test it: waiting, gave up, failed, offline) | 46 after-build | Skipped in the build to keep it small; it is the trickiest part of `FoodSheet.tsx`, only checked by hand. |
+| I-228 | Source tags stay visible on long names: in Recent the name is cut with "…" and can hide the Yours tag; in results a wrapped tag sits under the name (long restaurant names) | 46 after-build | Put the tag outside the cut-off part, or on its own small line. Cosmetic. |
+| I-229 | Skip the 4-second wait when the phone says it is offline, so My Foods and generic rows show at once | 46 after-build | Airplane mode currently shows "Searching…" for up to 4 s on new letters before the rest appear. |
+| I-230 | Scan button says "Wait…" during the Open Food Facts gap even though a scan is unrelated to your search; show it normally and explain only if tapped | 46 after-build | Small wording/behaviour tidy in the new compact button. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -283,6 +284,9 @@ _Last updated: 6 Dec 2026 (46 opening) · Totals: 💡 169 · ✅ 97 · ⏭️ 4
 | D-95 | Pieces fetched on demand (smallest piece among typed 3+ letter words) and kept for offline use; list is not precached | 44 opening | 44 — pieces CacheFirst (max 4,000), manifest NetworkFirst |
 | D-96 | Plain privacy line in the food sheet and scan notice | 44 opening (watch-out) | 44 — long; see I-220 |
 | D-97 | Dependabot alert #3 cleared: minimatch 11.0.10 (build tool only) | Your request, 6 Dec | Live (change 45, PR #55; Dependabot's own PR #54 made the same bump). |
+| D-98 | Shorter privacy line on the food sheet: one sentence with a "More" link; full text in a new Settings "Food data" note (was I-220) | 44 after-build (review), 46 opening | Change 46 — built, not yet online. |
+| D-99 | My Foods searchable and loggable in the Log food sheet, "Yours" first, also mixed into Recent (was I-223) | 46 opening | Change 46 — built, not yet online. Also: search first with Scan beside it, results order Yours, Brand, Generic, Restaurant, "Searching…" wait for brand foods. |
+| D-100 | Scan barcode is a small button beside the search box; one results list, no inner scroll boxes; "Search foods" label and "Built-in results" wording gone; Fiber in the number grid (was I-225) | 46 opening | Change 46 — built, not yet online. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
@@ -329,6 +333,7 @@ _Last updated: 6 Dec 2026 (46 opening) · Totals: 💡 169 · ✅ 97 · ⏭️ 4
 | S-38 | "Average needs 2 or more weigh-ins" line (was I-128) | 25 after-build | Superseded: owner dropped the 7-day average (36) |
 | S-39 | Paper-coloured halo under the trend curve (was I-197) | 41 opening (approach 3) | Not needed: the owner approved the calmer look from the mockup without it |
 | S-40 | Show the USDA release date on branded rows or credit line (was I-212) | 44 opening | Owner decision, 6 Dec: no release-date label |
+| S-41 | Food search source chips (Foods / Brands / Online) with a remembered last choice (was I-224) | 46 opening | Owner decision, 6 Dec: merged list with tags chosen instead; chips rejected |
 
 ---
 

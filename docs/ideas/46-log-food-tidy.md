@@ -55,6 +55,19 @@ One list, in this order: built-in USDA generic foods (up to 20; restaurant rows 
 - Source tags and privacy line are our wording, not medical; keep factual.
 - Branded letters go to our own site only; Open Food Facts stays opt-in and noticed. No new third parties, $0.
 
+## After build — 2026-12-06
+
+**What landed:** Search first with a small Scan beside it, one Recent list (My Foods mixed in), one tagged results list (Yours, Brand, Generic, Restaurant), one-line privacy note with "More" to Settings, Fiber in the grid. Delivers I-220, I-223, I-225; I-224 (chips) not taken.
+
+**Ideas (all optional)**
+1. **I-226** "More" leaves the sheet, so typed values are lost. A small pop-up or kept draft would fix it, if it annoys.
+2. **I-227** A test for the 4 s brand wait; it is only checked by hand and is the trickiest logic in `FoodSheet.tsx`.
+3. **I-228** Tags on long names: Recent cuts the name with "…" and can hide the Yours tag; in results a wrapped tag sits under the name (long restaurant names).
+4. **I-229** Skip the 4 s wait when the phone is offline, so My Foods and generic rows show at once.
+5. **I-230** Scan reads "Wait…" during the Open Food Facts gap even though it is unrelated to the typed search.
+
+**Felt off:** first searches of new letters now wait on the slowest source; this was the owner's choice, but watch it on a weak signal.
+
 ## Owner decisions (6 Dec 2026, by card, after mockups)
 Mockups: [`mockups/46-today.png`](mockups/46-today.png), [`A`](mockups/46-A-search-first.png), [`B`](mockups/46-B-tabs.png), [`C`](mockups/46-C-chips.png), [`D`](mockups/46-D-no-recent.png), [`typing order`](mockups/46-typing-order.png).
 - **Recent: A, search first, Recent below.** Search box and a compact Scan button at the top; one Recent list under them (saved My Foods mixed in, tagged); hidden while typing.
