@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 2026-12-05 (42 closing) · Totals: 💡 151 · ✅ 88 · ⏭️ 39_
+_Last updated: 2026-12-06 (43 opening) · Totals: 💡 153 · ✅ 88 · ⏭️ 39_
 
 ---
 
@@ -34,6 +34,8 @@ _Last updated: 2026-12-05 (42 closing) · Totals: 💡 151 · ✅ 88 · ⏭️ 3
 | I-202 | "Not in the list? Add to My Foods" link after an empty search | 42 opening, 42 after-build | Optional. Also the way round for coffee chains (I-204). |
 | I-204 | Starbucks, Dunkin and other coffee-chain drinks are still missing; point to My Foods (I-202) or a few owner-entered favourites | 42 after-build | USDA SR Legacy has no coffee chains. Values would be typed by you from the label; no new outside source. |
 | I-205 | Tidy the School Lunch rows that came in with the fast-food category (e.g. "School Lunch, pizza…") | 42 after-build | They are not restaurant items. Hide them or label them plainly. Optional. |
+| I-208 | Home weight: tiny 7-dot strip of recent weigh-ins next to "this week" (tap hint, no axes) | 43 opening | Optional; keeps a hint of the shape without a chart. |
+| I-207 | Home weight: quiet "weighed 2 days ago" under the weight, so a stale number is never read as today's | 43 opening | Optional; small. |
 | I-206 | Check a few real McDonald's figures (hash brown, fries, a burger) against today's wrapper or the chain's own page | 42 after-build | Values are 2018 recipes. Newer menu items will not be found; no free current source. Your check only. |
 | I-28 | Keep the barcode on a saved food (and on "not found" hand entry) so the next scan finds it offline | 05c opening, 05c after-build | Needs a new stored field. Deliberately left out of 05c. |
 | I-29 | Upgrade the dev-only tools flagged by npm audit (Vitest major upgrade, vite-plugin-pwa / Workbox) | 05c after-build, 11 after-build | Vitest done in 11 (2 critical findings gone). Left: 4 moderate build-time findings in workbox-build; wait for a vite-plugin-pwa fix instead of downgrading. |
