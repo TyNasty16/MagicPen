@@ -66,11 +66,11 @@ Make the Log food sheet calmer: search and a small Scan button at the top, one R
 - No new outside services. "Search online" still uses Open Food Facts, the existing online food database.
 - The app still only logs. No dose advice, no "healthy" labels.
 
-**You need to decide**
-- Brand results arrive late. Default: show a "Searching brand foods…" line in place until they load. If offline, it says "Brand foods need a connection." Is this fine? (yes/no)
-- Result limits. Default: 5 Yours, 10 Brand, 10 Generic, 5 Restaurant. Is this fine? (yes/no)
-- My Foods are matched by name only, not brand text. Default: name only. Acceptable? (yes/no)
-- "More" link. Default: opens Settings. Or a small pop-up on the sheet? (Settings/pop-up)
+**Your answers (6 Dec)**
+- No results show until every food list has answered, with one "Searching…" line meanwhile. After about 4 seconds without brand foods (no signal), the rest show with "Brand foods need a connection".
+- Up to 5 of yours, 10 brand, 10 generic, 5 restaurant.
+- My Foods matched by name only.
+- "More" opens Settings, where the full "Food data" note lives.
 
 ## Approval
 - [x] Approved by owner — date: 2026-12-06. Answers: layout A; My Foods searchable, name only; order Yours, Brand, Generic, Restaurant; no results until every source answers (about 4 s limit, then "Brand foods need a connection"); caps 5/10/10/5; "More" opens Settings; tidy-ups: privacy line, labels and scroll areas, Fiber in the grid.
