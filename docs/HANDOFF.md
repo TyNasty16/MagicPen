@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (currently 43 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-206, D-88 and S-39, and the notepad lists 151 open, 88 done, 39 skipped.
+Numbering: workflow and ideas files use the next number (currently 44 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-211, D-91 and S-39, and the notepad lists 156 open, 91 done, 39 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -138,8 +138,13 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - Owner wants to keep focusing on the graph. Follow-ups: I-199 (stronger BMI colours if faint on the phone), I-200 (stronger latest dot), I-124 (pinned-dot size jump).
 
 ### Change 42 (restaurant foods)
-- About 420 USDA SR Legacy 2018 fast-food and restaurant items added to the built-in list as a separate `restaurant` list in `public/data/usda-foods.json` (`scripts/build-usda-foods.py --restaurants <dir>`), shown with the note "USDA 2018 — menus change". Built on `claude/intelligent-davinci-s72gdb`; ask before going online.
+- About 420 USDA SR Legacy 2018 fast-food and restaurant items added to the built-in list as a separate `restaurant` list in `public/data/usda-foods.json` (`scripts/build-usda-foods.py --restaurants <dir>`), shown with the note "USDA 2018 — menus change". Live (PR #51, merged 2026-12-05; deploy succeeded).
 - The owner looked at Food Info (food-info.org) first: its API is server-only (CORS off), needs a key and sits behind a Cloudflare bot check. Not used. The environment allows food-info.org and api.food-info.org since 2026-12-05.
+
+### Change 43 (Home weight hero)
+- Home: big current weight; change since start in green (`--color-sage-text`, loss) or rust (gain) with sign and arrow; a "this week" line (`src/lib/weekChange.ts`: weigh-in closest to 7 days back within 5–9 days, else hidden; "since Mon" when not 7). The block links to `#/weight`. The chart, range, BMI and goal notes are off Home (still on Body).
+- Shaker and glass are both 128 px tall (`src/lib/homeTiles.ts`). "+ N g" protein quick add under the shaker (`src/lib/proteinQuick.ts`; `profile.proteinQuickG`, 1–100 g, default 25; 4 kcal/g; Undo). Settings → "Protein quick add".
+- "log food" task line beside the Today's log heading opens `#/food?add=1&from=home`. Built 2026-12-06, pushed on the session branch; not online yet.
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.

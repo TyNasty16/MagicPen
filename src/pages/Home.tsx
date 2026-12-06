@@ -1,9 +1,6 @@
-import { chartStyleFor } from '../lib/trend';
-import { TrendNotes } from '../components/TrendNotes';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { lazy, Suspense, useState } from 'react';
 import GearMenu from '../components/GearMenu';
-import { Circled, KeyButton, LogLine, PencilLabel, Sticky, Tape, Underlined } from '../components/journal';
+import { KeyButton, LogLine, PencilLabel, Sticky, Tape, Underlined } from '../components/journal';
 import { CompactNutritionRings } from '../components/NutritionRings';
 import WaterTile from '../components/WaterTile';
 import VisitCard from '../components/VisitCard';
@@ -18,14 +15,10 @@ import { nextDose } from '../lib/nextDose';
 import { dailyWeights, latestWeightKg } from '../lib/weight';
 import { weighInStatus } from '../lib/weighIn';
 import { effectiveTargets } from '../lib/profileTargets';
-import { displayWeight, round1, weightUnit } from '../lib/units';
-import { BMI_HINT, bmiCategory, bmiChart, bmiColourStatus, bmiCat, bmiColour, bmiColoursOn, currentBmi, plausibleBmi } from '../lib/body';
-import { doseChanges, doseMarkLabel, filterRange, rangeStart, RANGES, type Range } from '../lib/range';
+import { displayWeight, weightUnit, type UnitSystem } from '../lib/units';
+import { change, spokenUnit, weekChange, weekLabel } from '../lib/weekChange';
+import { proteinQuickG } from '../lib/proteinQuick';
 
-// The chart library loads only when the chart is drawn, so Home opens fast.
-const TrendChart = lazy(() => import('../components/TrendChart'));
-const RANGE_KEY = 'steady.homeRange';
-const readRange = (): Range => { try { const v = localStorage.getItem(RANGE_KEY); return RANGES.some((r) => r.id === v) ? (v as Range) : '90d'; } catch { return '90d'; } };
 import { useNow } from '../lib/useNow';
 
 const QUICK_ADD: { label: string; href: string }[] = [
@@ -49,7 +42,6 @@ export default function Home({ profile }: { profile: Profile }) {
   const totals = dayTotals(food.filter((e) => e.date === today));
   const waterMl = water.filter((w) => w.date === today).reduce((s, w) => s + w.ml, 0);
   const lastSymptom = symptoms[0];
-  const bmiNow = currentBmi(profile, weights);
 
   const first = injections.at(-1);
   const week = first ? Math.max(1, Math.floor(daysBetween(new Date(first.datetime), now) / 7) + 1) : undefined;
@@ -79,14 +71,15 @@ export default function Home({ profile }: { profile: Profile }) {
           <WeighInCard dayKeys={weights.map((w) => w.date)} now={now} />
           {appointments && <VisitCard appointments={appointments} now={now} />}
 
-          <WeightTile profile={profile} weights={weights} injections={injections} bmiNow={bmiNow} />
+          <WeightTile profile={profile} weights={weights} />
 
           <section aria-labelledby="todays-log" className="space-y-4">
-            <Underlined id="todays-log">Today's log</Underlined>
+            <div className="flex items-center justify-between gap-3">
+              <Underlined id="todays-log">Today's log</Underlined>
+              <LogFoodTask />
+            </div>
             <div className="grid grid-cols-2 items-end gap-4">{/* tiles share a bottom line (workflow 32) */}
-              <a href="#/food?from=home" className="block text-pen no-underline">
-                <CompactNutritionRings totals={totals} targets={targets} today={today} />
-              </a>
+              <CompactNutritionRings totals={totals} targets={targets} today={today} quickG={proteinQuickG(profile)} />
               <WaterTile ml={waterMl} targetMl={targets.waterMl} units={profile.units} today={today} />
             </div>
             <ul className="space-y-2.5">
@@ -114,85 +107,80 @@ export default function Home({ profile }: { profile: Profile }) {
   );
 }
 
-/** The weight chart, first on Home (workflow 15): line colours follow BMI category; a choice of 7, 30, 90 days or All. */
-function WeightTile({ profile, weights, injections, bmiNow }: { profile: Profile; weights: { date: string; weightKg: number }[]; injections: Injection[]; bmiNow?: number }) {
-  const [range, setRangeState] = useState<Range>(readRange);
-  const setRange = (r: Range) => {
-    setRangeState(r);
-    try { localStorage.setItem(RANGE_KEY, r); } catch { /* storage blocked: kept for this visit */ }
-  };
+/**
+ * Home's weight block (workflow 43): current weight and the change since start, large; this week's change below.
+ * Loss is green, gain red; the sign and arrow say it too. The whole block opens the chart on Body.
+ */
+function WeightTile({ profile, weights }: { profile: Profile; weights: { date: string; weightKg: number }[] }) {
   const u = profile.units;
   const unit = weightUnit(u);
   const daily = dailyWeights(weights);
   const latest = daily.at(-1);
-  const status = bmiColourStatus(profile);
-  const all = daily.map((d) => ({ date: d.date, value: displayWeight(d.kg, u) }));
-  const points = filterRange(all, range);
-  // The trend uses at least the last 30 days, so a 7-day view still has a steady pace (workflow 37).
-  const fitPoints = range === '7d' ? filterRange(all, '30d') : undefined;
-  const style = chartStyleFor(range); // curve smoothness and look-ahead per range (workflows 38, change 40)
-  const from = rangeStart(range);
-  const fns = status === 'ok' ? bmiChart(profile.heightCm!, u) : undefined;
-  // The coloured category shows only when the chart below shows colours too (with the CDC note).
-  const showBmi = bmiNow !== undefined && plausibleBmi(bmiNow) && bmiColoursOn(points.map((p) => p.value), fns?.toBmi);
-  return (
-    <section aria-label="Weight">
-      <a href="#/weight?from=home" className="flex min-h-11 items-center gap-2 text-pen no-underline">
-        <Tape>Weight</Tape>
-        <span aria-hidden className="font-script text-2xl text-pencil">→</span>
-      </a>
-      {latest ? (
-        <>
-          <div className="mt-2 flex flex-wrap items-end justify-between gap-x-3">
-            <p className="font-script text-[64px] leading-[0.9] font-bold whitespace-nowrap">{displayWeight(latest.kg, u)} <span className="font-hand text-base font-normal text-pencil">{unit}</span></p>
-            <div className="ml-auto text-right">
-              {profile.startWeightKg && <p className="font-script text-2xl text-rust">{changeText(latest.kg - profile.startWeightKg, u)}</p>}
-              {bmiNow !== undefined && (
-                <p className="text-pencil">
-                  {showBmi && <span aria-hidden className="mr-1.5 inline-block size-2 rounded-full" style={{ background: bmiColour(bmiCat(bmiNow)) }} />}
-                  BMI {round1(bmiNow).toFixed(1)}{showBmi ? ` · ${bmiCategory(bmiNow)}` : ''}
-                </p>
-              )}
-            </div>
-          </div>
-          {daily.length > 1 && (
-            <div className="mt-3">
-              <Circled label="Graph range" value={range} onChange={setRange} options={RANGES.map((r) => ({ id: r.id, label: r.id === 'all' ? 'all' : r.id, aria: r.label }))} />
-              <TrendNotes points={points} fitPoints={fitPoints} style={style} unit={unit} goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)} />
-            </div>
-          )}
-          <div className="mt-3">
-            {points.length === 0 ? (
-              <p className="py-6 text-center text-pencil">No weigh-ins in the last {range === '7d' ? '7' : range === '30d' ? '30' : '90'} days. Choose “all” to see earlier ones.</p>
-            ) : (
-              <Suspense fallback={<div className="min-h-[18.5rem]" />}>
-                <TrendChart
-                  points={points}
-                  seriesLabel="Weigh-ins"
-                  trend={{ forecast: true, minHalf: u === 'imperial' ? 0.5 : 0.25, fitPoints, style }}
-                  pointLabel="Weigh-in"
-                  unit={unit}
-                  goal={profile.goalWeightKg === undefined ? undefined : displayWeight(profile.goalWeightKg, u)}
-                  goalNearWithin={u === 'imperial' ? 15 : 7}
-                  window={from ? [from, dayKey(new Date())] : undefined}
-                  doseMarks={doseChanges(injections).map((c) => ({ date: c.date, label: doseMarkLabel(c) }))}
-                  bmi={fns}
-                />
-              </Suspense>
-            )}
-            {points.length > 1 && BMI_HINT[status] && <p className="mt-2 text-[15px] text-pencil">{BMI_HINT[status]}</p>}
-          </div>
-        </>
-      ) : (
+  if (!latest) {
+    return (
+      <section aria-label="Weight">
+        <WeightTape />
         <a href="#/weight?from=home&add=1" className="block">
-          <p className="mt-2 font-script text-4xl font-bold">
-            {Math.round(displayWeight(profile.startWeightKg!, u))} <span aria-label="to">→</span> {Math.round(displayWeight(profile.goalWeightKg!, u))}
-          </p>
-          <p className="text-pencil">{unit} · start → goal</p>
+          {profile.startWeightKg !== undefined && profile.goalWeightKg !== undefined && (
+            <>
+              <p className="mt-2 font-script text-4xl font-bold">
+                {Math.round(displayWeight(profile.startWeightKg, u))} <span aria-label="to">→</span> {Math.round(displayWeight(profile.goalWeightKg, u))}
+              </p>
+              <p className="text-pencil">{unit} · start → goal</p>
+            </>
+          )}
           <p className="mt-1 text-ink-blue underline">Log your first weigh-in</p>
         </a>
-      )}
+      </section>
+    );
+  }
+  const week = weekChange(daily);
+  return (
+    <section aria-label="Weight">
+      <a href="#/weight?from=home" className="block text-pen no-underline">
+        <span aria-hidden><WeightTape /></span>
+        <span className="sr-only">{`Weight, ${displayWeight(latest.kg, u)} ${spokenUnit(u)}`}{profile.startWeightKg ? `, ${change(latest.kg - profile.startWeightKg, u).spoken} since start` : ''}{week ? `, ${change(week.diffKg, u).spoken} ${weekLabel(week)}` : ''}. Open chart.</span>
+        <div aria-hidden>
+          <p className="mt-2 font-script text-[72px] leading-[0.9] font-bold whitespace-nowrap">{displayWeight(latest.kg, u)} <span className="font-hand text-base font-normal text-pencil">{unit}</span></p>
+          {profile.startWeightKg && <ChangeLine diffKg={latest.kg - profile.startWeightKg} units={u} label="since start" big />}
+          {week && <ChangeLine diffKg={week.diffKg} units={u} label={weekLabel(week)} />}
+        </div>
+      </a>
+      {!profile.startWeightKg && <a href="#/profile?from=home" className="mt-2 inline-flex min-h-11 items-center text-ink-blue underline">Add your start weight</a>}
     </section>
+  );
+}
+
+function WeightTape() {
+  return (
+    <span className="flex min-h-11 items-center gap-2">
+      <Tape>Weight</Tape>
+      <span aria-hidden className="font-script text-2xl text-pencil">→</span>
+    </span>
+  );
+}
+
+function ChangeLine({ diffKg, units, label, big = false }: { diffKg: number; units: UnitSystem; label: string; big?: boolean }) {
+  const c = change(diffKg, units);
+  const colour = c.dir < 0 ? 'text-sage-text' : c.dir > 0 ? 'text-rust' : 'text-pen';
+  if (c.dir === 0) {
+    return <p className={`font-script ${big ? 'mt-3 text-[34px]' : 'mt-1.5 text-[26px]'} leading-none text-pen`}>{label === 'since start' ? 'same as start' : `no change ${label}`}</p>;
+  }
+  return (
+    <p className={`font-script leading-none ${colour} ${big ? 'mt-3 text-[46px]' : 'mt-1.5 text-[26px]'}`}>
+      {c.text} <span className={big ? 'text-[26px]' : ''}>{label}</span>
+    </p>
+  );
+}
+
+/** "Log food" as a task line in a bullet journal, beside the Today's log heading (workflow 43, style H). */
+function LogFoodTask() {
+  return (
+    <a href="#/food?add=1&from=home" aria-label="Log food" className="flex min-h-11 items-center gap-2 text-pen no-underline">
+      <svg aria-hidden width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M3 4 L23 3 L22 23 L4 22 Z" /></svg>
+      <span className="border-b-2 border-pen font-script text-[26px] leading-tight font-bold">log food</span>
+      <svg aria-hidden width="28" height="20" viewBox="0 0 30 20" fill="none" stroke="var(--color-rust)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 11 C10 7 18 13 26 10 M20 4 L27 10 L20 16" /></svg>
+    </a>
   );
 }
 
@@ -238,12 +226,6 @@ function WeighInCard({ dayKeys, now }: { dayKeys: string[]; now: Date }) {
 function relDays(iso: string, now: Date) {
   const d = daysBetween(new Date(iso), now);
   return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`;
-}
-
-function changeText(diffKg: number, units: Profile['units']) {
-  const v = displayWeight(Math.abs(diffKg), units);
-  if (v === 0) return 'same as start';
-  return `${diffKg < 0 ? '−' : '+'}${v} ${weightUnit(units)} since start`;
 }
 
 /** The last and next dose as journal lines (workflow 27b): × the last injection, ○ the next one. */
