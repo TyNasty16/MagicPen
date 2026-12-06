@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (currently 49 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-240, D-102 and S-46, and the notepad lists 178 open, 102 done, 46 skipped.
+Numbering: workflow and ideas files use the next number (currently 50 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-247, D-103 and S-49, and the notepad lists 185 open, 103 done, 49 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -163,7 +163,10 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - `Food.tsx` `LogNote`: "+ log food" as a taped butter sticky note at the right of the protein shaker row (row wraps on narrow phones), or under the date when there are no targets. The bottom "+ log food" stays beside "my foods" (owner). Live (PR #57, merged 2026-12-06).
 
 ### Change 48 (7-day end numbers)
-- `src/lib/weekLabels.ts`: `endIndexes` (first and last weigh-in; only the last when under 3 days apart) and `placeLabels` (six spots around the dot, most clearance from everything drawn and the plot edges, above wins a tie). `TrendChart.tsx` draws them in a `WeekNumbers` Recharts `Customized` layer on the 7-day view only; `ValueDot` no longer writes weights. Built, not yet online.
+- `src/lib/weekLabels.ts`: `endIndexes` (first and last weigh-in; only the last when under 3 days apart) and `placeLabels` (six spots around the dot, most clearance from everything drawn and the plot edges, above wins a tie). `TrendChart.tsx` draws them in a `WeekNumbers` Recharts `Customized` layer on the 7-day view only; `ValueDot` no longer writes weights. Live (PR #58, merged 2026-12-06).
+
+### Change 49 (Home weight lost ring)
+- `Home.tsx` `WeightTile`: the weight (60 px) and `SinceStartCircle` (since-start change in a tilted CSS-oval ring, colour by direction) share one wrapping row; the ring drops below on narrow phones. `ChangeLine` now only draws the small "this week" line. Built, not yet online.
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.

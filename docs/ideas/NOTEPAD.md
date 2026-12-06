@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (7-day chart end numbers, built) · Totals: 💡 178 · ✅ 102 · ⏭️ 46_
+_Last updated: 6 Dec 2026 (Home weight lost ring, built) · Totals: 💡 185 · ✅ 103 · ⏭️ 49_
 
 ---
 
@@ -186,6 +186,13 @@ _Last updated: 6 Dec 2026 (7-day chart end numbers, built) · Totals: 💡 178 �
 | I-238 | Make the gap between the end label and the "−1.3 this week" patch text clear (they can differ by 0.1 because the patch uses the curve) | 48 opening, 48 after-build | Optional; a tiny "trend" word on the patch, or leave it. |
 | I-239 | End-number labels that follow the unit shown, so a BMI view shows BMI beside the first and last dot | 48 after-build | Optional; today the numbers are always weight. |
 | I-240 | Real-phone look at the new end numbers: tight 320 px width, a photo day at either end, a week with a high first day | 48 after-build | Screenshots only so far. Join the I-143 phone check. |
+| I-241 | Home weight: baseline-align the "since start" block with the bottom of the weight digits so it reads as one line | 49 opening | Optional; look only. |
+| I-242 | Home weight: "since Oct 14" (a date) instead of "since start" | 49 opening | Optional; facts only. |
+| I-243 | Home weight: small "from 216 lb" under the lost amount | 49 opening | Optional; shows the start weight. |
+| I-244 | Draw the weight-lost ring as a real hand-drawn SVG stroke instead of the tilted CSS oval | 49 after-build | Optional; look only. Owner chose the current look from the mockup. |
+| I-245 | Phone check of Home at widths near the wrap point (about 340-380 px), 3-digit weights, kg | 49 after-build | Screenshots only so far. Join the I-143 phone check. |
+| I-246 | Small test for the three ring states (loss, gain, same as start) and no ring when start weight is 0 | 49 after-build | Optional; numbers already tested via change(). |
+| I-247 | A very light ring "draw-in" when Home opens (respecting reduced motion) | 49 after-build | Optional; check the calm style first. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -296,7 +303,8 @@ _Last updated: 6 Dec 2026 (7-day chart end numbers, built) · Totals: 💡 178 �
 | D-99 | My Foods searchable and loggable in the Log food sheet, "Yours" first, also mixed into Recent (was I-223) | 46 opening | Change 46 — live (PR #56). Also: search first with Scan beside it, results order Yours, Brand, Generic, Restaurant, "Searching…" wait for brand foods. |
 | D-100 | Scan barcode is a small button beside the search box; one results list, no inner scroll boxes; "Search foods" label and "Built-in results" wording gone; Fiber in the number grid (was I-225) | 46 opening | Change 46 — live (PR #56). |
 | D-101 | Easier-to-find "log food" on Food: a taped butter-yellow sticky note "+ log food" right of the protein shaker (under the date when there is no profile), opens the same sheet for the day shown; bottom button kept beside "my foods" | 47 opening, Owner idea 6 Dec | Change 47 — live (PR #57). |
-| D-102 | 7-day weight graph shows a number only at the first and last weigh-in, numbers only (no weekday), each placed in the emptiest nearby spot; other dots bare, tapping still shows every value | 48 opening, Owner request 6 Dec | Change 48 — built, not yet online. |
+| D-102 | 7-day weight graph shows a number only at the first and last weigh-in, numbers only (no weekday), each placed in the emptiest nearby spot; other dots bare, tapping still shows every value | 48 opening, Owner request 6 Dec | Change 48 — live (PR #58). |
+| D-103 | Home: weight lost since start moved beside the weight in a pen-drawn ring (green loss, red gain, pen for same as start), weight at 60 px, "this week" kept below; ring drops below on small phones | 49 opening, Owner request 6 Dec | Change 49 — built, not yet online. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
@@ -349,6 +357,9 @@ _Last updated: 6 Dec 2026 (7-day chart end numbers, built) · Totals: 💡 178 �
 | S-44 | Weekday in the end labels (for example "Mon 82.4") | 48 opening | Owner decision, 6 Dec: numbers only (mockup A) |
 | S-45 | Fixed spots for the end numbers: C below the dots, D bolder ends, E one line | 48 opening | Owner decision, 6 Dec: each number goes in the emptiest nearby spot instead |
 | S-46 | Also label the high and low, or move the numbers into the header line | 48 opening | Owner decision, 6 Dec: brings overlap back / numbers far from dots; first and last only |
+| S-47 | Home weight option A: since-start number beside the weight, no ring | 49 opening | Owner decision, 6 Dec: chose D (ring) instead |
+| S-48 | Home weight option B: both change lines stacked beside the weight | 49 opening | Owner decision, 6 Dec: too crowded; "this week" stays below |
+| S-49 | Shrink the weight and ring to fit on small phones | 49 closing | Owner decision, 6 Dec: the ring drops below instead (option C as the fallback, not a separate option) |
 
 ---
 

@@ -1,5 +1,5 @@
 # Workflow 48 — 7-day graph: label only the first and last weigh-in
-Status: Built (2026-12-06)
+Status: Live (2026-12-06, PR #58)
 Milestone: Post-plan polish (owner request, not in PLAN.md §5), Weight page (small UI change)
 
 ## Ideas considered
