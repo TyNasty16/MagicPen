@@ -1,5 +1,5 @@
 # Workflow 49 — Home: weight lost beside the weight
-Status: Draft
+Status: Built (2026-12-06)
 Milestone: Post-plan polish (owner request, not in PLAN.md §5), Home screen (small UI change)
 
 ## Ideas considered
@@ -42,7 +42,7 @@ Fill the empty space right of the big weight on Home by showing the "since start
 
 ## Review checkpoints
 - Token Steward: done 2026-12-06, go with trims (2 screenshots, no repeated risk, diff-only review, no re-reading ideas or mockups)
-- Code Reviewer: before commit
+- Code Reviewer: done 2026-12-06, no bugs; small fixes applied
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -60,4 +60,9 @@ What stays the same:
 - The app still costs $0, and nothing leaves your phone.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-06. Option D (pen circle beside the weight), drops below on small phones.
+
+## Build notes
+- `src/pages/Home.tsx`: the weight (now 60 px) and a new `SinceStartCircle` sit in one wrapping row; the ring is a 2 px border in the change's colour (green loss, red gain, pen for "same as start"), slightly lopsided and tilted −4°. `ChangeLine` keeps only the small "this week" form.
+- Code review: no bugs. Applied: a little side margin so the tilted ring's corners never clip; no ring for a start weight of 0. Not done: a hand-drawn SVG ring instead of the CSS oval (owner chose this look from the mockup); a component test (the numbers come from `change()`, already tested).
+- Checks: `tsc` clean, 541 tests pass. Screenshots: `docs/ideas/mockups/49-built-390.png`, `49-built-320-heavy.png`.

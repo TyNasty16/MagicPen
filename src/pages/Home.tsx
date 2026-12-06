@@ -141,8 +141,11 @@ function WeightTile({ profile, weights }: { profile: Profile; weights: { date: s
         <span aria-hidden><WeightTape /></span>
         <span className="sr-only">{`Weight, ${displayWeight(latest.kg, u)} ${spokenUnit(u)}`}{profile.startWeightKg ? `, ${change(latest.kg - profile.startWeightKg, u).spoken} since start` : ''}{week ? `, ${change(week.diffKg, u).spoken} ${weekLabel(week)}` : ''}. Open chart.</span>
         <div aria-hidden>
-          <p className="mt-2 font-script text-[72px] leading-[0.9] font-bold whitespace-nowrap">{displayWeight(latest.kg, u)} <span className="font-hand text-base font-normal text-pencil">{unit}</span></p>
-          {profile.startWeightKg && <ChangeLine diffKg={latest.kg - profile.startWeightKg} units={u} label="since start" big />}
+          {/* Since-start change circled in pen beside the weight; it wraps below on narrow phones (workflow 49, option D). */}
+          <div className="mt-2 flex flex-wrap items-end gap-x-4 gap-y-3">
+            <p className="font-script text-[60px] leading-[0.9] font-bold whitespace-nowrap">{displayWeight(latest.kg, u)} <span className="font-hand text-base font-normal text-pencil">{unit}</span></p>
+            {profile.startWeightKg ? <SinceStartCircle diffKg={latest.kg - profile.startWeightKg} units={u} /> : null}
+          </div>
           {week && <ChangeLine diffKg={week.diffKg} units={u} label={weekLabel(week)} />}
         </div>
       </a>
@@ -160,15 +163,20 @@ function WeightTape() {
   );
 }
 
-function ChangeLine({ diffKg, units, label, big = false }: { diffKg: number; units: UnitSystem; label: string; big?: boolean }) {
+function ChangeLine({ diffKg, units, label }: { diffKg: number; units: UnitSystem; label: string }) {
   const c = change(diffKg, units);
-  const colour = c.dir < 0 ? 'text-sage-text' : c.dir > 0 ? 'text-rust' : 'text-pen';
-  if (c.dir === 0) {
-    return <p className={`font-script ${big ? 'mt-3 text-[34px]' : 'mt-1.5 text-[26px]'} leading-none text-pen`}>{label === 'since start' ? 'same as start' : `no change ${label}`}</p>;
-  }
+  if (c.dir === 0) return <p className="mt-1.5 font-script text-[26px] leading-none text-pen">{`no change ${label}`}</p>;
+  return <p className={`mt-1.5 font-script text-[26px] leading-none ${changeColour(c.dir)}`}>{c.text} {label}</p>;
+}
+
+const changeColour = (dir: number) => (dir < 0 ? 'text-sage-text' : dir > 0 ? 'text-rust' : 'text-pen');
+
+/** The change since start, written in a hand-drawn ring in the change's colour (workflow 49). */
+function SinceStartCircle({ diffKg, units }: { diffKg: number; units: UnitSystem }) {
+  const c = change(diffKg, units);
   return (
-    <p className={`font-script leading-none ${colour} ${big ? 'mt-3 text-[46px]' : 'mt-1.5 text-[26px]'}`}>
-      {c.text} <span className={big ? 'text-[26px]' : ''}>{label}</span>
+    <p className={`mx-1 -rotate-[4deg] rounded-[46%_54%_50%_48%] border-2 border-current px-4 py-2.5 text-center font-script leading-none whitespace-nowrap ${changeColour(c.dir)}`}>
+      {c.dir === 0 ? <span className="text-[30px]">same as start</span> : <><span className="block text-[36px]">{c.text}</span><span className="block text-[22px]">since start</span></>}
     </p>
   );
 }
