@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (USDA brand foods, built) · Totals: 💡 164 · ✅ 96 · ⏭️ 40_
+_Last updated: 6 Dec 2026 (USDA brand foods, live) · Totals: 💡 164 · ✅ 96 · ⏭️ 40_
 
 ---
 
@@ -272,7 +272,7 @@ _Last updated: 6 Dec 2026 (USDA brand foods, built) · Totals: 💡 164 · ✅ 9
 | D-89 | Home weight hero: big weight, green/red since-start change with sign and arrow, this-week line ("since Mon" variant), one tap to the Body chart; chart, BMI and goal off Home; shared `--color-sage-text` | Your request, 6 Dec | Live (change 43, PR #52). |
 | D-90 | Protein quick add: "+ N g" under the shaker, N set in Settings (1–100 g, default 25), 4 kcal per gram, Undo; shaker and glass same height | Your request, 6 Dec | Live (change 43, PR #52). |
 | D-91 | "log food" task line beside Today's log (your pick, style H) | Your request, 6 Dec | Live (change 43, PR #52). |
-| D-92 | USDA Branded Foods in food search: 436,297 packaged foods (release 2026-10-29), "Brand · USDA Branded" rows, portions from the label | Your request, 6 Dec | 44 — built and pushed, not online yet |
+| D-92 | USDA Branded Foods in food search: 436,297 packaged foods (release 2026-10-29), "Brand · USDA Branded" rows, portions from the label | Your request, 6 Dec | Live (change 44, PR #53). |
 | D-93 | Barcode scan tries USDA first (3-digit piece), then Open Food Facts | 44 opening | 44 |
 | D-94 | Branded data built in the deploy workflow in 3-letter pieces (2 letters made a 17 MB piece); release pinned, download cached, a failure means no deploy so the site keeps the last good list (also the "keep last good data" watch-out) | 44 opening | 44 — about 105 MB gzipped, fits Pages |
 | D-95 | Pieces fetched on demand (smallest piece among typed 3+ letter words) and kept for offline use; list is not precached | 44 opening | 44 — pieces CacheFirst (max 4,000), manifest NetworkFirst |

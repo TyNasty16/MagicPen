@@ -150,7 +150,7 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - 436,297 USDA Branded foods (release 2026-10-29). `scripts/build-usda-branded.py <zip> <out> <release>` (checks: `scripts/test_build_usda_branded.py`) writes `data/branded/manifest.json` and `data/branded/<release>/<3 letters>.json` (split `-1`, `-2`…) plus `upc/<3 digits>.json`. Row: name, brand, kcal, protein, carbs, fat, fiber (per 100 g/ml), barcode, serving label, amount, unit.
 - Built in `deploy-pages.yml` after `npm run build` (download cached by `USDA_BRANDED_RELEASE`; change that one line for a new USDA release). Never in git, never precached; `vite.config.ts` runtime rules: pieces CacheFirst, manifest NetworkFirst.
 - `src/lib/brandedFoods.ts`: smallest piece among typed 3+ letter words; barcode lookups try USDA first (`lookupBranded`), then Open Food Facts. Owner chose: pieces as you search with one plain privacy line (`BRANDED_PRIVACY`), no release-date label, ship whole.
-- Measured: 385 MB raw / 105 MB gzipped, 6,389 files, biggest piece "che" 6.4 MB; build 95 s. Built 2026-12-06; not online yet.
+- Measured: 385 MB raw / 105 MB gzipped, 6,389 files, biggest piece "che" 6.4 MB; build 95 s. Live (PR #53, merged 2026-12-06; the first publish took about 3 minutes, 1m41s of it building the pieces).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.
