@@ -45,3 +45,16 @@ USDA release 2026-10-29 (CSV zip 452 MB). After trimming: 436,297 foods (436,204
 - 2-letter keys: 329 MB name pieces + 52 MB barcode pieces; biggest piece "ch" 16.8 MB. Too slow for a first search.
 - 3-letter keys (chosen): about 385 MB raw, 105 MB gzipped, 6,389 files; biggest piece "che" 6.4 MB (about 1.5 MB to download). Build: 95 s.
 - Fits GitHub Pages (1 GB). Search picks the smallest piece among typed words of 3+ letters.
+
+## After the build — 2026-12-06
+
+**What landed:** 436,297 USDA branded foods (release 2026-10-29) in 3-letter pieces built in the deploy workflow, runtime-cached, with barcode scans trying USDA before Open Food Facts. Pushed, not online yet.
+
+1. **Version the cache name** (e.g. include the release id) and delete the old one on activate, so old-release pieces do not linger on the phone. Quick win; pairs with I-213.
+2. **Skip the big first piece:** typing "cho..." fetches the 6 MB "cho" piece before a smaller second word is known. Wait about half a second after the last keystroke, or prefer the longest word's piece. Quick win.
+3. **Drinks listed in grams** (e.g. Fairlife 240 g): when the label gives ml, show ml, or at least a "1 cup (240 g)" style portion. Check with the owner; no ml-to-g guessing.
+4. **Shorten the privacy line** under the food sheet to one short sentence; the full text can sit behind a "more" tap or in Settings (I-60).
+5. **Barcode miss in both lists:** offer "Add to My Foods" with the number filled in (I-214), now that USDA is tried first.
+6. **Real-phone check** of first-search speed on mobile data and offline repeat search (join I-143).
+
+**Felt off:** the privacy line is the longest text on the sheet and competes with the search box; the "Brand · USDA Branded" row label is accurate but two sources on one row can read busy.
