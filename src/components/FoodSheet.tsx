@@ -4,9 +4,10 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { deleteFoodLog, listFoodLogSince, listFoods, saveFood, saveFoodLog, type FoodLogEntry, type FoodValues, type Meal } from '../db/db';
 import { addDays, dayKey } from '../lib/dates';
 import { recentFoods, RECENT_DAYS, type RecentFood } from '../lib/recentFoods';
-import { RESTAURANT_NOTE, fromUsda, isRestaurant, loadFoods, pickValues, searchFoods, statesAmount, type Pickable, type PickedValues, type UsdaFood } from '../lib/foodSearch';
+import { RESTAURANT_NOTE, words, fromUsda, isRestaurant, loadFoods, pickValues, searchFoods, statesAmount, type Pickable, type PickedValues, type UsdaFood } from '../lib/foodSearch';
 import { lookupBarcode, searchOnline } from '../lib/offClient';
-import { BARCODE_TEXT, type ShortFormat } from '../lib/barcode';
+import { BARCODE_TEXT, lookupCodes, type ShortFormat } from '../lib/barcode';
+import { BRANDED_LABEL, BRANDED_PRIVACY, brandedUnit, fromBranded, loadManifest, loadPiece, lookupBranded, pieceKey, searchBranded, type BrandedManifest, type BrandedRow } from '../lib/brandedFoods';
 import BarcodeScanner from './BarcodeScanner';
 import { hiddenLine, OFF_CREDIT, OFF_MESSAGES, OFF_NOTICE, OFF_WARNING, offSavedName, type OffProduct } from '../lib/offSearch';
 import { MEALS, validateFood, whole } from '../lib/nutrition';
@@ -168,9 +169,22 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
   const [portion, setPortion] = useState<string>();
   const [amount, setAmount] = useState('');
   const [online, setOnline] = useState<Online>({ state: 'idle' });
-  const [usedOnline, setUsedOnline] = useState(false);
   const [coolingDown, setCoolingDown] = useState(false);
   const [scan, setScan] = useState<Scan>({ state: 'idle' });
+  // USDA Branded piece for the typed word (workflow 44): fetched from our own site, kept for offline.
+  const [branded, setBranded] = useState<{ key?: string; rows?: BrandedRow[]; state: 'idle' | 'loading' | 'error' }>({ state: 'idle' });
+  const [brandList, setBrandList] = useState<BrandedManifest | 'failed'>();
+  const brandKey = picked || !brandList || brandList === 'failed' ? undefined : pieceKey(brandList, query);
+  useEffect(() => {
+    if (!brandKey) return;
+    let live = true;
+    setBranded((b) => (b.key === brandKey && b.rows ? b : { key: brandKey, state: 'loading' }));
+    loadPiece(brandKey).then(
+      (rows) => live && setBranded({ key: brandKey, rows, state: 'idle' }),
+      () => live && setBranded({ key: brandKey, state: 'error' }),
+    );
+    return () => { live = false; };
+  }, [brandKey]);
   const loading = useRef(false);
   const request = useRef(0); // ignores a late reply once the words changed or a newer search started
   const scanRequest = useRef(0); // the same for barcode lookups (typing in the search box doesn't cancel one)
@@ -183,6 +197,7 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
   }, []);
 
   const start = () => {
+    if (!brandList || brandList === 'failed') loadManifest().then(setBrandList, () => setBrandList('failed')); // first use offline: retried on the next keystroke
     if (foods || loading.current) return;
     loading.current = true;
     setFailed(false);
@@ -209,7 +224,6 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
 
   const runOnline = async () => {
     setOnline({ state: 'loading' });
-    setUsedOnline(true);
     setCoolingDown(true);
     clearTimeout(cooldownTimer.current);
     cooldownTimer.current = setTimeout(() => setCoolingDown(false), OFF_COOLDOWN_MS);
@@ -237,11 +251,19 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
   const onCode = async (code: string, format?: ShortFormat) => {
     setScan({ state: 'looking' });
     setOnline({ state: 'idle' });
-    setUsedOnline(true);
+    const id = ++scanRequest.current;
+    // The USDA list on our own site first (workflow 44); Open Food Facts only when it's not there.
+    const codes = lookupCodes(code, format);
+    const hit = await lookupBranded(codes);
+    if (id !== scanRequest.current) return;
+    if (hit) {
+      setScan({ state: 'idle' });
+      setQuery('');
+      return pick(fromBranded(hit), false);
+    }
     setCoolingDown(true); // same 3 s gap between Open Food Facts requests as online search
     clearTimeout(cooldownTimer.current);
     cooldownTimer.current = setTimeout(() => setCoolingDown(false), OFF_COOLDOWN_MS);
-    const id = ++scanRequest.current;
     const r = await lookupBarcode(code, format);
     if (id !== scanRequest.current) return;
     if (!r.ok) return setScan({ state: 'message', text: OFF_MESSAGES[r.error] });
@@ -253,6 +275,8 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
   };
 
   const results = foods && !picked ? searchFoods(foods, query) : [];
+  const brandResults = !picked && branded.key === brandKey && branded.rows ? searchBranded(branded.rows, query) : [];
+  const brandLoading = !!brandKey && branded.key === brandKey && branded.state === 'loading';
   const unit = picked?.food.unit ?? 'g';
   const [recentUsed, setRecentUsed] = useState(false);
   return (
@@ -309,9 +333,9 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
       )}
       {scan.state === 'open' && <BarcodeScanner onCode={(c, f) => void onCode(c, f)} onClose={() => setScan({ state: 'idle' })} />}
       {failed && <p role="alert" className="mt-2 text-sm text-danger">The food list couldn’t load. You can still type the values below.</p>}
-      {query.trim() && !picked && foods && (
+      {query.trim() && !picked && (foods || brandResults.length > 0 || brandLoading) && (
         <ul className="mt-2 max-h-64 divide-y divide-line overflow-y-auto rounded-xl bg-surface" aria-label="Built-in results">
-          {results.length === 0 && <li className="p-3 text-sm text-muted">No match. Try fewer words, or type the values below.</li>}
+          {foods && results.length === 0 && brandResults.length === 0 && !brandLoading && <li className="p-3 text-sm text-muted">No match. Try fewer words, or type the values below.</li>}
           {results.map((f, i) => (
             <li key={i}>
               <button type="button" onClick={() => pick(fromUsda(f), false)} className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm">
@@ -320,6 +344,16 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
               </button>
             </li>
           ))}
+          {brandResults.map((r, i) => (
+            <li key={`b${i}`}>
+              <button type="button" onClick={() => pick(fromBranded(r), false)} className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm">
+                <span className="min-w-0">{r[0]}<span className="block text-xs text-muted">{r[1] ? `${r[1]} · ` : ''}{BRANDED_LABEL}</span></span>
+                <span className="flex-none text-xs text-muted">{Math.round(r[2])} kcal/100 {brandedUnit(r)}</span>
+              </button>
+            </li>
+          ))}
+          {brandLoading && <li className="p-3 text-sm text-muted">Searching brand foods…</li>}
+          {((brandKey && branded.key === brandKey && branded.state === 'error') || (brandList === 'failed' && words(query).some((w) => w.length >= 3))) && <li className="p-3 text-sm text-muted">Brand foods need a connection the first time you search these letters.</li>}
         </ul>
       )}
 
@@ -384,7 +418,7 @@ function FoodSearch({ onPick, recent, onRecent }: { onPick: (v: PickedValues, ne
           {picked.online && <p className="mt-2 text-xs text-muted">{OFF_CREDIT}</p>}
         </div>
       )}
-      <p className="mt-2 text-xs text-muted">Food data: USDA FoodData Central (public domain; restaurant items from 2018). {usedOnline ? 'Built-in list searches stay on this phone.' : 'Searches stay on this phone.'}</p>
+      <p className="mt-2 text-xs text-muted">Food data: USDA FoodData Central (public domain; restaurant items from 2018; brand foods from labels). {BRANDED_PRIVACY}</p>
     </div>
   );
 }

@@ -66,7 +66,7 @@ export function parseBarcodeReply(json: unknown, code: string): LookupResult {
 }
 
 export const BARCODE_TEXT = {
-  notice: 'Scan a barcode? The camera picture stays on this phone and is never sent. Only the barcode number is sent to Open Food Facts, a free food database. Like any website, it can see your internet address. Nothing else from this app is sent.',
+  notice: 'Scan a barcode? The camera picture stays on this phone and is never sent. Steady first checks the USDA list on its own site, which sees three digits of the barcode. If the food isn’t there, the barcode number is sent to Open Food Facts, a free food database. Like any website, each can see your internet address. Nothing else from this app is sent.',
   status: 'Point the camera at the barcode.',
   typedLabel: 'Type the number instead',
   typedButton: 'Look up',

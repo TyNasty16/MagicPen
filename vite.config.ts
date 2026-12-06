@@ -21,9 +21,26 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/apple-touch-icon.png'],
       // Precache the built-in USDA food list too, so food search works offline.
-      // Precache only: no runtimeCaching, so Open Food Facts replies are never stored (workflow 05b).
+      // Open Food Facts replies are never stored (workflow 05b): the only runtime rules are for our own branded pieces.
       // The barcode reader (zxing chunk) is not precached: it loads on first scan, which needs a connection anyway (05c).
-      workbox: { globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,json,woff2}'], globIgnores: ['**/zxing-*.js'] },
+      // USDA Branded pieces (workflow 44) are never precached: each is kept once fetched, so a search done once works offline.
+      // Piece paths carry the release date, so they never change; the small manifest checks the network first.
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,json,woff2}'],
+        globIgnores: ['**/zxing-*.js', '**/data/branded/**'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/data/branded/') && url.pathname.endsWith('/manifest.json'),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'steady-branded-manifest', networkTimeoutSeconds: 4 },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/data/branded/') && !url.pathname.endsWith('/manifest.json'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'steady-branded', expiration: { maxEntries: 4000, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+          },
+        ],
+      },
       manifest: {
         name: 'Steady',
         short_name: 'Steady',

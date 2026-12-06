@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (Home weight hero, built) · Totals: 💡 156 · ✅ 91 · ⏭️ 39_
+_Last updated: 6 Dec 2026 (USDA brand foods, built) · Totals: 💡 164 · ✅ 96 · ⏭️ 40_
 
 ---
 
@@ -131,7 +131,7 @@ _Last updated: 6 Dec 2026 (Home weight hero, built) · Totals: 💡 156 · ✅ 9
 | I-146 | Tiny "today's protein" number under the Food tab label | 29 opening | Facts only, no target colour. Optional. |
 | I-147 | Show your name as a small line on the menu's Profile row | 29 opening | Optional. |
 | I-148 | Let the ☰ menu open from Food and Body too, so Profile is not Home-only | 29 opening, 29 after-build | Optional; menu is Home-only today. |
-| I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build, 29 after-build | Join the I-59 check list. |
+| I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build, 29 after-build, 44 after-build | Join the I-59 check list. (44: first branded search on mobile data, repeat search offline, barcode scan via USDA.) |
 | I-149 | Narrow-phone (320 px) check of the raised Home tape and five tab labels | 29 after-build | Optional; join I-143. |
 | I-150 | Check the floating "Take a closer look" chip never covers the raised Home tab | 29 after-build | Optional. |
 | I-151 | Check the pen underline and tape are clear with the journal look off (Plain mode) | 29 after-build | Pairs with I-135. |
@@ -166,6 +166,14 @@ _Last updated: 6 Dec 2026 (Home weight hero, built) · Totals: 💡 156 · ✅ 9
 | I-209 | Remove the bottom "log: + food" link, now duplicated by the "log food" task line on Home | 43 after-build (review) | Small tidy-up; one way to add food on Home. |
 | I-210 | Check with VoiceOver that the hidden link over the protein numbers is not read twice | 43 after-build (review) | The link is doubled so Undo stays outside a link. Join I-143. |
 | I-211 | Real-phone look at the new Home: green and red on paper, 128 px shaker and glass, "+ N g" and "log food" tap sizes | 43 after-build | Join the I-143 phone check. |
+| I-213 | Settings line "Food data on this phone: N MB" with a Clear button | 44 opening, 44 after-build | Pieces are cached for offline use (up to 4,000 files); owner should see and control the storage. Pairs with I-217. |
+| I-214 | After a barcode miss in USDA and Open Food Facts, offer "Add to My Foods" with the barcode filled in | 44 opening, 44 after-build | Pairs with I-202. Not built in 44. |
+| I-217 | Version the branded-pieces cache name (release id) and delete the old cache on update | 44 after-build (review) | Old-release files linger until evicted. Quick win. |
+| I-218 | Typing "cho..." fetches the 6 MB "cho" piece before a smaller second word: wait a moment after the last keystroke, or prefer the longest word | 44 after-build (review) | Quick win; saves mobile data. |
+| I-219 | Some USDA drinks are listed in grams (e.g. Fairlife 240 g): show ml when the label gives ml | 44 after-build (review) | No ml-to-g guessing; check the label unit field. |
+| I-220 | Shorten the privacy line under the food sheet to one sentence, full text behind "more" or in Settings (I-60) | 44 after-build (review) | It is the longest text on the sheet. Wording is ours, not medical. |
+| I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
+| I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
 | I-199 | If the BMI colours look too faint on the phone, raise the joining line to about 60% and the dots to r 3 | 41 after-build (review) | Check on the real phone (I-143) first. Pairs with I-86. |
 | I-200 | A slightly stronger dot for the latest weigh-in, now that the "you" label is gone | 41 after-build (review) | Optional; look only. |
@@ -261,9 +269,14 @@ _Last updated: 6 Dec 2026 (Home weight hero, built) · Totals: 💡 156 · ✅ 9
 | D-85 | The weight trend is a smooth curve through your weigh-ins, with stems to the curve, a lost or gained label above the chart, day columns along the top, and a dotted guess from the curve's end (design A) | Your request, 4–5 Dec | Live (change 40, PR #47). |
 | D-87 | Restaurant and fast-food items in the built-in food search: about 420 USDA 2018 items from McDonald's, KFC, Burger King and more, with a "menus change" note (was I-27) | Your request, 5 Dec | Live (change 42, PR #51). |
 | D-88 | Test that every restaurant row has all five numbers and calories fit the macros (was I-203) | 42 opening | 42 — data checks in `restaurant42.test.ts`; live (PR #51). |
-| D-89 | Home weight hero: big weight, green/red since-start change with sign and arrow, this-week line ("since Mon" variant), one tap to the Body chart; chart, BMI and goal off Home; shared `--color-sage-text` | Your request, 6 Dec | Built (change 43). |
-| D-90 | Protein quick add: "+ N g" under the shaker, N set in Settings (1–100 g, default 25), 4 kcal per gram, Undo; shaker and glass same height | Your request, 6 Dec | Built (change 43). |
-| D-91 | "log food" task line beside Today's log (your pick, style H) | Your request, 6 Dec | Built (change 43). |
+| D-89 | Home weight hero: big weight, green/red since-start change with sign and arrow, this-week line ("since Mon" variant), one tap to the Body chart; chart, BMI and goal off Home; shared `--color-sage-text` | Your request, 6 Dec | Live (change 43, PR #52). |
+| D-90 | Protein quick add: "+ N g" under the shaker, N set in Settings (1–100 g, default 25), 4 kcal per gram, Undo; shaker and glass same height | Your request, 6 Dec | Live (change 43, PR #52). |
+| D-91 | "log food" task line beside Today's log (your pick, style H) | Your request, 6 Dec | Live (change 43, PR #52). |
+| D-92 | USDA Branded Foods in food search: 436,297 packaged foods (release 2026-10-29), "Brand · USDA Branded" rows, portions from the label | Your request, 6 Dec | 44 — built and pushed, not online yet |
+| D-93 | Barcode scan tries USDA first (3-digit piece), then Open Food Facts | 44 opening | 44 |
+| D-94 | Branded data built in the deploy workflow in 3-letter pieces (2 letters made a 17 MB piece); release pinned, download cached, a failure means no deploy so the site keeps the last good list (also the "keep last good data" watch-out) | 44 opening | 44 — about 105 MB gzipped, fits Pages |
+| D-95 | Pieces fetched on demand (smallest piece among typed 3+ letter words) and kept for offline use; list is not precached | 44 opening | 44 — pieces CacheFirst (max 4,000), manifest NetworkFirst |
+| D-96 | Plain privacy line in the food sheet and scan notice | 44 opening (watch-out) | 44 — long; see I-220 |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
@@ -309,6 +322,7 @@ _Last updated: 6 Dec 2026 (Home weight hero, built) · Totals: 💡 156 · ✅ 9
 | S-37 | One shared "average, then cut to range" helper for the weight charts (was I-127) | 25 opening | Superseded: owner dropped the 7-day average (36); the trend line replaces it |
 | S-38 | "Average needs 2 or more weigh-ins" line (was I-128) | 25 after-build | Superseded: owner dropped the 7-day average (36) |
 | S-39 | Paper-coloured halo under the trend curve (was I-197) | 41 opening (approach 3) | Not needed: the owner approved the calmer look from the mockup without it |
+| S-40 | Show the USDA release date on branded rows or credit line (was I-212) | 44 opening | Owner decision, 6 Dec: no release-date label |
 
 ---
 

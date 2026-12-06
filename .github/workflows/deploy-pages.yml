@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      USDA_BRANDED_RELEASE: 2026-10-29
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,6 +34,25 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /MagicPen/
+      # USDA Branded Foods (workflow 44): built here so the 450 MB download never enters git.
+      # To move to a newer USDA release, change USDA_BRANDED_RELEASE at the top of this job (USDA publishes about twice a year).
+      # If the download fails the job fails and nothing is published: the site keeps its last good list.
+      - name: Cache the USDA Branded Foods download
+        id: usda-cache
+        uses: actions/cache@v4
+        with:
+          path: usda-branded
+          key: usda-branded-${{ env.USDA_BRANDED_RELEASE }}
+      - name: Download USDA Branded Foods
+        if: steps.usda-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p usda-branded
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 10 -o usda-branded/branded.zip \
+            "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_branded_food_csv_${USDA_BRANDED_RELEASE}.zip"
+      - name: Build the brand-food pieces into the site
+        run: |
+          python3 -I scripts/test_build_usda_branded.py
+          python3 -I scripts/build-usda-branded.py usda-branded/branded.zip dist/data/branded "$USDA_BRANDED_RELEASE" --stats
       # Refuse to publish if the browser safety rule (CSP) is missing or comes after a script or stylesheet.
       - name: Check the CSP is in the built page, before every script and stylesheet
         run: |
