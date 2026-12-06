@@ -27,6 +27,7 @@ export interface Profile {
   milestonesEarned?: { key: string; on: string; run?: string }[];
   showMilestones?: boolean;
   showWeightMilestones?: boolean;
+  proteinQuickG?: number; // Home's protein quick add, in grams (workflow 43); missing = 25
   showFillPopups?: boolean; // the shaker and glass pop-up when protein or water is added (workflow 20); missing = on
   showSymptomNumbers?: boolean; // numbers in the symptom map squares (workflow 26); missing = on
   milestoneStartKg?: number; // starting weight at the last check: a change in Profile records weight steps silently (owner, 2026-11-27)

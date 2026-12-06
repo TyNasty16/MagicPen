@@ -1,5 +1,5 @@
 # Workflow 43 — Home weight hero
-Status: Draft, awaiting owner approval
+Status: Approved (2026-12-06)
 Milestone: Post-plan polish, Home screen
 
 ## Ideas considered
@@ -26,6 +26,14 @@ Replace the weight chart on Home with a calm centrepiece: current weight and wei
 - Praise or cheering words, or any text about unintended weight loss. Colour is factual only.
 - Optional ideas (weighed-"N days ago" note, crossed-out start number, 7-dot strip).
 - Dose advice of any kind. The app only logs.
+
+## Added by the owner after the first mockup (2026-12-06)
+- The protein shaker and the water glass are drawn the same height on Home, with their numbers lined up.
+- **Protein quick add:** a dashed "+ N g" button under the shaker, like water's "+ 8 fl oz". N is the owner's own amount, set in Settings ("Protein quick add", default 25 g, 1–100 g). One tap logs a food entry "Protein (quick add)" with N g protein and calories counted at 4 kcal per gram (no carbs or fat). Short Undo like water (D-68). Plays the shaker fill as usual.
+- **Food quick add (owner's pick, style H "journal task line"):** beside the "Today's log" heading, in its open space on the right: a hand-drawn task box, "log food" underlined (owner's wording), and a rust arrow. Not floating, covers nothing. Opens the Log food sheet (`#/food?add=1&from=home`). At least 44 px tall to tap.
+- Extra steps: Profile field `proteinQuickG` (optional, no schema change needed; Dexie stores it on the profile row) and its Settings control; tests for the protein entry values and the setting's limits.
+- Mockups sent 2026-12-06: `home43b-sheet.png` (layout), `fab3-sheet.png` (food button, H chosen). Owner turned down floating buttons (they cover text) and styles A–G, I.
+- Protein quick add counts 4 kcal per gram (owner chose this).
 
 ## Steps
 1. `src/lib/weekChange.ts`: pure `weekChange(weights)` returning the kg change and the comparison date, or nothing when under two weigh-ins or none in the 5–9 day window; plus a small label helper ("since Mon" when not 7 days).
@@ -77,4 +85,4 @@ Replace the weight chart on Home with a calm centrepiece: current weight and wei
 - Is it fine that your start weight is not shown on Home, only the change since then?
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-06 (after mockups; food line reads "log food")

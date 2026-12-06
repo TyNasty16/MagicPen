@@ -1,12 +1,13 @@
 import { HandCheck } from '../components/journal';
 import { useState } from 'react';
-import { Card, ScreenHeader } from '../components/ui';
+import { Card, ScreenHeader, inputClass } from '../components/ui';
 import BottomSheet from '../components/BottomSheet';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { getProfile, resetAllData, saveProfile } from '../db/db';
 import { revokeForReset } from '../lib/backup/run';
 import { buildLine } from '../lib/buildInfo';
 import { DISCLAIMER } from '../lib/disclaimer';
+import { PROTEIN_QUICK_MAX, PROTEIN_QUICK_MIN, proteinQuickG } from '../lib/proteinQuick';
 
 const CONFIRM_WORD = 'RESET';
 
@@ -114,6 +115,7 @@ function MilestoneSettings() {
           </label>
           <p className="leading-relaxed text-muted">Water pours into the glass and protein fills the shaker when you add some. Nothing leaves your phone.</p>
         </div>
+        <ProteinQuickSetting grams={proteinQuickG(profile)} />
         <div>
           <label className="flex min-h-11 items-center justify-between gap-3 font-medium">
             Numbers in squares
@@ -123,5 +125,28 @@ function MilestoneSettings() {
         </div>
       </div>
     </Card>
+  );
+}
+
+/** Home's "+ N g" protein button (workflow 43): the owner's own amount, 1–100 g. Saved when the box is left. */
+function ProteinQuickSetting({ grams }: { grams: number }) {
+  const [text, setText] = useState(String(grams));
+  const save = () => {
+    const n = Number(text.trim());
+    const g = text.trim() !== '' && Number.isFinite(n) ? proteinQuickG({ proteinQuickG: n }) : grams;
+    setText(String(g));
+    if (g !== grams) void saveProfile({ proteinQuickG: g });
+  };
+  return (
+    <div>
+      <label htmlFor="protein-quick" className="flex min-h-11 items-center justify-between gap-3 font-medium">
+        Protein quick add
+        <span className="flex items-center gap-1.5 font-normal">
+          <span className="w-20"><input id="protein-quick" className={`${inputClass} text-right`} inputMode="numeric" value={text} onChange={(e) => { setText(e.target.value); const n = Number(e.target.value); if (/^\d+$/.test(e.target.value.trim()) && n >= PROTEIN_QUICK_MIN && n <= PROTEIN_QUICK_MAX && n !== grams) void saveProfile({ proteinQuickG: n }); }} onBlur={save} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} /></span>
+          g
+        </span>
+      </label>
+      <p className="leading-relaxed text-muted">{`The “+” under the shaker on Home adds this much protein, counted at 4 kcal per gram. ${PROTEIN_QUICK_MIN}–${PROTEIN_QUICK_MAX} g.`}</p>
+    </div>
   );
 }

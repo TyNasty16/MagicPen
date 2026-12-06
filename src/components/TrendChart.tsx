@@ -18,7 +18,6 @@ const DAY = 864e5;
 const TREND = '#2f4f6f'; // ink blue
 const TREND_STRONG = '#1d3b5a'; // the curve itself, darker so it leads (workflow 41)
 const SAGE = '#6f8a5a';
-const SAGE_TEXT = '#4f6b3f';
 const COLUMN = '#e2dace';
 export const BMI_NOTE = 'colour = adult BMI category (CDC), not a diagnosis';
 
@@ -200,7 +199,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
       {trend && (
         <div className="flex items-baseline justify-between gap-3 font-script text-[17px] leading-none">
           <span className="text-pencil">{monthText}</span>
-          {patchText && <span style={{ color: falling ? SAGE_TEXT : PEN }}>{patchText}</span>}
+          {patchText && <span style={{ color: falling ? 'var(--color-sage-text)' : PEN }}>{patchText}</span>}
         </div>
       )}
       <div

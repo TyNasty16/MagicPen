@@ -16,6 +16,7 @@
   --color-weigh-from: #4a6638; /* weigh-in card: white text ≥4.5:1 across the gradient */
   --color-weigh-to: #56743f;
   --color-sage: #8fa37a;
+  --color-sage-text: #4f6b3f; /* readable green on paper: falling weight (workflows 41, 43) */
   --color-gold: #d8a750;
   --color-warn: #b7791f;
   --color-danger: #b42318;
