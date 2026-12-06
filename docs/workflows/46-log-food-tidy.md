@@ -22,7 +22,7 @@ Make the Log food sheet calmer: search and a small Scan button at the top, one R
 
 ## Steps
 1. `src/lib/foodSearch.ts`: add a pure function that merges My Foods, branded, generic and restaurant rows into the tagged order (dedupe, caps), and builds the Recent list with My Foods mixed in. Reuse the existing Recent query (60 days, 5 items). Add tests in `src/lib/foodSearch.test.ts`.
-2. `src/components/FoodSheet.tsx`: new top row (search plus compact Scan); one Recent list shown only when the box is empty; results from the merge function; tags; relabel the results list; drop the inner scroll box; Fiber into the grid. Late brand rows: a "Searching brand foods…" line holds the Brand group's place above the generic rows and fills in place.
+2. `src/components/FoodSheet.tsx`: new top row (search plus compact Scan); one Recent list shown only when the box is empty; results from the merge function; tags; relabel the results list; drop the inner scroll box; Fiber into the grid. Late brand rows (owner, 2026-12-06): show no results until every source has answered; a single "Searching…" line meanwhile. If brand foods fail or take over about 4 seconds (offline, slow signal), show the rest with "Brand foods need a connection".
 3. `src/lib/brandedFoods.ts`: shorten `BRANDED_PRIVACY` to a one-sentence sheet line; keep the full text as a second constant for Settings.
 4. `src/pages/Settings.tsx`: add the "Food data" note with the full text; the sheet's "More" link goes to Settings.
 5. Run `npm test` and `tsc` once, after the last edit (again only if review changes code). Screenshots for the owner: empty box and typing.
@@ -41,8 +41,8 @@ Make the Log food sheet calmer: search and a small Scan button at the top, one R
 - By hand: two screenshots for the owner (empty, typing); a quick look in airplane mode.
 
 ## Risks & open questions
-- **Brand rows arrive late.** Showing generic first and inserting brands above makes the list jump. Default: reserve the Brand group's place with one "Searching brand foods…" line above the generic rows, then fill it in. Offline or failed fetch: the line becomes "Brand foods need a connection" and generic stays put. Is this default fine? (yes/no)
-- A long merged list: capped at 5 Yours, 10 Brand, 10 Generic, 5 Restaurant by default. Is that cap fine? (yes/no)
+- **Brand rows arrive late.** Decided (owner, 2026-12-06): hold all results until every source has answered, with one "Searching…" line; after about 4 seconds or a failed fetch, show the rest with "Brand foods need a connection". First searches of new letters on a slow signal will feel slower; repeat searches are instant (pieces are kept).
+- Result caps: decided (owner, 2026-12-06): 5 Yours, 10 Brand, 10 Generic, 5 Restaurant.
 - Saved My Foods are matched by name only, not by brand text. Acceptable? (yes/no)
 - "More" link target: Settings (default) or a small pop-up on the sheet? (Settings/pop-up)
 
