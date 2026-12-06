@@ -163,7 +163,7 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - `Food.tsx` `LogNote`: "+ log food" as a taped butter sticky note at the right of the protein shaker row (row wraps on narrow phones), or under the date when there are no targets. The bottom "+ log food" stays beside "my foods" (owner). Live (PR #57, merged 2026-12-06).
 
 ### Change 48 (7-day end numbers)
-- `src/lib/weekLabels.ts`: `endIndexes` (first and last weigh-in; only the last when under 3 days apart) and `placeLabels` (six spots around the dot, most clearance from everything drawn and the plot edges, above wins a tie). `TrendChart.tsx` draws them in a `WeekNumbers` Recharts `Customized` layer on the 7-day view only; `ValueDot` no longer writes weights. Built, not yet online.
+- `src/lib/weekLabels.ts`: `endIndexes` (first and last weigh-in; only the last when under 3 days apart) and `placeLabels` (six spots around the dot, most clearance from everything drawn and the plot edges, above wins a tie). `TrendChart.tsx` draws them in a `WeekNumbers` Recharts `Customized` layer on the 7-day view only; `ValueDot` no longer writes weights. Live (PR #58, merged 2026-12-06).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.
