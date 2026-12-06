@@ -152,6 +152,9 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - `src/lib/brandedFoods.ts`: smallest piece among typed 3+ letter words; barcode lookups try USDA first (`lookupBranded`), then Open Food Facts. Owner chose: pieces as you search with one plain privacy line (`BRANDED_PRIVACY`), no release-date label, ship whole.
 - Measured: 385 MB raw / 105 MB gzipped, 6,389 files, biggest piece "che" 6.4 MB; build 95 s. Live (PR #53, merged 2026-12-06; the first publish took about 3 minutes, 1m41s of it building the pieces).
 
+### Change 45 (minimatch alert)
+- Lockfile only: minimatch 11.0.9 → 11.0.10 (build tool, under workbox-build > glob; see workflow 19's override). Dependabot's own PR #54 made the same bump and merged just before PR #55; alert #3 is fixed. Live 2026-12-06.
+
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.
 - A two-week flat spell shows as a shelf, not a dead-flat line (medium bend, by design).

@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (your idea: food and symptoms) · Totals: 💡 166 · ✅ 97 · ⏭️ 40_
+_Last updated: 6 Dec 2026 (minimatch fix live) · Totals: 💡 166 · ✅ 97 · ⏭️ 40_
 
 ---
 
@@ -279,7 +279,7 @@ _Last updated: 6 Dec 2026 (your idea: food and symptoms) · Totals: 💡 166 · 
 | D-94 | Branded data built in the deploy workflow in 3-letter pieces (2 letters made a 17 MB piece); release pinned, download cached, a failure means no deploy so the site keeps the last good list (also the "keep last good data" watch-out) | 44 opening | 44 — about 105 MB gzipped, fits Pages |
 | D-95 | Pieces fetched on demand (smallest piece among typed 3+ letter words) and kept for offline use; list is not precached | 44 opening | 44 — pieces CacheFirst (max 4,000), manifest NetworkFirst |
 | D-96 | Plain privacy line in the food sheet and scan notice | 44 opening (watch-out) | 44 — long; see I-220 |
-| D-97 | Dependabot alert #3 cleared: minimatch 11.0.10 (build tool only) | Your request, 6 Dec | Built (change 45). |
+| D-97 | Dependabot alert #3 cleared: minimatch 11.0.10 (build tool only) | Your request, 6 Dec | Live (change 45, PR #55; Dependabot's own PR #54 made the same bump). |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped

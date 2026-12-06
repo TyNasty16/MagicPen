@@ -1,5 +1,5 @@
 # Workflow 45 — minimatch security alert (Dependabot #3)
-Status: Approved (2026-12-06)
+Status: Live (2026-12-06, PR #55)
 Milestone: Maintenance, outside PLAN.md §5 (milestones 1-7 are done); same kind of change as workflow 19
 
 ## Ideas considered
