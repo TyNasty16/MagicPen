@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (Log food tidy, live) · Totals: 💡 170 · ✅ 100 · ⏭️ 41_
+_Last updated: 6 Dec 2026 (47 opening) · Totals: 💡 172 · ✅ 100 · ⏭️ 41_
 
 ---
 
@@ -178,6 +178,8 @@ _Last updated: 6 Dec 2026 (Log food tidy, live) · Totals: 💡 170 · ✅ 100 �
 | I-228 | Source tags stay visible on long names: in Recent the name is cut with "…" and can hide the Yours tag; in results a wrapped tag sits under the name (long restaurant names) | 46 after-build | Put the tag outside the cut-off part, or on its own small line. Cosmetic. |
 | I-229 | Skip the 4-second wait when the phone says it is offline, so My Foods and generic rows show at once | 46 after-build | Airplane mode currently shows "Searching…" for up to 4 s on new letters before the rest appear. |
 | I-230 | Scan button says "Wait…" during the Open Food Facts gap even though a scan is unrelated to your search; show it normally and explain only if tapped | 46 after-build | Small wording/behaviour tidy in the new compact button. |
+| I-231 | Food page: make "my foods" a small link by the log food line instead of a second big button | 47 opening | Optional; depends on the owner's pick for change 47. |
+| I-232 | Food page: move "Eaten today" higher, above Calories and Water | 47 opening | Optional; reorders sections. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
