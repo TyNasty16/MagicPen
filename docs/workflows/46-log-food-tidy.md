@@ -1,5 +1,5 @@
 # Workflow 46 — Log food sheet tidy
-Status: Draft
+Status: Approved (2026-12-06)
 Milestone: Post-plan polish, Food search (follows workflow 44, USDA branded foods)
 
 ## Ideas considered
@@ -43,8 +43,8 @@ Make the Log food sheet calmer: search and a small Scan button at the top, one R
 ## Risks & open questions
 - **Brand rows arrive late.** Decided (owner, 2026-12-06): hold all results until every source has answered, with one "Searching…" line; after about 4 seconds or a failed fetch, show the rest with "Brand foods need a connection". First searches of new letters on a slow signal will feel slower; repeat searches are instant (pieces are kept).
 - Result caps: decided (owner, 2026-12-06): 5 Yours, 10 Brand, 10 Generic, 5 Restaurant.
-- Saved My Foods are matched by name only, not by brand text. Acceptable? (yes/no)
-- "More" link target: Settings (default) or a small pop-up on the sheet? (Settings/pop-up)
+- Saved My Foods matched by name only: decided (owner, 2026-12-06).
+- "More" link: decided (owner, 2026-12-06): opens Settings, "Food data" note.
 
 ## Review checkpoints
 - Token Steward: done 2026-12-06, go with trims (steps merged, no touch guard, no component test, two screenshots, reuse Recent query, More links to Settings, one test run)
@@ -73,4 +73,4 @@ Make the Log food sheet calmer: search and a small Scan button at the top, one R
 - "More" link. Default: opens Settings. Or a small pop-up on the sheet? (Settings/pop-up)
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-06. Answers: layout A; My Foods searchable, name only; order Yours, Brand, Generic, Restaurant; no results until every source answers (about 4 s limit, then "Brand foods need a connection"); caps 5/10/10/5; "More" opens Settings; tidy-ups: privacy line, labels and scroll areas, Fiber in the grid.
