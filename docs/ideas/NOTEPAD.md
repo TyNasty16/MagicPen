@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (minimatch alert, built) · Totals: 💡 165 · ✅ 97 · ⏭️ 40_
+_Last updated: 6 Dec 2026 (your idea: food and symptoms) · Totals: 💡 166 · ✅ 97 · ⏭️ 40_
 
 ---
 
@@ -173,6 +173,7 @@ _Last updated: 6 Dec 2026 (minimatch alert, built) · Totals: 💡 165 · ✅ 97
 | I-219 | Some USDA drinks are listed in grams (e.g. Fairlife 240 g): show ml when the label gives ml | 44 after-build (review) | No ml-to-g guessing; check the label unit field. |
 | I-220 | Shorten the privacy line under the food sheet to one sentence, full text behind "more" or in Settings (I-60) | 44 after-build (review) | It is the longest text on the sheet. Wording is ours, not medical. |
 | I-221 | Add a warn-only `npm audit` step to the deploy workflow so security alerts show before Dependabot raises them | 45 opening | Build-time only, $0. Warn, never block a deploy. Still open after change 45. |
+| I-222 | Connect food to symptoms: show what you ate in the day or two before a symptom, so you can spot your own patterns (for example, nausea after fatty meals) | Owner, 6 Dec 2026 | Your idea. Facts from your own logs only, worded as "logged together", never as a cause or advice. Pairs with I-38 (Insights). |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
