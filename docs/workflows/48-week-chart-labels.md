@@ -1,5 +1,5 @@
 # Workflow 48 — 7-day graph: label only the first and last weigh-in
-Status: Draft
+Status: Built (2026-12-06)
 Milestone: Post-plan polish (owner request, not in PLAN.md §5), Weight page (small UI change)
 
 ## Ideas considered
@@ -45,7 +45,7 @@ Make the 7-day weight graph easy to read by writing a number beside only the fir
 
 ## Review checkpoints
 - Token Steward: done 2026-12-06, go with trims (one edit pass, test only if a helper, one screenshot, reviewer on the diff only, Tests cut to one line, weekday settled as no)
-- Code Reviewer: before commit
+- Code Reviewer: done 2026-12-06, no bugs; tidy-ups applied
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -58,4 +58,10 @@ Make the 7-day weight graph easy to read by writing a number beside only the fir
 - **You need to decide:** approve this plan, or ask for changes (see "Approval" at the bottom).
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-06. Numbers only (mockup A), placed automatically in the emptiest nearby spot.
+
+## Build notes
+- New `src/lib/weekLabels.ts`: `endIndexes` (first and last; only the last when under 3 days apart) and `placeLabels` (tries above-right, above-left, below-right, below-left, right, left; picks the spot with the most clearance from everything drawn and from the plot edges; above wins a tie). Tests in `weekLabels.test.ts` (falling, rising, flat with a dotted guess, first dot at the top edge, no overlap).
+- `TrendChart.tsx`: `ValueDot` no longer writes weights. A `WeekNumbers` layer (Recharts `Customized`) draws the two numbers on the 7-day view, measuring the dots and their line, the curve, the dotted guess, photo badges, dose lines and the goal line. Photo badge offset and radius are shared constants.
+- Code review: no bugs. Applied: one scoring rule (edges in the score), fewer curve samples, shared badge constants, the layer passed as an element, a note on the single axes. Not done: a test for the layer's glue (placement itself is tested).
+- Checks: `tsc` clean, 541 tests pass. Screenshots: `docs/ideas/mockups/48-built-{falling,flat,high-first}.png`.

@@ -1,9 +1,10 @@
-import { Area, ComposedChart, ErrorBar, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
+import { Area, ComposedChart, Customized, ErrorBar, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
 import { useId } from 'react';
 import { curveFit, forecastBand, lookAheadDays, paceText, steep, SHORT_HISTORY_DAYS, type ChartStyle } from '../lib/trend';
 import { dayKey as dayKeyOf, fromDayKey } from '../lib/dates';
 import { usePinnedDetails } from '../lib/usePinnedDetails';
 import { doseNotesByPoint, placeDoseMarks } from '../lib/range';
+import { endIndexes, placeLabels, sampleLine, type Pt } from '../lib/weekLabels';
 import { BMI_BOUNDARIES, BMI_CATS, bmiCat, bmiCategory, bmiColoursOn, type BmiCat } from '../lib/body';
 
 // Drawn in pen (workflow 30): rust values, pen axes and handwritten labels; the trend curve is the strongest line; dots, joining line, patch and dose lines are kept quiet (workflow 41).
@@ -19,6 +20,9 @@ const TREND = '#2f4f6f'; // ink blue
 const TREND_STRONG = '#1d3b5a'; // the curve itself, darker so it leads (workflow 41)
 const SAGE = '#6f8a5a';
 const COLUMN = '#e2dace';
+/** Photo badge: how far above its dot it sits, and its radius (the week numbers keep clear of it). */
+const BADGE_UP = 20;
+const BADGE_R = 10;
 export const BMI_NOTE = 'colour = adult BMI category (CDC), not a diagnosis';
 
 export interface TrendPoint {
@@ -249,7 +253,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
                 strokeOpacity={0.45}
                 strokeWidth={1}
                 connectNulls={false}
-                dot={(p: { cx?: number; cy?: number; payload?: Row; index?: number }) => (p.payload?.cross || p.payload?.cat !== c.id ? <g key={`${c.id}-${p.index}`} /> : <ValueDot key={`${c.id}-${p.payload?.date}`} cx={p.cx} cy={p.cy} date={p.payload?.date} photoDays={photoDays} onPhoto={onPhoto} colour={c.colour} weight={style?.week ? p.payload?.value : undefined} />)}
+                dot={(p: { cx?: number; cy?: number; payload?: Row; index?: number }) => (p.payload?.cross || p.payload?.cat !== c.id ? <g key={`${c.id}-${p.index}`} /> : <ValueDot key={`${c.id}-${p.payload?.date}`} cx={p.cx} cy={p.cy} date={p.payload?.date} photoDays={photoDays} onPhoto={onPhoto} colour={c.colour} />)}
                 activeDot={(p: { cx?: number; cy?: number; payload?: Row; index?: number }) => (!details || p.payload?.cross || p.payload?.cat !== c.id || p.cx === undefined ? <g key={`a-${c.id}-${p.index}`} /> : <circle key={`a-${c.id}`} cx={p.cx} cy={p.cy} r={6} fill={c.colour} stroke="#fffaf5" strokeWidth={2} />)}
                 isAnimationActive={false}
               />
@@ -259,11 +263,24 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
               stroke={VALUE}
               strokeOpacity={0.45}
               strokeWidth={1}
-              dot={(p: { cx?: number; cy?: number; payload?: Row; index?: number }) => <ValueDot key={p.payload?.date} cx={p.cx} cy={p.cy} date={p.payload?.date} photoDays={photoDays} onPhoto={onPhoto} weight={style?.week ? p.payload?.value : undefined} />}
+              dot={(p: { cx?: number; cy?: number; payload?: Row; index?: number }) => <ValueDot key={p.payload?.date} cx={p.cx} cy={p.cy} date={p.payload?.date} photoDays={photoDays} onPhoto={onPhoto} />}
               activeDot={details ? { r: 6, fill: VALUE, stroke: '#fffaf5', strokeWidth: 2 } : false}
               isAnimationActive={false}
             />}
             {curve && <Line dataKey="curve" type="monotone" stroke={TREND_STRONG} strokeWidth={2.8} dot={false} activeDot={false} isAnimationActive={false} connectNulls />}
+            {style?.week && (
+              <Customized
+                component={
+                  <WeekNumbers
+                    rows={rows}
+                    curveAt={curve ? (t) => curve.at(t) : undefined}
+                    guess={guessRows.map((r) => ({ t: r.t, v: r.guess! }))}
+                    photoDates={photoDays}
+                    lines={{ x: marks.map((m) => m.t), y: goalNear ? [goal!] : [] }}
+                  />
+                }
+              />
+            )}
           </ComposedChart>
         </ResponsiveContainer>
       </div>
@@ -282,14 +299,13 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
 
 const fmtMonth = (t: number) => new Date(t).toLocaleDateString('en-US', { month: 'short' });
 
-/** Data point; on days with a photo, a camera badge above it opens the photo (44px tap area). On the 7-day view the weight is written beside it. */
-function ValueDot({ cx, cy, date, photoDays, onPhoto, colour = VALUE, weight }: { cx?: number; cy?: number; date?: string; photoDays?: Map<string, number>; onPhoto?: (id: number, date: string) => void; colour?: string; weight?: number }) {
+/** Data point; on days with a photo, a camera badge above it opens the photo (44px tap area). */
+function ValueDot({ cx, cy, date, photoDays, onPhoto, colour = VALUE }: { cx?: number; cy?: number; date?: string; photoDays?: Map<string, number>; onPhoto?: (id: number, date: string) => void; colour?: string }) {
   if (cx === undefined || cy === undefined) return null;
   const photoId = date ? photoDays?.get(date) : undefined;
   return (
     <g>
       <circle cx={cx} cy={cy} r={2.6} fill={colour} fillOpacity={0.6} />
-      {weight !== undefined && <text x={cx + 7} y={cy - 7} fontSize={13} fill={PEN}>{weight.toFixed(1)}</text>}
       {photoId !== undefined && date && (
         <g
           className="cursor-pointer"
@@ -299,11 +315,43 @@ function ValueDot({ cx, cy, date, photoDays, onPhoto, colour = VALUE, weight }: 
           tabIndex={0}
           aria-label="Open progress photo"
         >
-          <circle cx={cx} cy={cy - 20} r={22} fill="transparent" />
-          <circle cx={cx} cy={cy - 20} r={10} fill="#fffaf5" stroke={VALUE} strokeWidth={1.5} />
-          <path transform={`translate(${cx - 6} ${cy - 26}) scale(0.5)`} d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7" fill="none" stroke={VALUE} strokeWidth={2.4} />
+          <circle cx={cx} cy={cy - BADGE_UP} r={22} fill="transparent" />
+          <circle cx={cx} cy={cy - BADGE_UP} r={BADGE_R} fill="#fffaf5" stroke={VALUE} strokeWidth={1.5} />
+          <path transform={`translate(${cx - 6} ${cy - BADGE_UP - 6}) scale(0.5)`} d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7" fill="none" stroke={VALUE} strokeWidth={2.4} />
         </g>
       )}
+    </g>
+  );
+}
+
+type Scale = (v: number) => number;
+type ChartLayout = { xAxisMap?: Record<string, { scale: Scale }>; yAxisMap?: Record<string, { scale: Scale }>; offset?: { left: number; top: number; width: number; height: number } };
+
+/**
+ * 7-day view (workflow 48): the weight is written beside the first and last weigh-in only, each in the emptiest nearby
+ * spot, clear of the dots and their line, the curve, the dotted guess, photo badges, dose and goal lines.
+ */
+function WeekNumbers({ rows, curveAt, guess, photoDates, lines, ...layout }: ChartLayout & { rows: Row[]; curveAt?: (t: number) => number; guess: { t: number; v: number }[]; photoDates?: Map<string, number>; lines: { x: number[]; y: number[] } }) {
+  // Recharts passes its layout in when it draws this layer; the chart has one x and one y axis.
+  const xs = layout.xAxisMap && Object.values(layout.xAxisMap)[0]?.scale;
+  const ys = layout.yAxisMap && Object.values(layout.yAxisMap)[0]?.scale;
+  const o = layout.offset;
+  if (!xs || !ys || !o) return null;
+  const plot = { left: o.left, top: o.top, right: o.left + o.width, bottom: o.top + o.height };
+  const at = (t: number, v: number): Pt => ({ x: xs(t), y: ys(v) });
+  const dots = rows.map((r) => at(r.t, r.value));
+  const taken: Pt[] = [...sampleLine(dots), ...sampleLine(guess.map((g) => at(g.t, g.v)))];
+  if (curveAt && rows.length > 1) {
+    const [a, b] = [rows[0].t, rows[rows.length - 1].t];
+    taken.push(...sampleLine(Array.from({ length: 21 }, (_, i) => a + ((b - a) * i) / 20).map((t) => at(t, curveAt(t)))));
+  }
+  for (const [i, r] of rows.entries()) if (photoDates?.has(r.date)) for (let k = 0; k < 12; k++) taken.push({ x: dots[i].x + BADGE_R * Math.cos(k * Math.PI / 6), y: dots[i].y - BADGE_UP + BADGE_R * Math.sin(k * Math.PI / 6) });
+  for (const t of lines.x) taken.push(...sampleLine([{ x: xs(t), y: plot.top }, { x: xs(t), y: plot.bottom }]));
+  for (const v of lines.y) taken.push(...sampleLine([{ x: plot.left, y: ys(v) }, { x: plot.right, y: ys(v) }]));
+  const ends = endIndexes(rows.map((r) => r.t)).map((i) => ({ ...dots[i], text: rows[i].value.toFixed(1) }));
+  return (
+    <g aria-hidden>
+      {placeLabels(ends, taken, plot).map((l, i) => <text key={i} x={l.x} y={l.y} textAnchor={l.anchor} fontSize={13} fill={PEN}>{ends[i].text}</text>)}
     </g>
   );
 }
