@@ -160,7 +160,7 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - `FoodSheet.tsx`: search plus compact Scan row; Recent below (hidden while typing); results shown only once every source answers (brand foods up to `BRAND_WAIT_MS` 4 s, per set of letters); loaded pieces kept in state. One-line `BRANDED_PRIVACY_SHORT` with More → `#/settings`; full `FOOD_DATA_NOTE` in a Settings "Food data" card. Fiber in a 3-column number grid. Live (PR #56, merged 2026-12-06).
 
 ### Change 47 (Food log note)
-- `Food.tsx` `LogNote`: "+ log food" as a taped butter sticky note at the right of the protein shaker row (row wraps on narrow phones), or under the date when there are no targets. The bottom "+ log food" stays beside "my foods" (owner).
+- `Food.tsx` `LogNote`: "+ log food" as a taped butter sticky note at the right of the protein shaker row (row wraps on narrow phones), or under the date when there are no targets. The bottom "+ log food" stays beside "my foods" (owner). Live (PR #57, merged 2026-12-06).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.

@@ -290,7 +290,7 @@ _Last updated: 6 Dec 2026 (Food log note, built) · Totals: 💡 173 · ✅ 101 
 | D-98 | Shorter privacy line on the food sheet: one sentence with a "More" link; full text in a new Settings "Food data" note (was I-220) | 44 after-build (review), 46 opening | Change 46 — live (PR #56). |
 | D-99 | My Foods searchable and loggable in the Log food sheet, "Yours" first, also mixed into Recent (was I-223) | 46 opening | Change 46 — live (PR #56). Also: search first with Scan beside it, results order Yours, Brand, Generic, Restaurant, "Searching…" wait for brand foods. |
 | D-100 | Scan barcode is a small button beside the search box; one results list, no inner scroll boxes; "Search foods" label and "Built-in results" wording gone; Fiber in the number grid (was I-225) | 46 opening | Change 46 — live (PR #56). |
-| D-101 | Easier-to-find "log food" on Food: a taped butter-yellow sticky note "+ log food" right of the protein shaker (under the date when there is no profile), opens the same sheet for the day shown; bottom button kept beside "my foods" | 47 opening, Owner idea 6 Dec | Change 47 — built, not yet online; 536 tests pass, screenshots `47-built-*.png`. |
+| D-101 | Easier-to-find "log food" on Food: a taped butter-yellow sticky note "+ log food" right of the protein shaker (under the date when there is no profile), opens the same sheet for the day shown; bottom button kept beside "my foods" | 47 opening, Owner idea 6 Dec | Change 47 — live (PR #57). |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
