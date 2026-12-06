@@ -28,3 +28,11 @@
 1. Which option: top line, sticky, both ends (recommended), or bigger button lower down?
 2. Keep "my foods" as a button, or make it a small link?
 3. Should "Eaten today" move higher, above Calories and Water?
+
+## Owner decisions (6 Dec 2026, by card, after mockups)
+Mockups: [`47-options.png`](mockups/47-options.png) (first round), [`47-shaker-options.png`](mockups/47-shaker-options.png) (owner's idea).
+- **Owner's idea:** put "log food" in the empty space to the right of the protein shaker, with bullet-journal flair.
+- **Look: B, taped sticky note** — butter-yellow note, blue tape, "+ log food", slight tilt.
+- **Bottom: keep one** after Eaten today, beside the "my foods" button (my foods stays a button).
+- **No profile (no shaker):** the same sticky note sits under the date.
+- Eaten today keeps its place.
