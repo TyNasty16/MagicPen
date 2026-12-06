@@ -54,3 +54,10 @@ One list, in this order: built-in USDA generic foods (up to 20; restaurant rows 
 - Logs only: no "suggested" or "healthy choice" labels; Recent is a plain history, no praise for eating less.
 - Source tags and privacy line are our wording, not medical; keep factual.
 - Branded letters go to our own site only; Open Food Facts stays opt-in and noticed. No new third parties, $0.
+
+## Owner decisions (6 Dec 2026, by card, after mockups)
+Mockups: [`mockups/46-today.png`](mockups/46-today.png), [`A`](mockups/46-A-search-first.png), [`B`](mockups/46-B-tabs.png), [`C`](mockups/46-C-chips.png), [`D`](mockups/46-D-no-recent.png), [`typing order`](mockups/46-typing-order.png).
+- **Recent: A, search first, Recent below.** Search box and a compact Scan button at the top; one Recent list under them (saved My Foods mixed in, tagged); hidden while typing.
+- **My Foods searchable and loggable here: yes.**
+- **Search order: your foods first, then newest data.** My Foods → USDA Branded (2026-10-29) → USDA generic FNDDS (2024-10-31) → restaurant (SR Legacy 2018). Each row tagged (Yours, Brand, Generic, Restaurant). Open Food Facts stays behind "Search online".
+- **Tidy-ups in:** shorter privacy line (full text elsewhere, I-220); fix labels and scroll areas (drop "Search foods" label, fix "Built-in results", no inner scroll box); Fiber in the grid with the other numbers. **Out:** none other chosen (Scan becomes compact as part of option A).
