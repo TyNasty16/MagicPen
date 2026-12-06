@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (Log food tidy, built) · Totals: 💡 170 · ✅ 100 · ⏭️ 41_
+_Last updated: 6 Dec 2026 (Log food tidy, live) · Totals: 💡 170 · ✅ 100 · ⏭️ 41_
 
 ---
 
@@ -284,9 +284,9 @@ _Last updated: 6 Dec 2026 (Log food tidy, built) · Totals: 💡 170 · ✅ 100 
 | D-95 | Pieces fetched on demand (smallest piece among typed 3+ letter words) and kept for offline use; list is not precached | 44 opening | 44 — pieces CacheFirst (max 4,000), manifest NetworkFirst |
 | D-96 | Plain privacy line in the food sheet and scan notice | 44 opening (watch-out) | 44 — long; see I-220 |
 | D-97 | Dependabot alert #3 cleared: minimatch 11.0.10 (build tool only) | Your request, 6 Dec | Live (change 45, PR #55; Dependabot's own PR #54 made the same bump). |
-| D-98 | Shorter privacy line on the food sheet: one sentence with a "More" link; full text in a new Settings "Food data" note (was I-220) | 44 after-build (review), 46 opening | Change 46 — built, not yet online. |
-| D-99 | My Foods searchable and loggable in the Log food sheet, "Yours" first, also mixed into Recent (was I-223) | 46 opening | Change 46 — built, not yet online. Also: search first with Scan beside it, results order Yours, Brand, Generic, Restaurant, "Searching…" wait for brand foods. |
-| D-100 | Scan barcode is a small button beside the search box; one results list, no inner scroll boxes; "Search foods" label and "Built-in results" wording gone; Fiber in the number grid (was I-225) | 46 opening | Change 46 — built, not yet online. |
+| D-98 | Shorter privacy line on the food sheet: one sentence with a "More" link; full text in a new Settings "Food data" note (was I-220) | 44 after-build (review), 46 opening | Change 46 — live (PR #56). |
+| D-99 | My Foods searchable and loggable in the Log food sheet, "Yours" first, also mixed into Recent (was I-223) | 46 opening | Change 46 — live (PR #56). Also: search first with Scan beside it, results order Yours, Brand, Generic, Restaurant, "Searching…" wait for brand foods. |
+| D-100 | Scan barcode is a small button beside the search box; one results list, no inner scroll boxes; "Search foods" label and "Built-in results" wording gone; Fiber in the number grid (was I-225) | 46 opening | Change 46 — live (PR #56). |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped

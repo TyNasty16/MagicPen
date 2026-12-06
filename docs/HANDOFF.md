@@ -157,7 +157,7 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 
 ### Change 46 (Log food tidy)
 - `src/lib/foodResults.ts`: `mergeResults` (Yours, Brand, Generic, Restaurant; caps 5/10/10/5; saved names hide same-name rows below), `searchMine` (name only), `SOURCE_TAG`. `recentFoods` keeps saved foods, marked `mine`.
-- `FoodSheet.tsx`: search plus compact Scan row; Recent below (hidden while typing); results shown only once every source answers (brand foods up to `BRAND_WAIT_MS` 4 s, per set of letters); loaded pieces kept in state. One-line `BRANDED_PRIVACY_SHORT` with More → `#/settings`; full `FOOD_DATA_NOTE` in a Settings "Food data" card. Fiber in a 3-column number grid.
+- `FoodSheet.tsx`: search plus compact Scan row; Recent below (hidden while typing); results shown only once every source answers (brand foods up to `BRAND_WAIT_MS` 4 s, per set of letters); loaded pieces kept in state. One-line `BRANDED_PRIVACY_SHORT` with More → `#/settings`; full `FOOD_DATA_NOTE` in a Settings "Food data" card. Fiber in a 3-column number grid. Live (PR #56, merged 2026-12-06).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.
