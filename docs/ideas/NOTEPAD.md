@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (Log food tidy, built) · Totals: 💡 170 · ✅ 100 · ⏭️ 41_
+_Last updated: 6 Dec 2026 (Food log note, built) · Totals: 💡 173 · ✅ 101 · ⏭️ 43_
 
 ---
 
@@ -178,6 +178,9 @@ _Last updated: 6 Dec 2026 (Log food tidy, built) · Totals: 💡 170 · ✅ 100 
 | I-228 | Source tags stay visible on long names: in Recent the name is cut with "…" and can hide the Yours tag; in results a wrapped tag sits under the name (long restaurant names) | 46 after-build | Put the tag outside the cut-off part, or on its own small line. Cosmetic. |
 | I-229 | Skip the 4-second wait when the phone says it is offline, so My Foods and generic rows show at once | 46 after-build | Airplane mode currently shows "Searching…" for up to 4 s on new letters before the rest appear. |
 | I-230 | Scan button says "Wait…" during the Open Food Facts gap even though a scan is unrelated to your search; show it normally and explain only if tapped | 46 after-build | Small wording/behaviour tidy in the new compact button. |
+| I-233 | Open the log sheet from the Food sticky note straight on search with the keyboard up (as `?add=1` does from Home) | 47 opening, 47 after-build | Optional; saves one tap. Pairs with I-112. |
+| I-234 | If the two "+ log food" buttons on Food feel doubled, retire the bottom one and leave "my foods" alone there | 47 after-build | Your call after living with it; the owner chose both for now. |
+| I-235 | Real-phone look at the Food sticky note: tilt and tape at the edge, 320 px wrap below the numbers, tap on a past day | 47 after-build | Screenshots only so far. Join the I-143 phone check. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -284,9 +287,10 @@ _Last updated: 6 Dec 2026 (Log food tidy, built) · Totals: 💡 170 · ✅ 100 
 | D-95 | Pieces fetched on demand (smallest piece among typed 3+ letter words) and kept for offline use; list is not precached | 44 opening | 44 — pieces CacheFirst (max 4,000), manifest NetworkFirst |
 | D-96 | Plain privacy line in the food sheet and scan notice | 44 opening (watch-out) | 44 — long; see I-220 |
 | D-97 | Dependabot alert #3 cleared: minimatch 11.0.10 (build tool only) | Your request, 6 Dec | Live (change 45, PR #55; Dependabot's own PR #54 made the same bump). |
-| D-98 | Shorter privacy line on the food sheet: one sentence with a "More" link; full text in a new Settings "Food data" note (was I-220) | 44 after-build (review), 46 opening | Change 46 — built, not yet online. |
-| D-99 | My Foods searchable and loggable in the Log food sheet, "Yours" first, also mixed into Recent (was I-223) | 46 opening | Change 46 — built, not yet online. Also: search first with Scan beside it, results order Yours, Brand, Generic, Restaurant, "Searching…" wait for brand foods. |
-| D-100 | Scan barcode is a small button beside the search box; one results list, no inner scroll boxes; "Search foods" label and "Built-in results" wording gone; Fiber in the number grid (was I-225) | 46 opening | Change 46 — built, not yet online. |
+| D-98 | Shorter privacy line on the food sheet: one sentence with a "More" link; full text in a new Settings "Food data" note (was I-220) | 44 after-build (review), 46 opening | Change 46 — live (PR #56). |
+| D-99 | My Foods searchable and loggable in the Log food sheet, "Yours" first, also mixed into Recent (was I-223) | 46 opening | Change 46 — live (PR #56). Also: search first with Scan beside it, results order Yours, Brand, Generic, Restaurant, "Searching…" wait for brand foods. |
+| D-100 | Scan barcode is a small button beside the search box; one results list, no inner scroll boxes; "Search foods" label and "Built-in results" wording gone; Fiber in the number grid (was I-225) | 46 opening | Change 46 — live (PR #56). |
+| D-101 | Easier-to-find "log food" on Food: a taped butter-yellow sticky note "+ log food" right of the protein shaker (under the date when there is no profile), opens the same sheet for the day shown; bottom button kept beside "my foods" | 47 opening, Owner idea 6 Dec | Change 47 — built, not yet online; 536 tests pass, screenshots `47-built-*.png`. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
@@ -334,6 +338,8 @@ _Last updated: 6 Dec 2026 (Log food tidy, built) · Totals: 💡 170 · ✅ 100 
 | S-39 | Paper-coloured halo under the trend curve (was I-197) | 41 opening (approach 3) | Not needed: the owner approved the calmer look from the mockup without it |
 | S-40 | Show the USDA release date on branded rows or credit line (was I-212) | 44 opening | Owner decision, 6 Dec: no release-date label |
 | S-41 | Food search source chips (Foods / Brands / Online) with a remembered last choice (was I-224) | 46 opening | Owner decision, 6 Dec: merged list with tags chosen instead; chips rejected |
+| S-42 | Make "my foods" a small link instead of a second big button (was I-231) | 47 opening | Owner decision, 6 Dec: "my foods" stays a button beside the bottom log food |
+| S-43 | Move "Eaten today" higher, above Calories and Water (was I-232) | 47 opening | Owner decision, 6 Dec: Eaten today keeps its place |
 
 ---
 

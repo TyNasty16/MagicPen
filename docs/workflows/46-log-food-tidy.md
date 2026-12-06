@@ -1,5 +1,5 @@
 # Workflow 46 — Log food sheet tidy
-Status: Built (2026-12-06)
+Status: Live (2026-12-06, PR #56)
 Milestone: Post-plan polish, Food search (follows workflow 44, USDA branded foods)
 
 ## Ideas considered
