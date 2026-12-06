@@ -41,3 +41,16 @@
 - No second weigh-in yet, so no "this week" line: the right block is just since-start.
 - Screen-reader text is unchanged (the visual block stays hidden from it); the whole block is still one link to the chart.
 - Text stays at 13px or larger. Wording is unchanged, so no new medical text. No cost or privacy impact.
+
+## Owner decisions — 6 Dec 2026
+- Chose option D: a pen ring around the since-start number beside a 60 px weight; "this week" stays below. On small phones the ring drops below the weight (the old option C became this fallback).
+- Rejected: A (beside, no ring), B (both lines beside), and shrinking to fit on small phones.
+
+## After-build ideas — 6 Dec 2026
+
+**What landed:** weight at 60 px with a pen-drawn "lost" ring beside it, "this week" below, wrapping on small phones (commit 7ef5710).
+
+- Hand-drawn SVG ring instead of the tilted CSS oval, for a more natural pen stroke (look only).
+- Phone check at widths near the wrap point (about 340-380 px), with 3-digit weights and kg, so no phone flips awkwardly.
+- A small test for the three ring states and the no-ring case when the start weight is 0.
+- A gentle ring draw-in on opening, off when reduced motion is set.
