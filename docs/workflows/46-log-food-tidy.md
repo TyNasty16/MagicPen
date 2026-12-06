@@ -1,5 +1,5 @@
 # Workflow 46 — Log food sheet tidy
-Status: Approved (2026-12-06)
+Status: Built (2026-12-06)
 Milestone: Post-plan polish, Food search (follows workflow 44, USDA branded foods)
 
 ## Ideas considered
@@ -74,3 +74,9 @@ Make the Log food sheet calmer: search and a small Scan button at the top, one R
 
 ## Approval
 - [x] Approved by owner — date: 2026-12-06. Answers: layout A; My Foods searchable, name only; order Yours, Brand, Generic, Restaurant; no results until every source answers (about 4 s limit, then "Brand foods need a connection"); caps 5/10/10/5; "More" opens Settings; tidy-ups: privacy line, labels and scroll areas, Fiber in the grid.
+
+## Build notes
+- Built as planned. New `src/lib/foodResults.ts` (merge, caps, tags, `searchMine`) with `foodResults.test.ts`; `recentFoods` now keeps saved foods, marked `mine`; `FoodSheet.tsx` reworked (search plus Scan row, Recent below, one results list, no inner scroll boxes, Fiber in a 3-column grid); `BRANDED_PRIVACY_SHORT` on the sheet and `FOOD_DATA_NOTE` in a new Settings "Food data" card. `BRANDED_LABEL` removed (unused).
+- Code review fixes: picking a saved food also hides Recent and cancels a pending online search; loaded brand pieces are kept in state so earlier letters show at once; the 4 s wait restarts per set of letters (not per keystroke) and resets; the live region is always mounted; Scan's name matches its visible text; "More" has a larger tap area; the short privacy line says "of a word you search, the first time"; only saved foods remove same-name rows (distinct brand products are kept). Not done: a separate test for the wait logic (Token Steward trim; checked by hand in the preview).
+- Known: "More" leaves the sheet for Settings, so anything typed is not kept (owner chose Settings over a pop-up).
+- Checks: `tsc` clean, 536 tests pass. Screenshots: `docs/ideas/mockups/46-built-*.png`.

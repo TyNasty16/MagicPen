@@ -7,6 +7,7 @@ import { getProfile, resetAllData, saveProfile } from '../db/db';
 import { revokeForReset } from '../lib/backup/run';
 import { buildLine } from '../lib/buildInfo';
 import { DISCLAIMER } from '../lib/disclaimer';
+import { FOOD_DATA_NOTE } from '../lib/brandedFoods';
 import { PROTEIN_QUICK_MAX, PROTEIN_QUICK_MIN, proteinQuickG } from '../lib/proteinQuick';
 
 const CONFIRM_WORD = 'RESET';
@@ -40,6 +41,11 @@ export default function Settings() {
         </div>
       </Card>
       <p className="px-1 text-sm text-muted">Your data is stored on this device. If you turn on Dropbox backup, an encrypted copy of your entries (not photos) is also saved to your Dropbox.</p>
+      <Card title="Food data" minor>
+        <div className="space-y-2 text-sm leading-relaxed text-muted">
+          {FOOD_DATA_NOTE.map((p) => <p key={p}>{p}</p>)}
+        </div>
+      </Card>
 
       <MilestoneSettings />
 
