@@ -9,7 +9,7 @@ See [docs/ideas/19-dependency-overrides.md](../ideas/19-dependency-overrides.md)
 Clear the moderate Dependabot alert (glob 11.1.0, GHSA-3g3m-2fjr-6pw4; minimatch 10.2.6, GHSA-g3hv-75wg-m249) without touching the shipped app.
 
 ## In scope
-- One override in `package.json`: `"overrides": {"workbox-build": {"glob": "^14.0.6"}}` (pulls in minimatch 11.0.9).
+- One override in `package.json`: `"overrides": {"workbox-build": {"glob": "^14.0.6"}}` (pulled in minimatch 11.0.9; moved to 11.0.10 in workflow 45 for a later low alert).
 - Lockfile update (`package-lock.json`).
 
 ## Out of scope

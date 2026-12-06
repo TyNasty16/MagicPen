@@ -1,5 +1,5 @@
 # Workflow 45 — minimatch security alert (Dependabot #3)
-Status: Draft
+Status: Approved (2026-12-06)
 Milestone: Maintenance, outside PLAN.md §5 (milestones 1-7 are done); same kind of change as workflow 19
 
 ## Ideas considered
@@ -56,4 +56,4 @@ Nothing needs your decision.
 
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-06
