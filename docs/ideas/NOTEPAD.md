@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 8 Dec 2026 (project review applied) · Totals: 💡 174 · ✅ 105 · ⏭️ 53_
+_Last updated: 8 Dec 2026 (project manager agent, built) · Totals: 💡 177 · ✅ 106 · ⏭️ 55_
 
 ---
 
@@ -182,6 +182,9 @@ _Last updated: 8 Dec 2026 (project review applied) · Totals: 💡 174 · ✅ 10
 | I-245 | Phone check of Home at widths near the wrap point (about 340-380 px), 3-digit weights, kg | 49 after-build | Screenshots only so far. Join the I-143 phone check. |
 | I-246 | Small test for the three ring states (loss, gain, same as start) and no ring when start weight is 0 | 49 after-build | Optional; numbers already tested via change(). |
 | I-247 | A very light ring "draw-in" when Home opens (respecting reduced motion) | 49 after-build | Optional; check the calm style first. |
+| I-248 | Run the project manager once more with the new length caps to check the report fits (first trial ran 1076 words) | 50 after-build | Do at the next ~10-change review. |
+| I-249 | Switch the project manager from Haiku to Sonnet if its bundling looks weak | 50 after-build | Decide after reading the second report. |
+| I-250 | A tiny script that counts the rows so the NOTEPAD totals line never drifts | 50 after-build | Optional; totals are hand-kept today. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -296,6 +299,7 @@ _Last updated: 8 Dec 2026 (project review applied) · Totals: 💡 174 · ✅ 10
 | D-103 | Home: weight lost since start moved beside the weight in a pen-drawn ring (green loss, red gain, pen for same as start), weight at 60 px, "this week" kept below; ring drops below on small phones | 49 opening, Owner request 6 Dec | Change 49 — live (PR #59). |
 | D-104 | Trim the dense footnote under the map (was I-10) | 04d after-build | Done in D-71 (clearer tucked-away note); confirmed by owner 8 Dec. |
 | D-105 | Work out the goal date from the trend's value today, not from the last weigh-in (was I-184) | 37 after-build | Done in change 37 follow-up (D-82); confirmed by owner 8 Dec. |
+| D-106 | Project manager agent: reviews open, started, skipped and closed work, questions itself up to 3 rounds, writes one dated report (report only) | 50 opening, Owner request 8 Dec | Change 50 — built; not app code, nothing to put online beyond docs. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
@@ -355,6 +359,8 @@ _Last updated: 8 Dec 2026 (project review applied) · Totals: 💡 174 · ✅ 10
 | S-51 | Tiny ripple only (no full pour) for rapid repeat quick-adds (was I-96) | PM review 8 Dec (owner) | Owner decision, 8 Dec: no water pop-up any more (D-79) |
 | S-52 | Merged duplicates: I-29 into I-77, I-80 into I-135, I-176 into I-166, I-214 into I-202, I-59 into I-143, I-41 into I-40 | PM review 8 Dec (owner) | Owner decision, 8 Dec: same ideas kept in the surviving rows |
 | S-53 | Check that fails if `npm audit --omit=dev` finds anything (was I-101) | 19 opening, 19 after-build | Owner decision, 8 Dec: warn only (I-221), never block a deploy |
+| S-54 | Let the project manager edit NOTEPAD itself (option B) | 50 opening | Not taken: risks a wrong skip; the owner approves each change by question card |
+| S-55 | Run the project manager automatically (every ~10 changes, or at every closing pass) | 50 opening | Not taken: owner decision, runs on request; main session only offers a review about every 10 changes |
 
 ---
 

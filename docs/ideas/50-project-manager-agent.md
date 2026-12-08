@@ -44,3 +44,24 @@ The agent writes only `docs/pm/YYYY-MM-DD.md`. The report includes a "proposed N
 - **Authority:** it cannot approve or start work. It must not edit CLAUDE.md, agent files or workflow Status.
 - **Overlap:** the ideas agent already suggests ideas and the token-steward reviews cost. The PM agent should only organise existing items, not invent new features.
 - **Process:** this change is a new agent, so the CLAUDE.md process list needs one line saying when it runs.
+
+## After-build ideas - 2026-12-08
+
+**What landed:** A project-manager agent (Haiku, report only) with a first trial report, a CLAUDE.md line and a HANDOFF note; commit b5a030b, review fixes b83f804. No app code.
+
+### Owner decisions
+- Runs on request; the main session offers a review about every 10 changes.
+- Report only: nothing is applied without a yes on its own question card.
+- Up to 3 questioning rounds, stopping early if nothing changes.
+- Stuck = Draft over 7 days (or Built but not Live).
+- Keep every report in `docs/pm/`.
+- All 10 first-report proposals approved; the status tidy-up followed.
+
+### Follow-ups (max 4)
+- Rerun once with the new length caps (the trial ran 1076 words against a 600 target). (I-248)
+- Switch to Sonnet if the bundling in the next report looks weak. (I-249)
+- A tiny script that counts NOTEPAD rows so the totals line never drifts. (I-250)
+
+### Anything that felt off
+- The trial ran long and flagged about 40 old workflows as stuck because their Status lines were never updated. The caps and the Done-row rule fix this, but only a rerun will prove it.
+- The agent type only loads in new sessions, so the trial used the same instructions by hand.
