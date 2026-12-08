@@ -1,5 +1,5 @@
 # Workflow 50 — Project manager agent
-Status: Draft
+Status: Built (2026-12-08)
 Milestone: Post-plan process change (owner request, not in PLAN.md §5), tooling only, no app change
 
 ## Ideas considered
@@ -52,7 +52,7 @@ Add a project-manager agent that reviews open, started, skipped and closed work,
 
 ## Review checkpoints
 - Token Steward: done 2026-12-08, go with trims (Haiku, read NOTEPAD and HANDOFF once, grep status lines, rounds 2-3 on the shortlist only, report written once, proposals batched up to 4 per card set)
-- Code Reviewer: before commit
+- Code Reviewer: done 2026-12-08; all 8 findings applied (stuck rule uses Done rows, hard length caps, exact HANDOFF greps, split rounds, write-scope refusal, run anchor)
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -68,4 +68,10 @@ Add a project-manager agent that reviews open, started, skipped and closed work,
   - Keep every report, or keep only the latest? Keep, or latest.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-08. Stuck = Draft over 7 days (or Built not Live); keep every report.
+
+## Build notes
+- `.claude/agents/project-manager.md` (Haiku), the CLAUDE.md paragraph, a HANDOFF note. The agent type loads in new sessions; the trial ran the same instructions on Haiku.
+- Trial: `docs/pm/2026-12-08.md`, 3 rounds, 13 proposals; only the report was written. It ran long (1076 words) and listed about 40 old workflows as stuck because their Status lines were never set to Live.
+- Code review (8 findings, all applied): "stuck" now ignores Built/Approved workflows that have a Done row (one summary line instead); hard caps (600 words in total, 5 per list, 8 proposals, 12 appendix lines); exact HANDOFF greps; round 2 = scope, rules, cost and round 3 = duplicates, decided, bundle split; refuse writes outside `docs/pm/`; the "every 10 changes" anchor is in HANDOFF; main session checks `git status` after each run.
+- The trial report is kept as written (before the caps).

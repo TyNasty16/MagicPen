@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (currently 50 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-247, D-103 and S-49, and the notepad lists 185 open, 103 done, 49 skipped.
+Numbering: workflow and ideas files use the next number (currently 51 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-247, D-103 and S-49, and the notepad lists 185 open, 103 done, 49 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -167,6 +167,9 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 
 ### Change 49 (Home weight lost ring)
 - `Home.tsx` `WeightTile`: the weight (60 px) and `SinceStartCircle` (since-start change in a tilted CSS-oval ring, colour by direction) share one wrapping row; the ring drops below on narrow phones. `ChangeLine` now only draws the small "this week" line. Live (PR #59, merged 2026-12-06).
+
+### Change 50 (project manager agent)
+- `.claude/agents/project-manager.md` (Haiku; Sonnet only if reports show weak bundling): reads NOTEPAD once, greps workflow `Status:` lines, 3 self-questioning rounds, writes `docs/pm/YYYY-MM-DD.md` only. Runs on request; offer one about every 10 changes (last run: change 50). "Stuck" = Draft over 7 days, or Built/Approved with no Done row. Its first report found many old workflow Status lines never updated to Live. Main session turns proposals into question cards and applies only approved ones (then republishes the notepad page).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.
