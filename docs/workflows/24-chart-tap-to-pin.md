@@ -1,5 +1,5 @@
 # Workflow 24 — Weight chart: tap to pin the details
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Follow-up to milestone 3 (Weight & measurements + charts), after workflow 22
 
 ## Ideas considered

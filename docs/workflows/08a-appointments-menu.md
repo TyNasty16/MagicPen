@@ -1,5 +1,5 @@
 # Workflow 08a — Appointments and the Home menu
-Status: Built — 2026-11-26
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-26
 Milestone: Part 1 of 2 of the doctor report (I-37); pulls "PDF summary for doctor visits" (PLAN.md §2, v2) forward. Follows milestone 7 (§5).
 
 ## Ideas considered

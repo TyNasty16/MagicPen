@@ -1,5 +1,5 @@
 # Workflow 02 — Injections, Next-Dose Card and Weight Graph
-Status: Built — 2026-11-25
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-25
 Milestone: 2 — Injection log + site rotation + next-dose card (PLAN §5), plus a weight graph (owner addition) with minimal weight logging pulled forward from Milestone 3
 
 ## Goal

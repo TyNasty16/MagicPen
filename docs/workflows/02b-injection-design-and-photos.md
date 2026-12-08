@@ -1,5 +1,5 @@
 # Workflow 02b — Injection design, body map redesign, weigh-in photos
-Status: Built — 2026-11-25
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-25
 Milestone: Design + feature update between milestones 2 and 3 (owner request)
 
 ## Goal

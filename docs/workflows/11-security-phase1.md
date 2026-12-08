@@ -1,5 +1,5 @@
 # Workflow 11 — Security hardening, Phase 1
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Follow-on to 7 — Backup/restore, calendar reminder, deploy (PLAN.md §5). Not a numbered milestone; scope comes from the owner-approved audit plan (see question 1).
 
 ## Ideas considered

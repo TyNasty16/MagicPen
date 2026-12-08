@@ -1,5 +1,5 @@
 # Workflow 05 — Nutrition: food log, My Foods, water
-Status: Built — 2026-11-25
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-25
 Milestone: 5 — Nutrition (PLAN.md §2 item 5; §5 order). Open Food Facts search is split out as 05b.
 
 ## Ideas considered

@@ -1,5 +1,5 @@
 # Workflow 37 — Trend from what exists
-Status: Approved (owner, 2026-12-04: "Build it")
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Approved (owner, 2026-12-04: "Build it")
 Milestone: Post-plan polish (follows workflow 33)
 
 ## Ideas considered

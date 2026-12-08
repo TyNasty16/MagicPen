@@ -1,5 +1,5 @@
 # Workflow 10b — Weekly injection reminder (calendar file)
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: 7 — Backup/restore, calendar reminder, deploy (PLAN.md §5). Part 2 of 2; independent of 10a, but the button sits on the 10a Backup screen if built after it.
 
 ## Ideas considered

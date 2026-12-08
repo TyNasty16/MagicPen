@@ -1,5 +1,5 @@
 # Workflow 36 — Weight trend line and pace forecast
-Status: Approved (owner, 2026-12-04)
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Approved (owner, 2026-12-04)
 Milestone: Post-plan polish (follows workflow 34)
 
 ## Ideas considered

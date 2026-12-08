@@ -1,5 +1,5 @@
 # Workflow 27 — Bullet-journal redesign (whole app, six parts)
-Status: Approved — built (27a–27f)
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Approved — built (27a–27f)
 Milestone: 27 — owner-requested redesign after the PLAN.md §5 build order (milestones 1–7 are done). It changes looks only.
 
 ## Ideas considered

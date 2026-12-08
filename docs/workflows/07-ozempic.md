@@ -1,5 +1,5 @@
 # Workflow 07 — Ozempic as a second medicine
-Status: Built — 2026-11-25
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-25
 Milestone: Pulls part of "Other medications" (PLAN.md v3) forward; owner request 2026-11-25: "Add ozempic as a potential drug"
 
 ## Ideas considered

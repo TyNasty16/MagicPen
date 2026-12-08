@@ -1,5 +1,5 @@
 # Workflow 10a — Encrypted Dropbox backup and restore
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: 7 — Backup/restore, calendar reminder, deploy (PLAN.md §5). Part 1 of 2; 10b (calendar reminder) is separate. Deploy to GitHub Pages already exists.
 
 ## Ideas considered

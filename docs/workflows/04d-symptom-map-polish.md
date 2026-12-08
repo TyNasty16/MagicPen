@@ -1,5 +1,5 @@
 # Workflow 04d — Symptom map polish
-Status: Built — 2026-11-25 (awaiting go-live)
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-25 (awaiting go-live)
 Milestone: Polish of the Milestone 4 symptom map (owner request), before it goes live
 
 ## Ideas considered

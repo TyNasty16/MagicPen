@@ -1,5 +1,5 @@
 # Workflow 41 — Calmer weight chart
-Status: Approved (2026-12-05)
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Approved (2026-12-05)
 Milestone: Post-plan polish, weight chart only
 
 ## Ideas considered

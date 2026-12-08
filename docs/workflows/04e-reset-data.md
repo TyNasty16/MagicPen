@@ -1,5 +1,5 @@
 # Workflow 04e — Reset all data
-Status: Built — 2026-11-25
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-25
 Milestone: Small add-on to the Settings screen (owner request); no new milestone in PLAN.md §5
 
 ## Ideas considered

@@ -1,5 +1,5 @@
 # Workflow 15 — Home: weight chart first
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Post-plan add-on (not in PLAN.md §5). Uses only data already stored (height, birth year, weigh-ins, doses).
 
 ## Owner answers (2026-11-28)

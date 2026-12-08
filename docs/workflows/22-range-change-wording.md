@@ -1,5 +1,5 @@
 # Workflow 22 — Range change wording and press-only chart details
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Follow-up to milestone 3 (Weight & measurements + charts), after workflow 21
 
 ## Ideas considered

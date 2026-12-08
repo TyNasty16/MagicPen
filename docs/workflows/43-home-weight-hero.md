@@ -1,5 +1,5 @@
 # Workflow 43 — Home weight hero
-Status: Approved (2026-12-06)
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Approved (2026-12-06)
 Milestone: Post-plan polish, Home screen
 
 ## Ideas considered

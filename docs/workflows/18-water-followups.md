@@ -1,5 +1,5 @@
 # Workflow 18 — Water follow-ups: tidy Food section and bonus cups
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Post-plan add-on (not in PLAN.md §5). Builds on workflow 17 (built). Uses only water totals already stored.
 
 ## Ideas considered

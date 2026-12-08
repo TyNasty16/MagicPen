@@ -1,5 +1,5 @@
 # Workflow 01 — Foundation: scaffold, PWA, design system, disclaimer, profile + targets
-Status: Built — 2026-11-25
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-25
 Milestone: 1 — Project scaffold, PWA install, design system, disclaimer, profile + target calculator (with tests)
 
 ## Goal

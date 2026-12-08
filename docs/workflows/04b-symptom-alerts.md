@@ -1,5 +1,5 @@
 # Workflow 04b — Symptom "take a closer look" alerts
-Status: Built — final approval by owner 2026-11-25
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — final approval by owner 2026-11-25
 Milestone: Addition to Milestone 4 (owner request), before Milestone 4 goes live
 
 ## Goal

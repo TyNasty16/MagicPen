@@ -1,5 +1,5 @@
 # Workflow 44 — USDA Branded Foods
-Status: Approved (2026-12-06)
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Approved (2026-12-06)
 Milestone: Post-plan polish, Food search (follows workflow 42, restaurant foods)
 
 ## Ideas considered

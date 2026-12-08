@@ -1,5 +1,5 @@
 # Workflow 39 — Weigh-ins fill the chart
-Status: Approved (owner, 2026-12-04: "Yes, write the plan and build it")
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Approved (owner, 2026-12-04: "Yes, write the plan and build it")
 Milestone: Post-plan polish, weight chart only
 
 ## Ideas considered

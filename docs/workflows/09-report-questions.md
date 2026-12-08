@@ -1,5 +1,5 @@
 # Workflow 09 — Add questions on the report screen
-Status: Built — 2026-11-26
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-26
 Milestone: Follow-up to the doctor report (08a/08b, PLAN.md §2 "PDF summary for doctor visits"); owner request 2026-11-26.
 
 ## Ideas considered

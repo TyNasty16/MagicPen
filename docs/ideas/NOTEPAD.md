@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · ✅ 103 · ⏭️ 49_
+_Last updated: 8 Dec 2026 (project review applied) · Totals: 💡 174 · ✅ 105 · ⏭️ 53_
 
 ---
 
@@ -19,26 +19,24 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | I-133 | Make the doctor report follow the map's numbers on/off choice | 26 opening | Pairs with I-05. Optional. |
 | I-07 | Label the drill-down day chart "Avg severity" | 04d after-build | |
 | I-09 | Use one shared trend wording on the map and the drill-down (map says "Same" while drill-down says "milder lately") | 04d after-build | 04d added a caption; the words can still disagree. |
-| I-10 | Trim the dense footnote under the map | 04d after-build | |
 | I-11 | Large alert card pushes the map down — consider a slimmer card on the Symptoms screen | 04d after-build | Home already uses a pop-up. |
 | I-12 | Steps 3 and 4 are close in colour (numbers carry the difference) | 04d after-build | Colour alone doesn't separate them; see I-13. |
 | I-13 | Distinct mark for 5 only (corner dot), if numbers ever feel busy | 04d opening (approach 2) | Held in reserve. |
-| I-14 | Show item counts in the reset sheet ("14 injections, 22 weights, 6 photos") | 04e opening | Deferred until Milestone 7 export. |
-| I-15 | "Save a copy first" link inside the reset card | 04e opening | Deferred until Milestone 7 export. |
+| I-14 | Show item counts in the reset sheet ("14 injections, 22 weights, 6 photos") | 04e opening | Unblocked: the encrypted backup exists (D-50, D-51). Owner kept it open, 8 Dec. |
+| I-15 | "Save a copy first" link inside the reset card | 04e opening | Unblocked: the encrypted backup exists (D-50, D-51). Owner kept it open, 8 Dec. |
 | I-16 | Short "All data erased" note after the reload | 04e after-build | Owner lands on the disclaimer with no sign the wipe worked. |
 | I-18 | Check other open tabs / installed app after a reset (stale data until refresh) | 04e after-build | Possibly a refresh prompt. |
 | I-21 | Custom water amount | 05 after-build, 18 after-build | Water is now one 8 fl oz / 250 ml step with −/+ (18); custom was deferred. Long-press for a bigger step is one option. |
 | I-22 | 7-day protein strip on the Food screen | 05 after-build | Small bars per day vs target, so the protein note can be seen. |
 | I-25 | Warn when an online product's calories don't match its protein/carbs/fat | 05b after-build | Volunteer entries can be wrong (one shake was about 3x off). Simple arithmetic check, no medical wording. |
 | I-201 | Tiny "restaurant" tag on branded results | 42 opening | Optional. 42 shows the "USDA 2018 — menus change" note on these rows; a separate tag may no longer be needed. |
-| I-202 | "Not in the list? Add to My Foods" link after an empty search | 42 opening, 42 after-build | Optional. Also the way round for coffee chains (I-204). |
+| I-202 | "Not in the list? Add to My Foods" link after an empty search | 42 opening, 42 after-build | Optional. Also the way round for coffee chains (I-204). (Merged I-214 into this row, 8 Dec: includes I-214: after a barcode miss, offer Add to My Foods with the barcode filled in.) |
 | I-204 | Starbucks, Dunkin and other coffee-chain drinks are still missing; point to My Foods (I-202) or a few owner-entered favourites | 42 after-build | USDA SR Legacy has no coffee chains. Values would be typed by you from the label; no new outside source. |
 | I-205 | Tidy the School Lunch rows that came in with the fast-food category (e.g. "School Lunch, pizza…") | 42 after-build | They are not restaurant items. Hide them or label them plainly. Optional. |
 | I-208 | Home weight: tiny 7-dot strip of recent weigh-ins next to "this week" (tap hint, no axes) | 43 opening | Optional; keeps a hint of the shape without a chart. |
 | I-207 | Home weight: quiet "weighed 2 days ago" under the weight, so a stale number is never read as today's | 43 opening | Optional; small. |
 | I-206 | Check a few real McDonald's figures (hash brown, fries, a burger) against today's wrapper or the chain's own page | 42 after-build | Values are 2018 recipes. Newer menu items will not be found; no free current source. Your check only. |
 | I-28 | Keep the barcode on a saved food (and on "not found" hand entry) so the next scan finds it offline | 05c opening, 05c after-build | Needs a new stored field. Deliberately left out of 05c. |
-| I-29 | Upgrade the dev-only tools flagged by npm audit (Vitest major upgrade, vite-plugin-pwa / Workbox) | 05c after-build, 11 after-build | Vitest done in 11 (2 critical findings gone). Left: 4 moderate build-time findings in workbox-build; wait for a vite-plugin-pwa fix instead of downgrading. |
 | I-30 | Re-try the torch toggle, and "scan another" without closing the scanner | 05c after-build | Torch was left out (iPhone support unreliable). Needs a real-phone check first. |
 | I-31 | Optional "Switched medicine" note on the timeline when the Medicine setting changes (no advice attached) | 07 opening | Not built. The chart mark already names a switch. |
 | I-32 | First-run "Which medicine?" question so new users never see the wrong dose chips | 07 opening | Not built; Medicine defaults to Wegovy and is set in Profile. |
@@ -48,8 +46,7 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | I-36 | Help box could follow a one-off per-entry medicine, not just the Profile medicine | 07 after-build | Optional; only matters if someone mixes medicines. |
 | I-38 | Insights section or tab that outlines your GLP-1 journey | Owner, 2026-11-26 | Your idea. Facts from your own logs (e.g. weeks on each dose, weight change, symptom trends); wording must stay factual, no advice. |
 | I-39 | AI assistant that searches the web for GLP-1 questions | Owner, 2026-11-26 | Your idea. Needs care: an AI service and web search cost money and need a key (breaks the $0 rule unless free options exist); questions would leave the phone; answers would need sources and could read as medical advice. Worth its own Ideas pass. |
-| I-40 | Connection to Apple Health (e.g. weight, steps, workouts in; weigh-ins and food out) | Owner, 2026-11-26 | Your idea. A web app can't reach Apple Health — it needs the App Store version (PLAN v3, Capacitor). Data would stay on the phone; Apple's own permission screen controls each item. |
-| I-41 | Connection to Apple Fitness (workouts, activity rings) | Owner, 2026-11-26 | Your idea. Apple Fitness has no separate connection for apps; its workouts and activity reach apps through Apple Health, so this comes with I-40 and the App Store version. |
+| I-40 | Connection to Apple Health (e.g. weight, steps, workouts in; weigh-ins and food out) | Owner, 2026-11-26 | Your idea. A web app can't reach Apple Health — it needs the App Store version (PLAN v3, Capacitor). Data would stay on the phone; Apple's own permission screen controls each item. (Merged I-41 into this row, 8 Dec: includes I-41 Apple Fitness (comes through Apple Health); the App Store version may carry a yearly Apple fee, check against the $0 rule.) |
 | I-42 | Medication curve (estimated medicine level over the week, from your logged doses) plus a plain "how GLP-1 works" explainer, including the ups and downs | Owner, 2026-11-26 | Your idea. The labels give the facts to draw it: peak "1 to 3 days post dose", half-life "approximately 1 week", steady state "4 to 5 weeks", "present in the circulation for about 5 weeks after the last dose" (Ozempic label, DailyMed). Must be shown as an estimate for understanding, never dose advice; explainer wording from cited sources, owner-approved. Pairs well with I-38 (Insights) and the symptom-by-day chart. |
 | I-44 | Carry open questions into the report and tick them off after the visit | 08a after-build, 09 opening | "Questions open" marker built in 08a; 08b prints open questions as your own words; 09 lets you type them on the report. Still open: ticking them off after the visit. |
 | I-45 | Back-to-Home link on Settings | 08a after-build | Settings has no back button today; the new menu makes this more noticeable. |
@@ -72,10 +69,9 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | I-74 | "Preview" button in Settings that plays a sample milestone pop-up | 12 after-build, 17 after-build, 20 after-build | (20: the fill pop-up now plays big, so Preview could replay it too.) (17: could also replay the shaker and glass goal sequences.) There is nothing to look back on, so this is the only way to see the confetti and title again, or to check Reduce Motion. Sample text only, records nothing. |
 | I-75 | Stop the on-schedule streak re-showing a step after the injection weekday is changed | 12 after-build | Known rare limit from 12. Fix idea: tie the run to the first injection date only, ignoring the weekday. |
 | I-76 | Let a tap pass through to the screen underneath while the pop-up is open | 12 after-build | Owner chose "tap anywhere closes it", so the first tap is used up closing it. A pass-through would close it and still press the button. Owner decision needed. |
-| I-77 | Planned "major upgrade pass" every few months (React 19, Vite 8, TypeScript 7, recharts 3, vitest 5 …), one package family per change, with a note of which majors are held back | 13 opening, 13 after-build | Dependabot will stop proposing majors (change 13), so they need their own planned changes. Relates to I-29. Do soon: the ignore rule hides majors for good. |
+| I-77 | Planned "major upgrade pass" every few months (React 19, Vite 8, TypeScript 7, recharts 3, vitest 5 …), one package family per change, with a note of which majors are held back | 13 opening, 13 after-build | Dependabot will stop proposing majors (change 13), so they need their own planned changes. Relates to I-29. Do soon: the ignore rule hides majors for good. (Merged I-29 into this row, 8 Dec: also covers the workbox-build findings left from I-29.) |
 | I-78 | Split the Dependabot npm group into dev tools and app packages | 13 after-build | One failing package holds up all small updates today. |
 | I-79 | Brand "steady line" as loading and empty-state artwork | 14 opening | Optional; only if the owner picks the steady-line direction. |
-| I-80 | "Plain mode" switch: stronger contrast, no decoration | 14 opening | Accessibility option; stored on the phone. |
 | I-81 | Before/after screenshot check for every screen after a redesign | 14 opening | Keeps screens consistent. |
 | I-83 | Profile switch "Plain line" to turn off the BMI colours on weight charts | 15 opening | Accessibility and comfort option; stored on the phone. |
 | I-86 | Add a non-colour mark per BMI category (dot shape or line style) on the weight chart | 15 after-build | Red and green can look alike to some colour-blind readers; words already carry the meaning, this adds a visual cue. |
@@ -89,21 +85,18 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | I-109 | Hide button on a "Recent" food you never want suggested | 21 opening, 46 opening | Optional; stored on the phone. |
 | I-110 | "Check for update" button next to the build version line in Settings | 21 opening | Optional; plain reload of the app files. |
 | I-95 | Share the "Goal reached ✓" line style between the shaker and the glass so they read as a pair | 17 opening | Optional. |
-| I-96 | Tiny ripple only (no full pour) for rapid repeat quick-adds | 17 opening, 34 opening | Optional; keeps rapid taps calm. |
 | I-98 | Tap the glass on the Food screen for an "Added today" list to fix a mistake | 18 opening | Replaces the removed chips; optional. |
 | I-103 | After the target is raised past a reached goal, make Home and Food agree (Home keeps "Goal reached ✓" while Food fills from the new target) | 18 after-build | Known accepted limit from 18. Fix idea: end the "goal reached" state when the total falls below the new target. |
 | I-104 | Plain bonus-cup line on Food, e.g. "2 bonus cups, 64 fl oz past your goal" | 18 after-build | Facts only; the cup count is shown on Home only. No "drink more" wording. |
 | I-107 | Give screen-reader users more time on the fill pop-up (longer timer, or stay open until closed) | 20 after-build | The pop-up auto-closes fast for them. Facts only; no new wording needed. |
 | I-108 | Let the protein shaker show something after the goal, like water's bonus cups | 20 after-build | The shaker stays empty past the goal, so more protein shows no pop-up. Plain facts only ("12 g past your goal"); never "eat more". |
 | I-106 | Shorter pop-up for repeat adds in a row | 20 opening | Keeps rapid taps calm. |
-| I-101 | Check that fails if `npm audit --omit=dev` finds anything | 19 opening, 19 after-build | Keeps shipped code at 0 findings. |
 | I-102 | Override removal check: each upgrade pass (I-77), delete the workbox-build glob override, reinstall, run `npm audit`, build and tests; keep it deleted if audit stays at 0 | 19 after-build | Closes the loop on I-100. Optional: a CI step that does this trial monthly and only reports. |
 | I-64 | After a password change, offer "Back up now with the new password" | 11 second look | Keeps the newest Dropbox copy on the new password. |
 | I-65 | Re-usable security tick-list in the docs, re-checked quarterly | 11 second look | Owner checklist split into "Now" and "When you have time". |
 | I-66 | Show "Last backed up" next to the Home Screen notice | 11 second look | Makes the real protection visible. |
 | I-57 | Password reminder: "write it down" check and optional hint | 10 after-build | A forgotten password cannot be recovered. A hint stored in the file header would be unencrypted, so the owner must be warned. Could also ask once, a week later, "Do you still have your password?" |
 | I-58 | Restore preview that compares the backup with what is on the phone | 10 after-build | e.g. "Backup: 12 injections, 40 weights. On this phone: 14 injections, 43 weights." Facts only. Helps avoid restoring over newer data. |
-| I-59 | Real-iPhone check that the Share sheet offers Calendar for the .ics reminder | 10 after-build, 11 after-build, 12 after-build, 15 after-build, 17 after-build, 22 after-build, 33 after-build | (33: pen pour, splashes and Reduce Motion end state in the fill pop-up.) (22: photo-dot taps still open the photo with the new chart touch.) (17: glass pour and drink smooth, Reduce Motion goes to the end state.) Owner check after release. If it does not, fall back to a download link or a "Copy to Files" step. Same check list covers Dropbox sign-in, Back up now and Restore, plus (from 11) barcode scan, photo pick, report share and a Home Screen update, since only mocked runs were done against the new CSP. From 12: confetti runs smoothly, Reduce Motion is respected, nothing repeats after reopening. |
 | I-67 | SHA-pin the GitHub Actions | 11 after-build | Left out of Phase 1 on purpose. Dependabot can keep the hashes fresh. |
 | I-68 | Check the live site's CSP after deploy (no policy errors in the console) | 11 after-build | The CSP is a meta tag and does not cover sw.js (GitHub Pages cannot send headers). |
 | I-111 | Tap the weight-change line to see the two weigh-ins it used (dates and weights) | 21 after-build, 43 after-build | Explains "over 28 days" under a "30 days" button. Facts only. 43: same for Home's "this week" and since-start numbers. |
@@ -120,7 +113,7 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | I-126 | Check pinned chart details are read out by screen readers (polite live region) | 24 after-build | Details now stay up, so this matters more. Pairs with I-116. |
 | I-129 | Add the date to dose-change labels on the weight chart ("Start 0.25 mg · Nov 24") | Owner, 2026-11-30 | Your idea after the 7-day chart looked off: the line was on the right day, but the chart did not say which. |
 | I-130 | Show the date on the bottom axis under each dose-change line | Owner, 2026-11-30 | Same reason as I-129; pairs with it. |
-| I-135 | Plain mode / "Reduce wobble" switch for the journal look (no hand-drawn filter, no tape) | 27 opening | Pairs with I-80. Build the filter so it can be turned off. |
+| I-135 | Plain mode / "Reduce wobble" switch for the journal look (no hand-drawn filter, no tape) | 27 opening | Pairs with I-80. Build the filter so it can be turned off. (Merged I-80 into this row, 8 Dec: includes I-80 stronger contrast.) |
 | I-136 | Same ink look on the doctor-report PDF | 27 opening | Optional, later stage. |
 | I-137 | A switch in Settings to flip between the classic look and the journal look | Owner, 2026-11-30 | "Not yet." Until then the `classic` branch is the way back (docs/CLASSIC-VERSION.md). Doubles future build work. |
 | I-140 | Chart tooltips as small sticky notes with a hand-drawn tail | 27 after-build | Colours already match; facts only. |
@@ -131,7 +124,7 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | I-146 | Tiny "today's protein" number under the Food tab label | 29 opening | Facts only, no target colour. Optional. |
 | I-147 | Show your name as a small line on the menu's Profile row | 29 opening | Optional. |
 | I-148 | Let the ☰ menu open from Food and Body too, so Profile is not Home-only | 29 opening, 29 after-build | Optional; menu is Home-only today. |
-| I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build, 29 after-build, 44 after-build | Join the I-59 check list. (44: first branded search on mobile data, repeat search offline, barcode scan via USDA.) |
+| I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build, 29 after-build, 44 after-build | Join the I-59 check list. (44: first branded search on mobile data, repeat search offline, barcode scan via USDA.) (Merged I-59 into this row, 8 Dec: includes the I-59 list: Calendar in the Share sheet for .ics, Dropbox sign-in, Back up now and Restore, barcode scan, photo pick, report share, Home Screen update, pours and Reduce Motion, confetti.) |
 | I-149 | Narrow-phone (320 px) check of the raised Home tape and five tab labels | 29 after-build | Optional; join I-143. |
 | I-150 | Check the floating "Take a closer look" chip never covers the raised Home tab | 29 after-build | Optional. |
 | I-151 | Check the pen underline and tape are clear with the journal look off (Plain mode) | 29 after-build | Pairs with I-135. |
@@ -139,13 +132,11 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | I-153 | Make the "rested" sage wash a little stronger on the paper | 28 after-build | Light on paper; check on a real phone first (join I-143). Optional. |
 | I-168 | Draw the date and time boxes by hand (calendar and clock pickers) | 32 after-build | Range choices and text boxes are already hand-drawn. Keep 44 px targets and the native picker. |
 | I-169 | Play the "+ log" draw-in once per session or day, not on every screen open | 32 after-build | Optional; only if it gets tiring. Check on a real phone (I-143). |
-| I-166 | One shared "hand-drawn part" file (check, select, input looks) so new screens stay in the journal style | 32 opening | Optional; keeps I-164 from drifting. |
+| I-166 | One shared "hand-drawn part" file (check, select, input looks) so new screens stay in the journal style | 32 opening | Optional; keeps I-164 from drifting. (Merged I-176 into this row, 8 Dec: includes I-176 tapeLook, sticky and label looks.) |
 | I-167 | Quiet pen-scribble when a checkbox is ticked | 32 opening | Optional; Reduce Motion respected. |
-| I-172 | Keep a big pop-up only for the day's goal; ordinary water pours stay small in the tile | 34 opening | Optional; follows from pouring in place. |
 | I-173 | Same in-place idea for protein: shaker shakes on the page after the food sheet closes | 34 opening | Optional; protein pop-up unchanged in 34. |
 | I-174 | Faint "+8 fl oz" flash by the water tile on each tap | 34 opening | Optional; helps count fast taps. |
 | I-175 | Check on a real iPhone that the water pour feels instant (150 ms hold) and never flickers on fast taps | 34 after-build | Optional; pair with the I-143 phone check. |
-| I-176 | One shared "hand" helper file for tapeLook, sticky look and label look (one hash, one test) | 35 opening | Optional; keeps the looks from drifting. |
 | I-177 | Dev-only sample page showing every tape, sticky and label look side by side, to check contrast | 35 opening | Optional; never shown in the app's menus. |
 | I-171 | Remove the unused realistic shaker and glass variants now the pop-ups use the pen look | 33 opening, 33 after-build | Cleanup only; check nothing else still uses them first. |
 | I-178 | Vary the milestone stamp's tilt and ink by milestone kind (weight, injections, streaks) | 35 after-build | Optional; repeat pop-ups would not look identical. |
@@ -153,7 +144,6 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | I-180 | Touch the dotted forecast to read "If this pace continued: about 168 lb around mid-January" | 36 opening | Facts only, same touch rule as chart details; also a screen-reader route. Optional. |
 | I-181 | "Show trend forecast" on/off switch in Settings (goal estimate and dotted line together) | 36 opening, 36 after-build | Some people find predictions stressful; on by default, stored on the phone. Optional. Also helps if the far-goal line feels blunt (I-183). |
 | I-183 | Soften the "more than a year away" goal line when the goal is far (e.g. add the pace it is based on, or show it quieter) | 36 after-build | Seen in screenshots with the sample goal. No advice or target wording. Optional. |
-| I-184 | Work out the goal date from the trend's value today, not from the last weigh-in | 37 after-build | Known from review: an old last weigh-in makes the goal date slightly optimistic. |
 | I-187 | Add a small "4 weeks ahead" label at the end of the dotted forecast on 30d, 90d and All, so the shorter reach is clear | 38 after-build | Facts only. Optional. |
 | I-185 | Look at the wide early band (3 to 4 weigh-ins) on a real phone with real data | 37 after-build | Check it reads as a loose guess, not a broken chart. Join the I-143 phone check. |
 | I-188 | Keep dose-change marks that fall before the first weigh-in in range visible (e.g. a small "earlier dose change" note at the left edge) | 39 after-build | Known from 39: those marks now drop out of view. Facts only. Optional. |
@@ -167,11 +157,10 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | I-210 | Check with VoiceOver that the hidden link over the protein numbers is not read twice | 43 after-build (review) | The link is doubled so Undo stays outside a link. Join I-143. |
 | I-211 | Real-phone look at the new Home: green and red on paper, 128 px shaker and glass, "+ N g" and "log food" tap sizes | 43 after-build | Join the I-143 phone check. |
 | I-213 | Settings line "Food data on this phone: N MB" with a Clear button | 44 opening, 44 after-build | Pieces are cached for offline use (up to 4,000 files); owner should see and control the storage. Pairs with I-217. |
-| I-214 | After a barcode miss in USDA and Open Food Facts, offer "Add to My Foods" with the barcode filled in | 44 opening, 44 after-build | Pairs with I-202. Not built in 44. |
 | I-217 | Version the branded-pieces cache name (release id) and delete the old cache on update | 44 after-build (review) | Old-release files linger until evicted. Quick win. |
 | I-218 | Typing "cho..." fetches the 6 MB "cho" piece before a smaller second word: wait a moment after the last keystroke, or prefer the longest word | 44 after-build (review) | Quick win; saves mobile data. |
 | I-219 | Some USDA drinks are listed in grams (e.g. Fairlife 240 g): show ml when the label gives ml | 44 after-build (review) | No ml-to-g guessing; check the label unit field. |
-| I-221 | Add a warn-only `npm audit` step to the deploy workflow so security alerts show before Dependabot raises them | 45 opening | Build-time only, $0. Warn, never block a deploy. Still open after change 45. |
+| I-221 | Add a warn-only `npm audit` step to the deploy workflow so security alerts show before Dependabot raises them | 45 opening | Build-time only, $0. Warn, never block a deploy. Still open after change 45. Owner chose this over failing the build (I-101), 8 Dec. |
 | I-222 | Connect food to symptoms: show what you ate in the day or two before a symptom, so you can spot your own patterns (for example, nausea after fatty meals) | Owner, 6 Dec 2026 | Your idea. Facts from your own logs only, worded as "logged together", never as a cause or advice. Pairs with I-38 (Insights). |
 | I-226 | Keep what you typed when "More" opens Settings (for example open the food note in a small pop-up, or keep the sheet's draft and return to it) | 46 after-build | Today the sheet closes and typed values are lost. Owner chose Settings over a pop-up, so only if it bites. |
 | I-227 | Add a test for the 4-second brand-food wait (pull the wait rule into a small function and test it: waiting, gave up, failed, offline) | 46 after-build | Skipped in the build to keep it small; it is the trickiest part of `FoodSheet.tsx`, only checked by hand. |
@@ -305,6 +294,8 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | D-101 | Easier-to-find "log food" on Food: a taped butter-yellow sticky note "+ log food" right of the protein shaker (under the date when there is no profile), opens the same sheet for the day shown; bottom button kept beside "my foods" | 47 opening, Owner idea 6 Dec | Change 47 — live (PR #57). |
 | D-102 | 7-day weight graph shows a number only at the first and last weigh-in, numbers only (no weekday), each placed in the emptiest nearby spot; other dots bare, tapping still shows every value | 48 opening, Owner request 6 Dec | Change 48 — live (PR #58). |
 | D-103 | Home: weight lost since start moved beside the weight in a pen-drawn ring (green loss, red gain, pen for same as start), weight at 60 px, "this week" kept below; ring drops below on small phones | 49 opening, Owner request 6 Dec | Change 49 — live (PR #59). |
+| D-104 | Trim the dense footnote under the map (was I-10) | 04d after-build | Done in D-71 (clearer tucked-away note); confirmed by owner 8 Dec. |
+| D-105 | Work out the goal date from the trend's value today, not from the last weigh-in (was I-184) | 37 after-build | Done in change 37 follow-up (D-82); confirmed by owner 8 Dec. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
@@ -360,6 +351,10 @@ _Last updated: 6 Dec 2026 (Home weight lost ring, live) · Totals: 💡 185 · �
 | S-47 | Home weight option A: since-start number beside the weight, no ring | 49 opening | Owner decision, 6 Dec: chose D (ring) instead |
 | S-48 | Home weight option B: both change lines stacked beside the weight | 49 opening | Owner decision, 6 Dec: too crowded; "this week" stays below |
 | S-49 | Shrink the weight and ring to fit on small phones | 49 closing | Owner decision, 6 Dec: the ring drops below instead (option C as the fallback, not a separate option) |
+| S-50 | Keep a big pop-up only for the day's goal; ordinary water pours stay small in the tile (was I-172) | PM review 8 Dec (owner) | Owner decision, 8 Dec: pouring water in place with no pop-up (D-79) covers it |
+| S-51 | Tiny ripple only (no full pour) for rapid repeat quick-adds (was I-96) | PM review 8 Dec (owner) | Owner decision, 8 Dec: no water pop-up any more (D-79) |
+| S-52 | Merged duplicates: I-29 into I-77, I-80 into I-135, I-176 into I-166, I-214 into I-202, I-59 into I-143, I-41 into I-40 | PM review 8 Dec (owner) | Owner decision, 8 Dec: same ideas kept in the surviving rows |
+| S-53 | Check that fails if `npm audit --omit=dev` finds anything (was I-101) | 19 opening, 19 after-build | Owner decision, 8 Dec: warn only (I-221), never block a deploy |
 
 ---
 

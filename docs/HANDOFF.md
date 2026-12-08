@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (currently 51 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-247, D-103 and S-49, and the notepad lists 185 open, 103 done, 49 skipped.
+Numbering: workflow and ideas files use the next number (currently 51 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-247, D-105 and S-53, and the notepad lists 174 open, 105 done, 53 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -169,7 +169,8 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - `Home.tsx` `WeightTile`: the weight (60 px) and `SinceStartCircle` (since-start change in a tilted CSS-oval ring, colour by direction) share one wrapping row; the ring drops below on narrow phones. `ChangeLine` now only draws the small "this week" line. Live (PR #59, merged 2026-12-06).
 
 ### Change 50 (project manager agent)
-- `.claude/agents/project-manager.md` (Haiku; Sonnet only if reports show weak bundling): reads NOTEPAD once, greps workflow `Status:` lines, 3 self-questioning rounds, writes `docs/pm/YYYY-MM-DD.md` only. Runs on request; offer one about every 10 changes (last run: change 50). "Stuck" = Draft over 7 days, or Built/Approved with no Done row. Its first report found many old workflow Status lines never updated to Live. Main session turns proposals into question cards and applies only approved ones (then republishes the notepad page).
+- `.claude/agents/project-manager.md` (Haiku; Sonnet only if reports show weak bundling): reads NOTEPAD once, greps workflow `Status:` lines, 3 self-questioning rounds, writes `docs/pm/YYYY-MM-DD.md` only. Runs on request; offer one about every 10 changes (last run: change 50). "Stuck" = Draft over 7 days, or Built/Approved with no Done row. Its first report (`docs/pm/2026-12-08.md`) found 52 old workflow Status lines never set to Live; the owner approved a tidy-up (all now Live except 06, paused). Owner approved its 10 proposals on 8 Dec (2 skips, 2 marked done, 6 merges, I-14/I-15 unblocked, I-221 warn-only over I-101, Top 5 as the work queue).
+- **Work queue (owner, 8 Dec):** 1) I-143 real-iPhone check (owner); 2) I-54 + I-66 + I-122 backup visibility; 3) I-129 + I-130 + I-192 dates on dose labels; 4) I-213 + I-217 + I-218 food-data saving; 5) I-01 tap a symptom day square. Each still goes through steps 0–9 when the owner asks. Main session turns proposals into question cards and applies only approved ones (then republishes the notepad page).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.
