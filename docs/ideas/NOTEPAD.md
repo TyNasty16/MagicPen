@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 8 Dec 2026 (project manager agent, built) · Totals: 💡 177 · ✅ 106 · ⏭️ 55_
+_Last updated: 9 Dec 2026 (frame guard, built) · Totals: 💡 180 · ✅ 107 · ⏭️ 58_
 
 ---
 
@@ -185,6 +185,9 @@ _Last updated: 8 Dec 2026 (project manager agent, built) · Totals: 💡 177 · 
 | I-248 | Run the project manager once more with the new length caps to check the report fits (first trial ran 1076 words) | 50 after-build | Do at the next ~10-change review. |
 | I-249 | Switch the project manager from Haiku to Sonnet if its bundling looks weak | 50 after-build | Decide after reading the second report. |
 | I-250 | A tiny script that counts the rows so the NOTEPAD totals line never drifts | 50 after-build | Optional; totals are hand-kept today. |
+| I-251 | Load the app code only after the frame check passes (lazy-load), so a framed page never runs app startup code at all | 51 after-build | Not needed today (startup imports are side-effect free, noted in a comment). Worth it if startup code ever grows. |
+| I-252 | If hosting ever moves to Cloudflare Pages, replace the script frame guard with a real `frame-ancestors` header (`_headers` file) | 51 after-build | Only if the repo must go private or hosting changes (see S-57). Removes the need for the script check. |
+| I-253 | Owner check: the installed home-screen app opens normally and a normal tab looks unchanged after the frame guard | 51 after-build | Scripted check covered tab and iframe only. Join the I-143 phone check. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -300,6 +303,7 @@ _Last updated: 8 Dec 2026 (project manager agent, built) · Totals: 💡 177 · 
 | D-104 | Trim the dense footnote under the map (was I-10) | 04d after-build | Done in D-71 (clearer tucked-away note); confirmed by owner 8 Dec. |
 | D-105 | Work out the goal date from the trend's value today, not from the last weigh-in (was I-184) | 37 after-build | Done in change 37 follow-up (D-82); confirmed by owner 8 Dec. |
 | D-106 | Project manager agent: reviews open, started, skipped and closed work, questions itself up to 3 rounds, writes one dated report (report only) | 50 opening, Owner request 8 Dec | Change 50 — built; not app code, nothing to put online beyond docs. |
+| D-107 | Frame guard: Steady refuses to show inside another site's page and shows a short calm note with a link that opens it in its own tab (option B, was the I-68 gap) | 51 opening, Owner decision 9 Dec | Change 51 — built, not yet online (commit 4df0a81). Link only; note wording as drafted. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
@@ -361,6 +365,9 @@ _Last updated: 8 Dec 2026 (project manager agent, built) · Totals: 💡 177 · 
 | S-53 | Check that fails if `npm audit --omit=dev` finds anything (was I-101) | 19 opening, 19 after-build | Owner decision, 8 Dec: warn only (I-221), never block a deploy |
 | S-54 | Let the project manager edit NOTEPAD itself (option B) | 50 opening | Not taken: risks a wrong skip; the owner approves each change by question card |
 | S-55 | Run the project manager automatically (every ~10 changes, or at every closing pass) | 50 opening | Not taken: owner decision, runs on request; main session only offers a review about every 10 changes |
+| S-56 | A: stay on GitHub Pages and do nothing about framing | 51 opening | Owner decision, 9 Dec: chose B (frame guard) instead |
+| S-57 | C: move hosting to Cloudflare Pages (real headers, private repo possible) | 51 opening | Owner decision, 9 Dec: stay on GitHub Pages. Reasons: data would have to move (IndexedDB is per address), Dropbox console change, new base path. Revisit if the repo must go private. |
+| S-58 | Automatic break-out of the frame (replace the top page's address) | 51 opening, 51 workflow | Owner decision, 9 Dec: link only. Technical too: blocked across sites. |
 
 ---
 

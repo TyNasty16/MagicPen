@@ -38,3 +38,19 @@
 - Owner decision needed on hosting and the product rules. Do not move silently.
 - No medical wording is involved.
 - Test the Dropbox sign-in on the new address before retiring the old one.
+
+## Owner decisions — 2026-12-09
+- Option B: stay on GitHub Pages and add a frame guard (change 51, workflow `docs/workflows/51-frame-guard.md`).
+- Link only, no automatic break-out. Note wording as drafted.
+- A (do nothing) and C (Cloudflare Pages) not taken; C revisited only if the repo must go private.
+
+## After-build ideas — 2026-12-09
+
+**What landed:** Steady now shows only a calm note and a link when opened inside another page (commit 4df0a81, not yet online).
+
+**Quick wins / follow-ups (max 3):**
+1. Lazy-load the app after the check passes, so a framed page never runs startup code. Not needed while startup imports stay side-effect free.
+2. If hosting ever moves to Cloudflare, a real `frame-ancestors` header can replace this script check.
+3. Owner check on the phone: the installed home-screen app and a normal tab open as before (scripted check only covered tab and iframe).
+
+**Anything that felt off:** Nothing in the result. One limit to remember: the guard works only while scripts run, which is always true for this app.
