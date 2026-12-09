@@ -1,5 +1,5 @@
 # Workflow 51 — Frame guard (clickjacking)
-Status: Draft
+Status: Built (2026-12-09)
 Milestone: Post-plan security (owner request, not in PLAN.md §5)
 
 ## Ideas considered
@@ -48,7 +48,7 @@ Stop another website from showing Steady inside a frame (clickjacking), because 
 
 ## Review checkpoints
 - Token Steward: done 2026-12-09, go with trims (scripted framed check instead of by hand, one test run, diff-only review, no re-reading the ideas file)
-- Code Reviewer: before commit
+- Code Reviewer: done 2026-12-09, no bugs; 2 small fixes applied
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
@@ -63,4 +63,10 @@ Stop another website from showing Steady inside a frame (clickjacking), because 
 - Does the note's wording suit you? (yes / change)
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-09. Link only; note wording as drafted.
+
+## Build notes
+- `src/lib/frameGuard.ts` (`isFramed`, note and link text) with 3 tests; `main.tsx` checks first and, when framed, shows only the note and a link (own address without query or hash, new tab) — no service worker, no tip, no app. `csp.ts` comment updated.
+- Scripted check on the production build: a normal tab shows the app; inside another site's iframe only the note and link appear (`docs/ideas/mockups/51-framed.png`).
+- Code review: no bugs. Applied: link drops query and hash; a comment that startup imports must stay free of side effects. Not done: lazy-loading the app after the check (imports are side-effect free today).
+- Checks: `tsc` clean, 544 tests pass.
