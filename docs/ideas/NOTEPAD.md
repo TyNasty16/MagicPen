@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 10 Dec 2026 (change 54 opening) · Totals: 💡 194 · ✅ 107 · ⏭️ 58_
+_Last updated: 10 Dec 2026 (change 54 tabled) · Totals: 💡 194 · ✅ 107 · ⏭️ 58_
 
 ---
 

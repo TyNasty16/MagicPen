@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (54 is in progress, food by symptom; 52 and 53 were tabled before building). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-267, D-107 and S-58, and the notepad lists 194 open, 107 done, 58 skipped.
+Numbering: workflow and ideas files use the next number (currently 55 is next; 52, 53 and 54 were tabled before building). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-267, D-107 and S-58, and the notepad lists 194 open, 107 done, 58 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -202,3 +202,6 @@ There are about 140 open items. Ask the owner which to take next; do not start f
 
 ## Change 53 — own food photo inventory (tabled 2026-12-10)
 - Owner asked about a running list of foods and photos that the app learns from. Opening ideas only (`docs/ideas/53-own-food-photo-inventory.md`); owner tabled it at the direction card. Rows I-259 to I-262.
+
+## Change 54 — food by symptom (tabled 2026-12-10)
+- Owner asked for food recommendations based on symptoms. Opening ideas only (`docs/ideas/54-food-by-symptom.md`): app-made advice conflicts with logs-only; Wegovy nausea already shows a sourced eating tip (`src/lib/sideEffectText.ts`). Owner tabled it at the direction card. Rows I-263 to I-267.
