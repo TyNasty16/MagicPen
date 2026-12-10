@@ -1,5 +1,5 @@
 # Workflow 13 — Dependabot: small npm updates only
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: None (maintenance change after milestone 7, outside PLAN.md §5; owner request "close 16 and set it up")
 
 ## Ideas considered

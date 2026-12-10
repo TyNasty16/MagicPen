@@ -1,5 +1,5 @@
 # Workflow 04c — Symptom map
-Status: Built — superseded in part by 04d (3-day view removed)
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — superseded in part by 04d (3-day view removed)
 Milestone: Improvement to Milestone 4 (owner request)
 
 ## Goal

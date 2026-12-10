@@ -1,5 +1,5 @@
 # Workflow 49 — Home: weight lost beside the weight
-Status: Built (2026-12-06)
+Status: Live (2026-12-06, PR #59)
 Milestone: Post-plan polish (owner request, not in PLAN.md §5), Home screen (small UI change)
 
 ## Ideas considered

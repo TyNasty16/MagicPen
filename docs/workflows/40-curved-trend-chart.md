@@ -1,5 +1,5 @@
 # Workflow 40 — Curved trend chart
-Status: Built, awaiting owner review (2026-12-04)
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built, awaiting owner review (2026-12-04)
 Milestone: Post-plan polish, weight chart only
 
 ## Ideas considered

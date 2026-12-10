@@ -1,5 +1,5 @@
 # Workflow 23 — Undo water and visit reminder
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Follow-up to milestone 5 (Water, food and appointments), after workflow 22
 
 ## Ideas considered

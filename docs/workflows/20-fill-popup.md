@@ -1,5 +1,5 @@
 # Workflow 20 — Fill pop-up for protein and water
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Post-plan add-on (not in PLAN.md §5). Builds on workflows 16, 17 and 18 (built) and the milestone pop-up (workflow 12).
 
 ## Ideas considered

@@ -1,5 +1,5 @@
 # Workflow 25 — Trend line on the Home weight chart
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Post-plan tweak to 3 — Weight & measurements + charts (PLAN.md §5)
 
 ## Goal

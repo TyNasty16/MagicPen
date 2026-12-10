@@ -1,5 +1,5 @@
 # Workflow 16 — Protein shaker on Home
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Post-plan add-on (not in PLAN.md §5). Builds on workflow 15 (not yet merged). Uses only food totals already stored.
 
 ## Owner answers (2026-11-28)

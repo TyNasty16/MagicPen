@@ -1,5 +1,5 @@
 # Workflow 17 — Water glass on Home
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Post-plan add-on (not in PLAN.md §5). Same pattern as workflow 16 (built). Uses only water totals already stored.
 
 ## Ideas considered

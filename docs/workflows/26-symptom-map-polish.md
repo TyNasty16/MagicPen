@@ -1,5 +1,5 @@
 # Workflow 26 — Symptom map polish
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Follow-up to workflows 04c/04d (symptom map and drill-down)
 
 ## Ideas considered

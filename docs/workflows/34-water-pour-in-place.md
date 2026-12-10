@@ -1,5 +1,5 @@
 # Workflow 34 — Water pours in place
-Status: Approved (owner, 2026-12-02: "Option 2 approved")
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Approved (owner, 2026-12-02: "Option 2 approved")
 Milestone: Post-plan polish (follows workflows 20 and 33)
 
 ## Ideas considered

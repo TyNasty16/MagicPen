@@ -1,5 +1,5 @@
 # Workflow 01b — Dashboard & Warm Sand Design Refresh
-Status: Built — 2026-11-25
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-25
 Milestone: Design refresh between milestones 1 and 2
 
 ## Goal

@@ -1,5 +1,5 @@
 # Workflow 38 — Forecast follows the date range
-Status: Approved (owner, 2026-12-04, with a cap: "Let's cap it at 4 weeks")
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Approved (owner, 2026-12-04, with a cap: "Let's cap it at 4 weeks")
 Milestone: Post-plan polish (follows workflows 36 and 37)
 
 ## Ideas considered

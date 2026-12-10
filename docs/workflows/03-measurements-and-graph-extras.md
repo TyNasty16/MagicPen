@@ -1,5 +1,5 @@
 # Workflow 03 — Measurements and graph extras
-Status: Built — 2026-11-25
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built — 2026-11-25
 Milestone: 3 — Weight & measurements + charts (PLAN.md §5), plus graph extras deferred from Milestone 2
 
 ## Goal

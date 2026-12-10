@@ -1,5 +1,5 @@
 # Workflow 32 — Hand-drawn controls
-Status: Approved (owner, 2026-12-02)
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Approved (owner, 2026-12-02)
 Milestone: Post-plan polish, look only (follows workflow 31 polish)
 
 ## Ideas considered

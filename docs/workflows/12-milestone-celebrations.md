@@ -1,5 +1,5 @@
 # Workflow 12 — Milestone celebrations
-Status: Built
+Status: Live (on main; status tidied 2026-12-08 after project review) — was: Built
 Milestone: Post-plan add-on (not in PLAN.md §5), owner idea I-63. Needs only data already stored.
 
 ## Owner decisions at approval (2026-11-27) — these override anything below
