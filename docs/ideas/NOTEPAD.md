@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 10 Dec 2026 (change 52 tabled) · Totals: 💡 185 · ✅ 107 · ⏭️ 58_
+_Last updated: 10 Dec 2026 (change 53 opening ideas) · Totals: 💡 189 · ✅ 107 · ⏭️ 58_
 
 ---
 
@@ -193,6 +193,10 @@ _Last updated: 10 Dec 2026 (change 52 tabled) · Totals: 💡 185 · ✅ 107 · 
 | I-256 | On-device dish recognizer (Food-101-style) suggesting foods from a plate photo | 52 opening | Large download, ~100 dishes, no portion size. Chosen and planned as change 52 (approved 10 Dec), then tabled by you the same day: the model is MIT, but its Food-101 training photos allow only scientific fair use. Plan kept in `docs/workflows/52-plate-photo-dish-guesser.md`. |
 | I-257 | "Same plate as last time" copy button for repeat meals | 52 opening | Cheap alternative to recognition. |
 | I-258 | Revisit plate recognition with Apple on-device tools in the App Store version | 52 opening | Not now. Cloud AI vision rejected unless owner changes the privacy rule. |
+| I-259 | "Looks like your usual" - the phone keeps a small numeric fingerprint of each photo-logged food and suggests your own closest past foods for a new photo | 53 opening | Personal, on-phone, you confirm. Needs a general image model; licence check first. Recommended after I-257 and I-254. |
+| I-260 | Shared photo pool across many users that a model learns from | 53 opening | Needs server, accounts, storage, moderation, uploader consent. Breaks the on-phone, $0 and no-third-party rules; a different product. Not recommended. |
+| I-261 | Include the food fingerprints (not photos) in the encrypted Dropbox backup | 53 opening | Needs an owner rule decision. Safer default: fingerprints rebuild from new photos; phone storage can be wiped by iPhone Safari. |
+| I-262 | Colour/thumbnail matching with no AI model as a cheap version of I-259 | 53 opening | No licence issue, tiny, but weak. Only worth it if the model licence check fails. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
