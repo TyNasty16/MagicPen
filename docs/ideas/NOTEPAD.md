@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 10 Dec 2026 (change 53 tabled) · Totals: 💡 189 · ✅ 107 · ⏭️ 58_
+_Last updated: 10 Dec 2026 (change 54 opening) · Totals: 💡 194 · ✅ 107 · ⏭️ 58_
 
 ---
 
@@ -197,6 +197,11 @@ _Last updated: 10 Dec 2026 (change 53 tabled) · Totals: 💡 189 · ✅ 107 · 
 | I-260 | Shared photo pool across many users that a model learns from | 53 opening | Needs server, accounts, storage, moderation, uploader consent. Breaks the on-phone, $0 and no-third-party rules; a different product. Not recommended. |
 | I-261 | Include the food fingerprints (not photos) in the encrypted Dropbox backup | 53 opening | Needs an owner rule decision. Safer default: fingerprints rebuild from new photos; phone storage can be wiped by iPhone Safari. |
 | I-262 | Colour/thumbnail matching with no AI model as a cheap version of I-259 | 53 opening | No licence issue, tiny, but weak. Only worth it if the model licence check fails. |
+| I-263 | Sourced eating tips beside more symptoms (constipation, heartburn...) and for Ozempic, quoted from official text | 54 opening | Recommended first step for the food-by-symptom request. Nausea (Wegovy) already has one. Needs sourced wording. |
+| I-264 | Doctor report note pairing symptoms with nearby logged foods, for the care team to read | 54 opening | Facts only, minimum-data rule. Uses I-222 data. |
+| I-265 | "Sat well / didn't" tags on foods and a "sat well" list from low-symptom days | 54 opening | Facts from your logs; watch it does not steer toward eating less. |
+| I-266 | App-made personal food recommendations by symptom | 54 opening | Not advised: dietary advice, conflicts with logs-only. Only if you change the rule. |
+| I-267 | "Not eating much today?" line on symptom logs pointing to your care team | 54 opening | GLP-1 users can under-eat. Needs sourced wording. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
