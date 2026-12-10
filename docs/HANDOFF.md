@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (currently 53 is in progress (opening ideas written); 52 was tabled before building). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-262, D-107 and S-58, and the notepad lists 189 open, 107 done, 58 skipped.
+Numbering: workflow and ideas files use the next number (currently 54 is next; 52 and 53 were tabled before building). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-262, D-107 and S-58, and the notepad lists 189 open, 107 done, 58 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -199,3 +199,6 @@ There are about 140 open items. Ask the owner which to take next; do not start f
 
 ## Change 52 — plate photo dish guesser (tabled 2026-12-10)
 - Owner asked for protein from a plate photo; chose an on-phone dish guesser ($0, photo stays on the phone). Plan approved, then tabled at the licence check: the model is MIT, but Food-101's photos allow only scientific fair use. Nothing built. Revisit options: I-254 (photo with the meal), I-255 (label reader), I-256 (this plan), I-258 (App Store). huggingface.co and data.vision.ee.ethz.ch were added to the environment's allowed hosts for the check.
+
+## Change 53 — own food photo inventory (tabled 2026-12-10)
+- Owner asked about a running list of foods and photos that the app learns from. Opening ideas only (`docs/ideas/53-own-food-photo-inventory.md`); owner tabled it at the direction card. Rows I-259 to I-262.
