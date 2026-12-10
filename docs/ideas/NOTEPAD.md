@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 10 Dec 2026 (change 52 opening) · Totals: 💡 185 · ✅ 107 · ⏭️ 58_
+_Last updated: 10 Dec 2026 (change 52 tabled) · Totals: 💡 185 · ✅ 107 · ⏭️ 58_
 
 ---
 
@@ -190,7 +190,7 @@ _Last updated: 10 Dec 2026 (change 52 opening) · Totals: 💡 185 · ✅ 107 ·
 | I-253 | Owner check: the installed home-screen app opens normally and a normal tab looks unchanged after the frame guard | 51 after-build | Scripted check covered tab and iframe only. Join the I-143 phone check. |
 | I-254 | Photo-assisted logging: keep a plate photo with the meal on the phone only (not in backups or reports), then pick foods from search | 52 opening | Recommended first step for the plate-photo request. Needs a photo size cap. |
 | I-255 | Nutrition label photo reader (on-device text reading) that fills protein, calories etc. to confirm and save into My Foods | 52 opening | Follow-up to I-254. Always confirm; a few MB lazy-loaded. |
-| I-256 | On-device dish recognizer (Food-101-style) suggesting foods from a plate photo | 52 opening | Large download, ~100 dishes, no portion size. Only if owner still wants guessing. |
+| I-256 | On-device dish recognizer (Food-101-style) suggesting foods from a plate photo | 52 opening | Large download, ~100 dishes, no portion size. Chosen and planned as change 52 (approved 10 Dec), then tabled by you the same day: the model is MIT, but its Food-101 training photos allow only scientific fair use. Plan kept in `docs/workflows/52-plate-photo-dish-guesser.md`. |
 | I-257 | "Same plate as last time" copy button for repeat meals | 52 opening | Cheap alternative to recognition. |
 | I-258 | Revisit plate recognition with Apple on-device tools in the App Store version | 52 opening | Not now. Cloud AI vision rejected unless owner changes the privacy rule. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |

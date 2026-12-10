@@ -1,5 +1,5 @@
 # Workflow 52 — Plate photo dish guesser
-Status: Approved (2026-12-10)
+Status: Tabled (2026-12-10) — approved, then tabled by the owner after the licence check came back unclear; nothing built
 Milestone: Post-plan feature (owner request, not in PLAN.md §5)
 
 ## Ideas considered
