@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 9 Dec 2026 (frame guard, built) · Totals: 💡 180 · ✅ 107 · ⏭️ 58_
+_Last updated: 10 Dec 2026 (change 52 opening) · Totals: 💡 185 · ✅ 107 · ⏭️ 58_
 
 ---
 
@@ -188,6 +188,11 @@ _Last updated: 9 Dec 2026 (frame guard, built) · Totals: 💡 180 · ✅ 107 ·
 | I-251 | Load the app code only after the frame check passes (lazy-load), so a framed page never runs app startup code at all | 51 after-build | Not needed today (startup imports are side-effect free, noted in a comment). Worth it if startup code ever grows. |
 | I-252 | If hosting ever moves to Cloudflare Pages, replace the script frame guard with a real `frame-ancestors` header (`_headers` file) | 51 after-build | Only if the repo must go private or hosting changes (see S-57). Removes the need for the script check. |
 | I-253 | Owner check: the installed home-screen app opens normally and a normal tab looks unchanged after the frame guard | 51 after-build | Scripted check covered tab and iframe only. Join the I-143 phone check. |
+| I-254 | Photo-assisted logging: keep a plate photo with the meal on the phone only (not in backups or reports), then pick foods from search | 52 opening | Recommended first step for the plate-photo request. Needs a photo size cap. |
+| I-255 | Nutrition label photo reader (on-device text reading) that fills protein, calories etc. to confirm and save into My Foods | 52 opening | Follow-up to I-254. Always confirm; a few MB lazy-loaded. |
+| I-256 | On-device dish recognizer (Food-101-style) suggesting foods from a plate photo | 52 opening | Large download, ~100 dishes, no portion size. Only if owner still wants guessing. |
+| I-257 | "Same plate as last time" copy button for repeat meals | 52 opening | Cheap alternative to recognition. |
+| I-258 | Revisit plate recognition with Apple on-device tools in the App Store version | 52 opening | Not now. Cloud AI vision rejected unless owner changes the privacy rule. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
