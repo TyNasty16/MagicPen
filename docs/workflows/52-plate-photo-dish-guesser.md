@@ -1,5 +1,5 @@
 # Workflow 52 — Plate photo dish guesser
-Status: Draft
+Status: Approved (2026-12-10)
 Milestone: Post-plan feature (owner request, not in PLAN.md §5)
 
 ## Ideas considered
@@ -32,6 +32,11 @@ Take a photo of a plate; a model on the phone suggests up to 3 dishes; the owner
 7. `src/components/PlatePhoto.tsx`: capture, one-time "about 20 MB download, Wi-Fi advised" note, progress, result card, error states (offline on first use, camera denied, model failed). Wire into `FoodSheet.tsx`. Wording as written: "Looks like", "check this", never "is"; no advice text.
 8. Run `tsc` and `npm test` once after the last edit; production build check of CSP, cache and sizes.
 9. Code Reviewer (sonnet) on the diff; no other build subagents. Real-phone check by the owner after it is online (join I-143).
+
+## Licence check result (step 1, 2026-12-10)
+- Model (`LeooNic/food-101-classifier` Space, `models/efficientnet_b0_food101.onnx`, 15.77 MB): declared `license: mit`.
+- Training data (Food-101, ETH Zurich): Hugging Face lists `license: unknown`; its agreement says the images belong to Foodspotting users and "any use beyond scientific fair use must be negotiated with the respective picture owners".
+- No images would ship, only the trained weights. Whether the dataset terms reach the weights is not settled. Verdict: **unclear** → stopped and asked the owner, as agreed.
 
 ## Acceptance criteria
 - First tap on Photo shows the download note; after that the guess works with no connection.
@@ -79,4 +84,4 @@ You tap a new "Photo" button when logging food and take a picture of your plate.
 4. Show the Photo button always, or only after you opt in on first use? (always / opt-in)
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-10. Answers: model file kept in the repo (yes, implied by approval); 1-in-6 with "check this" accepted; licence unclear → stop and ask; Photo button always shown, first tap explains the download and limits.
