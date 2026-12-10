@@ -173,7 +173,7 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - **Work queue (owner, 8 Dec):** 1) I-143 real-iPhone check (owner); 2) I-54 + I-66 + I-122 backup visibility; 3) I-129 + I-130 + I-192 dates on dose labels; 4) I-213 + I-217 + I-218 food-data saving; 5) I-01 tap a symptom day square. Each still goes through steps 0–9 when the owner asks. Main session turns proposals into question cards and applies only approved ones (then republishes the notepad page).
 
 ### Change 51 (frame guard; Cloudflare compared)
-- Owner compared Cloudflare Pages with GitHub Pages (`docs/ideas/51-cloudflare-compare.md`) and chose to stay. `src/lib/frameGuard.ts` + `main.tsx`: when Steady is inside another site's frame it shows only a note and a link (covers frame-ancestors, which a meta CSP can't). Startup imports must stay side-effect free. Built, not yet online.
+- Owner compared Cloudflare Pages with GitHub Pages (`docs/ideas/51-cloudflare-compare.md`) and chose to stay. `src/lib/frameGuard.ts` + `main.tsx`: when Steady is inside another site's frame it shows only a note and a link (covers frame-ancestors, which a meta CSP can't). Startup imports must stay side-effect free. Live (PR #60, 10 Dec).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.

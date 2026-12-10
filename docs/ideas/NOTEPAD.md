@@ -302,8 +302,8 @@ _Last updated: 9 Dec 2026 (frame guard, built) · Totals: 💡 180 · ✅ 107 ·
 | D-103 | Home: weight lost since start moved beside the weight in a pen-drawn ring (green loss, red gain, pen for same as start), weight at 60 px, "this week" kept below; ring drops below on small phones | 49 opening, Owner request 6 Dec | Change 49 — live (PR #59). |
 | D-104 | Trim the dense footnote under the map (was I-10) | 04d after-build | Done in D-71 (clearer tucked-away note); confirmed by owner 8 Dec. |
 | D-105 | Work out the goal date from the trend's value today, not from the last weigh-in (was I-184) | 37 after-build | Done in change 37 follow-up (D-82); confirmed by owner 8 Dec. |
-| D-106 | Project manager agent: reviews open, started, skipped and closed work, questions itself up to 3 rounds, writes one dated report (report only) | 50 opening, Owner request 8 Dec | Change 50 — built; not app code, nothing to put online beyond docs. |
-| D-107 | Frame guard: Steady refuses to show inside another site's page and shows a short calm note with a link that opens it in its own tab (option B, was the I-68 gap) | 51 opening, Owner decision 9 Dec | Change 51 — built, not yet online (commit 4df0a81). Link only; note wording as drafted. |
+| D-106 | Project manager agent: reviews open, started, skipped and closed work, questions itself up to 3 rounds, writes one dated report (report only) | 50 opening, Owner request 8 Dec | Change 50 — live (on main via PR #60, 10 Dec); not app code. |
+| D-107 | Frame guard: Steady refuses to show inside another site's page and shows a short calm note with a link that opens it in its own tab (option B, was the I-68 gap) | 51 opening, Owner decision 9 Dec | Change 51 — live (PR #60, 10 Dec). Link only; note wording as drafted. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped

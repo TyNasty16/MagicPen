@@ -1,5 +1,5 @@
 # Workflow 51 — Frame guard (clickjacking)
-Status: Built (2026-12-09)
+Status: Live (on main via PR #60, 2026-12-10)
 Milestone: Post-plan security (owner request, not in PLAN.md §5)
 
 ## Ideas considered
