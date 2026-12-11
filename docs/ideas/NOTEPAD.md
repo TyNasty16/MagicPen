@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 11 Dec 2026 (change 55 opening) · Totals: 💡 198 · ✅ 107 · ⏭️ 58_
+_Last updated: 11 Dec 2026 (change 55 after-build) · Totals: 💡 199 · ✅ 109 · ⏭️ 58_
 
 ---
 
@@ -124,7 +124,7 @@ _Last updated: 11 Dec 2026 (change 55 opening) · Totals: 💡 198 · ✅ 107 ·
 | I-146 | Tiny "today's protein" number under the Food tab label | 29 opening | Facts only, no target colour. Optional. |
 | I-147 | Show your name as a small line on the menu's Profile row | 29 opening | Optional. |
 | I-148 | Let the ☰ menu open from Food and Body too, so Profile is not Home-only | 29 opening, 29 after-build | Optional; menu is Home-only today. |
-| I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build, 29 after-build, 44 after-build | Join the I-59 check list. (44: first branded search on mobile data, repeat search offline, barcode scan via USDA.) (Merged I-59 into this row, 8 Dec: includes the I-59 list: Calendar in the Share sheet for .ics, Dropbox sign-in, Back up now and Restore, barcode scan, photo pick, report share, Home Screen update, pours and Reduce Motion, confetti.) |
+| I-143 | Real-iPhone look check of every screen, sheet and pop-up (offline fonts, filter smoothness, milestone pop-up) | 27 after-build, 29 after-build, 44 after-build, 55 after-build | Join the I-59 check list. (55: weigh-in sheet on Home with the keyboard up and a photo picked.) (44: first branded search on mobile data, repeat search offline, barcode scan via USDA.) (Merged I-59 into this row, 8 Dec: includes the I-59 list: Calendar in the Share sheet for .ics, Dropbox sign-in, Back up now and Restore, barcode scan, photo pick, report share, Home Screen update, pours and Reduce Motion, confetti.) |
 | I-149 | Narrow-phone (320 px) check of the raised Home tape and five tab labels | 29 after-build | Optional; join I-143. |
 | I-150 | Check the floating "Take a closer look" chip never covers the raised Home tab | 29 after-build | Optional. |
 | I-151 | Check the pen underline and tape are clear with the journal look off (Plain mode) | 29 after-build | Pairs with I-135. |
@@ -179,7 +179,7 @@ _Last updated: 11 Dec 2026 (change 55 opening) · Totals: 💡 198 · ✅ 107 ·
 | I-242 | Home weight: "since Oct 14" (a date) instead of "since start" | 49 opening | Optional; facts only. |
 | I-243 | Home weight: small "from 216 lb" under the lost amount | 49 opening | Optional; shows the start weight. |
 | I-244 | Draw the weight-lost ring as a real hand-drawn SVG stroke instead of the tilted CSS oval | 49 after-build | Optional; look only. Owner chose the current look from the mockup. |
-| I-245 | Phone check of Home at widths near the wrap point (about 340-380 px), 3-digit weights, kg | 49 after-build | Screenshots only so far. Join the I-143 phone check. |
+| I-245 | Phone check of Home at widths near the wrap point (about 340-380 px), 3-digit weights, kg | 49 after-build, 55 after-build | Screenshots only so far. Join the I-143 phone check. (55: at 320 px the "+ log weight" note sits just below the "this week" line, not beside it; check it reads well.) |
 | I-246 | Small test for the three ring states (loss, gain, same as start) and no ring when start weight is 0 | 49 after-build | Optional; numbers already tested via change(). |
 | I-247 | A very light ring "draw-in" when Home opens (respecting reduced motion) | 49 after-build | Optional; check the calm style first. |
 | I-248 | Run the project manager once more with the new length caps to check the report fits (first trial ran 1076 words) | 50 after-build | Do at the next ~10-change review. |
@@ -202,10 +202,11 @@ _Last updated: 11 Dec 2026 (change 55 opening) · Totals: 💡 198 · ✅ 107 ·
 | I-265 | "Sat well / didn't" tags on foods and a "sat well" list from low-symptom days | 54 opening | Facts from your logs; watch it does not steer toward eating less. |
 | I-266 | App-made personal food recommendations by symptom | 54 opening | Not advised: dietary advice, conflicts with logs-only. Only if you change the rule. |
 | I-267 | "Not eating much today?" line on symptom logs pointing to your care team | 54 opening | GLP-1 users can under-eat. Needs sourced wording. |
-| I-268 | Taped sticky "+ log weight" on Home beside the weight hero, opening the weigh-in sheet on Home (no trip to Body) | 55 opening | Recommended for change 55. Needs the sheet pulled out of Weight.tsx into a shared piece. Photo stays in the sheet. |
-| I-269 | After logging, the Home note becomes a quiet "weighed today ✓ · edit" line | 55 opening | Calm, no nagging; no weight-loss praise. |
-| I-270 | Weekly weigh-in card's "log weigh-in" button opens the Home sheet instead of leaving Home | 55 opening | Keeps one way to log from Home. |
+| I-270 | Weekly weigh-in card's "log weigh-in" / "+ add photo" and the empty-state link open the Home sheet instead of leaving for Body | 55 opening, 55 after-build | Still go to Body after change 55. Keeps one way to log from Home. |
 | I-271 | Short "Undo" chip after saving a weigh-in, like water | 55 opening | Weight has no undo today. Optional. |
+| I-272 | Phone Back button closes a bottom sheet, and focus returns to the button that opened it | 55 after-build | Existing gap in every sheet (BottomSheet), not just weight. Fix once in the shared sheet. Keyboard and screen-reader users benefit most. |
+| I-273 | Make Home's big weight and "edit" agree: the big number is the day's average, "edit" opens the latest single entry | 55 after-build | Only shows with two weigh-ins in a day. Options: say "latest" on edit, or list the day's entries in the sheet. |
+| I-274 | Screen-check tooling kept in the repo (scripted screenshots at 320 and 390 px) | 55 after-build | The checks live outside the repo today, so they are not repeatable. Pairs with I-81. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -322,6 +323,8 @@ _Last updated: 11 Dec 2026 (change 55 opening) · Totals: 💡 198 · ✅ 107 ·
 | D-105 | Work out the goal date from the trend's value today, not from the last weigh-in (was I-184) | 37 after-build | Done in change 37 follow-up (D-82); confirmed by owner 8 Dec. |
 | D-106 | Project manager agent: reviews open, started, skipped and closed work, questions itself up to 3 rounds, writes one dated report (report only) | 50 opening, Owner request 8 Dec | Change 50 — live (on main via PR #60, 10 Dec); not app code. |
 | D-107 | Frame guard: Steady refuses to show inside another site's page and shows a short calm note with a link that opens it in its own tab (option B, was the I-68 gap) | 51 opening, Owner decision 9 Dec | Change 51 — live (PR #60, 10 Dec). Link only; note wording as drafted. |
+| D-108 | Taped sticky "+ log weight" on Home beside the weight hero, opening the weigh-in sheet on Home with the keyboard up, no trip to Body (was I-268) | 55 opening | Built (change 55). Sheet moved into a shared piece; photo stays in the sheet; sheet opens over Home. |
+| D-109 | After logging, the Home note becomes a quiet "weighed today ✓ · edit" line (was I-269) | 55 opening | Built (change 55). Clears after midnight; "edit" opens the latest entry of the day. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped

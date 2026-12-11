@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (55 in progress, log weight on Home; 52, 53 and 54 were tabled before building). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-271, D-107 and S-58, and the notepad lists 198 open, 107 done, 58 skipped.
+Numbering: workflow and ideas files use the next number (56 is next; 55, log weight on Home, is built; 52, 53 and 54 were tabled before building). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-274, D-109 and S-58, and the notepad lists 199 open, 109 done, 58 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -205,3 +205,6 @@ There are about 140 open items. Ask the owner which to take next; do not start f
 
 ## Change 54 — food by symptom (tabled 2026-12-10)
 - Owner asked for food recommendations based on symptoms. Opening ideas only (`docs/ideas/54-food-by-symptom.md`): app-made advice conflicts with logs-only; Wegovy nausea already shows a sourced eating tip (`src/lib/sideEffectText.ts`). Owner tabled it at the direction card. Rows I-263 to I-267.
+
+## Change 55 — log weight from Home (built, not yet online)
+- Committed b23625b. Taped "+ log weight" note beside the Home weight opens the weigh-in sheet over Home; after a weigh-in today it becomes "weighed today ✓ · edit". Workflow `docs/workflows/55-log-weight-on-home.md`, ideas `docs/ideas/55-log-weight-on-home.md`. Rows D-108, D-109 done; new I-272 to I-274. Not yet online (no PR to main).
