@@ -5,7 +5,7 @@ import BottomSheet from '../components/BottomSheet';
 import FoodSheet from '../components/FoodSheet';
 import { ShakerDrawing } from '../components/ProteinShaker';
 import { CaloriePlate, ColourInRow, PeachDoodle } from '../components/JournalFood';
-import { EmptyNote, HandCheck, KeyButton, Tape } from '../components/journal';
+import { EmptyNote, HandCheck, KeyButton, LogNote, Tape } from '../components/journal';
 import { BackIcon, ChevronIcon } from '../components/icons';
 import { Button } from '../components/ui';
 import {
@@ -102,7 +102,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
       </div>
 
       {/* With no profile there is no shaker, so the note sits under the date (owner decision, workflow 47). */}
-      {!targets && <div className="pl-2"><LogNote onClick={() => setSheet({ kind: 'log' })} /></div>}
+      {!targets && <div className="pl-2"><LogNote what="food" onClick={() => setSheet({ kind: 'log' })} /></div>}
 
       <section aria-labelledby="food-protein">
         <Tape><span id="food-protein">Protein</span></Tape>
@@ -114,7 +114,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
               <p className="text-pencil">of {targets.proteinG} g{toGo > 0 ? ` · ${toGo} g to go` : ' · goal reached ✓'}</p>
             </div>
             {/* The empty space right of the shaker holds "+ log food" (owner's idea, workflow 47); on narrow phones it wraps below. */}
-            <div className="ml-auto self-center pr-2"><LogNote onClick={() => setSheet({ kind: 'log' })} /></div>
+            <div className="ml-auto self-center pr-2"><LogNote what="food" onClick={() => setSheet({ kind: 'log' })} /></div>
           </div>
         ) : (
           <p className="mt-2">{whole(totals.proteinG)} g protein · {whole(totals.carbsG)} g carbs · {whole(totals.fatG)} g fat · {whole(totals.fiberG)} g fiber. <a href="#/profile?from=food" className="text-ink-blue underline">Set up your profile</a> to see targets.</p>
@@ -227,16 +227,5 @@ function MyFoods({ day, onDone }: { day: string; onDone: () => void }) {
         ))}
       </ul>
     </BottomSheet>
-  );
-}
-
-/** "+ log food" as a taped sticky note (owner's idea, workflow 47): near the top of Food, so it is found without scrolling. */
-function LogNote({ onClick }: { onClick: () => void }) {
-  return (
-    <button type="button" onClick={onClick} className="relative min-h-11 rotate-[3deg] bg-[#f6e6a8] px-4 pt-4 pb-3 text-center text-pen shadow-[0_1px_0_#d9cfbf]">
-      <span aria-hidden className="absolute -top-2 left-[30%] h-4 w-14 -rotate-3 bg-tape-blue/80" />
-      <span className="block font-script text-[30px] leading-none font-bold">+ log</span>{' '}
-      <span className="block font-script text-[30px] leading-none font-bold">food</span>
-    </button>
   );
 }

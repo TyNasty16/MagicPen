@@ -1,5 +1,5 @@
 # Workflow 55 — Log weight from Home
-Status: Draft
+Status: Built (2026-12-11)
 Milestone: Post-plan change (owner request; builds on PLAN.md §5 milestone 3, Weight & measurements)
 
 ## Ideas considered
@@ -48,6 +48,11 @@ Log a weigh-in from Home in one tap, with a "+ log weight" sticky note beside th
 - On Home the form replaces the page while open, as it does on Body. Prefer a layer over Home? (replace / layer)
 - Two weigh-ins in one day: "edit" opens the latest. OK? (yes / change)
 
+## Build notes
+- The repo has no screen-test tooling (Vitest runs without a browser), so step 4's screen cases ran as a scripted Playwright check on the production build: 18 of 18 passed (note opens the sheet over Home with the weight box focused; save closes it and shows the new weight; "weighed today ✓ · edit"; edit opens today's entry; Cancel; the weight still opens the chart; Body `?add=1` still shows its card; Food's note; no sideways scroll at 320 px). The "which entry is today's" rule has unit tests (`src/lib/todayWeighIn.test.ts`).
+- Code review fixes: Home passes today's date from its clock, so "weighed today" clears after midnight; in the sheet, errors show beside Save.
+- Screenshots: `docs/ideas/mockups/55-built-390.png`, `55-built-320.png`, `55-built-done.png`, `55-built-sheet.png`.
+
 ## In plain English
 
 - **What you'll see:** On Home, a small yellow sticky note reading "+ log weight" sits beside your weight. Tapping the ring or the weight still opens your chart.
@@ -61,4 +66,4 @@ Log a weigh-in from Home in one tap, with a "+ log weight" sticky note beside th
   - If you log two weigh-ins in one day, "edit" opens the latest one. Is that OK?
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-11. Answers: the form opens over Home (like Food's sheet), not replacing it; with two weigh-ins today, "edit" opens the latest.

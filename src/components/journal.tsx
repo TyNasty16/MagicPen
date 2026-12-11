@@ -194,3 +194,17 @@ export function EmptyNote({ doodle = 'page', children, className = '' }: { doodl
     </p>
   );
 }
+
+/**
+ * "+ log …" as a taped sticky note: on Food beside the shaker (owner's idea, workflow 47) and on Home beside
+ * the weight (workflow 55), so logging is found without scrolling.
+ */
+export function LogNote({ what, onClick }: { what: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="relative min-h-11 rotate-[3deg] bg-[#f6e6a8] px-4 pt-4 pb-3 text-center text-pen shadow-[0_1px_0_#d9cfbf]">
+      <span aria-hidden className="absolute -top-2 left-[30%] h-4 w-14 -rotate-3 bg-tape-blue/80" />
+      <span className="block font-script text-[30px] leading-none font-bold">+ log</span>{' '}
+      <span className="block font-script text-[30px] leading-none font-bold">{what}</span>
+    </button>
+  );
+}
