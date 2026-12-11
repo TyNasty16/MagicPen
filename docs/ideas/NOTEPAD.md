@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 10 Dec 2026 (change 54 tabled) · Totals: 💡 194 · ✅ 107 · ⏭️ 58_
+_Last updated: 11 Dec 2026 (change 55 opening) · Totals: 💡 198 · ✅ 107 · ⏭️ 58_
 
 ---
 
@@ -34,7 +34,7 @@ _Last updated: 10 Dec 2026 (change 54 tabled) · Totals: 💡 194 · ✅ 107 · 
 | I-204 | Starbucks, Dunkin and other coffee-chain drinks are still missing; point to My Foods (I-202) or a few owner-entered favourites | 42 after-build | USDA SR Legacy has no coffee chains. Values would be typed by you from the label; no new outside source. |
 | I-205 | Tidy the School Lunch rows that came in with the fast-food category (e.g. "School Lunch, pizza…") | 42 after-build | They are not restaurant items. Hide them or label them plainly. Optional. |
 | I-208 | Home weight: tiny 7-dot strip of recent weigh-ins next to "this week" (tap hint, no axes) | 43 opening | Optional; keeps a hint of the shape without a chart. |
-| I-207 | Home weight: quiet "weighed 2 days ago" under the weight, so a stale number is never read as today's | 43 opening | Optional; small. |
+| I-207 | Home weight: quiet "weighed 2 days ago" under the weight, so a stale number is never read as today's | 43 opening, 55 opening | Optional; small. Pairs with the Home log-weight note. |
 | I-206 | Check a few real McDonald's figures (hash brown, fries, a burger) against today's wrapper or the chain's own page | 42 after-build | Values are 2018 recipes. Newer menu items will not be found; no free current source. Your check only. |
 | I-28 | Keep the barcode on a saved food (and on "not found" hand entry) so the next scan finds it offline | 05c opening, 05c after-build | Needs a new stored field. Deliberately left out of 05c. |
 | I-30 | Re-try the torch toggle, and "scan another" without closing the scanner | 05c after-build | Torch was left out (iPhone support unreliable). Needs a real-phone check first. |
@@ -202,6 +202,10 @@ _Last updated: 10 Dec 2026 (change 54 tabled) · Totals: 💡 194 · ✅ 107 · 
 | I-265 | "Sat well / didn't" tags on foods and a "sat well" list from low-symptom days | 54 opening | Facts from your logs; watch it does not steer toward eating less. |
 | I-266 | App-made personal food recommendations by symptom | 54 opening | Not advised: dietary advice, conflicts with logs-only. Only if you change the rule. |
 | I-267 | "Not eating much today?" line on symptom logs pointing to your care team | 54 opening | GLP-1 users can under-eat. Needs sourced wording. |
+| I-268 | Taped sticky "+ log weight" on Home beside the weight hero, opening the weigh-in sheet on Home (no trip to Body) | 55 opening | Recommended for change 55. Needs the sheet pulled out of Weight.tsx into a shared piece. Photo stays in the sheet. |
+| I-269 | After logging, the Home note becomes a quiet "weighed today ✓ · edit" line | 55 opening | Calm, no nagging; no weight-loss praise. |
+| I-270 | Weekly weigh-in card's "log weigh-in" button opens the Home sheet instead of leaving Home | 55 opening | Keeps one way to log from Home. |
+| I-271 | Short "Undo" chip after saving a weigh-in, like water | 55 opening | Weight has no undo today. Optional. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
