@@ -39,3 +39,19 @@
 ### Questions for the owner
 1. Fixed small steps (2 lb / 1 kg and 2.5%), or a step the owner picks in Settings?
 2. Should mini ones be **quiet only** (margin stamp plus list), or get a small pop-up without confetti?
+
+## After build — 2026-12-12
+
+**What landed:** change 56 put a quiet row of goal checkpoints (every 5% of start weight, goal last) on Home, using the same pace and goal text as Body. Built and pushed, not yet online. It took a different road from the opening ideas: checkpoints toward the goal, not new stamps.
+
+### Improvements and follow-ups
+1. **Old weigh-in (left as is).** If the last weigh-in is over 90 days old, the ~dates say "no estimate yet" and the pace and goal lines vanish, yet "next 184 lb · 7.5 to go" still uses that old weight. Add a small "last weighed N days ago" beside it (pairs with I-207), so an old number is never read as today's. Small.
+2. **Passed circles show a date.** "reached" could become "reached Nov 3", read from the daily weights. Why: a look-back that needs no new screen (I-277). Because a gain un-ticks a step, say what the date means or leave it off for un-ticked ones.
+3. **Tap a circle.** A tap shows a tiny note with the step weight and the guess date; the goal circle goes to Body. Why: the row is 44 px targets but does nothing when tapped. Small.
+4. **Hide switch.** One Settings switch, "Show weight steps on Home", for anyone who finds a ladder pressuring. Why: the app has off switches for milestones (D-55) but this row has none. Small.
+5. **Phone check against the mockup.** Look at 56-B2 on the real phone at narrow widths, kg and a 3-digit weight. Join I-143 / I-245.
+
+### Felt off
+- **Un-tick versus stamps.** Here a gain un-ticks a step (owner's choice), but the milestone stamps never un-earn. Two rules for "reached" on one screen can confuse. Fine to keep; worth a short explanation if the owner asks why a tick left.
+- "to go" and "next" lean toward telling you what comes next, which the older milestone wording avoided. Owner approved it, so only a watch point.
+- Dates like "~Jan 9" can read as a promise; the guess note helps, but it is small print.
