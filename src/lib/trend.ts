@@ -139,3 +139,18 @@ export function curveFit(points: TrendPointIn[], bw: number): TrendFit | null {
   const sd = Math.sqrt(xs.reduce((a, x, i) => a + (ys[i] - local(x)[0]) ** 2, 0) / Math.max(1, n - 2));
   return { slope: endSlope, at, sd, n, spanDays };
 }
+
+/**
+ * The two short lines above Body's weight chart, also shown on Home under the mini goals (workflow 56), so both pages
+ * always say the same: the pace of the curve, then where it would be in 4 weeks and the goal date. Also returns the
+ * straight fit behind the goal date, whose pace the mini goals' ~dates use, so their goal ~date agrees with the goal line.
+ */
+export function trendNotes(points: TrendPointIn[], fitPoints: TrendPointIn[] | undefined, unit: string, goal: number | undefined, style: ChartStyle, today: Date) {
+  const src = fitPoints ?? points;
+  const curve = curveFit(src, style.bw); // the pace and 4-week point follow the curve
+  const straight = fitTrend(src); // the goal date stays on the straight fit, so it does not jump as the curve moves
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  const top = paceText(curve, unit)?.replace('trend about', 'about') ?? null;
+  const bottom = [fourWeekText(curve, unit, today, style.horizonDays), goalText(straight, points.at(-1)?.value, goal, unit, today)].filter(Boolean).join(' · ');
+  return { straight, top: top && cap(top), bottom: bottom && cap(bottom) };
+}

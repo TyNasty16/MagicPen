@@ -3,6 +3,7 @@ import { useState } from 'react';
 import GearMenu from '../components/GearMenu';
 import { KeyButton, LogLine, LogNote, PencilLabel, Sticky, Tape, Underlined } from '../components/journal';
 import WeightForm from '../components/WeightForm';
+import MiniGoals from '../components/MiniGoals';
 import { CompactNutritionRings } from '../components/NutritionRings';
 import WaterTile from '../components/WaterTile';
 import VisitCard from '../components/VisitCard';
@@ -175,6 +176,7 @@ function WeightTile({ profile, weights, today }: { profile: Profile; weights: We
         <div className="ml-auto pr-2">{logControl}</div>
       </div>
       {!profile.startWeightKg && <a href="#/profile?from=home" className="mt-2 inline-flex min-h-11 items-center text-ink-blue underline">Add your start weight</a>}
+      <MiniGoals daily={daily} startKg={profile.startWeightKg} goalKg={profile.goalWeightKg} units={u} />
       {form}
     </section>
   );

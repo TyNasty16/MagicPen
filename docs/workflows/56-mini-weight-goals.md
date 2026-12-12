@@ -1,5 +1,5 @@
 # Workflow 56 — Mini weight goals
-Status: Draft
+Status: Built (2026-12-12), not yet online
 Milestone: Post-plan feature (owner request, not in PLAN.md §5)
 
 ## Ideas considered
@@ -67,4 +67,28 @@ Show smaller, fixed weight checkpoints between the start weight and the goal on 
 4. Are the words "reached" and "~ dates are a guess if this pace continued" OK?
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 2026-12-12. Answers: a checkpoint un-ticks after a gain (reached = current weight at or below it); the row wraps on narrow phones; wording "reached" and "~ dates are a guess if this pace continued" as drafted.
+
+## Build notes
+- `src/lib/miniGoals.ts` makes the checkpoints: every 5% of the start weight in whole percents, rounded to whole lb or kg, with the goal last. A checkpoint counts as reached while the weight is at or below it, so a gain un-ticks it. 7 unit tests.
+- `src/components/MiniGoals.tsx` sits on Home under the weight. Home uses Body's default 90-day view and the same clock, through a new shared `trendNotes()` in `src/lib/trend.ts` that Body's `TrendNotes` now calls too, with unchanged output. That keeps the pace line and goal line word for word the same as Body's.
+- The ~dates use the straight fit behind Body's goal date and the same no-date rules: no date while the trend is flat or rising, too steep, or over 3 years away. So the goal's ~date agrees with the goal line's month.
+- Code review (sonnet), all fixed:
+  - Screen readers now get a hidden one-line summary and the drawn row is hidden from them.
+  - The date text is now 13px in ink colour.
+  - An unused return value was dropped.
+  - Percent rounding is now stable.
+  - Added tests for the year-boundary date format.
+- Left as is: if the last weigh-in is over 90 days old, the ~dates say "no estimate yet", the pace and goal lines don't show, and the "next … to go" line still uses that last weigh-in.
+- Scripted check on the production build: 10/10. It covers:
+  - the checkpoint values
+  - the reached ticks
+  - the "next" line
+  - a ~date
+  - the guess note
+  - the pace and goal lines matching Body's
+  - no sideways scroll at 320 px
+  - a flat pace showing "no estimate yet"
+  - no goal showing nothing
+- Screenshots: `docs/ideas/mockups/56-built-390.png`, `56-built-320.png`, `56-built-flat.png`.
+- Tests: 553 pass; `tsc` clean.

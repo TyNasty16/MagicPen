@@ -1,0 +1,43 @@
+// Mini weight goals (workflow 56): fixed checkpoints between the start weight and the goal, every 5% of the start
+// weight, rounded to whole units (owner). The goal itself is the last item. Facts and maths only: a ~date is a guess
+// if the current pace continued, and it never says anything about doses.
+
+const DAY = 864e5;
+export const MINI_STEP = 0.05;
+
+export type MiniState = 'reached' | 'next' | 'upcoming';
+export interface MiniGoal { value: number; goal: boolean; state: MiniState; dateText: string }
+
+/**
+ * The checkpoints in display units (lb or kg). `current` is the weight Home shows; `perDay` is the trend's pace per
+ * day (the same straight fit as Body's goal date), or null when there is none. A checkpoint is reached while the current
+ * weight is at or below it, so a gain un-ticks it (owner, 2026-12-12). Empty unless the goal is below the start.
+ */
+export function miniGoals({ start, goal, current, perDay, noDates, today }: { start: number; goal: number; current: number; perDay: number | null; noDates?: boolean; today: Date }): MiniGoal[] {
+  if (!(goal < start)) return [];
+  const values: number[] = [];
+  for (let k = 1; ; k++) {
+    const v = Math.round((start * (100 - 100 * MINI_STEP * k)) / 100); // whole percents, so 190 → 180.5 rounds the same every time
+    if (v <= goal) break;
+    values.push(v);
+  }
+  values.push(goal);
+  let nextFound = false;
+  return values.map((value, i) => {
+    const isGoal = i === values.length - 1;
+    if (current <= value) return { value, goal: isGoal, state: 'reached', dateText: 'reached' };
+    const state: MiniState = nextFound ? 'upcoming' : 'next';
+    nextFound = true;
+    return { value, goal: isGoal, state, dateText: guessDate(current - value, perDay, noDates, today) };
+  });
+}
+
+/** "~Jan 9" if the pace continued; "no estimate yet" when the trend is flat, rising, too steep to trust, or over 3 years. */
+function guessDate(toGo: number, perDay: number | null, noDates: boolean | undefined, today: Date): string {
+  if (noDates || perDay === null || perDay * 7 > -0.1) return 'no estimate yet';
+  const days = toGo / -perDay;
+  if (days > 3 * 365) return 'no estimate yet';
+  const d = new Date(today.getTime() + days * DAY);
+  const sameYear = d.getFullYear() === today.getFullYear() || days < 300;
+  return `~${d.toLocaleDateString('en-US', sameYear ? { month: 'short', day: 'numeric' } : { month: 'short', year: 'numeric' })}`;
+}
