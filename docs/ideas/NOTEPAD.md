@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 12 Dec 2026 (change 56 after-build) · Totals: 💡 210 · ✅ 110 · ⏭️ 58_
+_Last updated: 12 Dec 2026 (change 57 opening) · Totals: 💡 214 · ✅ 110 · ⏭️ 58_
 
 ---
 
@@ -215,8 +215,12 @@ _Last updated: 12 Dec 2026 (change 56 after-build) · Totals: 💡 210 · ✅ 11
 | I-281 | Separate "Show mini weight milestones" switch | 56 opening | Under the existing weight switch. |
 | I-282 | Home weight steps: a small "last weighed N days ago" beside "next … to go" when the last weigh-in is over 90 days old (the ~dates and pace lines already vanish then) | 56 after-build | Left as is in the build. Pairs with I-207. Small. |
 | I-283 | Passed weight steps show a date ("reached Nov 3") from the daily weights | 56 after-build | Look-back without a new screen (I-277). Decide what the date means when a gain has un-ticked a step. |
-| I-284 | Tap a weight-step circle for a tiny note (weight, guess date); the goal circle opens Body | 56 after-build | Circles are small (26–34 px) and do nothing on tap today; a tap target would need 44 px. Small. |
+| I-284 | Tap a weight-step circle for a tiny note (weight, guess date); the goal circle opens Body | 56 after-build, 57 opening | Circles are small (26–34 px) and do nothing on tap today; a tap target would need 44 px. Small. |
 | I-285 | Settings switch "Show weight steps on Home" | 56 after-build | For anyone who finds a ladder pressuring; the milestone stamps already have switches (D-55). Small. |
+| I-286 | Home next-milestone line with a tiny hand-drawn progress dash (last checkpoint to next) | 57 opening | Optional; progress without a ladder. |
+| I-287 | Dotted "if this pace continued" tail from "you" to the next tick on the Body tape | 57 opening | Optional; facts only, same guess rules as the ~dates. |
+| I-288 | Read-out for screen readers listing every checkpoint on the tape (the tape is one image today) | 57 opening | Optional; reuse the sentence Home's steps use now. |
+| I-289 | On the tape, label only the next, last reached and goal marks when many steps crowd a 320 px phone (rest are plain ticks) | 57 opening | Optional; only if alternating above/below labels is not enough. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
