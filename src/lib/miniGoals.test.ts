@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { miniGoals } from './miniGoals';
+import { miniGoals, nextMini, tapeMarks, wordsThatFit } from './miniGoals';
 
 const today = new Date(2026, 11, 12, 12);
 const perDay = -1.9 / 7;
@@ -50,5 +50,32 @@ describe('miniGoals', () => {
     expect(miniGoals({ start: 216, goal: 176.4, current: 207, perDay: -1 / 7, today: lateDec })[0].dateText).toBe('~Jan 11');
     // 30.6 lb at 0.5 lb a week ≈ 428 days → Feb 29 2028, so a year is shown
     expect(miniGoals({ start: 216, goal: 176.4, current: 207, perDay: -0.5 / 7, today: lateDec }).at(-1)?.dateText).toBe('~Feb 2028');
+  });
+
+  it('Home line: the next checkpoint and the count reached; nothing next once the goal is reached', () => {
+    const n = nextMini(miniGoals({ start: 216, goal: 176.4, current: 191.5, perDay, today }));
+    expect([n.next?.value, n.reached, n.total]).toEqual([184, 2, 4]);
+    const done = nextMini(miniGoals({ start: 216, goal: 176.4, current: 176, perDay, today }));
+    expect([done.next, done.reached, done.total]).toEqual([undefined, 4, 4]);
+  });
+
+  it('tape marks sit between start (0) and goal (1)', () => {
+    const m = tapeMarks(miniGoals({ start: 216, goal: 176.4, current: 191.5, perDay, today }), 216, 176.4);
+    expect(m.map((x) => +x.share.toFixed(3))).toEqual([0.278, 0.556, 0.808, 1]);
+  });
+
+  it('tape marks clamp to the tape; a goal-only list has the goal next', () => {
+    const items = miniGoals({ start: 200, goal: 195, current: 199, perDay: null, today });
+    expect(items.map((x) => x.value)).toEqual([195]);
+    expect(nextMini(items).next?.goal).toBe(true);
+    expect(tapeMarks([{ value: 210, goal: false, state: 'reached', dateText: '' }, { value: 190, goal: true, state: 'next', dateText: '' }], 200, 195).map((x) => x.share)).toEqual([0, 1]);
+  });
+
+  it('words fit: close marks drop words, the next mark wins a clash, ends are kept clear', () => {
+    const m = (share: number, state: 'reached' | 'next' | 'upcoming' = 'reached') => ({ share, state });
+    const a = m(0.3), b = m(0.35, 'next'), c = m(0.6, 'upcoming'), edge = m(0.1), end = m(0.9, 'upcoming');
+    expect([...wordsThatFit([edge, a, b, c, end], 30, [0.175, 0.82], 'next')]).toEqual([b, c]);
+    expect([...wordsThatFit([a, b], 30, [0.175, 0.82])]).toEqual([a]);
+    expect(wordsThatFit([], 30, [0.175, 0.82]).size).toBe(0);
   });
 });

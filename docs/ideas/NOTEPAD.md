@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 12 Dec 2026 (change 56 after-build) · Totals: 💡 210 · ✅ 110 · ⏭️ 58_
+_Last updated: 12 Dec 2026 (change 57 after-build) · Totals: 💡 215 · ✅ 113 · ⏭️ 58_
 
 ---
 
@@ -215,8 +215,13 @@ _Last updated: 12 Dec 2026 (change 56 after-build) · Totals: 💡 210 · ✅ 11
 | I-281 | Separate "Show mini weight milestones" switch | 56 opening | Under the existing weight switch. |
 | I-282 | Home weight steps: a small "last weighed N days ago" beside "next … to go" when the last weigh-in is over 90 days old (the ~dates and pace lines already vanish then) | 56 after-build | Left as is in the build. Pairs with I-207. Small. |
 | I-283 | Passed weight steps show a date ("reached Nov 3") from the daily weights | 56 after-build | Look-back without a new screen (I-277). Decide what the date means when a gain has un-ticked a step. |
-| I-284 | Tap a weight-step circle for a tiny note (weight, guess date); the goal circle opens Body | 56 after-build | Circles are small (26–34 px) and do nothing on tap today; a tap target would need 44 px. Small. |
+| I-284 | Tap a weight-step circle for a tiny note (weight, guess date); the goal circle opens Body | 56 after-build, 57 opening | Circles are small (26–34 px) and do nothing on tap today; a tap target would need 44 px. Small. |
 | I-285 | Settings switch "Show weight steps on Home" | 56 after-build | For anyone who finds a ladder pressuring; the milestone stamps already have switches (D-55). Small. |
+| I-286 | Home next-milestone line with a tiny hand-drawn progress dash (last checkpoint to next) | 57 opening | Optional; progress without a ladder. |
+| I-287 | Dotted "if this pace continued" tail from "you" to the next tick on the Body tape | 57 opening | Optional; facts only, same guess rules as the ~dates. |
+| I-290 | Check Home's small line ("~Jan 15 if this pace continued · 2 of 4 reached · all on Body →") on a real 320 px phone; shorten or split it if it wraps awkwardly | 57 after-build | Optional. Scripted check showed no sideways scroll, but not how the line wraps by eye. |
+| I-291 | On the tape, say "reached" once (or add a tiny legend: ✓ reached · bold = next · dashed = later) instead of the word under every reached mark | 57 after-build | Optional; with many reached marks the repeated word is noise, and the word is already dropped when crowded. |
+| I-292 | Tape: when you sit exactly on a checkpoint, make the red "you" line and that circle read clearly together | 57 after-build | Optional; the red line is drawn over the circles, so a close match may hide the ✓ or the bold ring. Look on the phone first. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -335,7 +340,10 @@ _Last updated: 12 Dec 2026 (change 56 after-build) · Totals: 💡 210 · ✅ 11
 | D-107 | Frame guard: Steady refuses to show inside another site's page and shows a short calm note with a link that opens it in its own tab (option B, was the I-68 gap) | 51 opening, Owner decision 9 Dec | Change 51 — live (PR #60, 10 Dec). Link only; note wording as drafted. |
 | D-108 | Taped sticky "+ log weight" on Home beside the weight hero, opening the weigh-in sheet on Home with the keyboard up, no trip to Body (was I-268) | 55 opening | Live (change 55, PR #62). Sheet moved into a shared piece; photo stays in the sheet; sheet opens over Home. |
 | D-109 | After logging, the Home note becomes a quiet "weighed today ✓ · edit" line (was I-269) | 55 opening | Live (change 55, PR #62). Clears after midnight; "edit" opens the latest entry of the day. |
-| D-110 | Mini weight goals on Home: a row of checkpoints every 5% of start weight (whole lb/kg) with the goal last, ✓ "reached", bold next, ~dates, same pace and goal text as Body (was I-279, goal-based steps) | 56 opening | Change 56 — built 12 Dec, not yet online. Owner chose fixed checkpoints, no pop-ups. A gain un-ticks a step. Not the stamp-style ideas I-275 to I-278, I-280, I-281, which stay open. |
+| D-110 | Mini weight goals on Home: a row of checkpoints every 5% of start weight (whole lb/kg) with the goal last, ✓ "reached", bold next, ~dates, same pace and goal text as Body (was I-279, goal-based steps) | 56 opening | Change 56 — live 12 Dec (PR #63). Owner chose fixed checkpoints, no pop-ups. A gain un-ticks a step. Not the stamp-style ideas I-275 to I-278, I-280, I-281, which stay open. The Home circle row was replaced by change 57 (see D-111): Home now shows only the next goal; the checkpoints live on Body's tape. |
+| D-111 | Home shows only the next mini goal ("next 184 lb · 7.5 to go", then "~date if this pace continued · 2 of 4 reached · all on Body →"); every checkpoint sits on Body's tape (✓ circle + "reached", bold next, dashed later, weights, "start", ★ goal, no dates) | 57 opening, Owner request | Change 57 — built and pushed 12 Dec, not yet online. Owner chose Home mockup B. Same 5% rules; a gain un-ticks. Scripted check 14/14 at 390 and 320 px; 557 tests pass. |
+| D-112 | Screen-reader label of the Body tape lists every checkpoint with its unit and state (was I-288) | 57 opening | Change 57 — built, not yet online. |
+| D-113 | Crowded tape handled by dropping words that would collide, keeping every circle (was I-289; a different rule from "label only next, last reached and goal") | 57 opening | Change 57 — built, not yet online. Tested at 300 to 150 lb on 320 px, no overlaps. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped

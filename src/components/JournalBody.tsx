@@ -1,18 +1,31 @@
 import { useId, useState } from 'react';
 import { calendarIndex, monthCells, tapeShare } from '../lib/journalFood';
 import { wobble } from './journal';
+import { wordsThatFit } from '../lib/miniGoals';
 
 // Hand-drawn parts of the journal-look Body screen (workflow 27c): the tape from start to goal, and the month page.
 
 const PEN = '#4d4740';
 
-/** A tape measure from the start weight to the goal, coloured in up to where you are now (facts only). */
-export function TapeMeasure({ startKg, goalKg, nowKg, show }: { startKg: number; goalKg: number; nowKg: number; show: (kg: number) => string }) {
+export interface TapeMark { share: number; label: string; spoken: string; state: 'reached' | 'next' | 'upcoming'; goal: boolean }
+
+/**
+ * A tape measure from the start weight to the goal, coloured in up to where you are now (facts only). With `marks`
+ * (workflow 57), each mini goal sits on the tape: ✓ when reached, a bold circle for the next, a dashed tick for the rest,
+ * its weight underneath; the goal gets a ★ by the flag. No dates on the tape (owner).
+ */
+export function TapeMeasure({ startKg, goalKg, nowKg, show, marks }: { startKg: number; goalKg: number; nowKg: number; show: (kg: number) => string; marks?: TapeMark[] }) {
   const id = useId().replace(/:/g, '');
   const share = tapeShare(startKg, goalKg, nowKg);
   const x = 8 + 310 * share;
+  const steps = marks?.filter((m) => !m.goal) ?? [];
+  // Words clear of each other and of the start and goal labels at the ends (x = 8 + 310 × share).
+  const valueAt = wordsThatFit(steps, 30, [0.175, 0.82], 'next');
+  const reachedAt = wordsThatFit(steps.filter((m) => m.state === 'reached'), 48, [0.175, 0.74]);
+  const goalMark = marks?.find((m) => m.goal);
+  const said = marks?.length ? ` Mini goals every 5%: ${marks.map((m) => `${m.goal ? 'goal ' : ''}${m.spoken}, ${m.state === 'reached' ? 'reached' : m.state === 'next' ? 'next' : 'not yet'}`).join('; ')}.` : '';
   return (
-    <svg width="100%" viewBox="0 0 346 72" role="img" aria-label={`Tape from your start, ${show(startKg)}, to your goal, ${show(goalKg)}. You are at ${show(nowKg)}, ${Math.round(share * 100)}% of the way.`}>
+    <svg width="100%" viewBox={`0 0 346 ${marks?.length ? 90 : 72}`} role="img" aria-label={`Tape from your start, ${show(startKg)}, to your goal, ${show(goalKg)}. You are at ${show(nowKg)}, ${Math.round(share * 100)}% of the way.${said}`}>
       <defs><pattern id={`${id}h`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" stroke="#9a3f27" strokeWidth="2" /></pattern></defs>
       <g filter={wobble}>
         <path d="M8 26 C60 24 120 28 200 26 S300 24 318 26 L318 46 C300 48 220 44 140 46 S40 48 8 46 Z" fill="#fbe9b0" opacity=".7" transform="translate(2 -1.6)" />
@@ -27,6 +40,27 @@ export function TapeMeasure({ startKg, goalKg, nowKg, show }: { startKg: number;
         <text x={Math.min(Math.max(x - 12, 0), 280)} y="13" fill="#9a3f27">you</text>
         <text x="344" y="66" fill="#776c5e" textAnchor="end">{show(goalKg)}</text>
       </g>
+      {marks?.length ? (
+        <g>
+          {steps.map((m) => {
+            const mx = 8 + 310 * m.share;
+            const bold = m.state === 'next';
+            const ink = bold ? PEN : '#776c5e';
+            return (
+              <g key={m.label}>
+                <path d={`M${mx} 24 V48`} stroke={PEN} strokeWidth={bold ? 2.2 : 1.4} strokeDasharray={m.state === 'upcoming' ? '3 2' : undefined} />
+                <circle cx={mx} cy="36" r="7" fill={m.state === 'reached' ? '#cfdcc0' : '#fffaf0'} stroke={PEN} strokeWidth={bold ? 2.2 : 1.3} />
+                {m.state === 'reached' && <text x={mx} y="40.5" textAnchor="middle" fontSize="11" fill={PEN}>✓</text>}
+                {valueAt.has(m) && <text x={mx} y="66" textAnchor="middle" fontSize="16" fill={ink} fontWeight={bold ? 700 : 400} style={{ fontFamily: 'var(--font-script)' }}>{m.label}</text>}
+                {reachedAt.has(m) && <text x={mx} y="84" textAnchor="middle" fontSize="14" fill={ink} style={{ fontFamily: 'var(--font-hand)' }}>reached</text>}
+              </g>
+            );
+          })}
+          <text x="4" y="84" fontSize="14" fill="#776c5e" style={{ fontFamily: 'var(--font-hand)' }}>start</text>
+          <path d={`M${x} 18 V54`} stroke="#9a3f27" strokeWidth="2" />
+          {goalMark && <text x="344" y="84" textAnchor="end" fontSize="14" fill="#776c5e" style={{ fontFamily: 'var(--font-hand)' }}>{goalMark.state === 'reached' ? '★ goal reached' : '★ goal'}</text>}
+        </g>
+      ) : null}
     </svg>
   );
 }
