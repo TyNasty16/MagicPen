@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (57 is next; 56, mini weight goals on Home, is built (12 Dec), not yet online; 55, log weight on Home, is built; 52, 53 and 54 were tabled before building). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-285, D-110 and S-58, and the notepad lists 210 open, 110 done, 58 skipped.
+Numbering: workflow and ideas files use the next number (57 is next; 56, mini weight goals on Home, is live (12 Dec, PR #63); 55, log weight on Home, is live (PR #62); 52, 53 and 54 were tabled before building). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-285, D-110 and S-58, and the notepad lists 210 open, 110 done, 58 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
