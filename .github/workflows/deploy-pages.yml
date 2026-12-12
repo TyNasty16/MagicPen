@@ -39,7 +39,7 @@ jobs:
       # If the download fails the job fails and nothing is published: the site keeps its last good list.
       - name: Cache the USDA Branded Foods download
         id: usda-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: usda-branded
           key: usda-branded-${{ env.USDA_BRANDED_RELEASE }}
