@@ -15,6 +15,7 @@ import { dayKey, daysBetween, shortDate } from '../lib/dates';
 import { dayTotals } from '../lib/nutrition';
 import { formatDrugDose } from '../lib/injections';
 import { nextDose } from '../lib/nextDose';
+import NextShotBanner from '../components/NextShotBanner';
 import { dailyWeights, latestWeightKg } from '../lib/weight';
 import { weighInStatus } from '../lib/weighIn';
 import { effectiveTargets } from '../lib/profileTargets';
@@ -63,6 +64,8 @@ export default function Home({ profile }: { profile: Profile }) {
         </span>
       </header>
 
+      <NextShotBanner next={nextDose(injections[0]?.datetime, profile.injectionWeekday, now)} />
+
       {!targets ? (
         <Sticky seed="Set up your profile" href="#/profile?from=home">
           <p className="font-script text-[26px] leading-tight font-bold">Set up your profile</p>
@@ -87,7 +90,7 @@ export default function Home({ profile }: { profile: Profile }) {
               <WaterTile ml={waterMl} targetMl={targets.waterMl} units={profile.units} today={today} />
             </div>
             <ul className="space-y-2.5">
-              <DoseLines last={injections[0]} weekday={profile.injectionWeekday} now={now} />
+              <DoseLines last={injections[0]} />
               <LogLine mark="done">Calories <u className="underline-offset-3">{Math.round(totals.kcal).toLocaleString()}</u> of {targets.calories.toLocaleString()}</LogLine>
               {lastSymptom && (
                 <LogLine mark="symptom"><a href="#/symptoms?from=home" className="text-pen no-underline">{symptomLabel(lastSymptom.type)}, {lastSymptom.severity} of 5 · {relDays(lastSymptom.datetime, now)}</a></LogLine>
@@ -264,14 +267,7 @@ function relDays(iso: string, now: Date) {
   return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`;
 }
 
-/** The last and next dose as journal lines (workflow 27b): × the last injection, ○ the next one. */
-function DoseLines({ last, weekday, now }: { last?: Injection; weekday?: number; now: Date }) {
-  const next = nextDose(last?.datetime, weekday, now);
-  const day = next && (next.daysAway === 0 ? 'today' : next.daysAway < 0 || next.daysAway > 6 ? shortDate(next.date) : next.date.toLocaleDateString(undefined, { weekday: 'long' }));
-  return (
-    <>
-      {last && <LogLine mark="injection"><a href="#/injections?from=home" className="text-pen no-underline">Injection · {formatDrugDose(last)} · {shortDate(new Date(last.datetime))}</a></LogLine>}
-      {next && <LogLine mark="upcoming"><a href="#/injections?from=home" className="text-pen no-underline">Next shot <u className="underline-offset-3">{day}</u>{next.daysAway !== 0 ? ` · ${next.label}` : ''}</a></LogLine>}
-    </>
-  );
+/** The last dose as a journal line (workflow 27b); the next shot is on the banner under the date (workflow 58). */
+function DoseLines({ last }: { last?: Injection }) {
+  return last ? <LogLine mark="injection"><a href="#/injections?from=home" className="text-pen no-underline">Injection · {formatDrugDose(last)} · {shortDate(new Date(last.datetime))}</a></LogLine> : null;
 }

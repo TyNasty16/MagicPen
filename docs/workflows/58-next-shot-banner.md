@@ -1,5 +1,5 @@
 # Workflow 58 — Next-shot banner on Home
-Status: Draft
+Status: Built (2026-12-12), not yet online
 Milestone: Post-plan feature (owner request, not in PLAN.md §5; related to milestone 2, next-dose card)
 
 ## Ideas considered
@@ -69,3 +69,20 @@ You need to decide:
 
 ## Approval
 - [ ] Approved by owner — date:
+
+## Build notes
+- `src/lib/nextShotBanner.ts` writes the banner's words from `nextDose()`. It is covered by 6 table-driven tests, which also check that no dose or advice words appear.
+- `src/components/NextShotBanner.tsx` is the blue tape strip under Home's date. It links to Doses, and its screen-reader name is the full sentence plus "Opens Doses".
+- In `src/pages/Home.tsx`, the old "Next shot" line is removed and the last-injection line stays.
+- Code review (sonnet): the small text is now ink-dark for contrast on the blue tape. No bugs found.
+- Scripted check on the production build: 12/12. It covered:
+  - the usual wording
+  - the screen-reader name
+  - placement right under the date, at least 44 px tall
+  - the old line gone
+  - a tap opening Doses
+  - the overdue wording at 320 px, with no sideways scroll and the strip inside the screen
+  - shot day
+  - no banner without an injection or a weekday
+  - weekday only
+- Screenshot: `docs/ideas/mockups/58-built.png`. Tests: 563 pass; `tsc` clean.
