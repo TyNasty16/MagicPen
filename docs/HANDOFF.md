@@ -206,5 +206,5 @@ There are about 140 open items. Ask the owner which to take next; do not start f
 ## Change 54 — food by symptom (tabled 2026-12-10)
 - Owner asked for food recommendations based on symptoms. Opening ideas only (`docs/ideas/54-food-by-symptom.md`): app-made advice conflicts with logs-only; Wegovy nausea already shows a sourced eating tip (`src/lib/sideEffectText.ts`). Owner tabled it at the direction card. Rows I-263 to I-267.
 
-## Change 55 — log weight from Home (built, not yet online)
+## Change 55 — log weight from Home (live via PR #62, 12 Dec)
 - Committed b23625b. Taped "+ log weight" note beside the Home weight opens the weigh-in sheet over Home; after a weigh-in today it becomes "weighed today ✓ · edit". Workflow `docs/workflows/55-log-weight-on-home.md`, ideas `docs/ideas/55-log-weight-on-home.md`. Rows D-108, D-109 done; new I-272 to I-274. Not yet online (no PR to main).

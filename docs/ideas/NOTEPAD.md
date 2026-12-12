@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 11 Dec 2026 (change 55 after-build) · Totals: 💡 199 · ✅ 109 · ⏭️ 58_
+_Last updated: 11 Dec 2026 (change 55 live) · Totals: 💡 199 · ✅ 109 · ⏭️ 58_
 
 ---
 
@@ -323,8 +323,8 @@ _Last updated: 11 Dec 2026 (change 55 after-build) · Totals: 💡 199 · ✅ 10
 | D-105 | Work out the goal date from the trend's value today, not from the last weigh-in (was I-184) | 37 after-build | Done in change 37 follow-up (D-82); confirmed by owner 8 Dec. |
 | D-106 | Project manager agent: reviews open, started, skipped and closed work, questions itself up to 3 rounds, writes one dated report (report only) | 50 opening, Owner request 8 Dec | Change 50 — live (on main via PR #60, 10 Dec); not app code. |
 | D-107 | Frame guard: Steady refuses to show inside another site's page and shows a short calm note with a link that opens it in its own tab (option B, was the I-68 gap) | 51 opening, Owner decision 9 Dec | Change 51 — live (PR #60, 10 Dec). Link only; note wording as drafted. |
-| D-108 | Taped sticky "+ log weight" on Home beside the weight hero, opening the weigh-in sheet on Home with the keyboard up, no trip to Body (was I-268) | 55 opening | Built (change 55). Sheet moved into a shared piece; photo stays in the sheet; sheet opens over Home. |
-| D-109 | After logging, the Home note becomes a quiet "weighed today ✓ · edit" line (was I-269) | 55 opening | Built (change 55). Clears after midnight; "edit" opens the latest entry of the day. |
+| D-108 | Taped sticky "+ log weight" on Home beside the weight hero, opening the weigh-in sheet on Home with the keyboard up, no trip to Body (was I-268) | 55 opening | Live (change 55, PR #62). Sheet moved into a shared piece; photo stays in the sheet; sheet opens over Home. |
+| D-109 | After logging, the Home note becomes a quiet "weighed today ✓ · edit" line (was I-269) | 55 opening | Live (change 55, PR #62). Clears after midnight; "edit" opens the latest entry of the day. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
