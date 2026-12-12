@@ -1,5 +1,5 @@
 # Workflow 57 — Next mini goal on Home, all checkpoints on the Body tape
-Status: Built (2026-12-12), not yet online
+Status: Live (2026-12-12, PR #64)
 Milestone: Post-plan feature (owner request, not in PLAN.md §5)
 
 ## Ideas considered
