@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 12 Dec 2026 (change 58 opening) · Totals: 💡 219 · ✅ 113 · ⏭️ 58_
+_Last updated: 12 Dec 2026 (change 58 after-build) · Totals: 💡 218 · ✅ 116 · ⏭️ 59_
 
 ---
 
@@ -222,10 +222,9 @@ _Last updated: 12 Dec 2026 (change 58 opening) · Totals: 💡 219 · ✅ 113 ·
 | I-290 | Check Home's small line ("~Jan 15 if this pace continued · 2 of 4 reached · all on Body →") on a real 320 px phone; shorten or split it if it wraps awkwardly | 57 after-build | Optional. Scripted check showed no sideways scroll, but not how the line wraps by eye. |
 | I-291 | On the tape, say "reached" once (or add a tiny legend: ✓ reached · bold = next · dashed = later) instead of the word under every reached mark | 57 after-build | Optional; with many reached marks the repeated word is noise, and the word is already dropped when crowded. |
 | I-292 | Tape: when you sit exactly on a checkpoint, make the red "you" line and that circle read clearly together | 57 after-build | Optional; the red line is drawn over the circles, so a close match may hide the ✓ or the bold ring. Look on the phone first. |
-| I-293 | Next-shot strip shows "in N days" only in the last 2 days; otherwise just the date | 58 opening | Optional; keeps it calm. |
-| I-294 | Overdue state in the next-shot strip: neutral facts only ("was due Thu 11 Dec · 1 day ago"), no red, no "missed" | 58 opening | Wording must stay advice-free; anything about what to do after a missed dose needs sourced wording. |
-| I-295 | Add the next shot date to the phone calendar via a file you choose to share | 58 opening | Optional; no account, no outside service. |
-| I-296 | Tapping the next-shot strip opens Doses (or straight to Log injection, owner's choice) | 58 opening | Pairs with the open question on tap target. |
+| I-295 | Add the next shot date to the phone calendar via a file you choose to share | 58 opening, 58 after-build | Optional; no account, no outside service. The strip could hold it as a tap-and-hold. |
+| I-297 | Look at the next-shot strip on the real phone in each state (usual, shot day, overdue) at 390 and 320 px, especially how the tilt and wrapped dates sit | 58 after-build | Optional. Scripted check passed 12/12 but no one has judged the look by eye; pairs with I-143. |
+| I-298 | Weekday set but no injection logged: strip could read "Next shot Thu, Dec 17" with a small "set from your shot day" hint, or show nothing as now | 58 after-build | Optional; date only, no advice. Today the strip appears whenever a date exists, so this case may already be covered; check on the phone. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -348,6 +347,9 @@ _Last updated: 12 Dec 2026 (change 58 opening) · Totals: 💡 219 · ✅ 113 ·
 | D-111 | Home shows only the next mini goal ("next 184 lb · 7.5 to go", then "~date if this pace continued · 2 of 4 reached · all on Body →"); every checkpoint sits on Body's tape (✓ circle + "reached", bold next, dashed later, weights, "start", ★ goal, no dates) | 57 opening, Owner request | Change 57 — live 12 Dec (PR #64). Owner chose Home mockup B. Same 5% rules; a gain un-ticks. Scripted check 14/14 at 390 and 320 px; 557 tests pass. |
 | D-112 | Screen-reader label of the Body tape lists every checkpoint with its unit and state (was I-288) | 57 opening | Change 57 — live (PR #64). |
 | D-113 | Crowded tape handled by dropping words that would collide, keeping every circle (was I-289; a different rule from "label only next, last reached and goal") | 57 opening | Change 57 — live (PR #64). Tested at 300 to 150 lb on 320 px, no overlaps. |
+| D-114 | Next-shot strip on Home: blue washi-tape strip right under the date ("Next shot Thu, Dec 17 · in 5 days"), tap opens Doses; the old Home "Next shot" journal line is removed, last-injection line kept | 58 opening, Owner request | Change 58 — built 12 Dec, not yet online. Look A chosen; Home only; no banner without a date. Scripted check 12/12 at 390 and 320 px; 563 tests pass. |
+| D-115 | Overdue state in the strip: neutral facts only ("Shot was due Thu, Dec 10 · 2 days ago"), same colours, no red, no "missed" (was I-294) | 58 opening | Change 58 — built, not yet online. Tests also check no dose or advice words appear. |
+| D-116 | Tapping the strip opens Doses (was I-296) | 58 opening | Change 58 — built, not yet online. Screen-reader name is the full sentence plus "Opens Doses". |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
@@ -412,6 +414,7 @@ _Last updated: 12 Dec 2026 (change 58 opening) · Totals: 💡 219 · ✅ 113 ·
 | S-56 | A: stay on GitHub Pages and do nothing about framing | 51 opening | Owner decision, 9 Dec: chose B (frame guard) instead |
 | S-57 | C: move hosting to Cloudflare Pages (real headers, private repo possible) | 51 opening | Owner decision, 9 Dec: stay on GitHub Pages. Reasons: data would have to move (IndexedDB is per address), Dropbox console change, new base path. Revisit if the repo must go private. |
 | S-58 | Automatic break-out of the frame (replace the top page's address) | 51 opening, 51 workflow | Owner decision, 9 Dec: link only. Technical too: blocked across sites. |
+| S-59 | Next-shot strip shows "in N days" only in the last 2 days (was I-293) | 58 opening | Owner decision, 12 Dec: chose look A, which always shows "in N days" (or "tomorrow"). |
 
 ---
 

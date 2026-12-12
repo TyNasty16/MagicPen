@@ -36,8 +36,24 @@ Today Home already has a "Next shot Thursday · label" journal line (in the Home
 - Cost and privacy: no effect; dates come from data on the device.
 - Avoid saying it twice: remove the "Next shot" line from Home's list, or keep the list line and drop the banner on Home.
 
-### Open questions for the owner
+### Open questions for the owner (answered: Home only, plain-facts overdue, tap opens Doses, old line removed)
 1. Home only (recommended), or every tab?
 2. Overdue: plain facts ("was due 11 Dec") in the same calm look, or no special overdue state?
 3. Should tapping open Doses (recommended) or go straight to Log injection?
 4. OK to remove the existing Home "Next shot" line so it is not shown twice?
+
+## After-build ideas — 2026-12-12
+
+**What landed:** a blue tape strip under Home's date showing the next shot date (usual, shot day, overdue wording), tapping opens Doses; the old Home line is gone. Built and pushed, not yet online.
+
+**Quick wins**
+- Look at the strip on the real phone in all three states, especially tilt and wrapped dates at 320 px (I-297). Scripted checks cannot judge the look.
+- The strip could carry the calendar-file idea as a later tap-and-hold (I-295, still open).
+
+**Follow-ups**
+- Weekday set but no injection logged: decide whether the strip should say anything extra (I-298). Dates only, no advice.
+
+**Anything that felt off**
+- "Shot day: today" has "today" twice in feel next to the small date; fine, but read it on the phone.
+- The overdue strip uses the same colours as the usual one, as chosen. That is calm, but easy to miss at a glance; the owner may want to judge this after a real overdue day.
+- The wording of the screen-reader name ends "Opens Doses", slightly different from the plan's "Open doses". Harmless, but be consistent with other links.
