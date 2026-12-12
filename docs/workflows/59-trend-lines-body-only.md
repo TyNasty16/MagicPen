@@ -1,5 +1,5 @@
 # Workflow 59 — Trend lines on Body only
-Status: Draft
+Status: Built (2026-12-12), not yet online
 Milestone: Post-plan feature (owner request, not in PLAN.md §5; related to milestone 3, weight charts)
 
 ## Ideas considered
@@ -49,3 +49,13 @@ Home no longer shows the pace line ("About −N lb a week") or the 4-week/goal-e
 
 ## Approval
 - [ ] Approved by owner — date:
+
+## Build notes
+- `src/components/MiniGoals.tsx` no longer shows the pace line or the goal-estimate line on Home. `trendNotes()` still supplies the straight fit behind the ~date (approach 1). Body is unchanged.
+- Code review (sonnet, diff only): no bugs. It suggested calling the straight fit directly; that is approach 2, which was set aside, so it is left as planned.
+- Scripted check on the production build: 6/6.
+  - Home's next line and ~date are still there.
+  - Home has no pace line and no goal-estimate line.
+  - No sideways scroll at 320 px.
+  - Body still has both lines.
+- Screenshot: `docs/ideas/mockups/59-built-home-320.png`. Tests: 563 pass; `tsc` clean.
