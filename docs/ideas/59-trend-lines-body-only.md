@@ -11,3 +11,9 @@
 - Body's TrendNotes must not change (same text, same wording).
 
 **Open question:** none.
+
+## After build — 12 Dec 2026
+
+1. **What landed:** Home no longer shows the pace line or the goal-estimate line; both stay on Body unchanged. Home's next-mini-goal "~date" is kept. This reverses the Home part of change 56's "keep the projections" (D-117).
+2. **Tidy-up (I-299, optional):** Home still builds the two hidden lines because the "~date" comes from `trendNotes()`. A small direct helper would end that; only worth it when `trendNotes` is touched again.
+3. **Felt off:** nothing in the screenshot. Home now has one forecast left, the "~date" (and the line in change 57). Worth a glance on the phone that it still reads as a guess ("if this pace continued"), not a promise.
