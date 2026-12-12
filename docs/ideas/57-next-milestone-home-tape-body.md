@@ -39,3 +39,10 @@ About 310 units for ~4 to 10 steps. Past about 7 steps, labels about 16 px wide 
 2. On the tape, should ~dates show, or only weights and ticks?
 3. Should the "reached" ✓ stay if you gain weight (currently it un-ticks)?
 4. Mock up first (as you asked); one or two looks?
+
+## After build - 2026-12-12
+
+1. **What landed:** Home shows only the next mini goal plus one small line (~date, "2 of 4 reached", link to Body). Body's tape carries every checkpoint, with no dates. Built and pushed, not yet online; 14/14 scripted checks at 390 and 320 px.
+2. **Delivered from the opening ideas:** the screen-reader read-out (I-288) and crowding handling (I-289, as "drop words that would collide, keep every circle"). Not taken: the progress dash (I-286), the dotted pace tail (I-287), tap-a-mark (I-284).
+3. **Quick wins:** (a) look at Home's small line on the real phone and shorten it if it wraps (I-290); (b) say "reached" once or add a tiny legend instead of repeating the word (I-291); (c) check the red "you" line against a circle when you sit right on a checkpoint (I-292).
+4. **Felt off, honestly:** the Home small line packs three facts (date, count, link) into one row; it is the busiest thing left on a calm screen. The ~date lives only on Home now, so Body's tape can show "next" but not when. Both are owner-chosen; worth a look on the phone before judging.
