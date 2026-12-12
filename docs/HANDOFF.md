@@ -41,7 +41,7 @@ Every change follows these steps, in order. Do not skip one without the owner's 
 8. **ideas** (closing pass): appends follow-ups to the ideas file and updates `docs/ideas/NOTEPAD.md` (suggested / done / skipped). The owner's pinned notepad page is then republished (see §8).
 9. Ask the owner whether to go online (open a pull request to `main`). Only open the PR when asked.
 
-Numbering: workflow and ideas files use the next number (currently 52 is next). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-253, D-107 and S-58, and the notepad lists 180 open, 107 done, 58 skipped.
+Numbering: workflow and ideas files use the next number (56 is next; 55, log weight on Home, is built; 52, 53 and 54 were tabled before building). Notepad IDs: `I-` for suggestions, `D-` for done, `S-` for skipped; the last rows are I-274, D-109 and S-58, and the notepad lists 199 open, 109 done, 58 skipped.
 
 Mockups for the owner: static HTML in a scratchpad, rendered to PNG and sent with `SendUserFile`. Owner preference: plain language, mockups and screenshots, one question at a time with a suggested answer.
 
@@ -173,7 +173,7 @@ Weight chart (change 40, live; calmer styling in change 41: curve leads, dots an
 - **Work queue (owner, 8 Dec):** 1) I-143 real-iPhone check (owner); 2) I-54 + I-66 + I-122 backup visibility; 3) I-129 + I-130 + I-192 dates on dose labels; 4) I-213 + I-217 + I-218 food-data saving; 5) I-01 tap a symptom day square. Each still goes through steps 0–9 when the owner asks. Main session turns proposals into question cards and applies only approved ones (then republishes the notepad page).
 
 ### Change 51 (frame guard; Cloudflare compared)
-- Owner compared Cloudflare Pages with GitHub Pages (`docs/ideas/51-cloudflare-compare.md`) and chose to stay. `src/lib/frameGuard.ts` + `main.tsx`: when Steady is inside another site's frame it shows only a note and a link (covers frame-ancestors, which a meta CSP can't). Startup imports must stay side-effect free. Built, not yet online.
+- Owner compared Cloudflare Pages with GitHub Pages (`docs/ideas/51-cloudflare-compare.md`) and chose to stay. `src/lib/frameGuard.ts` + `main.tsx`: when Steady is inside another site's frame it shows only a note and a link (covers frame-ancestors, which a meta CSP can't). Startup imports must stay side-effect free. Live (PR #60, 10 Dec).
 
 ### Known layout limits on the weight chart
 - On 90 days, a dose label leaves few column dates on the right.
@@ -196,3 +196,15 @@ There are about 140 open items. Ask the owner which to take next; do not start f
 3. Ask the owner what they want. For any change, start at step 0 of the process (§3). Do not build from the notepad without a request.
 4. Run `npm test` and `npx tsc --noEmit -p .` before touching code, so you know the baseline.
 5. Check the last deploy after any merge.
+
+## Change 52 — plate photo dish guesser (tabled 2026-12-10)
+- Owner asked for protein from a plate photo; chose an on-phone dish guesser ($0, photo stays on the phone). Plan approved, then tabled at the licence check: the model is MIT, but Food-101's photos allow only scientific fair use. Nothing built. Revisit options: I-254 (photo with the meal), I-255 (label reader), I-256 (this plan), I-258 (App Store). huggingface.co and data.vision.ee.ethz.ch were added to the environment's allowed hosts for the check.
+
+## Change 53 — own food photo inventory (tabled 2026-12-10)
+- Owner asked about a running list of foods and photos that the app learns from. Opening ideas only (`docs/ideas/53-own-food-photo-inventory.md`); owner tabled it at the direction card. Rows I-259 to I-262.
+
+## Change 54 — food by symptom (tabled 2026-12-10)
+- Owner asked for food recommendations based on symptoms. Opening ideas only (`docs/ideas/54-food-by-symptom.md`): app-made advice conflicts with logs-only; Wegovy nausea already shows a sourced eating tip (`src/lib/sideEffectText.ts`). Owner tabled it at the direction card. Rows I-263 to I-267.
+
+## Change 55 — log weight from Home (built, not yet online)
+- Committed b23625b. Taped "+ log weight" note beside the Home weight opens the weigh-in sheet over Home; after a weigh-in today it becomes "weighed today ✓ · edit". Workflow `docs/workflows/55-log-weight-on-home.md`, ideas `docs/ideas/55-log-weight-on-home.md`. Rows D-108, D-109 done; new I-272 to I-274. Not yet online (no PR to main).

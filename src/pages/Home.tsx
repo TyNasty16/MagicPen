@@ -1,10 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useState } from 'react';
 import GearMenu from '../components/GearMenu';
-import { KeyButton, LogLine, PencilLabel, Sticky, Tape, Underlined } from '../components/journal';
+import { KeyButton, LogLine, LogNote, PencilLabel, Sticky, Tape, Underlined } from '../components/journal';
+import WeightForm from '../components/WeightForm';
 import { CompactNutritionRings } from '../components/NutritionRings';
 import WaterTile from '../components/WaterTile';
 import VisitCard from '../components/VisitCard';
-import { listFoodLogSince, listInjections, listSymptoms, listWaterSince, listWeights, type Injection, type Profile, listAppointments } from '../db/db';
+import { listFoodLogSince, listInjections, listSymptoms, listWaterSince, listWeights, type Injection, type Profile, type WeightEntry, listAppointments } from '../db/db';
 import { symptomLabel } from '../lib/symptoms';
 import AlertCards from '../components/AlertCards';
 import HomeScreenTip from '../components/HomeScreenTip';
@@ -20,6 +22,7 @@ import { change, spokenUnit, weekChange, weekLabel } from '../lib/weekChange';
 import { proteinQuickG } from '../lib/proteinQuick';
 
 import { useNow } from '../lib/useNow';
+import { todayWeighIn } from '../lib/todayWeighIn';
 
 const QUICK_ADD: { label: string; href: string }[] = [
   { label: 'Dose', href: '#/injections?from=home&add=1' },
@@ -71,7 +74,7 @@ export default function Home({ profile }: { profile: Profile }) {
           <WeighInCard dayKeys={weights.map((w) => w.date)} now={now} />
           {appointments && <VisitCard appointments={appointments} now={now} />}
 
-          <WeightTile profile={profile} weights={weights} />
+          <WeightTile profile={profile} weights={weights} today={today} />
 
           <section aria-labelledby="todays-log" className="space-y-4">
             <div className="flex items-center justify-between gap-3">
@@ -111,11 +114,25 @@ export default function Home({ profile }: { profile: Profile }) {
  * Home's weight block (workflow 43): current weight and the change since start, large; this week's change below.
  * Loss is green, gain red; the sign and arrow say it too. The whole block opens the chart on Body.
  */
-function WeightTile({ profile, weights }: { profile: Profile; weights: { date: string; weightKg: number }[] }) {
+function WeightTile({ profile, weights, today }: { profile: Profile; weights: WeightEntry[]; today: string }) {
+  // "+ log weight" opens the weigh-in form over Home (workflow 55); 'new' or today's entry while open.
+  const [editing, setEditing] = useState<WeightEntry | 'new' | null>(null);
   const u = profile.units;
   const unit = weightUnit(u);
   const daily = dailyWeights(weights);
   const latest = daily.at(-1);
+  const todays = todayWeighIn(weights, today);
+  const form = editing && (
+    <WeightForm key={editing === 'new' ? 'new' : editing.id} sheet initial={editing === 'new' ? undefined : editing} profile={profile} focusPhoto={false} onDone={() => setEditing(null)} />
+  );
+  // The note (or, once today is logged, a quiet "weighed today ✓ · edit") sits outside the chart link.
+  const logControl = todays ? (
+    <p className="font-script text-2xl leading-none text-pencil">
+      weighed today ✓ · <button type="button" onClick={() => setEditing(todays)} aria-label="Edit today's weigh-in" className="min-h-11 px-1 text-ink-blue underline">edit</button>
+    </p>
+  ) : (
+    <LogNote what="weight" onClick={() => setEditing('new')} />
+  );
   if (!latest) {
     return (
       <section aria-label="Weight">
@@ -131,6 +148,8 @@ function WeightTile({ profile, weights }: { profile: Profile; weights: { date: s
           )}
           <p className="mt-1 text-ink-blue underline">Log your first weigh-in</p>
         </a>
+        <div className="mt-3 flex justify-end pr-2">{logControl}</div>
+        {form}
       </section>
     );
   }
@@ -140,16 +159,23 @@ function WeightTile({ profile, weights }: { profile: Profile; weights: { date: s
       <a href="#/weight?from=home" className="block text-pen no-underline">
         <span aria-hidden><WeightTape /></span>
         <span className="sr-only">{`Weight, ${displayWeight(latest.kg, u)} ${spokenUnit(u)}`}{profile.startWeightKg ? `, ${change(latest.kg - profile.startWeightKg, u).spoken} since start` : ''}{week ? `, ${change(week.diffKg, u).spoken} ${weekLabel(week)}` : ''}. Open chart.</span>
-        <div aria-hidden>
-          {/* Since-start change circled in pen beside the weight; it wraps below on narrow phones (workflow 49, option D). */}
-          <div className="mt-2 flex flex-wrap items-end gap-x-4 gap-y-3">
-            <p className="font-script text-[60px] leading-[0.9] font-bold whitespace-nowrap">{displayWeight(latest.kg, u)} <span className="font-hand text-base font-normal text-pencil">{unit}</span></p>
-            {profile.startWeightKg ? <SinceStartCircle diffKg={latest.kg - profile.startWeightKg} units={u} /> : null}
-          </div>
-          {week && <ChangeLine diffKg={week.diffKg} units={u} label={weekLabel(week)} />}
+        {/* Since-start change circled in pen beside the weight; it wraps below on narrow phones (workflow 49, option D). */}
+        <div aria-hidden className="mt-2 flex flex-wrap items-end gap-x-4 gap-y-3">
+          <p className="font-script text-[60px] leading-[0.9] font-bold whitespace-nowrap">{displayWeight(latest.kg, u)} <span className="font-hand text-base font-normal text-pencil">{unit}</span></p>
+          {profile.startWeightKg ? <SinceStartCircle diffKg={latest.kg - profile.startWeightKg} units={u} /> : null}
         </div>
       </a>
+      {/* "this week" stays a chart link (already read out above); the log note sits beside it (workflow 55, mockup A). */}
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        {week ? (
+          <a href="#/weight?from=home" aria-hidden tabIndex={-1} className="block text-pen no-underline">
+            <ChangeLine diffKg={week.diffKg} units={u} label={weekLabel(week)} />
+          </a>
+        ) : <span />}
+        <div className="ml-auto pr-2">{logControl}</div>
+      </div>
       {!profile.startWeightKg && <a href="#/profile?from=home" className="mt-2 inline-flex min-h-11 items-center text-ink-blue underline">Add your start weight</a>}
+      {form}
     </section>
   );
 }

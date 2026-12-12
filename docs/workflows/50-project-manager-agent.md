@@ -1,5 +1,5 @@
 # Workflow 50 — Project manager agent
-Status: Built (2026-12-08)
+Status: Live (on main via PR #60, 2026-12-10)
 Milestone: Post-plan process change (owner request, not in PLAN.md §5), tooling only, no app change
 
 ## Ideas considered
