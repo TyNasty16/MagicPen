@@ -1,5 +1,5 @@
 # Workflow 57 — Next mini goal on Home, all checkpoints on the Body tape
-Status: Draft
+Status: Built (2026-12-12), not yet online
 Milestone: Post-plan feature (owner request, not in PLAN.md §5)
 
 ## Ideas considered
@@ -62,3 +62,41 @@ Built in the main session with small in-place edits; read only the functions tou
 
 ## Approval
 - [ ] Approved by owner — date:
+
+## Build notes
+- Home (`src/components/MiniGoals.tsx`):
+  - The checkpoint row is gone. Home shows "next mini goal 184 lb · 7.5 to go", then "~Jan 15 if this pace continued · 2 of 4 reached · all on Body →".
+  - When the goal is reached it shows "goal 176.4 lb reached ✓ · all on Body →".
+  - Body's pace and goal lines are unchanged below.
+- Body (`TapeMeasure` in `src/components/JournalBody.tsx`, fed by `src/pages/Weight.tsx`) draws every mini goal on the tape:
+  - a ✓ circle and "reached" for passed ones
+  - a bold circle for the next one
+  - a dashed tick for the rest
+  - weights under the tape, "start", and "★ goal"
+  - no dates
+- The red "you" line is drawn over the circles.
+- The tape's screen-reader label names each mark with its unit and state.
+- New helpers in `src/lib/miniGoals.ts`, all tested:
+  - `nextMini`
+  - `tapeMarks`
+  - `wordsThatFit`, which drops a word that would collide with a neighbour or the end labels. The circles always stay.
+- Code review (sonnet), all fixed:
+  - tighter end limits so words can't touch the goal labels
+  - the red line drawn over the circles
+  - units in the screen-reader label
+  - 14px small text
+  - the word-fitting rule moved to the library with tests
+  - more edge tests
+- Scripted check on the production build: 14/14. It covers:
+  - the Home line, count and link
+  - no circle row on Home
+  - the link opening Body
+  - pace and goal lines matching Body's
+  - the tape's label, words, star and two "reached", with no dates
+  - no sideways scroll at 320 px on Home and Body
+  - "no estimate yet" when flat
+  - goal reached
+  - no goal
+  - a 300 → 150 lb tape at 320 px with no overlapping words
+- Screenshots: `docs/ideas/mockups/57-built-home.png`, `57-built-body.png`, `57-built-body-320.png`.
+- Tests: 557 pass; `tsc` clean.

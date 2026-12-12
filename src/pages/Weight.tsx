@@ -14,8 +14,9 @@ import { listInjections, listWeights, weightIdsWithPhotos, type Profile, type We
 import { dayKey, fromDayKey, shortDate } from '../lib/dates';
 import { doseChanges, doseMarkLabel, filterRange, rangeStart, RANGES, type Range } from '../lib/range';
 import { clearAddParam } from '../lib/route';
-import { displayWeight, weightUnit } from '../lib/units';
+import { displayWeight, weightUnit, type UnitSystem } from '../lib/units';
 import { dailyWeights, weightStats } from '../lib/weight';
+import { miniGoals, tapeMarks } from '../lib/miniGoals';
 
 type View = 'weight' | 'measurements';
 
@@ -92,7 +93,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
           {stats && profile.startWeightKg !== undefined && profile.goalWeightKg !== undefined && profile.startWeightKg !== profile.goalWeightKg && (
             <section aria-label="From start to goal">
               <p className="text-[15px] text-pencil">the tape: from your start to your goal</p>
-              <TapeMeasure startKg={profile.startWeightKg} goalKg={profile.goalWeightKg} nowKg={stats.currentKg} show={(kg) => `${displayWeight(kg, u)} ${unit}`} />
+              <TapeMeasure startKg={profile.startWeightKg} goalKg={profile.goalWeightKg} nowKg={stats.currentKg} show={(kg) => `${displayWeight(kg, u)} ${unit}`} marks={tapeMarksFor(profile.startWeightKg, profile.goalWeightKg, stats.currentKg, u, unit)} />
             </section>
           )}
           <section aria-labelledby="body-trend">
@@ -151,4 +152,11 @@ function Stat({ label, value, note, accent, tilt }: { label: string; value: numb
       <p className="text-[15px] text-pencil">{note}</p>
     </div>
   );
+}
+
+/** Body's tape marks (workflow 57): the same 5% mini goals as Home, in display units, with no dates. The red line is drawn again over them. */
+function tapeMarksFor(startKg: number, goalKg: number, nowKg: number, u: UnitSystem, unit: string) {
+  const start = displayWeight(startKg, u), goal = displayWeight(goalKg, u);
+  const items = miniGoals({ start, goal, current: displayWeight(nowKg, u), perDay: null, today: new Date() });
+  return tapeMarks(items, start, goal).map((m) => ({ share: m.share, label: String(m.value), spoken: `${m.value} ${unit}`, state: m.state, goal: m.goal }));
 }

@@ -41,3 +41,32 @@ function guessDate(toGo: number, perDay: number | null, noDates: boolean | undef
   const sameYear = d.getFullYear() === today.getFullYear() || days < 300;
   return `~${d.toLocaleDateString('en-US', sameYear ? { month: 'short', day: 'numeric' } : { month: 'short', year: 'numeric' })}`;
 }
+
+/** Home's one line (workflow 57): the next checkpoint (none once the goal is reached) and how many are reached. */
+export function nextMini(items: MiniGoal[]): { next?: MiniGoal; reached: number; total: number } {
+  return { next: items.find((g) => g.state === 'next'), reached: items.filter((g) => g.state === 'reached').length, total: items.length };
+}
+
+/** Where each checkpoint sits on Body's tape, from the start (0) to the goal (1), in the same display units. */
+export function tapeMarks(items: MiniGoal[], start: number, goal: number): (MiniGoal & { share: number })[] {
+  return items.map((g) => ({ ...g, share: Math.min(1, Math.max(0, (start - g.value) / (start - goal))) }));
+}
+
+/**
+ * Which tape marks get words (workflow 57): each kept mark is at least `gap` (in tape units, 310 wide) from the last
+ * one kept and inside `[from, to]` (as shares), so close marks never print words over each other or over the start and
+ * goal labels. A mark in the `prefer` state wins a clash. The circles all stay; the screen-reader label names every mark.
+ */
+export function wordsThatFit<T extends { share: number; state: MiniState }>(list: T[], gap: number, [from, to]: [number, number], prefer?: MiniState): Set<T> {
+  const kept: T[] = [];
+  for (const m of list) {
+    if (m.share < from || m.share > to) continue;
+    const last = kept.at(-1);
+    if (last && (m.share - last.share) * 310 < gap) {
+      if (m.state === prefer) kept[kept.length - 1] = m;
+      continue;
+    }
+    kept.push(m);
+  }
+  return new Set(kept);
+}
