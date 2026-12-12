@@ -215,7 +215,7 @@ _Last updated: 12 Dec 2026 (change 56 after-build) · Totals: 💡 210 · ✅ 11
 | I-281 | Separate "Show mini weight milestones" switch | 56 opening | Under the existing weight switch. |
 | I-282 | Home weight steps: a small "last weighed N days ago" beside "next … to go" when the last weigh-in is over 90 days old (the ~dates and pace lines already vanish then) | 56 after-build | Left as is in the build. Pairs with I-207. Small. |
 | I-283 | Passed weight steps show a date ("reached Nov 3") from the daily weights | 56 after-build | Look-back without a new screen (I-277). Decide what the date means when a gain has un-ticked a step. |
-| I-284 | Tap a weight-step circle for a tiny note (weight, guess date); the goal circle opens Body | 56 after-build | Circles are 44 px but do nothing on tap today. Small. |
+| I-284 | Tap a weight-step circle for a tiny note (weight, guess date); the goal circle opens Body | 56 after-build | Circles are small (26–34 px) and do nothing on tap today; a tap target would need 44 px. Small. |
 | I-285 | Settings switch "Show weight steps on Home" | 56 after-build | For anyone who finds a ladder pressuring; the milestone stamps already have switches (D-55). Small. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
