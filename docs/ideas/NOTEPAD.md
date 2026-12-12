@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 11 Dec 2026 (change 55 live) · Totals: 💡 199 · ✅ 109 · ⏭️ 58_
+_Last updated: 12 Dec 2026 (change 56 opening) · Totals: 💡 206 · ✅ 109 · ⏭️ 58_
 
 ---
 
@@ -207,6 +207,13 @@ _Last updated: 11 Dec 2026 (change 55 live) · Totals: 💡 199 · ✅ 109 · �
 | I-272 | Phone Back button closes a bottom sheet, and focus returns to the button that opened it | 55 after-build | Existing gap in every sheet (BottomSheet), not just weight. Fix once in the shared sheet. Keyboard and screen-reader users benefit most. |
 | I-273 | Make Home's big weight and "edit" agree: the big number is the day's average, "edit" opens the latest single entry | 55 after-build | Only shows with two weigh-ins in a day. Options: say "latest" on edit, or list the day's entries in the sheet. |
 | I-274 | Screen-check tooling kept in the repo (scripted screenshots at 320 and 390 px) | 55 after-build | The checks live outside the repo today, so they are not repeatable. Pairs with I-81. |
+| I-275 | Mini weight milestones: finer steps (2 lb / 1 kg, 1% / 2.5%) between the 5 lb and 5% ones | 56 opening, Owner request 12 Dec | Owner asked for ideas. Existing ladders are every 5 lb (2 kg) and every 5%. Question open: fixed steps or owner-settable. |
+| I-276 | Quiet tier for mini milestones: small stamp in the Home margin instead of the confetti pop-up | 56 opening | Keeps frequent milestones calm. |
+| I-277 | "Milestones so far" dated list, read from the existing record | 56 opening | Nothing to look back on today (see I-74). |
+| I-278 | Weight milestones only fire once the weight appears on two weigh-ins on different days (or on the trend) | 56 opening | Today one mistyped low weight earns a step for good; smaller steps raise the risk. |
+| I-279 | Milestones for fractions of the way to goal (a quarter, half, three-quarters) | 56 opening | Needs a goal weight; careful not to hint at "what comes next". |
+| I-280 | Round-number crossings ("first time under 200 lb / 90 kg") | 56 opening | Unit-aware; stamp stays earned if weight goes back over. |
+| I-281 | Separate "Show mini weight milestones" switch | 56 opening | Under the existing weight switch. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
