@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 11 Dec 2026 (change 55 after-build) · Totals: 💡 199 · ✅ 109 · ⏭️ 58_
+_Last updated: 12 Dec 2026 (change 56 after-build) · Totals: 💡 210 · ✅ 110 · ⏭️ 58_
 
 ---
 
@@ -179,7 +179,7 @@ _Last updated: 11 Dec 2026 (change 55 after-build) · Totals: 💡 199 · ✅ 10
 | I-242 | Home weight: "since Oct 14" (a date) instead of "since start" | 49 opening | Optional; facts only. |
 | I-243 | Home weight: small "from 216 lb" under the lost amount | 49 opening | Optional; shows the start weight. |
 | I-244 | Draw the weight-lost ring as a real hand-drawn SVG stroke instead of the tilted CSS oval | 49 after-build | Optional; look only. Owner chose the current look from the mockup. |
-| I-245 | Phone check of Home at widths near the wrap point (about 340-380 px), 3-digit weights, kg | 49 after-build, 55 after-build | Screenshots only so far. Join the I-143 phone check. (55: at 320 px the "+ log weight" note sits just below the "this week" line, not beside it; check it reads well.) |
+| I-245 | Phone check of Home at widths near the wrap point (about 340-380 px), 3-digit weights, kg | 49 after-build, 55 after-build, 56 after-build | Screenshots only so far. Join the I-143 phone check. (56: also look at the new weight-step row against `56-B2.png` at narrow widths, kg and 3-digit weights.) (55: at 320 px the "+ log weight" note sits just below the "this week" line, not beside it; check it reads well.) |
 | I-246 | Small test for the three ring states (loss, gain, same as start) and no ring when start weight is 0 | 49 after-build | Optional; numbers already tested via change(). |
 | I-247 | A very light ring "draw-in" when Home opens (respecting reduced motion) | 49 after-build | Optional; check the calm style first. |
 | I-248 | Run the project manager once more with the new length caps to check the report fits (first trial ran 1076 words) | 50 after-build | Do at the next ~10-change review. |
@@ -207,6 +207,16 @@ _Last updated: 11 Dec 2026 (change 55 after-build) · Totals: 💡 199 · ✅ 10
 | I-272 | Phone Back button closes a bottom sheet, and focus returns to the button that opened it | 55 after-build | Existing gap in every sheet (BottomSheet), not just weight. Fix once in the shared sheet. Keyboard and screen-reader users benefit most. |
 | I-273 | Make Home's big weight and "edit" agree: the big number is the day's average, "edit" opens the latest single entry | 55 after-build | Only shows with two weigh-ins in a day. Options: say "latest" on edit, or list the day's entries in the sheet. |
 | I-274 | Screen-check tooling kept in the repo (scripted screenshots at 320 and 390 px) | 55 after-build | The checks live outside the repo today, so they are not repeatable. Pairs with I-81. |
+| I-275 | Mini weight milestones: finer steps (2 lb / 1 kg, 1% / 2.5%) between the 5 lb and 5% ones | 56 opening, Owner request 12 Dec | Owner asked for ideas. Existing ladders are every 5 lb (2 kg) and every 5%. Question open: fixed steps or owner-settable. |
+| I-276 | Quiet tier for mini milestones: small stamp in the Home margin instead of the confetti pop-up | 56 opening | Keeps frequent milestones calm. |
+| I-277 | "Milestones so far" dated list, read from the existing record | 56 opening | Nothing to look back on today (see I-74). |
+| I-278 | Weight milestones only fire once the weight appears on two weigh-ins on different days (or on the trend) | 56 opening | Today one mistyped low weight earns a step for good; smaller steps raise the risk. |
+| I-280 | Round-number crossings ("first time under 200 lb / 90 kg") | 56 opening | Unit-aware; stamp stays earned if weight goes back over. |
+| I-281 | Separate "Show mini weight milestones" switch | 56 opening | Under the existing weight switch. |
+| I-282 | Home weight steps: a small "last weighed N days ago" beside "next … to go" when the last weigh-in is over 90 days old (the ~dates and pace lines already vanish then) | 56 after-build | Left as is in the build. Pairs with I-207. Small. |
+| I-283 | Passed weight steps show a date ("reached Nov 3") from the daily weights | 56 after-build | Look-back without a new screen (I-277). Decide what the date means when a gain has un-ticked a step. |
+| I-284 | Tap a weight-step circle for a tiny note (weight, guess date); the goal circle opens Body | 56 after-build | Circles are small (26–34 px) and do nothing on tap today; a tap target would need 44 px. Small. |
+| I-285 | Settings switch "Show weight steps on Home" | 56 after-build | For anyone who finds a ladder pressuring; the milestone stamps already have switches (D-55). Small. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -323,8 +333,9 @@ _Last updated: 11 Dec 2026 (change 55 after-build) · Totals: 💡 199 · ✅ 10
 | D-105 | Work out the goal date from the trend's value today, not from the last weigh-in (was I-184) | 37 after-build | Done in change 37 follow-up (D-82); confirmed by owner 8 Dec. |
 | D-106 | Project manager agent: reviews open, started, skipped and closed work, questions itself up to 3 rounds, writes one dated report (report only) | 50 opening, Owner request 8 Dec | Change 50 — live (on main via PR #60, 10 Dec); not app code. |
 | D-107 | Frame guard: Steady refuses to show inside another site's page and shows a short calm note with a link that opens it in its own tab (option B, was the I-68 gap) | 51 opening, Owner decision 9 Dec | Change 51 — live (PR #60, 10 Dec). Link only; note wording as drafted. |
-| D-108 | Taped sticky "+ log weight" on Home beside the weight hero, opening the weigh-in sheet on Home with the keyboard up, no trip to Body (was I-268) | 55 opening | Built (change 55). Sheet moved into a shared piece; photo stays in the sheet; sheet opens over Home. |
-| D-109 | After logging, the Home note becomes a quiet "weighed today ✓ · edit" line (was I-269) | 55 opening | Built (change 55). Clears after midnight; "edit" opens the latest entry of the day. |
+| D-108 | Taped sticky "+ log weight" on Home beside the weight hero, opening the weigh-in sheet on Home with the keyboard up, no trip to Body (was I-268) | 55 opening | Live (change 55, PR #62). Sheet moved into a shared piece; photo stays in the sheet; sheet opens over Home. |
+| D-109 | After logging, the Home note becomes a quiet "weighed today ✓ · edit" line (was I-269) | 55 opening | Live (change 55, PR #62). Clears after midnight; "edit" opens the latest entry of the day. |
+| D-110 | Mini weight goals on Home: a row of checkpoints every 5% of start weight (whole lb/kg) with the goal last, ✓ "reached", bold next, ~dates, same pace and goal text as Body (was I-279, goal-based steps) | 56 opening | Change 56 — built 12 Dec, not yet online. Owner chose fixed checkpoints, no pop-ups. A gain un-ticks a step. Not the stamp-style ideas I-275 to I-278, I-280, I-281, which stay open. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped

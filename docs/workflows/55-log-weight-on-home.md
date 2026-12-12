@@ -1,5 +1,5 @@
 # Workflow 55 — Log weight from Home
-Status: Built (2026-12-11)
+Status: Live (on main via PR #62, 2026-12-12)
 Milestone: Post-plan change (owner request; builds on PLAN.md §5 milestone 3, Weight & measurements)
 
 ## Ideas considered
