@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 12 Dec 2026 (change 57 after-build) · Totals: 💡 215 · ✅ 113 · ⏭️ 58_
+_Last updated: 12 Dec 2026 (change 58 opening) · Totals: 💡 219 · ✅ 113 · ⏭️ 58_
 
 ---
 
@@ -222,6 +222,10 @@ _Last updated: 12 Dec 2026 (change 57 after-build) · Totals: 💡 215 · ✅ 11
 | I-290 | Check Home's small line ("~Jan 15 if this pace continued · 2 of 4 reached · all on Body →") on a real 320 px phone; shorten or split it if it wraps awkwardly | 57 after-build | Optional. Scripted check showed no sideways scroll, but not how the line wraps by eye. |
 | I-291 | On the tape, say "reached" once (or add a tiny legend: ✓ reached · bold = next · dashed = later) instead of the word under every reached mark | 57 after-build | Optional; with many reached marks the repeated word is noise, and the word is already dropped when crowded. |
 | I-292 | Tape: when you sit exactly on a checkpoint, make the red "you" line and that circle read clearly together | 57 after-build | Optional; the red line is drawn over the circles, so a close match may hide the ✓ or the bold ring. Look on the phone first. |
+| I-293 | Next-shot strip shows "in N days" only in the last 2 days; otherwise just the date | 58 opening | Optional; keeps it calm. |
+| I-294 | Overdue state in the next-shot strip: neutral facts only ("was due Thu 11 Dec · 1 day ago"), no red, no "missed" | 58 opening | Wording must stay advice-free; anything about what to do after a missed dose needs sourced wording. |
+| I-295 | Add the next shot date to the phone calendar via a file you choose to share | 58 opening | Optional; no account, no outside service. |
+| I-296 | Tapping the next-shot strip opens Doses (or straight to Log injection, owner's choice) | 58 opening | Pairs with the open question on tap target. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
