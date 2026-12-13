@@ -35,3 +35,13 @@
 - Reduce Motion must still give the normal-size chart.
 - Tapping a point mid-grow must still hit the right point after the change (I-303).
 - Judge on a real iPhone. A desktop browser will not show this stutter.
+
+## After build — 13 Dec 2026
+
+**What landed.** The chart is stretched by a GPU transform while you scroll and redrawn sharp about 120 ms after you stop or touch it. In the 4x CPU test, redraws fell from 19 to 1 and the worst frame from 100-117 ms to 17-33 ms.
+
+1. **Quick win: sharpen sooner.** A shorter pause (about 80 ms) or a soft fade-in of the sharp chart would shorten the time the text looks stretched (I-315).
+2. **Follow-up: reserve the full height.** The page still reflows each frame. If the iPhone still feels rough, reserve the full height up front as a new change (I-314).
+3. **Follow-up: keep the check.** The redraw-count and frame-time script is only in the scratchpad. Saving it with the I-306 growing-chart test would catch a later slowdown.
+
+**Felt off / honest note.** The 75-100% under-20 ms range is wide between runs, so the desktop number is not proof. Only the iPhone decides (I-303). I-311 is half done: `contain: paint` yes, `will-change` no.
