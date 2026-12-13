@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 13 Dec 2026 (change 61 after-build) · Totals: 💡 224 · ✅ 121 · ⏭️ 60_
+_Last updated: 13 Dec 2026 (change 63 opening) · Totals: 💡 230 · ✅ 121 · ⏭️ 60_
 
 ---
 
@@ -232,6 +232,12 @@ _Last updated: 13 Dec 2026 (change 61 after-build) · Totals: 💡 224 · ✅ 12
 | I-316 | Food search offline: check the saved-parts list first, so a saved brand part answers with rows at once and only an unsaved one shows the connection note, instead of the fixed 0.5 s guess | 61 after-build | Optional; removes the known trade-off where a slow phone could flash the note, then the rows. |
 | I-317 | Scan during the Open Food Facts gap: if the quiet wait would exceed about 1 s, show a small "one moment" line so the tap never feels ignored | 61 after-build | Optional; wording only, no medical text. |
 | I-318 | Real-phone check of the food-search pause: typing feels no slower, airplane-mode search feels quick, Scan stays "Scan" | 61 after-build | Joins I-143. Brand data was a stand-in in the browser check. |
+| I-319 | One merged "Steady food list": all sources mapped to one shape with Steady IDs, clean names, standard portions and a source tag, duplicates merged | 63 opening, Owner request 13 Dec | Recommended first phase of the in-house database. Built at deploy, still fetched in pieces. Pairs with I-215, I-216. |
+| I-320 | Foods you log or scan feed the Steady list (cleaned, given an ID) so it grows with use | 63 opening | Builds on My Foods and Recent; stays on the phone. |
+| I-321 | Small hand-checked "Steady foods" set shown first in search | 63 opening | Highest accuracy; needs your time. Values from labels or USDA only. |
+| I-322 | Standard portions per food (cup, slice, piece) as the base for estimating from a photo | 63 opening | Photo needs "what" and "how much"; portions are the weak point. Estimates only, wording "to confirm". |
+| I-323 | Check Open Food Facts licence (ODbL, share-alike) before copying any of its rows into a shipped list; USDA data is public domain | 63 opening | Safer default: keep OFF as live search and save only what you pick. |
+| I-324 | Quiet "where this number came from" tag and a "wrong value? save my fix" link on any food | 63 opening | Turns a correction into a My Foods entry you own. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
