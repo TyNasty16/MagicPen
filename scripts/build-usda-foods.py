@@ -3,6 +3,8 @@
 Usage: python3 -I scripts/build-usda-foods.py <unzipped FoodData_Central_survey_food_csv_DIR> <release-date>
 Download: https://fdc.nal.usda.gov/download-datasets (Survey Foods, CSV). Public domain (CC0).
 Each row: [name, kcal, protein g, carbs g, fat g, fiber g] per 100 g, then up to 4 [portion, grams].
+Steady IDs (workflow 63): `ids` (and `restaurantIds`) list each row's USDA FDC number, in row order; the app reads
+them as "g<number>" (generic) and "r<number>" (restaurant). Rows themselves are unchanged, so older readers still work.
 
 Restaurant foods (workflow 42): python3 -I scripts/build-usda-foods.py --restaurants <unzipped SR Legacy CSV DIR>
 Download: https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip (public domain, CC0).
@@ -78,8 +80,10 @@ if len(sys.argv) > 1 and sys.argv[1] == '--restaurants':
         n = nut[fid]
         if n[0] is None:
             continue
-        rows.append([tidy(name)] + [round(x or 0, 1) for x in n] + portions[fid])
+        rows.append([tidy(name)] + [round(x or 0, 1) for x in n] + portions[fid] + [int(fid)])
     rows.sort(key=lambda r: r[0].lower())
+    ids = [r.pop() for r in rows]
+    assert len(set(ids)) == len(ids), 'duplicate FDC ids'
     for r in rows:
         assert r[0] and not any(b in r[0] for b in BRANDS if b != 'KFC'), r
         assert all(isinstance(x, (int, float)) and x >= 0 for x in r[1:6]), r
@@ -89,6 +93,7 @@ if len(sys.argv) > 1 and sys.argv[1] == '--restaurants':
     path = 'public/data/usda-foods.json'
     data = json.load(open(path, encoding='utf-8'))
     data['restaurant'] = rows
+    data['restaurantIds'] = ids
     data['restaurantSource'] = 'USDA FoodData Central, SR Legacy (2018), Fast Foods and Restaurant Foods'
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(data, f, separators=(',', ':'), ensure_ascii=False)
@@ -117,8 +122,10 @@ for fid, name in foods.items():
     n = nut[fid]
     if n[0] is None:
         continue
-    rows.append([name] + [round(x or 0, 1) for x in n] + portions[fid])
+    rows.append([name] + [round(x or 0, 1) for x in n] + portions[fid] + [int(fid)])
 rows.sort(key=lambda r: r[0].lower())
+ids = [r.pop() for r in rows]
+assert len(set(ids)) == len(ids), 'duplicate FDC ids'
 
 # Validate before writing: a bad file must never ship.
 for r in rows:
@@ -127,7 +134,7 @@ for r in rows:
     assert all(p[0] and p[1] > 0 for p in r[6:]), r
 assert len(rows) > 1000, len(rows)
 
-out = {'source': 'USDA FoodData Central, Survey Foods (FNDDS)', 'release': release, 'license': 'Public domain (CC0 1.0)', 'foods': rows}
+out = {'source': 'USDA FoodData Central, Survey Foods (FNDDS)', 'release': release, 'license': 'Public domain (CC0 1.0)', 'format': 2, 'foods': rows, 'ids': ids}
 with open('public/data/usda-foods.json', 'w', encoding='utf-8') as f:
     json.dump(out, f, separators=(',', ':'), ensure_ascii=False)
 print(len(rows), 'foods written')

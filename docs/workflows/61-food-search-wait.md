@@ -1,5 +1,5 @@
 # Workflow 61 — Food search wait
-Status: Built (approved by owner 13 Dec 2026; pause about 0.4 s)
+Status: Live 13 Dec 2026 (PR #69; approved by owner 13 Dec 2026; pause about 0.4 s)
 Milestone: Post-plan feature (owner request 13 Dec 2026, notepad rows I-218, I-229, I-227, I-230; not in PLAN.md §5; related to the food log)
 
 ## Ideas considered

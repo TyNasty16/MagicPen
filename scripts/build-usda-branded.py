@@ -8,7 +8,9 @@ Reads the zip directly (no unzip). Writes into <out dir>:
   <release>/upc/<3 digits>.json                 barcode pieces, keyed by digits 2–4 from the end of the barcode
 The release date is in the piece paths, so a phone never mixes pieces from two releases.
 Each row: [name, brand, kcal, protein g, carbs g, fat g, fiber g, barcode, serving label, serving amount, 'g' or 'ml']
-(values per 100 g, or per 100 ml for drinks). Discontinued and no-calorie rows are dropped;
+(values per 100 g, or per 100 ml for drinks), plus the USDA FDC number as a 12th item on rows with no barcode.
+Steady IDs (workflow 63): "u<barcode>", or "b<FDC number>" when there is no barcode, so most rows carry no extra bytes.
+Pieces go in "<release>-s1" (format s1), so a phone holding older pieces never mixes them with these. Discontinued and no-calorie rows are dropped;
 one row per barcode (newest wins).
 """
 import csv, io, json, os, re, sys, zipfile
@@ -75,6 +77,7 @@ def upc_key(d):
     return d.zfill(4)[-4:-1]
 
 
+FORMAT = 's1'  # row format; bump it when the row shape changes, so phones fetch fresh pieces
 KEY_LEN = 3  # 3 letters keep the biggest piece ("che") near 6 MB; 2 letters made "ch" 17 MB (measured 2026-12-06)
 
 
@@ -139,7 +142,7 @@ def main():
         n, v = names.get(fid), vals.get(fid)
         if not n or not v or v[0] is None or v[0] > 950:
             continue
-        row = [n, brand, round(v[0]), r1(v[1]), r1(v[2]), r1(v[3]), r1(v[4]), upc] + (serving or ['', 0, 'g'])
+        row = [n, brand, round(v[0]), r1(v[1]), r1(v[2]), r1(v[3]), r1(v[4]), upc] + (serving or ['', 0, 'g']) + ([] if upc else [int(fid)])
         sig = (n.lower(), brand.lower(), tuple(row[2:7]))
         if sig in seen and not upc:
             continue
@@ -148,7 +151,7 @@ def main():
     out_rows.sort(key=lambda r: (r[0].lower(), r[1].lower()))
 
     # 5. Pieces, in a folder named after the release.
-    rel = release[0]
+    rel = release[0] + '-' + FORMAT
     top, out = out, os.path.join(out, rel)
     os.makedirs(os.path.join(out, 'upc'), exist_ok=True)
     by_key, by_upc = {}, {}
@@ -181,7 +184,7 @@ def main():
         upc_total += len(data)
         with open(os.path.join(out, 'upc', f'{k}.json'), 'wb') as f:
             f.write(data)
-    manifest = {'release': rel, 'count': len(out_rows), 'pieces': pieces, 'upc': sorted(by_upc)}
+    manifest = {'release': rel, 'format': FORMAT, 'count': len(out_rows), 'pieces': pieces, 'upc': sorted(by_upc)}
     with open(os.path.join(top, 'manifest.json'), 'w') as f:
         f.write(dump(manifest))
 
