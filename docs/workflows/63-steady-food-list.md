@@ -1,5 +1,5 @@
 # Workflow 63 — Steady food list (phase 1: one list shape, short IDs, source tags)
-Status: Built (approved by owner 13 Dec 2026; size limit about 3%)
+Status: Live (13 Dec 2026, PR #70; approved by owner 13 Dec 2026; size limit about 3%)
 Milestone: Post-plan feature (owner request 13 Dec 2026, "in-house food database"; not in PLAN.md §5; related to the food log)
 
 ## Ideas considered
@@ -87,3 +87,4 @@ You need to decide:
 - Sizes: generic file +15.4 KB gzipped (+11.6% of that one file; compact encodings gained nothing, because the IDs are effectively random). Brand pieces about +1 KB. Total shipped food data grows under 0.1%, so it is within the 3% limit. The first search of each brand part after deploy downloads it again (new folder).
 - Checks: 576 tests pass, including a snapshot showing the same queries give the same foods in the same order as before the IDs. The Python build test passes. Playwright on the production build with a stand-in s1 list (5/5): brand rows with and without a barcode show and can be picked, generic search unchanged, no page errors. Real brand sizes are confirmed in the next deploy log.
 - Code review (sonnet): no bugs. Applied: `format?` on the manifest type, IDs computed once.
+- Deploy log (13 Dec, PR #70): 436,297 brand rows, 436,204 with a barcode (unchanged); name pieces 344,075,372 bytes (+4.6 KB, under +0.01%); barcode pieces 53,409,193 bytes (unchanged); biggest key `che`.
