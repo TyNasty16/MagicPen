@@ -8,6 +8,7 @@ import PhotoViewer from '../components/PhotoViewer';
 import WeightForm from '../components/WeightForm';
 import { TrendNotes } from '../components/TrendNotes';
 import TrendChart from '../components/TrendChart';
+import GrowTrack from '../components/GrowTrack';
 import { BMI_HINT, bmiChart, bmiColourStatus } from '../lib/body';
 import Measurements from './Measurements';
 import { listInjections, listWeights, weightIdsWithPhotos, type Profile, type WeightEntry } from '../db/db';
@@ -96,6 +97,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
               <TapeMeasure startKg={profile.startWeightKg} goalKg={profile.goalWeightKg} nowKg={stats.currentKg} show={(kg) => `${displayWeight(kg, u)} ${unit}`} marks={tapeMarksFor(profile.startWeightKg, profile.goalWeightKg, stats.currentKg, u, unit)} />
             </section>
           )}
+          <GrowTrack watch={`${range}:${points.length}:${daily.length}`} enabled={points.length > 0}>
           <section aria-labelledby="body-trend">
             <Tape><span id="body-trend">Trend</span></Tape>
             {daily.length > 0 && (
@@ -128,6 +130,7 @@ function Weight({ profile, startAdding, focusPhoto, range, setRange }: { profile
               {points.length > 1 && BMI_HINT[bmiColourStatus(profile)] && <p className="mt-2 text-[15px] text-pencil">{BMI_HINT[bmiColourStatus(profile)]}</p>}
             </div>
           </section>
+          </GrowTrack>
           <LogButton look="circle" onClick={() => setEditing('new')}>+ log weight</LogButton>
           {entries.length > 0 && (
             <section aria-labelledby="body-weighins">

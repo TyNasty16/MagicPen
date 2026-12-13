@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 12 Dec 2026 (change 59 after-build) · Totals: 💡 219 · ✅ 117 · ⏭️ 59_
+_Last updated: 13 Dec 2026 (change 60 after-build) · Totals: 💡 226 · ✅ 117 · ⏭️ 59_
 
 ---
 
@@ -226,6 +226,13 @@ _Last updated: 12 Dec 2026 (change 59 after-build) · Totals: 💡 219 · ✅ 11
 | I-297 | Look at the next-shot strip on the real phone in each state (usual, shot day, overdue) at 390 and 320 px, especially how the tilt and wrapped dates sit | 58 after-build | Optional. Scripted check passed 12/12 but no one has judged the look by eye; pairs with I-143. |
 | I-298 | Weekday set but no injection logged: strip could read "Next shot Thu, Dec 17" with a small "set from your shot day" hint, or show nothing as now | 58 after-build | Optional; date only, no advice. Today the strip appears whenever a date exists, so this case may already be covered; check on the phone. |
 | I-299 | Compute the straight fit for Home's "~date" directly (small helper in `trend.ts`), so `trendNotes()` is Body-only and Home no longer builds text it hides | 59 after-build | Optional tidy-up (approach 2 of 59, set aside). The code review also suggested it. Worth doing only if `trendNotes` is touched again. |
+| I-300 | Show a one-line "weight now / change" strip on top of the pinned, enlarged Body chart so the numbers stay in view | 60 opening | Optional; facts only. |
+| I-301 | Use the extra room at 2x for the dose labels on their own row (helps I-192) | 60 opening | Optional. |
+| I-302 | Small "scroll to see calendar" cue at the end of the pinned chart stretch | 60 opening | Optional. |
+| I-303 | Real-iPhone check of the growing chart: address-bar collapse, short screen (SE), Reduce Motion, tapping points mid-grow | 60 opening | Join the I-143 phone check. |
+| I-304 | Keyboard or switch control: when a control below the chart gets focus while the Trend block is pinned and holding, scroll it clear of the block (scroll padding equal to the pinned height) | 60 after-build | Known item from the code review, not fixed in 60. Small; accessibility. |
+| I-305 | On a short phone (SE) the chart only reaches about 1.5x (345 px); while pinned, tuck the footnote or trend notes away so it can grow closer to double | 60 after-build | Optional; looks only, no data change. Judge on the real phone first (I-303). |
+| I-306 | Keep the scripted growing-chart check (heights at scroll points, pin steady, Reduce Motion) as a committed test so a later Body change cannot break it quietly | 60 after-build | Optional; today it is run by hand and not saved. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -351,7 +358,7 @@ _Last updated: 12 Dec 2026 (change 59 after-build) · Totals: 💡 219 · ✅ 11
 | D-114 | Next-shot strip on Home: blue washi-tape strip right under the date ("Next shot Thu, Dec 17 · in 5 days"), tap opens Doses; the old Home "Next shot" journal line is removed, last-injection line kept | 58 opening, Owner request | Change 58 — live 12 Dec (PR #65). Look A chosen; Home only; no banner without a date. Scripted check 12/12 at 390 and 320 px; 563 tests pass. |
 | D-115 | Overdue state in the strip: neutral facts only ("Shot was due Thu, Dec 10 · 2 days ago"), same colours, no red, no "missed" (was I-294) | 58 opening | Change 58 — live (PR #65). Tests also check no dose or advice words appear. |
 | D-116 | Tapping the strip opens Doses (was I-296) | 58 opening | Change 58 — live (PR #65). Screen-reader name is the full sentence plus "Opens Doses". |
-| D-117 | Pace line ("About −N lb a week") and goal-estimate line removed from Home; both stay on Body, worded the same | Owner request, 12 Dec | Change 59 — built 12 Dec, not yet online. Reverses the Home part of change 56's "keep the projections"; Home's next-mini-goal "~date" is kept. Scripted check 6/6 incl. 320 px; 563 tests pass. |
+| D-117 | Pace line ("About −N lb a week") and goal-estimate line removed from Home; both stay on Body, worded the same | Owner request, 12 Dec | Change 59 — live 13 Dec (PR #66). Reverses the Home part of change 56's "keep the projections"; Home's next-mini-goal "~date" is kept. Scripted check 6/6 incl. 320 px; 563 tests pass. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 
 ## ⏭️ Skipped
