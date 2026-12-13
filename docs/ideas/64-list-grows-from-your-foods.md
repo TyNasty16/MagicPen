@@ -41,3 +41,7 @@ Fewer repeats in search: a built-in food you saved shows once, as Yours, even if
 - No medical wording involved; no dose or eating advice.
 - Needs a real-phone old-backup restore check and a v9 data-kept test, even without a version bump.
 - Open Food Facts rows stay out of shipped files (licence, I-323); an OFF pick gets no `steadyId` unless matched by barcode (I-327).
+
+## Owner decisions — 13 Dec 2026
+- Link only: logs and saved foods carry the Steady ID; logs never create My Foods.
+- A quiet step with no new screens is fine.
