@@ -1,5 +1,5 @@
 # Workflow 63 — Steady food list (phase 1: one list shape, short IDs, source tags)
-Status: Draft
+Status: Built (approved by owner 13 Dec 2026; size limit about 3%)
 Milestone: Post-plan feature (owner request 13 Dec 2026, "in-house food database"; not in PLAN.md §5; related to the food log)
 
 ## Ideas considered
@@ -76,4 +76,14 @@ You need to decide:
 - Size limit: keep the growth limit as written (about 3% larger overall), make it tighter, or make it looser to leave room for the IDs?
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 13 Dec 2026 (size limit about 3%)
+
+## Build notes
+- Baseline (last deploy log, 13 Dec): 436,297 brand rows, 436,204 with a barcode; name pieces 344.1 MB raw, barcode pieces 53.4 MB; biggest key `che`. Generic file 698 KB raw / 132.6 KB gzipped.
+- Generic and restaurant (`scripts/build-usda-foods.py`): rebuilt from the USDA CSVs (FNDDS 2024-10-31, SR Legacy 2018-04). The old script first reproduced today's file byte for byte. The file now has `format: 2` and parallel `ids` / `restaurantIds` (FDC numbers); the rows are byte-identical. The app maps each row to `g<id>` / `r<id>` (`usdaId`).
+- Brand (`scripts/build-usda-branded.py`): ID is `u<barcode>`; only rows with no barcode (93 of 436,297) carry their FDC number as a 12th item, read as `b<id>` (`brandedId`). Pieces go in `<release>-s1`, and the manifest has `format: 's1'`. Python test updated: no-barcode row, new folder, old folder never written.
+- Deviations from the plan: barcode-based brand IDs use the letter `u` (the plan said `b` for all brand rows), so the barcode doubles as the ID at no cost. Generic names are not re-tidied, since FNDDS names are already clean.
+- `Pickable.steadyId` (optional) is set on picked built-in foods. It is not saved anywhere: no `db.ts`, backup or restore change.
+- Sizes: generic file +15.4 KB gzipped (+11.6% of that one file; compact encodings gained nothing, because the IDs are effectively random). Brand pieces about +1 KB. Total shipped food data grows under 0.1%, so it is within the 3% limit. The first search of each brand part after deploy downloads it again (new folder).
+- Checks: 576 tests pass, including a snapshot showing the same queries give the same foods in the same order as before the IDs. The Python build test passes. Playwright on the production build with a stand-in s1 list (5/5): brand rows with and without a barcode show and can be picked, generic search unchanged, no page errors. Real brand sizes are confirmed in the next deploy log.
+- Code review (sonnet): no bugs. Applied: `format?` on the manifest type, IDs computed once.

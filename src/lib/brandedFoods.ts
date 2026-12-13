@@ -4,8 +4,11 @@
 import { matches, words, type Pickable } from './foodSearch';
 
 /** [name, brand, kcal, protein g, carbs g, fat g, fiber g, barcode, serving label, serving amount, unit] — per 100 g, or 100 ml for drinks. */
-export type BrandedRow = [string, string, number, number, number, number, number, string, string, number, 'g' | 'ml'];
-export interface BrandedManifest { release: string; count: number; pieces: Record<string, [number, number]>; upc: string[] }
+/** The 12th item, on rows with no barcode only, is the USDA FDC number (format s1, workflow 63). */
+export type BrandedRow = [string, string, number, number, number, number, number, string, string, number, 'g' | 'ml', number?];
+/** Steady ID of a brand food (workflow 63): "u" + barcode, or "b" + FDC number when there is no barcode. */
+export const brandedId = (r: BrandedRow): string | undefined => (r[7] ? `u${r[7]}` : r[11] ? `b${r[11]}` : undefined);
+export interface BrandedManifest { release: string; format?: string; count: number; pieces: Record<string, [number, number]>; upc: string[] }
 
 export const BRANDED_NOTE = 'USDA Branded — labels change, check the pack';
 export const BRANDED_MAX = 20;
@@ -103,12 +106,14 @@ export const brandedName = (r: BrandedRow) => (r[1] && !r[0].toLowerCase().inclu
 
 export function fromBranded(r: BrandedRow): Pickable {
   const unit = brandedUnit(r);
+  const id = brandedId(r);
   return {
     name: brandedName(r),
     unit,
     per100: { kcal: r[2], proteinG: r[3], carbsG: r[4], fatG: r[5], fiberG: r[6] },
     portions: [...(r[9] > 0 && r[8] ? [[r[8], r[9]] as [string, number]] : []), [`100 ${unit}`, 100]],
     note: BRANDED_NOTE,
+    ...(id ? { steadyId: id } : {}),
   };
 }
 

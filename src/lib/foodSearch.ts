@@ -3,7 +3,8 @@ import type { FoodValues } from '../db/db';
 /** One USDA food: name, then kcal, protein, carbs, fat, fiber per 100 g, then household portions [description, grams]. */
 export type UsdaFood = [string, number, number, number, number, number, ...[string, number][]];
 /** `restaurant`: fast-food and restaurant items from USDA SR Legacy 2018 (workflow 42), same row format. */
-export interface UsdaFile { source: string; release: string; license: string; foods: UsdaFood[]; restaurant?: UsdaFood[] }
+/** `ids` / `restaurantIds`: each row's USDA FDC number, in row order (format 2, workflow 63). */
+export interface UsdaFile { source: string; release: string; license: string; format?: number; foods: UsdaFood[]; restaurant?: UsdaFood[]; ids?: number[]; restaurantIds?: number[] }
 
 /** Note shown with a restaurant item: the figures are from 2018 and menus change (owner-approved wording, workflow 42). */
 export const RESTAURANT_NOTE = 'USDA 2018 — menus change';
@@ -11,9 +12,13 @@ export const RESTAURANT_NOTE = 'USDA 2018 — menus change';
 const restaurantRows = new WeakSet<UsdaFood>();
 /** True for a fast-food or restaurant item (from the file's `restaurant` list). */
 export const isRestaurant = (f: UsdaFood) => restaurantRows.has(f);
+const rowIds = new WeakMap<UsdaFood, string>();
+/** Steady ID of a built-in food (workflow 63): "g" + FDC number for generic foods, "r" + FDC number for restaurant items. */
+export const usdaId = (f: UsdaFood) => rowIds.get(f);
 /** The searchable list: the survey foods, then the restaurant items (marked so they show the note and rank after generic foods). */
 export function combineFoods(f: UsdaFile): UsdaFood[] {
-  (f.restaurant ?? []).forEach((r) => restaurantRows.add(r));
+  (f.restaurant ?? []).forEach((r, i) => { restaurantRows.add(r); if (f.restaurantIds?.[i]) rowIds.set(r, `r${f.restaurantIds[i]}`); });
+  f.foods.forEach((r, i) => { if (f.ids?.[i]) rowIds.set(r, `g${f.ids[i]}`); });
   return [...f.foods, ...(f.restaurant ?? [])];
 }
 
@@ -70,6 +75,7 @@ export interface Pickable {
   per100: { kcal: number; proteinG: number; carbsG?: number; fatG?: number; fiberG?: number };
   portions: [string, number][]; // [label, amount in `unit`], always ending with "100 g" / "100 ml"
   note?: string; // shown with the portion choice, e.g. RESTAURANT_NOTE
+  steadyId?: string; // the food's Steady ID when it comes from the built-in list (workflow 63); not saved yet
 }
 
 /** Food values with any number OFF does not list left undefined (the form shows those boxes empty). */
@@ -81,13 +87,17 @@ export function statesAmount(label: string, amount: number, unit: 'g' | 'ml'): b
   return new RegExp(`(^|[^\\d.])${n}\\s*${unit}\\b`, 'i').test(label);
 }
 
-export const fromUsda = (f: UsdaFood): Pickable => ({
+export const fromUsda = (f: UsdaFood): Pickable => withId(f, {
   name: f[0],
   unit: 'g',
   per100: { kcal: f[1], proteinG: f[2], carbsG: f[3], fatG: f[4], fiberG: f[5] },
   portions: portionsOf(f),
   ...(isRestaurant(f) ? { note: RESTAURANT_NOTE } : {}),
 });
+function withId(f: UsdaFood, p: Pickable): Pickable {
+  const id = usdaId(f);
+  return id ? { ...p, steadyId: id } : p;
+}
 
 /** Household portions of a USDA food, plus "100 g". */
 export const portionsOf = (f: UsdaFood): [string, number][] => [...(f.slice(6) as [string, number][]), ['100 g', 100]];

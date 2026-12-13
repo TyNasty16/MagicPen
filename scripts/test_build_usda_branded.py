@@ -29,15 +29,19 @@ bf = lambda fid, upc, date, disc='': {'fdc_id': fid, 'brand_owner': 'X', 'brand_
 with tempfile.TemporaryDirectory() as d:
     z = os.path.join(d, 'FoodData_Central_branded_food_csv_2026-10-29.zip')
     with zipfile.ZipFile(z, 'w') as zf:
-        zf.writestr('x/branded_food.csv', table([bf('1', '0012345678905', '2020-01-01'), bf('2', '12345678905', '2024-01-01'), bf('3', '999999999993', '2024-01-01', '2025-01-01')]))
-        zf.writestr('x/food.csv', table([{'fdc_id': i, 'description': f'OAT DRINK {i}'} for i in '123']))
-        zf.writestr('x/food_nutrient.csv', table([{'fdc_id': i, 'nutrient_id': n, 'amount': a} for i in '123' for n, a in (('1008', '50'), ('1003', '1.04'))]))
+        zf.writestr('x/branded_food.csv', table([bf('1', '0012345678905', '2020-01-01'), bf('2', '12345678905', '2024-01-01'), bf('3', '999999999993', '2024-01-01', '2025-01-01'), bf('4', '', '2024-01-01')]))
+        zf.writestr('x/food.csv', table([{'fdc_id': i, 'description': f'OAT DRINK {i}'} for i in '1234']))
+        zf.writestr('x/food_nutrient.csv', table([{'fdc_id': i, 'nutrient_id': n, 'amount': a} for i in '1234' for n, a in (('1008', '50'), ('1003', '1.04'))]))
     out = os.path.join(d, 'out')
     sys.argv = ['b', z, out, '2026-10-29']
     b.main()
     m = json.load(open(os.path.join(out, 'manifest.json')))
-    assert m['release'] == '2026-10-29' and m['count'] == 1, m  # newest per barcode kept; discontinued dropped
-    rows = json.load(open(os.path.join(out, '2026-10-29', 'oat.json')))
-    assert rows == [['Oat drink 2', 'Acme', 50, 1.0, 0, 0, 0, '12345678905', '100 ml', 100.0, 'ml']], rows
-    assert json.load(open(os.path.join(out, '2026-10-29', 'upc', '890.json')))[0][7] == '12345678905'
+    # Newest per barcode kept; discontinued dropped. Pieces in "<release>-s1" (workflow 63), never the old folder.
+    assert m['release'] == '2026-10-29-s1' and m['format'] == 's1' and m['count'] == 2, m
+    assert not os.path.exists(os.path.join(out, '2026-10-29')), 'old-format folder must not be written'
+    rows = json.load(open(os.path.join(out, '2026-10-29-s1', 'oat.json')))
+    # A row with a barcode is unchanged (its ID is the barcode); a row without one carries its FDC number.
+    assert rows == [['Oat drink 2', 'Acme', 50, 1.0, 0, 0, 0, '12345678905', '100 ml', 100.0, 'ml'],
+                    ['Oat drink 4', 'Acme', 50, 1.0, 0, 0, 0, '', '100 ml', 100.0, 'ml', 4]], rows
+    assert json.load(open(os.path.join(out, '2026-10-29-s1', 'upc', '890.json')))[0][7] == '12345678905'
 print('build-usda-branded checks passed')
