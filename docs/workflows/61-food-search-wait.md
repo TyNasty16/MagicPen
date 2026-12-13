@@ -1,5 +1,5 @@
 # Workflow 61 — Food search wait
-Status: Approved (owner, 13 Dec 2026; pause about 0.4 s)
+Status: Built (approved by owner 13 Dec 2026; pause about 0.4 s)
 Milestone: Post-plan feature (owner request 13 Dec 2026, notepad rows I-218, I-229, I-227, I-230; not in PLAN.md §5; related to the food log)
 
 ## Ideas considered
@@ -74,3 +74,15 @@ Food search downloads fewer large brand-food parts while you type, answers at on
 
 ## Approval
 - [x] Approved by owner — date: 13 Dec 2026 (pause: about 0.4 s)
+
+## Build notes
+- `brandedFoods.ts`: `brandWaitState` and `brandWaitMs` (4 s online, 0.5 s offline), plus `TYPING_PAUSE_MS` (400 ms), with tests (572 tests pass).
+- `FoodSheet.tsx`, online: a brand part is fetched only once typing pauses 400 ms. Offline there is no pause.
+- Deviation from the plan: offline is not "give up at once". The brand wait is 0.5 s instead, because a part saved on the phone lives in the offline cache and still answers within that time; one that isn't saved shows the connection note.
+- Scan never shows "Wait…". A scan that needs Open Food Facts quietly waits out what is left of the 3 s gap. The online search button keeps its cooldown.
+- Known trade-offs (code review, left as is): the online 4 s wait starts at the keystroke, so the fetch gets about 3.6 s. A saved part that takes over 0.5 s to read offline on a slow phone could show the connection note, then the rows appear.
+- Browser check (production build, stand-in brand list, since brand data is only built on deploy):
+  - Typing "chobani greek" fast fetched only `gre.json`, not the 6 MB `cho`.
+  - Offline with a dead link: rows and the connection note in about 0.5 s (was 4 s).
+  - Scan reads "Scan" and works during the online-search gap.
+- Code review (sonnet): no bugs. Applied: clearer name in the fetch effect; dropped a test line that only restated a constant.

@@ -134,3 +134,20 @@ export async function lookupBranded(codes: string[]): Promise<BrandedRow | undef
   }
   return undefined;
 }
+
+/** How long a search waits for brand foods before showing the rest (owner decision, workflow 46: the list appears once). */
+export const BRAND_WAIT_MS = 4000;
+/** Offline (workflow 61): a part saved on the phone answers at once, so don't wait 4 s for one that isn't. */
+export const OFFLINE_WAIT_MS = 500;
+/** Online, a brand part is fetched only once typing pauses this long, so "cho…" doesn't pull a big part mid-word (workflow 61). */
+export const TYPING_PAUSE_MS = 400;
+export const brandWaitMs = (online: boolean) => (online ? BRAND_WAIT_MS : OFFLINE_WAIT_MS);
+
+export type BrandWait = 'ready' | 'waiting' | 'failed' | 'gaveUp' | 'offline';
+/** Where a search stands with its brand part. `timedOut`: brandWaitMs has passed for these letters. */
+export function brandWaitState({ cached, error, online, timedOut }: { cached: boolean; error: boolean; online: boolean; timedOut: boolean }): BrandWait {
+  if (cached) return 'ready';
+  if (error) return 'failed';
+  if (!timedOut) return 'waiting';
+  return online ? 'gaveUp' : 'offline';
+}
