@@ -45,3 +45,24 @@ describe('merged food results', () => {
     expect(searchMine([mine('Protein shake (Fairlife)'), mine('Shake, protein'), mine('Oats')], 'shake').map((f) => f.name)).toEqual(['Shake, protein', 'Protein shake (Fairlife)']);
   });
 });
+
+describe('Steady IDs in the merged list (workflow 64)', () => {
+  const file = { source: '', release: '', license: '', foods: [['Oat milk, unsweetened', 40, 1, 7, 1, 0]] as UsdaFood[], ids: [111] };
+  const usda = combineFoods(file);
+  it('a saved, renamed copy of a list food shows once, as Yours, when you search the list name', () => {
+    const hits = mergeResults('oat milk', { usda, mine: [{ name: 'My morning oat', kcal: 40, proteinG: 1, carbsG: 7, fatG: 1, steadyId: 'g111' }] });
+    expect(hits.map((h) => [h.source, hitName(h)])).toEqual([['mine', 'My morning oat']]);
+  });
+  it('without an ID, a saved food still hides a list food of the same name', () => {
+    const hits = mergeResults('oat milk', { usda, mine: [{ name: 'Oat milk, unsweetened', kcal: 40, proteinG: 1, carbsG: 7, fatG: 1 }] });
+    expect(hits.map((h) => h.source)).toEqual(['mine']);
+  });
+  it('a saved food with a different ID does not hide the list food', () => {
+    const hits = mergeResults('oat milk', { usda, mine: [{ name: 'Oat drink', kcal: 40, proteinG: 1, carbsG: 7, fatG: 1, steadyId: 'g999' }] });
+    expect(hits.map((h) => h.source)).toEqual(['generic']);
+  });
+  it('a saved food with the same name but a different ID does not hide the list food', () => {
+    const hits = mergeResults('oat milk', { usda, mine: [{ name: 'Oat milk, unsweetened', kcal: 45, proteinG: 1, carbsG: 8, fatG: 1, steadyId: 'g999' }] });
+    expect(hits.map((h) => h.source)).toEqual(['mine', 'generic']);
+  });
+});

@@ -1,7 +1,7 @@
 import { HandCheck } from './journal';
 import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { deleteFoodLog, listFoodLogSince, listFoods, saveFood, saveFoodLog, type FoodLogEntry, type FoodValues, type Meal } from '../db/db';
+import { deleteFoodLog, listFoodLogSince, listFoods, saveFood, saveFoodLog, type Food, type FoodLogEntry, type FoodValues, type Meal } from '../db/db';
 import { addDays, dayKey } from '../lib/dates';
 import { recentFoods, RECENT_DAYS, type RecentFood } from '../lib/recentFoods';
 import { RESTAURANT_NOTE, fromUsda, loadFoods, pickValues, statesAmount, type Pickable, type PickedValues, type UsdaFood } from '../lib/foodSearch';
@@ -39,6 +39,8 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
   const [servings, setServings] = useState(initial ? String(initial.servings) : '1');
   const [meal, setMeal] = useState<Meal>(initial?.meal ?? 'none');
   const [favourite, setFavourite] = useState(false);
+  // Steady ID of the list food this entry came from (workflow 64): kept through renames and edits, cleared by an Open Food Facts pick.
+  const [steadyId, setSteadyId] = useState(initial?.steadyId);
   const [errors, setErrors] = useState<Record<string, string>>({});
   // Recent foods (workflow 21) and My Foods (searchable here, workflow 46): read when the sheet opens; not used when editing.
   const lists = useLiveQuery(async () => {
@@ -50,6 +52,7 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
   // A new pick fills the name; changing grams keeps whatever name is in the box. Online picks pre-tick My Foods.
   const fill = (v: PickedValues, newPick: boolean, online: boolean) => {
     if (newPick) setName(v.name);
+    if (newPick) setSteadyId(v.steadyId);
     if (newPick) setFavourite(online); // online picks pre-tick My Foods; a later built-in pick clears it
     setServingDesc(v.servingDesc);
     setNums({ kcal: String(Math.round(v.kcal)), proteinG: num(v.proteinG), carbsG: num(v.carbsG), fatG: num(v.fatG), fiberG: num(v.fiberG) });
@@ -72,7 +75,8 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
     const e = validateFood(v);
     setErrors(e);
     if (Object.keys(e).length > 0) return;
-    const { servings: s, ...food } = v;
+    const { servings: s, ...rest } = v;
+    const food = { ...rest, ...(steadyId ? { steadyId } : {}) };
     await saveFoodLog({ ...food, ...(initial?.id ? { id: initial.id } : {}), date: initial?.date ?? day, meal, servings: s!, createdAt: initial?.createdAt ?? new Date().toISOString() });
     if (favourite) await saveFood(food);
     onDone();
@@ -165,7 +169,7 @@ type Online = { state: 'idle' } | { state: 'notice' } | { state: 'loading' } | {
  * then USDA brand, generic and restaurant foods, shown together once every list has answered.
  * "Search online" sends the words to Open Food Facts only when tapped. Picking a food and a portion fills the form.
  */
-function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValues, newPick: boolean, online: boolean) => void; recent: RecentFood[]; mine?: FoodValues[]; onSaved: (f: FoodValues, servings: number) => void }) {
+function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValues, newPick: boolean, online: boolean) => void; recent: RecentFood[]; mine?: Food[]; onSaved: (f: FoodValues, servings: number) => void }) {
   const [foods, setFoods] = useState<UsdaFood[]>();
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');

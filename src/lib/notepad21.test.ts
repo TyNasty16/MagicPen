@@ -42,3 +42,16 @@ describe('weight change for the range', () => {
     ['All: no line (the tile says "since start")', [w('2026-01-01', 99), w('2026-11-29', 90)], 'all', 'metric', undefined],
   ] as const)('%s', (_, daily, range, u, out) => expect(rangeChange([...daily], range, u, today)).toBe(out));
 });
+
+describe('saving a food that was renamed (workflow 64)', () => {
+  it('updates the saved food with the same Steady ID, else the same name', async () => {
+    const { sameSavedFood } = await import('../db/db');
+    const saved = [{ id: 1, name: 'Oat milk, unsweetened', kcal: 40, proteinG: 1, carbsG: 7, fatG: 1, steadyId: 'g111' }, { id: 2, name: 'Soup', kcal: 90, proteinG: 4, carbsG: 9, fatG: 3 }];
+    expect(sameSavedFood(saved, { name: 'My morning oat', kcal: 40, proteinG: 1, carbsG: 7, fatG: 1, steadyId: 'g111' })?.id).toBe(1);
+    expect(sameSavedFood(saved, { name: 'soup ', kcal: 90, proteinG: 4, carbsG: 9, fatG: 3 })?.id).toBe(2);
+    expect(sameSavedFood(saved, { name: 'New', kcal: 1, proteinG: 0, carbsG: 0, fatG: 0, steadyId: 'g999' })).toBeUndefined();
+    // Same name, different list food: a new food, not an overwrite.
+    expect(sameSavedFood(saved, { name: 'Oat milk, unsweetened', kcal: 45, proteinG: 1, carbsG: 8, fatG: 1, steadyId: 'g222' })).toBeUndefined();
+    expect(sameSavedFood(saved, { name: 'oat milk, unsweetened', kcal: 45, proteinG: 1, carbsG: 8, fatG: 1 })?.id).toBe(1);
+  });
+});

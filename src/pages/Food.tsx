@@ -205,7 +205,7 @@ function MyFoods({ day, onDone }: { day: string; onDone: () => void }) {
   const foods = useLiveQuery(listFoods);
   const [added, setAdded] = useState<string>();
   const log = async (f: FoodRecord) => {
-    await saveFoodLog({ name: f.name, servingDesc: f.servingDesc, kcal: f.kcal, proteinG: f.proteinG, carbsG: f.carbsG, fatG: f.fatG, fiberG: f.fiberG, date: day, meal: 'none', servings: 1, createdAt: new Date().toISOString() });
+    await saveFoodLog({ name: f.name, servingDesc: f.servingDesc, kcal: f.kcal, proteinG: f.proteinG, carbsG: f.carbsG, fatG: f.fatG, fiberG: f.fiberG, ...(f.steadyId ? { steadyId: f.steadyId } : {}), date: day, meal: 'none', servings: 1, createdAt: new Date().toISOString() });
     setAdded(f.name);
   };
   const remove = async (f: FoodRecord) => {

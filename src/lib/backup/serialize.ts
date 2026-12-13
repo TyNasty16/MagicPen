@@ -57,7 +57,7 @@ const DRUGS = ['wegovy', 'ozempic'] as const;
 const MEALS = ['breakfast', 'lunch', 'dinner', 'snack', 'none'] as const;
 const MEASURES = ['waistCm', 'hipsCm', 'chestCm', 'neckCm', 'upperArmCm', 'thighCm'] as const;
 const food = (r: Record<string, unknown>) =>
-  str(r, 'name') && num(r, 'kcal', 0, 100_000) && num(r, 'proteinG', 0, 10_000) && optNum(r, 'carbsG', 0, 10_000) && optNum(r, 'fatG', 0, 10_000) && optNum(r, 'fiberG', 0, 10_000);
+  str(r, 'name') && num(r, 'kcal', 0, 100_000) && num(r, 'proteinG', 0, 10_000) && optNum(r, 'carbsG', 0, 10_000) && optNum(r, 'fatG', 0, 10_000) && optNum(r, 'fiberG', 0, 10_000) && optStr(r, 'steadyId');
 
 const optBool = (r: Record<string, unknown>, k: string) => r[k] === undefined || typeof r[k] === 'boolean';
 /** Milestone record and switches on the profile (workflow 12), all optional. */

@@ -2,7 +2,7 @@
 // itself, so no new storage. Foods saved in My Foods stay in the list, marked `mine` (workflow 46).
 import type { FoodLogEntry, FoodValues } from '../db/db';
 
-export type RecentFood = FoodValues & { servings: number; mine?: boolean };
+export type RecentFood = FoodValues & { servings: number; mine?: boolean; steadyId?: string };
 
 const sameKey = (f: FoodValues) => [f.name.trim().toLowerCase(), f.kcal, f.proteinG, f.carbsG, f.fatG, f.fiberG ?? ''].join('|');
 
@@ -16,7 +16,7 @@ export function recentFoods(entries: FoodLogEntry[], mine: FoodValues[], limit =
     const k = sameKey(e);
     if (seen.has(k) || !e.name.trim()) continue;
     seen.add(k);
-    out.push({ name: e.name, servingDesc: e.servingDesc, kcal: e.kcal, proteinG: e.proteinG, carbsG: e.carbsG, fatG: e.fatG, fiberG: e.fiberG, servings: e.servings, ...(saved.has(k) ? { mine: true } : {}) });
+    out.push({ name: e.name, servingDesc: e.servingDesc, kcal: e.kcal, proteinG: e.proteinG, carbsG: e.carbsG, fatG: e.fatG, fiberG: e.fiberG, servings: e.servings, ...(e.steadyId ? { steadyId: e.steadyId } : {}), ...(saved.has(k) ? { mine: true } : {}) });
     if (out.length === limit) break;
   }
   return out;

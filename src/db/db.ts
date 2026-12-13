@@ -96,6 +96,8 @@ export interface FoodValues {
 /** A saved favourite ("My Foods"). */
 export interface Food extends FoodValues {
   id?: number;
+  /** Steady ID of the built-in or brand food it was picked from (workflow 64); not indexed, so no schema change. */
+  steadyId?: string;
 }
 
 export type Meal = 'breakfast' | 'lunch' | 'dinner' | 'snack' | 'none';
@@ -103,6 +105,7 @@ export type Meal = 'breakfast' | 'lunch' | 'dinner' | 'snack' | 'none';
 /** A logged food. Stores its own per-serving values, so editing or deleting a favourite never changes the log. `date` is YYYY-MM-DD. */
 export interface FoodLogEntry extends FoodValues {
   id?: number;
+  steadyId?: string; // as on Food (workflow 64)
   date: string;
   meal: Meal;
   servings: number;
@@ -250,10 +253,15 @@ export const saveSymptoms = (entries: Symptom[]) => db.transaction('rw', db.symp
 export const deleteSymptom = (id: number) => db.symptoms.delete(id);
 
 export const listFoods = () => db.foods.orderBy('name').toArray();
-/** Saves a favourite; a favourite with the same name (any case) is updated instead of duplicated. */
-export async function saveFood(values: FoodValues): Promise<void> {
+/** The saved food a save should update: the one with the same Steady ID, else the same name ignoring case,
+ *  but never a food whose different Steady ID shows it is another food (workflow 64). */
+export function sameSavedFood(foods: Food[], values: FoodValues & { steadyId?: string }): Food | undefined {
+  return (values.steadyId ? foods.find((f) => f.steadyId === values.steadyId) : undefined) ?? foods.find((f) => !(f.steadyId && values.steadyId) && f.name.trim().toLowerCase() === values.name.trim().toLowerCase());
+}
+/** Saves a My Food, updating the one with the same Steady ID (so a renamed copy stays one food), else the same name (workflow 64). */
+export async function saveFood(values: FoodValues & { steadyId?: string }): Promise<void> {
   await db.transaction('rw', db.foods, async () => {
-    const same = await db.foods.filter((f) => f.name.trim().toLowerCase() === values.name.trim().toLowerCase()).first();
+    const same = sameSavedFood(await db.foods.toArray(), values);
     await db.foods.put({ ...values, ...(same?.id ? { id: same.id } : {}) });
   });
 }
