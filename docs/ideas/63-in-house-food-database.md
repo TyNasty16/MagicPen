@@ -47,3 +47,9 @@ A photo can only suggest "what" (a dish or food name). The macros then come from
 - Any text on eating with GLP-1s needs sourced wording.
 - Reuse: `public/data/usda-foods.json`, `src/lib/brandedFoods.ts`, `src/lib/foodSearch.ts`, My Foods in Dexie, `scripts/build-usda-branded.py`.
 - Plans kept: `docs/ideas/52-plate-photo-nutrition.md`, `53-own-food-photo-inventory.md`, `docs/workflows/52-plate-photo-dish-guesser.md`.
+
+## Owner decisions — 13 Dec 2026
+- First step: one merged Steady list (approach A), fed by your own logs over time.
+- Photo → macros later: "consider a cloud service later". Nothing changes now; it needs its own decision to change the privacy and $0 rules before any photo leaves the phone.
+- Open Food Facts rows stay out of the merged list for now (live search only; picked foods saved) until the licence is checked.
+- The Food-101 dish guesser stays tabled.
