@@ -1,5 +1,5 @@
 # Workflow 60 — Weight chart grows as you scroll
-Status: Built (approved by owner 13 Dec 2026)
+Status: Live 13 Dec 2026 (PR #67; approved by owner 13 Dec 2026)
 Milestone: Post-plan feature (owner request, not in PLAN.md §5; related to milestone 3, weight charts)
 
 ## Ideas considered

@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 13 Dec 2026 (change 60 project review) · Totals: 💡 219 · ✅ 118 · ⏭️ 60_
+_Last updated: 13 Dec 2026 (change 60 project review) · Totals: 💡 219 · ✅ 119 · ⏭️ 60_
 
 ---
 
@@ -354,6 +354,7 @@ _Last updated: 13 Dec 2026 (change 60 project review) · Totals: 💡 219 · ✅
 | D-116 | Tapping the strip opens Doses (was I-296) | 58 opening | Change 58 — live (PR #65). Screen-reader name is the full sentence plus "Opens Doses". |
 | D-117 | Pace line ("About −N lb a week") and goal-estimate line removed from Home; both stay on Body, worded the same | Owner request, 12 Dec | Change 59 — live 13 Dec (PR #66). Reverses the Home part of change 56's "keep the projections"; Home's next-mini-goal "~date" is kept. Scripted check 6/6 incl. 320 px; 563 tests pass. |
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
+| D-119 | Body: the Trend block pins while the weight chart grows to double as you scroll, holds about half a screen, then releases to the calendar (capped on short phones; Reduce Motion: normal size) | Owner request, 13 Dec | Change 60 — live 13 Dec (PR #67). Scripted check 10/10; 568 tests pass. |
 | D-118 | Second project review run with the length caps; the report stayed short (was I-248) | 50 after-build | Done at the change-60 review, 13 Dec (docs/pm/2026-12-13.md). |
 
 ## ⏭️ Skipped
