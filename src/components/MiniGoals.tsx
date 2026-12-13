@@ -5,12 +5,13 @@ import { displayWeight, weightUnit, type UnitSystem } from '../lib/units';
 
 /**
  * Mini goals on Home (workflow 57, mockup B): only the next checkpoint (every 5% of the start weight, rounded, ending at
- * the goal), with a ~date if the current pace continued and a link to all of them on Body's tape; then Body's own pace
- * and goal lines, built the same way as Body's default 90-day view so the two pages agree. No praise, no pop-ups.
+ * the goal), with a ~date if the current pace continued and a link to all of them on Body's tape. The pace and goal
+ * lines are on Body only (workflow 59); the ~date uses the same straight fit as Body's default 90-day goal date, so the
+ * two pages agree. No praise, no pop-ups.
  */
 export default function MiniGoals({ daily, startKg, goalKg, units }: { daily: { date: string; kg: number }[]; startKg?: number; goalKg?: number; units: UnitSystem }) {
   const latest = daily.at(-1);
-  const today = new Date(); // the same clock as Body, so the shared lines read the same
+  const today = new Date(); // the same clock as Body, so the ~date agrees with Body's goal date
   if (startKg === undefined || goalKg === undefined || !latest) return null;
   const unit = weightUnit(units);
   const show = (kg: number) => displayWeight(kg, units);
@@ -42,8 +43,6 @@ export default function MiniGoals({ daily, startKg, goalKg, units }: { daily: { 
           <a href="#/weight?from=home" className="-my-3 inline-block py-3 font-hand text-[14px] text-ink-blue underline">all on Body →</a>
         </p>
       )}
-      {notes.top && <p className="mt-2 text-pencil">{notes.top}</p>}
-      {notes.bottom && <p className="font-script text-[21px] leading-tight">{notes.bottom}</p>}
     </div>
   );
 }

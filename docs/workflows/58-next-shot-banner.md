@@ -1,5 +1,5 @@
 # Workflow 58 — Next-shot banner on Home
-Status: Built (2026-12-12), not yet online
+Status: Live (2026-12-12, PR #65)
 Milestone: Post-plan feature (owner request, not in PLAN.md §5; related to milestone 2, next-dose card)
 
 ## Ideas considered
