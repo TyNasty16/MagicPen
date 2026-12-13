@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 13 Dec 2026 (change 60 opening) · Totals: 💡 223 · ✅ 117 · ⏭️ 59_
+_Last updated: 13 Dec 2026 (change 60 after-build) · Totals: 💡 226 · ✅ 117 · ⏭️ 59_
 
 ---
 
@@ -230,6 +230,9 @@ _Last updated: 13 Dec 2026 (change 60 opening) · Totals: 💡 223 · ✅ 117 ·
 | I-301 | Use the extra room at 2x for the dose labels on their own row (helps I-192) | 60 opening | Optional. |
 | I-302 | Small "scroll to see calendar" cue at the end of the pinned chart stretch | 60 opening | Optional. |
 | I-303 | Real-iPhone check of the growing chart: address-bar collapse, short screen (SE), Reduce Motion, tapping points mid-grow | 60 opening | Join the I-143 phone check. |
+| I-304 | Keyboard or switch control: when a control below the chart gets focus while the Trend block is pinned and holding, scroll it clear of the block (scroll padding equal to the pinned height) | 60 after-build | Known item from the code review, not fixed in 60. Small; accessibility. |
+| I-305 | On a short phone (SE) the chart only reaches about 1.5x (345 px); while pinned, tuck the footnote or trend notes away so it can grow closer to double | 60 after-build | Optional; looks only, no data change. Judge on the real phone first (I-303). |
+| I-306 | Keep the scripted growing-chart check (heights at scroll points, pin steady, Reduce Motion) as a committed test so a later Body change cannot break it quietly | 60 after-build | Optional; today it is run by hand and not saved. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |

@@ -41,3 +41,17 @@
 2. Smooth glide as you scroll, or a quick two-step (small, then big)?
 3. How long should the big chart stay pinned before the calendar moves up: briefly, or about half a screen?
 4. On a short phone, should it still go all the way to double if that covers most of the screen, or cap lower?
+
+## After-build ideas — 13 Dec 2026
+
+**What landed:** On Body, the whole Trend block pins and the chart grows from 224 to 448 px (capped on short phones), holds about half a screen, then releases; Reduce Motion keeps it normal size.
+
+**Quick wins**
+- Keyboard or switch control: a focused control below the chart can sit behind the pinned block while it holds. Add scroll padding equal to the pinned height (I-304).
+- Keep the scripted check as a committed test so later Body changes cannot break it quietly (I-306).
+
+**Follow-ups**
+- On an SE the chart tops out near 1.5x (345 px). Tucking the footnote or notes away while pinned could let it grow closer to double (I-305).
+- The earlier optional ideas (weight strip I-300, dose-label row I-301, calendar cue I-302) were left out of scope and stay open.
+
+**Felt off / still unchecked:** Nobody has judged the glide by eye on a real iPhone. Smoothness while the chart redraws, and the address-bar collapse, are the two things to watch (I-303).
