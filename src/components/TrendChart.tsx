@@ -214,7 +214,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
         aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}.${pace ? ` A curved trend line through your weigh-ins, ${pace.replace('trend about', 'about')}.` : ''}${patchText ? ` ${patchText}.` : ''}${guessRows.length ? ` It carries on as a dotted guess for ${horizon} days, if this pace continued.` : ''}${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}
       >
         {/* Drawn at --chart-drawn and stretched to the frame with a GPU transform while scrolling, so the SVG is not redrawn every frame (workflow 62). contain:paint clips to it on purpose: the tooltip stays inside the chart. */}
-        <div className="h-[var(--chart-drawn,var(--chart-h,224px))] origin-top [transform:scaleY(var(--chart-scale,1))] [contain:paint]">
+        <div className="h-[var(--chart-drawn,var(--chart-h,224px))] origin-top [transform:scaleY(var(--chart-scale,1))] [contain:paint] [will-change:var(--chart-will,auto)]">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartRows} margin={{ top: 30, right: 22, bottom: 0, left: -12 }}>
             <XAxis dataKey="t" type="number" scale="time" domain={domain} tick={false} axisLine={{ stroke: PEN, strokeWidth: 1.4 }} tickLine={false} />

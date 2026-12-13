@@ -1,5 +1,5 @@
 # Workflow 62 — Smooth chart grow
-Status: Built (approved by owner 13 Dec 2026; brief stretch OK)
+Status: Live 13 Dec 2026 (PR #68; approved by owner 13 Dec 2026; brief stretch OK)
 Milestone: Post-plan feature (owner feedback 13 Dec 2026 on live change 60: "It doesn't feel smooth. You have to scroll really slow for it to look smooth."; not in PLAN.md §5; related to Body charts, milestone 3)
 
 ## Ideas considered
@@ -86,3 +86,23 @@ The Body weight chart follows your scroll smoothly at normal scroll speed, inste
 - Smoothness (production build, 390×844, 4x CPU throttle, a fast scroll through the grow zone, 28 frames): before, 19 chart redraws, 32% of frames under 20 ms, worst 100–117 ms. After, 1 redraw (on the pause), 75–100% under 20 ms across runs, worst 17–33 ms.
 - Change 60's scroll checks: 10/10 still pass. A tap mid-stretch redraws at true size and the details show.
 - Code review (sonnet): no bugs. Applied: `contain: paint` only, with a comment; simpler `drawn`/`max`; capture-phase pointer-down.
+
+## Follow-up fix — scroll-start glitch (13 Dec 2026)
+Owner reported "a glitch when starting the scroll" after 62 went live, and chose "just fix it now" (no separate plan). A frame log of a touch scroll found:
+- At each settle there was one frame with the box at full height but the chart still drawn short and no longer stretched: a flicker.
+- The height trailed the scroll by a frame, because it waited for the next animation frame.
+- Likely on iPhone too: the chart's layer was created at the first stretch, mid-scroll.
+
+Fixes in `GrowTrack.tsx` and `TrendChart.tsx`:
+- The stretch is always frame height ÷ the SVG's painted height. A mutation observer refits it the moment the redraw lands, and snaps it to exactly 1 at rest.
+- The height updates in the scroll event itself.
+- `will-change: transform` is set from page open, through `--chart-will`; Measurements is unaffected.
+
+Checks (production build):
+- No frame where the painted chart misses the box by more than 3 px across a touch scroll.
+- Fast scroll at 4x throttle: 1 redraw, every frame under 20 ms.
+- Change 60 checks: 10/10.
+- A tap mid-stretch still picks the right point.
+- 572 tests pass.
+
+Code review (sonnet): no bugs. Applied: skip repeat work in the observer, snap to 1, simpler listener.

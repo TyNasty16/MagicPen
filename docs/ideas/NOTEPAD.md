@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 13 Dec 2026 (change 62 after-build) · Totals: 💡 225 · ✅ 120 · ⏭️ 60_
+_Last updated: 13 Dec 2026 (change 61 after-build) · Totals: 💡 224 · ✅ 121 · ⏭️ 60_
 
 ---
 
@@ -156,15 +156,11 @@ _Last updated: 13 Dec 2026 (change 62 after-build) · Totals: 💡 225 · ✅ 12
 | I-211 | Real-phone look at the new Home: green and red on paper, 128 px shaker and glass, "+ N g" and "log food" tap sizes | 43 after-build | Join the I-143 phone check. |
 | I-213 | Settings line "Food data on this phone: N MB" with a Clear button | 44 opening, 44 after-build | Pieces are cached for offline use (up to 4,000 files); owner should see and control the storage. Pairs with I-217. |
 | I-217 | Version the branded-pieces cache name (release id) and delete the old cache on update | 44 after-build (review) | Old-release files linger until evicted. Quick win. |
-| I-218 | Typing "cho..." fetches the 6 MB "cho" piece before a smaller second word: wait a moment after the last keystroke, or prefer the longest word | 44 after-build (review) | Quick win; saves mobile data. |
 | I-219 | Some USDA drinks are listed in grams (e.g. Fairlife 240 g): show ml when the label gives ml | 44 after-build (review) | No ml-to-g guessing; check the label unit field. |
 | I-221 | Add a warn-only `npm audit` step to the deploy workflow so security alerts show before Dependabot raises them | 45 opening | Build-time only, $0. Warn, never block a deploy. Still open after change 45. Owner chose this over failing the build (I-101), 8 Dec. |
 | I-222 | Connect food to symptoms: show what you ate in the day or two before a symptom, so you can spot your own patterns (for example, nausea after fatty meals) | Owner, 6 Dec 2026 | Your idea. Facts from your own logs only, worded as "logged together", never as a cause or advice. Pairs with I-38 (Insights). |
 | I-226 | Keep what you typed when "More" opens Settings (for example open the food note in a small pop-up, or keep the sheet's draft and return to it) | 46 after-build | Today the sheet closes and typed values are lost. Owner chose Settings over a pop-up, so only if it bites. |
-| I-227 | Add a test for the 4-second brand-food wait (pull the wait rule into a small function and test it: waiting, gave up, failed, offline) | 46 after-build | Skipped in the build to keep it small; it is the trickiest part of `FoodSheet.tsx`, only checked by hand. |
 | I-228 | Source tags stay visible on long names: in Recent the name is cut with "…" and can hide the Yours tag; in results a wrapped tag sits under the name (long restaurant names) | 46 after-build | Put the tag outside the cut-off part, or on its own small line. Cosmetic. |
-| I-229 | Skip the 4-second wait when the phone says it is offline, so My Foods and generic rows show at once | 46 after-build | Airplane mode currently shows "Searching…" for up to 4 s on new letters before the rest appear. |
-| I-230 | Scan button says "Wait…" during the Open Food Facts gap even though a scan is unrelated to your search; show it normally and explain only if tapped | 46 after-build | Small wording/behaviour tidy in the new compact button. |
 | I-233 | Open the log sheet from the Food sticky note straight on search with the keyboard up (as `?add=1` does from Home) | 47 opening, 47 after-build | Optional; saves one tap. Pairs with I-112. |
 | I-234 | If the two "+ log food" buttons on Food feel doubled, retire the bottom one and leave "my foods" alone there | 47 after-build | Your call after living with it; the owner chose both for now. |
 | I-235 | Real-phone look at the Food sticky note: tilt and tape at the edge, 320 px wrap below the numbers, tap on a past day | 47 after-build | Screenshots only so far. Join the I-143 phone check. |
@@ -233,6 +229,9 @@ _Last updated: 13 Dec 2026 (change 62 after-build) · Totals: 💡 225 · ✅ 12
 | I-313 | Add a quick on-phone frame-rate check to the real-phone round | 62 opening | Joins I-303 and I-143. |
 | I-314 | If the iPhone still feels rough, reserve the chart's full height up front so the page stops reflowing each scroll frame | 62 after-build | Optional; only after the real-phone check (I-303). Would be a new change. |
 | I-315 | Redraw the chart a little sooner after a pause (about 80 ms) or fade the sharp version in, so the stretched text is gone quicker | 62 after-build | Optional; tune on the real phone. |
+| I-316 | Food search offline: check the saved-parts list first, so a saved brand part answers with rows at once and only an unsaved one shows the connection note, instead of the fixed 0.5 s guess | 61 after-build | Optional; removes the known trade-off where a slow phone could flash the note, then the rows. |
+| I-317 | Scan during the Open Food Facts gap: if the quiet wait would exceed about 1 s, show a small "one moment" line so the tap never feels ignored | 61 after-build | Optional; wording only, no medical text. |
+| I-318 | Real-phone check of the food-search pause: typing feels no slower, airplane-mode search feels quick, Scan stays "Scan" | 61 after-build | Joins I-143. Brand data was a stand-in in the browser check. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -362,7 +361,8 @@ _Last updated: 13 Dec 2026 (change 62 after-build) · Totals: 💡 225 · ✅ 12
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 | D-119 | Body: the Trend block pins while the weight chart grows to double as you scroll, holds about half a screen, then releases to the calendar (capped on short phones; Reduce Motion: normal size) | Owner request, 13 Dec | Change 60 — live 13 Dec (PR #67). Scripted check 10/10; 568 tests pass. |
 | D-118 | Second project review run with the length caps; the report stayed short (was I-248) | 50 after-build | Done at the change-60 review, 13 Dec (docs/pm/2026-12-13.md). |
-| D-120 | Body weight chart follows the scroll smoothly: stretched by a GPU transform while scrolling, redrawn sharp about 120 ms after you stop or on a touch | Owner request, 13 Dec | Change 62 — built and pushed 13 Dec, not yet online. 4x CPU test: chart redraws 19 to 1, worst frame 100-117 ms to 17-33 ms; change 60 checks 10/10. Judge on the real iPhone (I-303). |
+| D-120 | Body weight chart follows the scroll smoothly: stretched by a GPU transform while scrolling, redrawn sharp about 120 ms after you stop or on a touch | Owner request, 13 Dec | Change 62 — live 13 Dec (PR #68). Follow-up 13 Dec: scroll-start flicker fixed (chart stays stretched until its redraw lands; height no longer a frame behind; own layer from page open), ships with PR #69. 4x CPU test: chart redraws 19 to 1, worst frame 100-117 ms to 17-33 ms; change 60 checks 10/10. Judge on the real iPhone (I-303). |
+| D-121 | Food search wait, change 61: a 0.4 s typing pause before a brand-food part is fetched (was I-218, pause option; longest-word option not needed), offline answers in about 0.5 s instead of 4 s (was I-229), the wait rule pulled into a tested function `brandWaitState` (was I-227), Scan never shows "Wait…" (was I-230) | 44 after-build (review), 46 after-build | Change 61 — built 13 Dec, not yet online. Offline wait is 0.5 s, not "at once" (saved parts still answer). Browser check: typing "chobani greek" fetched only `gre.json`; 572 tests pass. |
 
 ## ⏭️ Skipped
 

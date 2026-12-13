@@ -8,7 +8,7 @@ import { RESTAURANT_NOTE, fromUsda, loadFoods, pickValues, statesAmount, type Pi
 import { mergeResults, SOURCE_TAG, type FoodHit, type FoodSource } from '../lib/foodResults';
 import { lookupBarcode, searchOnline } from '../lib/offClient';
 import { BARCODE_TEXT, lookupCodes, type ShortFormat } from '../lib/barcode';
-import { BRANDED_PRIVACY_SHORT, brandedUnit, fromBranded, hasPieceWord, loadManifest, loadPiece, lookupBranded, pieceKey, type BrandedManifest, type BrandedRow } from '../lib/brandedFoods';
+import { BRANDED_PRIVACY_SHORT, TYPING_PAUSE_MS, brandWaitMs, brandWaitState, brandedUnit, fromBranded, hasPieceWord, loadManifest, loadPiece, lookupBranded, pieceKey, type BrandedManifest, type BrandedRow } from '../lib/brandedFoods';
 import BarcodeScanner from './BarcodeScanner';
 import { hiddenLine, OFF_CREDIT, OFF_MESSAGES, OFF_NOTICE, OFF_WARNING, offSavedName, type OffProduct } from '../lib/offSearch';
 import { MEALS, validateFood, whole } from '../lib/nutrition';
@@ -25,8 +25,6 @@ const NUM_FIELDS: { key: NumKey; label: string }[] = [
   { key: 'fatG', label: 'Fat g' },
   { key: 'fiberG', label: 'Fiber g' },
 ];
-/** How long a search waits for brand foods before showing the rest (owner decision, workflow 46: show everything at once). */
-const BRAND_WAIT_MS = 4000;
 const QUICK_SERVINGS: [string, string][] = [['½', '0.5'], ['1', '1'], ['1½', '1.5']];
 const chip = (on: boolean) => `min-h-11 rounded-full border px-4 text-sm font-semibold transition ${on ? 'border-pen bg-tape-butter font-bold text-pen' : 'border-[#c9bfae] bg-[#fffdf8] text-pencil'}`;
 const num = (n?: number) => (n === undefined ? '' : String(Math.round(n * 10) / 10));
@@ -183,17 +181,32 @@ function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValue
   const [branded, setBranded] = useState<{ key?: string; state: 'idle' | 'loading' | 'error' }>({ state: 'idle' });
   const [brandList, setBrandList] = useState<BrandedManifest | 'failed'>();
   const brandKey = picked || !brandList || brandList === 'failed' ? undefined : pieceKey(brandList, query);
+  // Workflow 61: online, fetch a part only once typing pauses; offline there's no data to save, so no pause.
+  const [netOn, setNetOn] = useState(() => navigator.onLine);
   useEffect(() => {
-    if (!brandKey || pieces[brandKey]) return;
+    const on = () => setNetOn(navigator.onLine);
+    window.addEventListener('online', on);
+    window.addEventListener('offline', on);
+    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', on); };
+  }, []);
+  const [settled, setSettled] = useState(query);
+  useEffect(() => {
+    const t = setTimeout(() => setSettled(query), TYPING_PAUSE_MS);
+    return () => clearTimeout(t);
+  }, [query]);
+  const fetchKey = settled === query || !netOn ? brandKey : undefined;
+  useEffect(() => {
+    const key = fetchKey;
+    if (!key || pieces[key]) return;
     let live = true;
-    setBranded({ key: brandKey, state: 'loading' });
-    loadPiece(brandKey).then(
-      (rows) => { setPieces((p) => ({ ...p, [brandKey]: rows })); if (live) setBranded({ key: brandKey, state: 'idle' }); },
-      () => live && setBranded({ key: brandKey, state: 'error' }),
+    setBranded({ key, state: 'loading' });
+    loadPiece(key).then(
+      (rows) => { setPieces((p) => ({ ...p, [key]: rows })); if (live) setBranded({ key, state: 'idle' }); },
+      () => live && setBranded({ key, state: 'error' }),
     );
     return () => { live = false; };
-  }, [brandKey, pieces]);
-  // Brand foods are waited for, up to BRAND_WAIT_MS per search, so the list appears once and nothing jumps (owner decision).
+  }, [fetchKey, pieces]);
+  // Brand foods are waited for (4 s online, 0.5 s offline) so the list appears once and nothing jumps (owner decision, workflow 46).
   const brandWait = brandList === undefined ? 'manifest' : brandKey;
   const [gaveUp, setGaveUp] = useState<string>();
   const [recentUsed, setRecentUsed] = useState(false);
@@ -201,13 +214,14 @@ function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValue
   useEffect(() => {
     setGaveUp(undefined); // each new set of letters gets its own wait
     if (!brandWait || !searching) return;
-    const t = setTimeout(() => setGaveUp(brandWait), BRAND_WAIT_MS);
+    const t = setTimeout(() => setGaveUp(brandWait), brandWaitMs(netOn));
     return () => clearTimeout(t);
-  }, [brandWait, searching]);
+  }, [brandWait, searching, netOn]);
   const loading = useRef(false);
   const request = useRef(0); // ignores a late reply once the words changed or a newer search started
   const scanRequest = useRef(0); // the same for barcode lookups (typing in the search box doesn't cancel one)
   const cooldownTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const offReadyAt = useRef(0); // the 3 s gap between Open Food Facts requests, which a scan waits out quietly (workflow 61)
   const onlineButton = useRef<HTMLButtonElement>(null);
   useEffect(() => () => {
     request.current++;
@@ -244,6 +258,7 @@ function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValue
   const runOnline = async () => {
     setOnline({ state: 'loading' });
     setCoolingDown(true);
+    offReadyAt.current = Date.now() + OFF_COOLDOWN_MS;
     clearTimeout(cooldownTimer.current);
     cooldownTimer.current = setTimeout(() => setCoolingDown(false), OFF_COOLDOWN_MS);
     const id = ++request.current;
@@ -261,7 +276,7 @@ function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValue
     void runOnline();
   };
 
-  const startScan = () => !coolingDown && setScan(readAck(SCAN_ACK_KEY) ? { state: 'open' } : { state: 'notice' });
+  const startScan = () => setScan(readAck(SCAN_ACK_KEY) ? { state: 'open' } : { state: 'notice' });
   const acceptScanNotice = () => {
     saveAck(SCAN_ACK_KEY);
     setScan({ state: 'open' });
@@ -280,7 +295,10 @@ function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValue
       setQuery('');
       return pick(fromBranded(hit), false);
     }
-    setCoolingDown(true); // same 3 s gap between Open Food Facts requests as online search
+    const gap = offReadyAt.current - Date.now(); // same 3 s gap between Open Food Facts requests as online search
+    if (gap > 0) { await new Promise((r) => setTimeout(r, gap)); if (id !== scanRequest.current) return; }
+    offReadyAt.current = Date.now() + OFF_COOLDOWN_MS;
+    setCoolingDown(true);
     clearTimeout(cooldownTimer.current);
     cooldownTimer.current = setTimeout(() => setCoolingDown(false), OFF_COOLDOWN_MS);
     const r = await lookupBarcode(code, format);
@@ -298,10 +316,11 @@ function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValue
   const brandReady = !!brandRows;
   const brandFailed = (!!brandKey && branded.key === brandKey && branded.state === 'error') || (brandList === 'failed' && hasPieceWord(query));
   // Waiting: the built-in list (unless it failed), the brand list of contents, and the brand piece for these letters.
-  const brandPending = typed && !brandFailed && !brandReady && gaveUp !== brandWait && (brandList === undefined ? hasPieceWord(query) : !!brandKey);
+  const brandState = brandWaitState({ cached: brandReady, error: brandFailed, online: netOn, timedOut: gaveUp === brandWait });
+  const brandPending = typed && brandState === 'waiting' && (brandList === undefined ? hasPieceWord(query) : !!brandKey);
   const waiting = typed && ((!foods && !failed) || brandPending);
   const hits: FoodHit[] = typed && !waiting ? mergeResults(query, { mine, brand: brandRows, usda: foods }) : [];
-  const brandMissing = typed && !waiting && !brandReady && (brandFailed || (!!brandWait && gaveUp === brandWait && hasPieceWord(query)));
+  const brandMissing = typed && !waiting && (brandState === 'failed' || (!!brandWait && (brandState === 'gaveUp' || brandState === 'offline') && hasPieceWord(query)));
   const pickHit = (h: FoodHit) => {
     if (h.source === 'mine') {
       setQuery('');
@@ -334,8 +353,8 @@ function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValue
           }}
         />
         {!picked && scan.state !== 'notice' && (
-          <button type="button" onClick={startScan} disabled={scan.state === 'looking' || coolingDown} className="min-h-11 flex-none border-[1.5px] border-dashed border-pen px-3 text-lg disabled:opacity-60">
-            {scan.state === 'looking' ? 'Looking…' : coolingDown ? 'Wait…' : <>Scan<span className="sr-only"> barcode</span></>}
+          <button type="button" onClick={startScan} disabled={scan.state === 'looking'} className="min-h-11 flex-none border-[1.5px] border-dashed border-pen px-3 text-lg disabled:opacity-60">
+            {scan.state === 'looking' ? 'Looking…' : <>Scan<span className="sr-only"> barcode</span></>}
           </button>
         )}
       </div>

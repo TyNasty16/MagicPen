@@ -22,3 +22,13 @@
 - The 4-second wait is an owner decision (workflow 46). Keep it online; change it only offline.
 - `navigator.onLine` can say "online" on a dead link, so the 4 s fallback must stay.
 - Wording such as "Brand foods need a connection…" already exists and is not new medical text.
+
+## After build — 2026-12-13
+
+**What landed:** a 0.4 s typing pause before brand parts are fetched, a 0.5 s offline wait, a tested `brandWaitState` rule, and a Scan button that never says "Wait…". Built and pushed, not yet online.
+
+1. **Offline check against the saved list (I-316).** The 0.5 s offline wait is a guess; asking the cache directly would make saved parts answer at once and unsaved ones show the note, with no flash on a slow phone.
+2. **Scan "one moment" line (I-317).** Scan now waits quietly out the rest of the 3 s gap; a short line after about 1 s would stop a tap feeling ignored.
+3. **Real-phone check (I-318).** The browser run used a stand-in brand list; confirm on the iPhone that typing feels no slower and airplane mode feels quick.
+
+**Felt off:** offline is "about 0.5 s", not "at once" as the plan said, so the plan's wording was slightly generous. The online wait also starts at the keystroke, so a fetch gets about 3.6 s.

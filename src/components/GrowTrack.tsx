@@ -24,28 +24,37 @@ export default function GrowTrack({ children, watch, enabled }: { children: Reac
   useLayoutEffect(() => {
     const o = outer.current, el = inner.current;
     if (!o || !el || !on) { setTrackH(undefined); return; }
-    let shown = parseFloat(el.style.getPropertyValue('--chart-h')) || CHART_BASE, frame = 0, top = 0, hold = 0, width = 0;
+    let shown = parseFloat(el.style.getPropertyValue('--chart-h')) || CHART_BASE, top = 0, hold = 0, width = 0;
     const tabBar = document.querySelector('nav.fixed'); // the bottom tab bar
     // Workflow 62: per frame only the frame height and a GPU stretch change; the chart is redrawn at its true size
     // (`--chart-drawn`) when scrolling pauses and on a touch (not mid-scroll at either end: that redraw was the one slow frame), so fast scrolling never waits on the SVG.
     let drawn = shown, idle = 0;
+    // The stretch is always the frame height over the height the SVG is actually painted at, so when a redraw is asked
+    // for, the old picture stays stretched until the new one lands (no frame of a short, unstretched chart).
+    const painted = () => Number(el.querySelector('svg.recharts-surface')?.getAttribute('height')) || drawn;
+    let scale = '';
+    const fit = () => {
+      const k = shown / painted();
+      const next = Math.abs(k - 1) < 0.005 ? '1' : String(k); // exactly 1 at rest, so text is never softened by a hair of stretch
+      if (next !== scale) { scale = next; el.style.setProperty('--chart-scale', next); }
+    };
+    const redrawn = new MutationObserver(fit); // runs before the next paint, the moment the SVG takes its new height
+    redrawn.observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ['height'] });
     const settle = () => {
       if (idle) { clearTimeout(idle); idle = 0; }
-      drawn = shown;
-      el.style.setProperty('--chart-drawn', `${shown}px`); // same value: no redraw
-      el.style.setProperty('--chart-scale', '1');
+      if (drawn !== shown) { drawn = shown; el.style.setProperty('--chart-drawn', `${shown}px`); }
+      fit();
     };
     const set = (h: number) => {
       if (h === shown) return;
       shown = h;
       el.style.setProperty('--chart-h', `${h}px`);
-      el.style.setProperty('--chart-scale', String(h / drawn));
+      fit();
       if (idle) clearTimeout(idle);
       idle = window.setTimeout(settle, SETTLE_MS);
     };
     // Each frame: the cap from the block as it is laid out now (text above the chart can settle late), then the height.
     const update = () => {
-      frame = 0;
       const blockBase = el.offsetHeight - (shown - CHART_BASE); // the block's height with the chart at normal size
       const floor = tabBar?.getBoundingClientRect().top ?? window.innerHeight;
       const max = growCap(CHART_BASE, floor - top - (blockBase - CHART_BASE) - 8);
@@ -58,24 +67,25 @@ export default function GrowTrack({ children, watch, enabled }: { children: Reac
       hold = Math.round(window.innerHeight * HOLD_SHARE); // fixed per width, so the iOS address bar can't shift the track
       update();
     };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const onResize = () => { if (window.innerWidth !== width) measure(); else onScroll(); }; // rotation or text size
+    const onResize = () => { if (window.innerWidth !== width) measure(); else update(); }; // rotation or text size
+    el.style.setProperty('--chart-drawn', `${shown}px`);
+    el.style.setProperty('--chart-will', 'transform'); // its own layer from the start, so the first stretch doesn't flash
     measure();
     settle();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', update, { passive: true }); // straight away: scroll events come once a frame, and waiting a frame made the height trail the scroll
     el.addEventListener('pointerdown', settle, { capture: true }); // a tap reads the chart at its true size
     window.addEventListener('resize', onResize);
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', update);
       window.removeEventListener('resize', onResize);
       el.removeEventListener('pointerdown', settle, { capture: true });
-      if (frame) cancelAnimationFrame(frame);
       if (idle) clearTimeout(idle);
+      redrawn.disconnect();
     };
   }, [watch, on]);
 
   // Back to the normal size when the track goes away (unmount, Reduce Motion, no chart).
-  useLayoutEffect(() => { const el = inner.current; return () => { ['--chart-h', '--chart-drawn', '--chart-scale'].forEach((v) => el?.style.removeProperty(v)); }; }, [on]);
+  useLayoutEffect(() => { const el = inner.current; return () => { ['--chart-h', '--chart-drawn', '--chart-scale', '--chart-will'].forEach((v) => el?.style.removeProperty(v)); }; }, [on]);
 
   return (
     <div ref={outer} style={on && trackH ? { height: trackH } : undefined}>
