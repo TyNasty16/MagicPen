@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 13 Dec 2026 (change 63 after-build) · Totals: 💡 233 · ✅ 122 · ⏭️ 60_
+_Last updated: 13 Dec 2026 (change 64 opening) · Totals: 💡 237 · ✅ 122 · ⏭️ 60_
 
 ---
 
@@ -241,6 +241,10 @@ _Last updated: 13 Dec 2026 (change 63 after-build) · Totals: 💡 233 · ✅ 12
 | I-325 | Change 64: store the Steady ID (`steadyId`) on saved My Foods and carry it in the backup and restore, so a food you saved stays tied to its list entry | 63 after-build | Needs a small `db.ts` change and a data migration (old entries get no ID); backup stays encrypted and the same size class. Next change. |
 | I-326 | Change 64: foods and meals you log feed the Steady list on the phone (cleaned, given an ID, shown once as Yours), so it grows with use | 63 after-build | Builds on I-325 and I-320. Stays on the phone; no upload. |
 | I-327 | Use the barcode-based `u` IDs to match an Open Food Facts pick to the same USDA brand row, so a picked food shows once | 63 after-build | Optional; matching only, no OFF rows copied (licence, I-323). |
+| I-328 | Change 64 approach: add `steadyId` as an optional, non-indexed field on My Foods and log entries (no Dexie version bump); match by ID first, name as fallback | 64 opening | Smallest risk; old and new backups both restore. Bump to v10 only when something must query by ID. |
+| I-329 | "Often logged" shelf: a food logged 3+ times is offered as a one-tap save to My Foods, never auto-saved | 64 opening | Opt-in alternative to logs auto-creating My Foods (keeps the list free of typos and one-offs). |
+| I-330 | Quiet "list has a newer entry" note when a saved food's built-in version changed | 64 opening | Keeps your copy; you choose. |
+| I-331 | Clean-up helper: merge two My Foods that share one Steady ID | 64 opening | Optional; for duplicates saved before the ID existed. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
