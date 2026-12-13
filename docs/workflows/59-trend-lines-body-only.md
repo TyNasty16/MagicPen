@@ -1,5 +1,5 @@
 # Workflow 59 — Trend lines on Body only
-Status: Built (2026-12-12), not yet online
+Status: Live (2026-12-13, PR #66)
 Milestone: Post-plan feature (owner request, not in PLAN.md §5; related to milestone 3, weight charts)
 
 ## Ideas considered
