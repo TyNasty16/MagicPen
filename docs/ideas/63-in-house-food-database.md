@@ -53,3 +53,11 @@ A photo can only suggest "what" (a dish or food name). The macros then come from
 - Photo → macros later: "consider a cloud service later". Nothing changes now; it needs its own decision to change the privacy and $0 rules before any photo leaves the phone.
 - Open Food Facts rows stay out of the merged list for now (live search only; picked foods saved) until the licence is checked.
 - The Food-101 dish guesser stays tabled.
+
+## After build — 2026-12-13
+
+**What landed:** every built-in food (generic, restaurant, brand) now has a Steady ID; search, order and source tags are unchanged; total food data grew under 0.1%. Built and pushed, not yet online.
+
+1. **Change 64 should be the "grows with use" step (I-325, I-326).** Save the Steady ID (`steadyId`) on My Foods and carry it in the backup and restore, then let foods and meals you log feed the list so a repeat food shows once as Yours. This is the first change that touches `db.ts` and backups, so it needs its own migration test and an old-backup restore check.
+2. **Still open from the plan:** merging duplicates and standard portions (I-319 second half, I-322). The barcode-based `u` IDs make matching a picked Open Food Facts food to its USDA row easy (I-327); keep OFF rows out of shipped files until the licence is checked (I-323).
+3. **Check the deploy log.** The first search of each brand part re-downloads it (new folder). Confirm the real brand sizes against the +1 KB estimate, and add the real-phone airplane-mode check to I-143.

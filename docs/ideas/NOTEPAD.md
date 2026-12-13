@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 13 Dec 2026 (change 63 opening) · Totals: 💡 230 · ✅ 121 · ⏭️ 60_
+_Last updated: 13 Dec 2026 (change 63 after-build) · Totals: 💡 233 · ✅ 122 · ⏭️ 60_
 
 ---
 
@@ -232,12 +232,15 @@ _Last updated: 13 Dec 2026 (change 63 opening) · Totals: 💡 230 · ✅ 121 ·
 | I-316 | Food search offline: check the saved-parts list first, so a saved brand part answers with rows at once and only an unsaved one shows the connection note, instead of the fixed 0.5 s guess | 61 after-build | Optional; removes the known trade-off where a slow phone could flash the note, then the rows. |
 | I-317 | Scan during the Open Food Facts gap: if the quiet wait would exceed about 1 s, show a small "one moment" line so the tap never feels ignored | 61 after-build | Optional; wording only, no medical text. |
 | I-318 | Real-phone check of the food-search pause: typing feels no slower, airplane-mode search feels quick, Scan stays "Scan" | 61 after-build | Joins I-143. Brand data was a stand-in in the browser check. |
-| I-319 | One merged "Steady food list": all sources mapped to one shape with Steady IDs, clean names, standard portions and a source tag, duplicates merged | 63 opening, Owner request 13 Dec | Recommended first phase of the in-house database. Built at deploy, still fetched in pieces. Pairs with I-215, I-216. |
+| I-319 | One merged "Steady food list": all sources mapped to one shape with Steady IDs, clean names, standard portions and a source tag, duplicates merged | 63 opening, Owner request 13 Dec | Recommended first phase of the in-house database. Built at deploy, still fetched in pieces. Pairs with I-215, I-216. Change 63 did the IDs, one row shape and source tags (D-122); duplicate merging and standard portions are still open. |
 | I-320 | Foods you log or scan feed the Steady list (cleaned, given an ID) so it grows with use | 63 opening | Builds on My Foods and Recent; stays on the phone. |
 | I-321 | Small hand-checked "Steady foods" set shown first in search | 63 opening | Highest accuracy; needs your time. Values from labels or USDA only. |
 | I-322 | Standard portions per food (cup, slice, piece) as the base for estimating from a photo | 63 opening | Photo needs "what" and "how much"; portions are the weak point. Estimates only, wording "to confirm". |
 | I-323 | Check Open Food Facts licence (ODbL, share-alike) before copying any of its rows into a shipped list; USDA data is public domain | 63 opening | Safer default: keep OFF as live search and save only what you pick. |
 | I-324 | Quiet "where this number came from" tag and a "wrong value? save my fix" link on any food | 63 opening | Turns a correction into a My Foods entry you own. |
+| I-325 | Change 64: store the Steady ID (`steadyId`) on saved My Foods and carry it in the backup and restore, so a food you saved stays tied to its list entry | 63 after-build | Needs a small `db.ts` change and a data migration (old entries get no ID); backup stays encrypted and the same size class. Next change. |
+| I-326 | Change 64: foods and meals you log feed the Steady list on the phone (cleaned, given an ID, shown once as Yours), so it grows with use | 63 after-build | Builds on I-325 and I-320. Stays on the phone; no upload. |
+| I-327 | Use the barcode-based `u` IDs to match an Open Food Facts pick to the same USDA brand row, so a picked food shows once | 63 after-build | Optional; matching only, no OFF rows copied (licence, I-323). |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -369,6 +372,7 @@ _Last updated: 13 Dec 2026 (change 63 opening) · Totals: 💡 230 · ✅ 121 ·
 | D-118 | Second project review run with the length caps; the report stayed short (was I-248) | 50 after-build | Done at the change-60 review, 13 Dec (docs/pm/2026-12-13.md). |
 | D-120 | Body weight chart follows the scroll smoothly: stretched by a GPU transform while scrolling, redrawn sharp about 120 ms after you stop or on a touch | Owner request, 13 Dec | Change 62 — live 13 Dec (PR #68). Follow-up 13 Dec: scroll-start flicker fixed (chart stays stretched until its redraw lands; height no longer a frame behind; own layer from page open), live 13 Dec (PR #69). 4x CPU test: chart redraws 19 to 1, worst frame 100-117 ms to 17-33 ms; change 60 checks 10/10. Judge on the real iPhone (I-303). |
 | D-121 | Food search wait, change 61: a 0.4 s typing pause before a brand-food part is fetched (was I-218, pause option; longest-word option not needed), offline answers in about 0.5 s instead of 4 s (was I-229), the wait rule pulled into a tested function `brandWaitState` (was I-227), Scan never shows "Wait…" (was I-230) | 44 after-build (review), 46 after-build | Change 61 — live 13 Dec (PR #69). Offline wait is 0.5 s, not "at once" (saved parts still answer). Browser check: typing "chobani greek" fetched only `gre.json`; 572 tests pass. |
+| D-122 | Steady food list, first step: every built-in food has its own Steady ID (generic `g`, restaurant `r`, brand `u<barcode>` or `b<id>`), same search and order, same source tags; picked foods carry an optional `steadyId` (first half of I-319) | 63 opening, Owner request 13 Dec | Change 63 — built 13 Dec, not yet online. No `db.ts`, backup or log change. Generic file +15.4 KB gzipped, total food data under +0.1%; 576 tests pass; Playwright 5/5; review found no bugs. Brand sizes to confirm in the deploy log. |
 
 ## ⏭️ Skipped
 
