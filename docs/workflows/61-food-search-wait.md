@@ -1,5 +1,5 @@
 # Workflow 61 — Food search wait
-Status: Draft
+Status: Approved (owner, 13 Dec 2026; pause about 0.4 s)
 Milestone: Post-plan feature (owner request 13 Dec 2026, notepad rows I-218, I-229, I-227, I-230; not in PLAN.md §5; related to the food log)
 
 ## Ideas considered
@@ -73,4 +73,4 @@ Food search downloads fewer large brand-food parts while you type, answers at on
 - Is a pause of about 0.4 seconds after the last letter typed fine?
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 13 Dec 2026 (pause: about 0.4 s)

@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 13 Dec 2026 (change 60 project review) · Totals: 💡 219 · ✅ 119 · ⏭️ 60_
+_Last updated: 13 Dec 2026 (change 62 opening) · Totals: 💡 223 · ✅ 119 · ⏭️ 60_
 
 ---
 
@@ -227,6 +227,10 @@ _Last updated: 13 Dec 2026 (change 60 project review) · Totals: 💡 219 · ✅
 | I-307 | Food search: a shorter pause after 5+ letters (word probably finished), longer for short half-typed words | 61 opening | Optional; tunes the new keystroke pause (I-218). |
 | I-308 | Food search: skip brand-food downloads when the browser reports data-saver or a slow connection | 61 opening | Optional; saves mobile data. |
 | I-309 | Food search: show My Foods and generic rows at once, brand foods arrive in a quiet line | 61 opening | Reverses the workflow 46 owner decision (list appears once, nothing jumps); only if you want it. |
+| I-310 | Ease the chart height so it follows the scroll a touch behind it, hiding small jumps | 62 opening | Optional; only if still needed after the main fix. |
+| I-311 | Give the pinned Trend block its own layer (`will-change`, `contain`) so the browser scrolls it cheaply | 62 opening | Optional; small, no look change. |
+| I-312 | Draw the end-number layer only after scrolling stops | 62 opening | Optional; lightens the work during the grow. |
+| I-313 | Add a quick on-phone frame-rate check to the real-phone round | 62 opening | Joins I-303 and I-143. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
