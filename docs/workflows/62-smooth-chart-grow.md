@@ -1,5 +1,5 @@
 # Workflow 62 — Smooth chart grow
-Status: Draft
+Status: Built (approved by owner 13 Dec 2026; brief stretch OK)
 Milestone: Post-plan feature (owner feedback 13 Dec 2026 on live change 60: "It doesn't feel smooth. You have to scroll really slow for it to look smooth."; not in PLAN.md §5; related to Body charts, milestone 3)
 
 ## Ideas considered
@@ -77,4 +77,12 @@ The Body weight chart follows your scroll smoothly at normal scroll speed, inste
 - Is a brief stretch of the text and dots while scrolling OK? It sharpens as soon as you stop.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 13 Dec 2026 (brief stretch while scrolling OK)
+
+## Build notes
+- `TrendChart.tsx`: the chart is drawn at `--chart-drawn` inside a wrapper stretched with `scaleY(var(--chart-scale))` (origin top, `contain: paint`, on purpose: the tooltip stays inside). Measurements has no track, so the fallbacks give 224 px and scale 1, as before.
+- `GrowTrack.tsx`: each scroll frame sets only the frame height and the stretch; the chart redraws at its true size 120 ms after scrolling stops and on a touch (pointer-down, capture phase). `GROW_STEP` is now 1 px (was 8), since steps no longer cost a redraw.
+- Change from the plan: no immediate redraw at 224 and at full size. Measured, that redraw was the one slow frame mid-scroll; it now happens on the pause like the others.
+- Smoothness (production build, 390×844, 4x CPU throttle, a fast scroll through the grow zone, 28 frames): before, 19 chart redraws, 32% of frames under 20 ms, worst 100–117 ms. After, 1 redraw (on the pause), 75–100% under 20 ms across runs, worst 17–33 ms.
+- Change 60's scroll checks: 10/10 still pass. A tap mid-stretch redraws at true size and the details show.
+- Code review (sonnet): no bugs. Applied: `contain: paint` only, with a comment; simpler `drawn`/`max`; capture-phase pointer-down.

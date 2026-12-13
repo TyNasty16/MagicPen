@@ -2,7 +2,7 @@
 // block in GrowTrack does the pinning.
 
 export const CHART_BASE = 224; // the chart's normal height (was Tailwind h-56)
-export const GROW_STEP = 8; // heights move in 8 px steps, so the chart redraws less often while you scroll
+export const GROW_STEP = 1; // whole pixels: the chart is stretched, not redrawn, while you scroll (workflow 62; was 8 px)
 
 /** The tallest the chart may grow: double, or less where the pinned block would not fit above the tab bar. */
 export function growCap(base: number, room: number): number {
