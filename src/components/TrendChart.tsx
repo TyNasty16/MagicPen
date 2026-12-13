@@ -208,7 +208,7 @@ export default function TrendChart({ points, seriesLabel, pointLabel, unit, tren
       )}
       <div
         ref={box}
-        className="h-56 touch-pan-y select-none [-webkit-touch-callout:none]"
+        className="h-[var(--chart-h,224px)] touch-pan-y select-none [-webkit-touch-callout:none]" /* Body grows it on scroll (workflow 60) */
         {...handlers}
         role="img"
         aria-label={`${seriesLabel} graph: ${rows.length} days. Latest ${latest.value} ${unit}.${pace ? ` A curved trend line through your weigh-ins, ${pace.replace('trend about', 'about')}.` : ''}${patchText ? ` ${patchText}.` : ''}${guessRows.length ? ` It carries on as a dotted guess for ${horizon} days, if this pace continued.` : ''}${marks.length ? ` Dose changes: ${marks.map((m) => `${m.label} on ${fmtDay(m.t)}`).join(', ')}.` : ''}${latestBmi !== undefined ? ` Latest BMI ${round1(latestBmi).toFixed(1)}, ${bmiCategory(latestBmi)}.` : ''}`}

@@ -1,5 +1,5 @@
 # Workflow 60 — Weight chart grows as you scroll
-Status: Draft
+Status: Built (approved by owner 13 Dec 2026)
 Milestone: Post-plan feature (owner request, not in PLAN.md §5; related to milestone 3, weight charts)
 
 ## Ideas considered
@@ -71,4 +71,10 @@ You need to decide:
 - Confirm what people with the iPhone "Reduced Motion" setting (a setting that cuts back on movement on screen) should see. The plan keeps the chart normal size and does not stick it to the top for them.
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 13 Dec 2026 (Reduce Motion: normal size, no pin)
+
+## Build notes
+- New `src/lib/growProgress.ts` (cap, height and track arithmetic, 5 tests) and `src/components/GrowTrack.tsx` (the scroll track). The chart reads its height from the `--chart-h` CSS variable, so scrolling never re-renders the chart. `TrendChart` uses `h-[var(--chart-h,224px)]`; Measurements is unchanged.
+- Code review fixes: the pin offset is read from the always-sticky block (it was read as 0 before sticky applied, which could push the chart under the tab bar on a home-screen iPhone); no track when there is no chart; no flash back to normal size on a range switch; the track is cleared when Reduce Motion is on; re-measure only on a width change (rotation), so the iOS address bar can't shift the track; track arithmetic now tested.
+- Known item, not fixed: with a keyboard or switch control, a focused control below the chart could sit behind the pinned block while it holds. Noted as a follow-up.
+- Checks (production build, Playwright): 390 wide grows 224 → 336 → 448 with the block's top steady at 8, stays above the tab bar, releases to the calendar, returns to 224 on scroll back, range switch works while pinned; 375×667 capped at 345 and fits above the tab bar; Reduce Motion: no growth, no pin; no sideways scroll. `npm test`: 568 passed. Frames: `docs/ideas/mockups/60-built-frames.png`.
