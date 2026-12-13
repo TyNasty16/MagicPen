@@ -362,7 +362,7 @@ _Last updated: 13 Dec 2026 (change 62 after-build) · Totals: 💡 225 · ✅ 12
 | D-86 | The weight chart is calmer: the trend curve leads; dots, joining line, lost patch and dose lines are quieter; the "you" label is gone (also covers I-186 smaller dots, I-196 joining line kept thin and soft, I-198 lighter stems) | Your request, 5 Dec | Live (change 41, PR #50). |
 | D-119 | Body: the Trend block pins while the weight chart grows to double as you scroll, holds about half a screen, then releases to the calendar (capped on short phones; Reduce Motion: normal size) | Owner request, 13 Dec | Change 60 — live 13 Dec (PR #67). Scripted check 10/10; 568 tests pass. |
 | D-118 | Second project review run with the length caps; the report stayed short (was I-248) | 50 after-build | Done at the change-60 review, 13 Dec (docs/pm/2026-12-13.md). |
-| D-120 | Body weight chart follows the scroll smoothly: stretched by a GPU transform while scrolling, redrawn sharp about 120 ms after you stop or on a touch | Owner request, 13 Dec | Change 62 — built and pushed 13 Dec, not yet online. 4x CPU test: chart redraws 19 to 1, worst frame 100-117 ms to 17-33 ms; change 60 checks 10/10. Judge on the real iPhone (I-303). |
+| D-120 | Body weight chart follows the scroll smoothly: stretched by a GPU transform while scrolling, redrawn sharp about 120 ms after you stop or on a touch | Owner request, 13 Dec | Change 62 — live 13 Dec (PR #68). 4x CPU test: chart redraws 19 to 1, worst frame 100-117 ms to 17-33 ms; change 60 checks 10/10. Judge on the real iPhone (I-303). |
 
 ## ⏭️ Skipped
 

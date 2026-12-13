@@ -1,5 +1,5 @@
 # Workflow 62 — Smooth chart grow
-Status: Built (approved by owner 13 Dec 2026; brief stretch OK)
+Status: Live 13 Dec 2026 (PR #68; approved by owner 13 Dec 2026; brief stretch OK)
 Milestone: Post-plan feature (owner feedback 13 Dec 2026 on live change 60: "It doesn't feel smooth. You have to scroll really slow for it to look smooth."; not in PLAN.md §5; related to Body charts, milestone 3)
 
 ## Ideas considered
