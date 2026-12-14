@@ -1,5 +1,5 @@
 # Workflow 64 — List grows from your foods
-Status: Built (13 Dec 2026, not yet online)
+Status: Live (14 Dec 2026, PR #71)
 Milestone: Post-plan feature (owner request 13 Dec 2026; follows workflow 63 Steady IDs; not in PLAN.md §5; related to My Foods and the food log)
 
 ## Ideas considered
