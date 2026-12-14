@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 13 Dec 2026 (change 64 after-build) · Totals: 💡 237 · ✅ 123 · ⏭️ 61_
+_Last updated: 14 Dec 2026 (change 65 opening) · Totals: 💡 241 · ✅ 123 · ⏭️ 61_
 
 ---
 
@@ -235,7 +235,7 @@ _Last updated: 13 Dec 2026 (change 64 after-build) · Totals: 💡 237 · ✅ 12
 | I-319 | One merged "Steady food list": all sources mapped to one shape with Steady IDs, clean names, standard portions and a source tag, duplicates merged | 63 opening, Owner request 13 Dec | Recommended first phase of the in-house database. Built at deploy, still fetched in pieces. Pairs with I-215, I-216. Change 63 did the IDs, one row shape and source tags (D-122); change 64 added the saved-food link (D-123); duplicate merging and standard portions are still open. |
 | I-320 | Foods you log or scan feed the Steady list (cleaned, given an ID) so it grows with use | 63 opening | Builds on My Foods and Recent; stays on the phone. |
 | I-321 | Small hand-checked "Steady foods" set shown first in search | 63 opening | Highest accuracy; needs your time. Values from labels or USDA only. |
-| I-322 | Standard portions per food (cup, slice, piece) as the base for estimating from a photo | 63 opening | Photo needs "what" and "how much"; portions are the weak point. Estimates only, wording "to confirm". |
+| I-322 | Standard portions per food (cup, slice, piece) as the base for estimating from a photo | 63 opening, 65 opening | Now change 65. Note: USDA portions (up to 4 per food) already ship; the gap is coverage and quality. Photo needs "what" and "how much"; portions are the weak point. Estimates only, wording "to confirm". |
 | I-323 | Check Open Food Facts licence (ODbL, share-alike) before copying any of its rows into a shipped list; USDA data is public domain | 63 opening | Safer default: keep OFF as live search and save only what you pick. |
 | I-324 | Quiet "where this number came from" tag and a "wrong value? save my fix" link on any food | 63 opening | Turns a correction into a My Foods entry you own. |
 | I-327 | Use the barcode-based `u` IDs to match an Open Food Facts pick to the same USDA brand row, so a picked food shows once | 63 after-build | Optional; matching only, no OFF rows copied (licence, I-323). |
@@ -245,6 +245,10 @@ _Last updated: 13 Dec 2026 (change 64 after-build) · Totals: 💡 237 · ✅ 12
 | I-332 | Keep your own name when you re-save a list food you renamed (today "Save to My Foods" puts the sheet's name back) | 64 after-build | The known limit from change 64. Small; the sheet could start with the saved name when the ID matches. |
 | I-333 | One quiet pass that gives old saved foods their Steady ID when the name matches one list food exactly | 64 after-build | Old foods only get an ID on re-save today. Local only; skip any name that matches two list foods. |
 | I-334 | Keep a small old-ID to new-ID table so a food's link survives a list release that changes its ID | 64 after-build | Covers the accepted risk (link falls back to name). Only needed once an ID actually changes. |
+| I-335 | Gram weight shown quietly beside each portion chip ("1 slice · 28 g") | 65 opening | Optional; keeps the number visible. |
+| I-336 | Build-time report listing foods still missing a portion | 65 opening | Optional; owner can scan gaps. |
+| I-337 | "Your usual portion" shown first per food (last amount used) | 65 opening | Needs db.ts change and backup check; fits the grows-with-use path. Also an approach in 65. |
+| I-338 | Plain-words size cue beside a portion ("fist", "deck of cards") | 65 opening | Needs sourced wording. Optional, for the photo step. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
