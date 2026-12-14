@@ -45,3 +45,15 @@ Fewer repeats in search: a built-in food you saved shows once, as Yours, even if
 ## Owner decisions — 13 Dec 2026
 - Link only: logs and saved foods carry the Steady ID; logs never create My Foods.
 - A quiet step with no new screens is fine.
+
+## After-build improvements — 2026-12-13
+
+**What landed:** Saved foods and log entries keep the Steady ID, so a renamed list food shows once as Yours; backups carry it (581 tests, Playwright 4/4).
+
+**Follow-ups**
+1. **Keep your own name on re-save (I-332).** Today "Save to My Foods" puts the sheet's name over a renamed saved copy. When the ID matches, start the sheet with the saved name instead. Small, and it removes the one known limit.
+2. **Quiet ID pass for old foods (I-333).** Old saved foods only gain an ID when re-saved. A one-time local pass could add it where the name matches exactly one list food. Skip ambiguous names.
+3. **Old-ID to new-ID table (I-334).** If a list release changes an ID, the link falls back to name. A small table would keep it. Only worth it once an ID really changes.
+4. **Merge helper (I-331, already open).** Now more useful: foods saved before the ID may duplicate ones saved after.
+
+**Felt off:** nothing visible, which is the point, but the owner cannot tell the link works. Judge it on the iPhone (rename, search the old name, expect one row).

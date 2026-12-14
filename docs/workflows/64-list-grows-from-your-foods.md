@@ -1,5 +1,5 @@
 # Workflow 64 — List grows from your foods
-Status: Draft
+Status: Built (13 Dec 2026, not yet online)
 Milestone: Post-plan feature (owner request 13 Dec 2026; follows workflow 63 Steady IDs; not in PLAN.md §5; related to My Foods and the food log)
 
 ## Ideas considered
@@ -70,4 +70,13 @@ A built-in or brand food you save or log remembers its Steady ID, so it shows on
 - Is it OK that if a list ID ever changes, matching quietly falls back to the name? (yes/no)
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 13 Dec 2026 (old foods link on re-save: yes; name fallback: yes)
+
+## Build notes
+- `steadyId` (optional) is now kept on saved foods (`Food`) and food-log entries (`FoodLogEntry`). A pick from the built-in list sets it; an Open Food Facts pick or typing your own food clears it. No database version change: Dexie stores the new field as is, and SCHEMA_VERSION stays 9.
+- Saving to My Foods (`saveFood` → `sameSavedFood`) updates the saved food with the same ID. If none matches, it falls back to the same name, but only when one side has no ID, so two different list foods with the same name stay two foods. Logging never creates a saved food.
+- Search (`mergeResults`): a saved food whose ID matches a list row is shown in Yours even if you renamed it, and that list row is hidden. Without IDs, the old rule (same name hides it) still applies.
+- Recent foods and the My Foods quick-log carry the ID through, and editing an entry keeps it. Backup: the check accepts the field (a non-string is rejected), and old backups restore unchanged.
+- Known limit: saving a list food again with "Save to My Foods" ticked replaces the saved copy's name with the one in the sheet (as before this change).
+- Checks: 581 tests pass, plus the new same-name cases. Playwright on the production build (4/4): a saved, renamed banana and its log entry carry `g2709224`; searching "banana raw" shows only the renamed copy, as Yours; editing the entry keeps its ID; no page errors.
+- Code review (sonnet): one bug fixed. A different list food with the same name used to overwrite the saved one, and hid that row from search. Also removed a stale comment.

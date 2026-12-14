@@ -67,6 +67,14 @@ describe('contents and validation', () => {
     ['a missing table', { format: 1, schemaVersion: 9, tables: (({ injections: _, ...rest }) => rest)(sample()) }],
     ['two profiles', { format: 1, schemaVersion: 9, tables: { ...sample(), profile: [{ id: 'me', units: 'imperial' }, { id: 'me', units: 'metric' }] } }],
   ])('rejects %s before anything is changed', (_, raw) => expect(() => validatePayload(raw, 9)).toThrow('unreadable'));
+  it('keeps the Steady ID on foods and log entries; a backup without it restores as before (workflow 64)', () => {
+    const t = { ...sample(), foods: [{ id: 1, name: 'Oats', kcal: 380, proteinG: 13, carbsG: 68, fatG: 7, steadyId: 'g2705384' }], foodLog: [{ ...sample().foodLog[0], steadyId: 'u12345678905' }] };
+    const p = validatePayload({ format: 1, schemaVersion: 9, createdAt: 'x', tables: t }, 9);
+    expect((p.tables.foods[0] as { steadyId?: string }).steadyId).toBe('g2705384');
+    expect((p.tables.foodLog[0] as { steadyId?: string }).steadyId).toBe('u12345678905');
+    expect(() => validatePayload({ format: 1, schemaVersion: 9, tables: sample() }, 9)).not.toThrow();
+    expect(() => validatePayload({ format: 1, schemaVersion: 9, tables: { ...t, foods: [{ ...t.foods[0], steadyId: 42 }] } }, 9)).toThrow('unreadable');
+  });
   it('rejects a backup from a newer Steady', () => expect(() => validatePayload({ format: 1, schemaVersion: 10, tables: sample() }, 9)).toThrow('newer'));
   it('fingerprint changes when data changes', async () => {
     const a = await fingerprint(sample());

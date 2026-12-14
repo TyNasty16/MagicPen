@@ -79,7 +79,7 @@ export interface Pickable {
 }
 
 /** Food values with any number OFF does not list left undefined (the form shows those boxes empty). */
-export type PickedValues = Omit<FoodValues, 'carbsG' | 'fatG'> & { carbsG?: number; fatG?: number };
+export type PickedValues = Omit<FoodValues, 'carbsG' | 'fatG'> & { carbsG?: number; fatG?: number; steadyId?: string };
 
 /** True when a portion label already states this amount as a whole number with its unit, e.g. "1 muffin (99 g)" for 99 (not "1 bar (140 g)" for 40). */
 export function statesAmount(label: string, amount: number, unit: 'g' | 'ml'): boolean {
@@ -118,6 +118,7 @@ export function pickValues(p: Pickable, amount: number, portionLabel?: string): 
     carbsG: r(p.per100.carbsG),
     fatG: r(p.per100.fatG),
     fiberG: r(p.per100.fiberG),
+    ...(p.steadyId ? { steadyId: p.steadyId } : {}),
   };
 }
 
