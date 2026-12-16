@@ -74,7 +74,19 @@ Photograph a US Nutrition Facts label, have the phone read the numbers, then che
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
-(Left blank — filled by the Plain-Language Explainer.)
+- **What you do:** Tap "Scan label", photograph the Nutrition Facts panel, check the filled-in numbers, then save to My Foods. Nothing saves until you do.
+- **Where it runs:** Entirely on your phone. The photo is never sent anywhere, and by default it is thrown away after reading.
+- **One-time download:** The first scan fetches about 6 to 8 MB of reading software. After that, scans work offline.
+- **Speed:** A read takes about 3 to 10 seconds. If it fails, the photo stays beside an empty form so you can type the numbers.
+- **Security:** One narrow change to the app's security settings, only as far as the reader needs, so the phone can run it.
+- **Next step:** You see a simple mockup first. Nothing is built until you approve it.
+
+**You need to decide:**
+1. Is a one-time 6 to 8 MB download on your first scan acceptable? (yes / no)
+2. Is a read taking several seconds fine, if you check every number? (yes / no)
+3. May the security settings allow this one reader feature? (yes / no)
+4. After reading, throw the photo away (recommended) or keep it with the food? (discard / keep)
+5. Read US labels only, or also two-column "per 100 g" labels? (US only / both)
 
 ## Approval
 - [ ] Approved by owner — date:
