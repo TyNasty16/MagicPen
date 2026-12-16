@@ -44,3 +44,22 @@
 - Labels are messy: 1,046 different labels, such as "1 fl oz (no ice)", "1 miniature/slider", "1 cup, NFS", "1 oz yields".
 - The cap of 4 cuts real portions. In FNDDS, 1,866 foods have 5 or more (193 have 10+), and "1 medium" or "1 slice" can fall past the cap. Most foods with one portion lost their second to the "Quantity not specified" filter.
 - Conclusion: coverage is not the gap; choice and wording are. Approach 1 (tidy and pick the best portions in the build) covers almost everything. Approach 2 (typical defaults) would only add to the 55 ingredient rows and the 258 oz-only foods.
+
+## After-build ideas — 2026-12-16
+
+**What landed:** Portion buttons are ranked by everyday size (things you count, then kitchen measures, then odd ones), up to 5 per food, with tidied labels. Build script only; no app code change.
+
+**Quick wins**
+- Read the new "as eaten, from 1 oz" and "8 fl oz (from 1 tablespoon dry)" labels by eye on the phone. They are accurate but wordier than the rest.
+- Hand-check the 7 foods still led by an odd measure and fix each in the label table (I-342).
+
+**Follow-ups**
+1. **Brand serving parsing (I-339):** brands are most of the food data and still show only "100 g" plus the label serving. Reading "2 tbsp (30 g)" into a button would make them match generic foods. Measure size first.
+2. **Your usual portion (I-337):** the amount you last used, shown first. Helps repeat foods most, and fits the path toward "same plate as last time". Needs a database and backup check.
+3. **Restaurant sizes (I-341) and the 55 "as ingredient" rows (I-340):** the restaurant list still has only "1 serving" for 417 of 421 foods. Look for sized rows in data already shipped before adding anything.
+
+**Felt off**
+- Banana still shows "1 linear inch" as its fifth button. It is last, but still a useless choice; a rule that drops linear and cubic inches when 4 better ones exist would be cleaner.
+- Coffee offers both "1 fl oz" and "1 cup (8 fl oz)", which are near duplicates in purpose.
+- The approved card said "1 oz yields" would show as "1 oz"; the build correctly shows "as eaten, from 1 oz" because the weight is the prepared weight. Worth a mention to the owner so the difference is not a surprise.
+- I-335 to I-338 were suggested in the opening but not part of this build; they stay open.
