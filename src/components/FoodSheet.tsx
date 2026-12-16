@@ -10,6 +10,9 @@ import { lookupBarcode, searchOnline } from '../lib/offClient';
 import { BARCODE_TEXT, lookupCodes, type ShortFormat } from '../lib/barcode';
 import { BRANDED_PRIVACY_SHORT, TYPING_PAUSE_MS, brandWaitMs, brandWaitState, brandedUnit, fromBranded, hasPieceWord, loadManifest, loadPiece, lookupBranded, pieceKey, type BrandedManifest, type BrandedRow } from '../lib/brandedFoods';
 import BarcodeScanner from './BarcodeScanner';
+import LabelPanel, { type LabelState } from './LabelPanel';
+import { readLabel } from '../lib/labelReader';
+import { scaleValues, type LabelKey, type LabelRead, type LabelValues } from '../lib/labelParser';
 import { hiddenLine, OFF_CREDIT, OFF_MESSAGES, OFF_NOTICE, OFF_WARNING, offSavedName, type OffProduct } from '../lib/offSearch';
 import { MEALS, validateFood, whole } from '../lib/nutrition';
 import { parseNum } from '../lib/units';
@@ -42,6 +45,13 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
   // Steady ID of the list food this entry came from (workflow 64): kept through renames and edits, cleared by an Open Food Facts pick.
   const [steadyId, setSteadyId] = useState(initial?.steadyId);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Label reader (workflow 66): the photo lives only in memory while this sheet is open; fields it was unsure of are marked.
+  const [label, setLabel] = useState<LabelState>();
+  const [unsure, setUnsure] = useState<LabelKey[]>([]);
+  const labelRun = useRef<AbortController | null>(null);
+  const stopLabel = () => { labelRun.current?.abort(); labelRun.current = null; };
+  useEffect(() => () => { if (label) URL.revokeObjectURL(label.url); }, [label?.url]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => stopLabel, []); // closing the sheet mid-read stops the reader
   // Recent foods (workflow 21) and My Foods (searchable here, workflow 46): read when the sheet opens; not used when editing.
   const lists = useLiveQuery(async () => {
     if (initial) return { mine: [], recent: [] };
@@ -57,6 +67,45 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
     setServingDesc(v.servingDesc);
     setNums({ kcal: String(Math.round(v.kcal)), proteinG: num(v.proteinG), carbsG: num(v.carbsG), fatG: num(v.fatG), fiberG: num(v.fiberG) });
     setErrors({});
+  };
+
+  // Fills the form from a label; marks stay as they are (set once per photo, cleared as fields are edited).
+  const showLabel = (v: LabelValues, servingDesc: string | undefined) => {
+    setServingDesc(servingDesc);
+    setNums({ kcal: num(v.kcal), proteinG: num(v.proteinG), carbsG: num(v.carbsG), fatG: num(v.fatG), fiberG: num(v.fiberG) });
+    setErrors({});
+  };
+  const onLabel = async (file: File) => {
+    stopLabel();
+    const run = new AbortController();
+    labelRun.current = run;
+    setLabel({ url: URL.createObjectURL(file), state: 'loading' });
+    // A new photo starts from a clean form: nothing from an earlier pick or label can be saved by mistake.
+    setUnsure([]);
+    setSteadyId(undefined);
+    setFavourite(true);
+    showLabel({}, undefined);
+    let read: LabelRead | null = null;
+    let failed: 'unread' | 'offline' = 'unread';
+    try {
+      read = await readLabel(file, (st) => !run.signal.aborted && setLabel((l) => l && { ...l, state: st }), run.signal);
+    } catch {
+      if (!navigator.onLine) failed = 'offline';
+    }
+    if (run.signal.aborted) return;
+    labelRun.current = null;
+    if (!read) return setLabel((l) => l && { ...l, state: failed });
+    setLabel((l) => l && { ...l, state: 'done', read, per: 'serving' });
+    setUnsure(read.unsure); // includes values no serving can have (parseLabel checks the bounds)
+    showLabel(read.values, read.servingText);
+  };
+  // Serving / 100 g: the label's own numbers, scaled (typed changes are replaced, as the amounts change).
+  const switchPer = (per: 'serving' | '100') => {
+    const r = label?.read;
+    if (!r) return;
+    setLabel({ ...label, per });
+    if (per === 'serving' || !r.servingG) showLabel(r.values, r.servingText);
+    else showLabel(scaleValues(r.values, 100 / r.servingG), `100 ${r.servingUnit ?? 'g'}`);
   };
 
   const values = (): FoodValues & { servings?: number } => ({
@@ -101,18 +150,20 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
       footer={<Button className="w-full" onClick={save}>Save{preview}</Button>}
     >
       <div className="space-y-4">
-        {!initial && <FoodSearch onPick={fill} recent={lists?.recent ?? []} mine={lists?.mine} onSaved={(f, n) => { fill(f, true, false); setServings(String(n)); }} />}
+        {!initial && <FoodSearch onPick={(v, n, o) => { stopLabel(); setLabel(undefined); setUnsure([]); fill(v, n, o); }} recent={lists?.recent ?? []} mine={lists?.mine} onSaved={(f, n) => { stopLabel(); setLabel(undefined); setUnsure([]); fill(f, true, false); setServings(String(n)); }} onLabel={onLabel} />}
+        {label && <LabelPanel label={label} values={{ kcal: parseNum(nums.kcal), proteinG: parseNum(nums.proteinG), carbsG: parseNum(nums.carbsG), fatG: parseNum(nums.fatG) }} onPer={switchPer} onClose={() => { stopLabel(); setLabel(undefined); setUnsure([]); }} />}
         <Field label="Name" htmlFor="fname" error={errors.name} hint={servingDesc ? `Per serving: ${servingDesc}` : undefined}>
-          <input id="fname" className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
+          <input id="fname" className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" placeholder={label?.state === 'done' ? 'Type a name' : undefined} />
         </Field>
         <div className="grid grid-cols-3 gap-2">
           {NUM_FIELDS.map((f) => (
             <div key={f.key}>
               <label htmlFor={`f-${f.key}`} className="mb-1 block text-[13px] font-medium whitespace-nowrap">{f.label}</label>
-              <input id={`f-${f.key}`} className={`${inputClass} px-2 ${errors[f.key] ? 'border-danger' : ''}`} inputMode="decimal" value={nums[f.key]} aria-invalid={!!errors[f.key]} onChange={(e) => { setNums({ ...nums, [f.key]: e.target.value }); setServingDesc(undefined); }} />
+              <input id={`f-${f.key}`} className={`${inputClass} px-2 ${errors[f.key] ? 'border-danger' : unsure.includes(f.key) ? 'border-2 border-[#b8742a] bg-[#fff6e6]' : ''}`} inputMode="decimal" value={nums[f.key]} aria-invalid={!!errors[f.key]} aria-describedby={unsure.includes(f.key) ? 'label-unsure' : undefined} onChange={(e) => { setNums({ ...nums, [f.key]: e.target.value }); setServingDesc(undefined); setUnsure((u) => u.filter((k) => k !== f.key)); }} />
             </div>
           ))}
         </div>
+        {unsure.length > 0 && <p id="label-unsure" className="-mt-2 text-sm text-pencil">Marked: the reader wasn't sure. Check against the photo.</p>}
         {NUM_FIELDS.some((f) => errors[f.key]) && <p role="alert" className="-mt-2 text-sm text-danger">Enter a number (0 or more) in each box. Fiber can be left empty.</p>}
         <div>
           <p className="mb-1 text-sm font-medium" id="servings-label">Servings</p>
@@ -169,7 +220,7 @@ type Online = { state: 'idle' } | { state: 'notice' } | { state: 'loading' } | {
  * then USDA brand, generic and restaurant foods, shown together once every list has answered.
  * "Search online" sends the words to Open Food Facts only when tapped. Picking a food and a portion fills the form.
  */
-function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValues, newPick: boolean, online: boolean) => void; recent: RecentFood[]; mine?: Food[]; onSaved: (f: FoodValues, servings: number) => void }) {
+function FoodSearch({ onPick, recent, mine, onSaved, onLabel }: { onPick: (v: PickedValues, newPick: boolean, online: boolean) => void; recent: RecentFood[]; mine?: Food[]; onSaved: (f: FoodValues, servings: number) => void; onLabel: (photo: File) => void }) {
   const [foods, setFoods] = useState<UsdaFood[]>();
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
@@ -360,6 +411,13 @@ function FoodSearch({ onPick, recent, mine, onSaved }: { onPick: (v: PickedValue
           <button type="button" onClick={startScan} disabled={scan.state === 'looking'} className="min-h-11 flex-none border-[1.5px] border-dashed border-pen px-3 text-lg disabled:opacity-60">
             {scan.state === 'looking' ? 'Looking…' : <>Scan<span className="sr-only"> barcode</span></>}
           </button>
+        )}
+        {!picked && scan.state !== 'notice' && (
+          // Label reader (workflow 66): take or pick a photo of a Nutrition Facts panel; it is read on this phone.
+          <label className="flex min-h-11 flex-none cursor-pointer items-center border-[1.5px] border-dashed border-pen px-3 text-lg focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-pen">
+            Label<span className="sr-only"> (read a nutrition label photo)</span>
+            <input type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onLabel(f); }} />
+          </label>
         )}
       </div>
       {!picked && scan.state === 'notice' && (

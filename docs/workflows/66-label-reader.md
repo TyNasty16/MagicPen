@@ -1,5 +1,5 @@
 # Workflow 66 — Nutrition-label reader
-Status: Draft
+Status: Built (16 Dec 2026, not yet online; approved by owner 16 Dec 2026; 6–8 MB download OK; discard photo; US labels only; mockup approved: separate "Label" button (B), check screen as shown)
 Milestone: Post-plan feature (owner request 16 Dec 2026, I-255, step 3 of the photo-macros path after workflows 63 to 65; not in PLAN.md §5; related to My Foods and the food-search scanner)
 
 ## Ideas considered
@@ -89,4 +89,15 @@ Photograph a US Nutrition Facts label, have the phone read the numbers, then che
 5. Read US labels only, or also two-column "per 100 g" labels? (US only / both)
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 16 Dec 2026 (download OK; discard photo; US labels only)
+
+## Build notes
+- Entry: a dashed "Label" button beside Scan, as in mockup B. It opens the phone's photo picker (take a photo or choose one). Hidden once a food is picked.
+- Reading (`src/lib/labelReader.ts`): Tesseract.js 7.0.0 with the English "fast" model, from Steady's own files in `public/tesseract/v7/` (versioned folder, licence notice beside them). `workerPath`, `corePath` and `langPath` all point there, with `workerBlobURL: false`; no CDN. The photo is scaled to at most 2000 px in memory, read, and never stored or sent. Only an in-memory link is shown while the sheet is open, then released.
+- Download, measured: about 3.5 MB on first use (code chunk 7 KB, worker 34 KB, one engine file 1.46 MB compressed, model 1.98 MB), smaller than the 6–8 MB in the plan. Not precached; a service-worker rule keeps the files once fetched, so later reads work offline. The note on first use says "Getting the label reader (about 3.5 MB, once)".
+- Browser safety rule (CSP): no change needed. The reader runs in a same-site worker file (allowed by `worker-src 'self'`). The page's safety rule is a meta tag, which does not apply inside the worker, so WebAssembly needs no new allowance. Checked on the production build: no CSP errors, no requests outside the site.
+- Text to numbers (`src/lib/labelParser.ts`, pure): calories (also when joined to "Amount per serving" or on the next line; skips "Calories from Fat" and the 2,000-calorie footnote), total fat, total carbohydrate, fiber and protein. Saturated and trans fat never count as fat. Fixes digit misreads (O/0, l/1, "Og"). Reads "1,200" as 1,200. Serving text and grams (or ml). A number without "g", "less than", or a value no serving can have is marked for a check. Each nutrient comes from its own first line only.
+- Check screen: the numbers fill the usual Log food form per serving, with chips for the label serving or 100 g, the photo above (tap to zoom), marked fields with a line explaining the marks, the calorie note when the numbers don't add up (15 %, at least 20 kcal), and "Save to My Foods" ticked. A new photo starts from a clean form. A failed read leaves the photo and empty fields, with "Couldn't read this label. Type the numbers from the photo." A new photo, a search pick, "Remove photo" or closing the sheet stops a read in progress.
+- Switching between serving and 100 g replaces typed changes with the label's numbers scaled (known; the amounts change).
+- Checks: tsc clean, all tests pass (new `labelParser.test.ts`: 8 label texts, 3 review cases, the calorie and bounds checks). Playwright on the production build (11/11): Label button present, a sample label read in about 1.1 s with all five numbers right, chips, the 100 g view (418 kcal), the calorie note after a wrong number, a failed second photo clears the numbers, save to My Foods, no outside requests, no errors. Not yet tried on a real iPhone camera photo (lighting, angle): see the follow-ups.
+- Code review (sonnet), fixed: a failed second read kept the first label's numbers; "1,200" read as 1.2; calories missed when joined to another line; a later footer line could stand in for fat; a second photo didn't stop the first read; no keyboard focus ring on the Label button.
