@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 16 Dec 2026 (change 66 opening) · Totals: 💡 248 · ✅ 124 · ⏭️ 61_
+_Last updated: 16 Dec 2026 (change 66 after-build) · Totals: 💡 251 · ✅ 125 · ⏭️ 61_
 
 ---
 
@@ -181,7 +181,6 @@ _Last updated: 16 Dec 2026 (change 66 opening) · Totals: 💡 248 · ✅ 124 ·
 | I-252 | If hosting ever moves to Cloudflare Pages, replace the script frame guard with a real `frame-ancestors` header (`_headers` file) | 51 after-build | Only if the repo must go private or hosting changes (see S-57). Removes the need for the script check. |
 | I-253 | Owner check: the installed home-screen app opens normally and a normal tab looks unchanged after the frame guard | 51 after-build | Scripted check covered tab and iframe only. Join the I-143 phone check. |
 | I-254 | Photo-assisted logging: keep a plate photo with the meal on the phone only (not in backups or reports), then pick foods from search | 52 opening | Recommended first step for the plate-photo request. Needs a photo size cap. |
-| I-255 | Nutrition label photo reader (on-device text reading) that fills protein, calories etc. to confirm and save into My Foods | 52 opening | Follow-up to I-254. Always confirm; a few MB lazy-loaded. |
 | I-256 | On-device dish recognizer (Food-101-style) suggesting foods from a plate photo | 52 opening | Large download, ~100 dishes, no portion size. Chosen and planned as change 52 (approved 10 Dec), then tabled by you the same day: the model is MIT, but its Food-101 training photos allow only scientific fair use. Plan kept in `docs/workflows/52-plate-photo-dish-guesser.md`. |
 | I-257 | "Same plate as last time" copy button for repeat meals | 52 opening | Cheap alternative to recognition. |
 | I-258 | Revisit plate recognition with Apple on-device tools in the App Store version | 52 opening | Not now. Cloud AI vision rejected unless owner changes the privacy rule. |
@@ -253,9 +252,13 @@ _Last updated: 16 Dec 2026 (change 66 opening) · Totals: 💡 248 · ✅ 124 ·
 | I-341 | Restaurant foods still offer only "1 serving" (417 of 421): look for sized rows (small / medium / large) in the same USDA data | 65 after-build | Measured in 65 opening; the restaurant path was left unchanged. Only from USDA data already shipped, nothing invented. |
 | I-342 | Hand-check the 7 foods still led by an odd measure and the new "as eaten, from 1 oz" wording | 65 after-build | Build output only lists them; a quick read of both shows if the wording is clear. Wording only, no medical text. |
 | I-343 | Label reader: when a barcode scan finds nothing, offer "scan the label instead" with the barcode kept on the new My Food | 66 opening | Pairs with I-202. Optional. |
-| I-344 | Label reader: calorie-math check (4P + 4C + 9F near calories) flags bad reads calmly; no auto-correct | 66 opening | Core safeguard of 66; listed so it is not lost. |
-| I-345 | Label reader: try it on 10 real pantry labels before shipping to see the true hit rate | 66 opening | Owner check; no cost. |
+| I-345 | Label reader: try it on 10 real pantry labels before relying on it, to see the true hit rate (include real iPhone camera photos: lighting, angle, curved packages) | 66 opening, 66 after-build | Owner check; no cost. Built and tested only on a sample image so far. |
 | I-346 | Label reader: later swap Tesseract for Apple Vision in the App Store version, behind the same parser | 66 opening | Parser written separately from the reader to allow this. |
+| I-347 | Label reader: optional crop and contrast step before reading (drag a box round the panel; a grey-and-sharpen pass) | 66 after-build | Helps glossy, tilted or busy photos. Stays in memory, photo still discarded. Do only if the real-label check (I-345) shows misses. |
+| I-348 | Label reader: two-column and "per 100 g" labels (owner chose US labels only for 66) | 66 after-build | Parser reads the first column only today. Show which column was used. Pairs with I-339. |
+| I-349 | Label reader: keep typed changes when switching between "serving" and "100 g" (today the label's numbers replace them) | 66 after-build | Known limit from 66. Small: keep a per-field "edited" flag. |
+| I-350 | Label reader: also read the barcode from the same photo and keep it on the new My Food | 66 after-build | Pairs with I-343 and I-202. Avoids a second scan. |
+| I-351 | Next photo-path step: pick B (quick repeats: same plate as last time, optional on-phone meal photo) or C (plate-photo guess, needs the on-phone vs cloud decision first) | 66 after-build | C touches the privacy and $0 rules; needs an owner decision before any plan. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
@@ -390,6 +393,7 @@ _Last updated: 16 Dec 2026 (change 66 opening) · Totals: 💡 248 · ✅ 124 ·
 | D-122 | Steady food list, first step: every built-in food has its own Steady ID (generic `g`, restaurant `r`, brand `u<barcode>` or `b<id>`), same search and order, same source tags; picked foods carry an optional `steadyId` (first half of I-319) | 63 opening, Owner request 13 Dec | Change 63 — live 13 Dec (PR #70). No `db.ts`, backup or log change. Generic file +15.4 KB gzipped, total food data under +0.1%; 576 tests pass; Playwright 5/5; review found no bugs. Deploy log: brand name pieces +4.6 KB, barcodes unchanged. |
 | D-123 | List grows from your foods, change 64: a built-in or brand food you save or log keeps its Steady ID (`steadyId`, optional, no database version change), so it shows once as Yours even if renamed; backups carry the ID and old backups restore unchanged (was I-325, I-328) | 63 after-build, 64 opening | Change 64 — live 14 Dec (PR #71). 581 tests pass; Playwright 4/4; review fixed a different list food with the same name overwriting the saved one. Logs never create My Foods (owner decision; I-326 skipped, S-61). |
 | D-124 | Standard portions (was I-322): each food's portion buttons ranked by everyday size (things you count, then kitchen measures, then odd ones such as cubic or linear inch), up to 5 kept, one kitchen measure always kept (cup preferred), labels tidied ("NFS" removed), repeats dropped; foods led by an odd measure 262 to 7, no food lost its "1 cup" | 63 opening, 65 opening, Owner request 14 Dec | Change 65 — live 16 Dec (PR #72). Build script only (`scripts/build-usda-foods.py`), no app code or database change; same 5,431 foods and IDs; gzip 148.0 to 139.5 KB; 585 tests pass; review found no bugs. "1 oz yields" shows as "as eaten, from 1 oz" (not "1 oz", which would mean 28 g). I-335 to I-338 were not part of it and stay open. |
+| D-125 | Nutrition-label reader (was I-255; also the calorie-math check, was I-344): a dashed "Label" button beside Scan opens the photo picker; the phone reads a US Nutrition Facts panel and fills calories, fat, carbs, fibre, protein per serving or per 100 g; unsure numbers marked, calm note when calories don't add up, photo shown above the form (tap to zoom), "Save to My Foods" ticked; failed read leaves the photo beside an empty form; photo never stored or sent | 52 opening, 66 opening, Owner request | Change 66 — built 16 Dec, not yet online. Tesseract.js 7.0.0 from Steady's own files, about 3.5 MB once, offline afterwards; no security-rule change needed; parser separate from reader. Playwright 11/11 on a sample label; tests pass; review fixed 6 bugs. Not yet tried on a real iPhone camera photo (I-345). I-343 and I-346 not part of it, stay open. |
 
 ## ⏭️ Skipped
 

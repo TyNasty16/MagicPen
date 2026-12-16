@@ -52,3 +52,19 @@
 3. May the CSP allow WebAssembly for this one feature?
 4. Keep the label photo on the phone, or discard after saving?
 5. US labels only, or also the two-column "per 100 g" labels?
+
+## After-build ideas — 2026-12-16
+
+**What landed:** a "Label" button beside Scan reads a US Nutrition Facts photo on the phone (Tesseract, about 3.5 MB once), fills the Log food form to check, flags numbers that don't add up, and discards the photo.
+
+### Improvements
+1. **Real-iPhone check (quick win, owner).** Only a sample image has been read so far. Try 10 pantry labels with the camera (glare, angle, curved cans) and note the hit rate (I-345).
+2. **Keep typed edits when switching serving / 100 g (quick win).** Today the switch puts the label's numbers back over anything typed. A small "edited" flag per field would stop that (I-349).
+3. **Crop and contrast before reading (follow-up).** Only if step 1 shows misses on glossy or tilted photos; a drag-box round the panel and a grey-and-sharpen pass, all in memory (I-347).
+4. **Two-column / per 100 g labels, and the barcode from the same photo (follow-ups).** The first widens what can be read; the second saves a second scan when a barcode lookup finds nothing (I-348, I-350, with I-343).
+5. **Next photo step.** B (same plate as last time) is small and safe. C (plate guess) first needs your decision on reading photos on the phone or in the cloud, which touches the privacy and $0 rules (I-351).
+
+### Felt off
+- The first scan shows "Getting the label reader (about 3.5 MB, once)" with no way to cancel; on mobile data that is a surprise worth a "Wi-Fi?" thought.
+- With no real-camera test, "reads in about 1.1 s" is a best case; the plan said 3–10 s, so expect slower on a phone.
+- The 15 % / 20 kcal calorie check is a judgement setting; it may nag on fibre-heavy or alcohol foods. Watch how often it fires in real use.
