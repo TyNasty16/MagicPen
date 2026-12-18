@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 18 Dec 2026 (change 68 closing) · Totals: 💡 257 · ✅ 127 · ⏭️ 61_
+_Last updated: 18 Dec 2026 (change 69 opening) · Totals: 💡 261 · ✅ 127 · ⏭️ 61_
 
 ---
 
@@ -265,6 +265,10 @@ _Last updated: 18 Dec 2026 (change 68 closing) · Totals: 💡 257 · ✅ 127 ·
 | I-359 | Show meal-photo count and size in Settings storage | 68 after-build | Deferred from change 68; helps judge the 60-photo cap. |
 | I-360 | Database-level tests for meal-photo pruning (add fake-indexeddb as a dev-only tool) | 68 after-build (review) | Not done in change 68; protects the delete-with-last-food and restore rules. |
 | I-361 | Let a plate card be hidden from Recent plates (long-press, "Not this one") | 68 after-build | Stops one-off meals cluttering the row. |
+| I-362 | Plate guess with your own Anthropic key (change 69): AI names foods and amounts, Steady's list computes the numbers, you check and edit before logging; opt-in, off by default; needs new CLAUDE.md privacy and cost wording | 69 opening | Recommended: hybrid, button in Log food sheet, Sonnet by default. Provider data retention still to verify. Details in `69-plate-guess-own-key.md`. |
+| I-363 | Settings counter "photos guessed this month" (count only) and a reminder to set a spend limit in the provider console | 69 opening | Optional. |
+| I-364 | Match the guess to your own past foods and Recent plates before the built-in list | 69 opening | Optional; better for usual meals. |
+| I-365 | Try 10 of your own plates on Haiku and Sonnet to pick the model; "Test my key" button that sends text only | 69 opening | Optional; settles the cost against accuracy choice. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
