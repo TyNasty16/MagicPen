@@ -1,5 +1,5 @@
 # Workflow 69 — Plate guess with your own key
-Status: Approved (owner, 18 Dec 2026; rule wording approved; unmatched foods show the AI's own estimate marked unverified; button in Log food only; model to be confirmed; mockup next)
+Status: Approved (owner, 18 Dec 2026; rule wording approved; unmatched foods show the AI's own estimate marked unverified; button in Log food only; model Sonnet 5.5 (`claude-sonnet-5-5`); mockup next)
 Milestone: Post-plan feature (owner request 18 Dec 2026, step C of the photo-macros path after workflows 63 to 68; not in PLAN.md §5; changes two product rules in CLAUDE.md)
 
 ## Ideas considered
