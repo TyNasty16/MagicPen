@@ -1,5 +1,5 @@
 # Workflow 65 — Standard portions
-Status: Built (16 Dec 2026, not yet online; approved by owner 16 Dec 2026; cap 5; tidy labels: yes; keep best oz-only measure: yes)
+Status: Live (16 Dec 2026, PR #72; approved by owner 16 Dec 2026; cap 5; tidy labels: yes; keep best oz-only measure: yes)
 Milestone: Post-plan feature (owner request 14 Dec 2026, "the next step toward photo macros"; follows workflows 63 and 64; not in PLAN.md §5; related to the built-in food list)
 
 ## Ideas considered

@@ -25,10 +25,17 @@ export default defineConfig({
       // The barcode reader (zxing chunk) is not precached: it loads on first scan, which needs a connection anyway (05c).
       // USDA Branded pieces (workflow 44) are never precached: each is kept once fetched, so a search done once works offline.
       // Piece paths carry the release date, so they never change; the small manifest checks the network first.
+      // The label reader (workflow 66: tesseract chunk and public/tesseract/ files, about 3.5 MB) is not precached either:
+      // it downloads on first use and is then kept, so later label reads work offline.
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,ico,webmanifest,json,woff2}'],
-        globIgnores: ['**/zxing-*.js', '**/data/branded/**'],
+        globIgnores: ['**/zxing-*.js', '**/data/branded/**', '**/tesseract/**', '**/tesseract-*.js'],
         runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && (url.pathname.includes('/tesseract/') || /\/assets\/tesseract-[^/]+\.js$/.test(url.pathname)),
+            handler: 'CacheFirst',
+            options: { cacheName: 'steady-label-reader', expiration: { maxEntries: 20, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+          },
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/data/branded/') && url.pathname.endsWith('/manifest.json'),
             handler: 'NetworkFirst',
@@ -60,8 +67,8 @@ export default defineConfig({
   ],
   build: {
     rollupOptions: {
-      // Keep the barcode reader in its own lazy chunk (named so the service worker can skip it).
-      output: { manualChunks: (id) => (id.includes('node_modules/@zxing/') ? 'zxing' : undefined) },
+      // Keep the barcode and label readers in their own lazy chunks (named so the service worker can skip them).
+      output: { manualChunks: (id) => (id.includes('node_modules/@zxing/') ? 'zxing' : id.includes('node_modules/tesseract.js') ? 'tesseract' : undefined) },
     },
   },
   test: { environment: 'node' },
