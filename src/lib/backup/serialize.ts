@@ -79,7 +79,7 @@ const ROW_CHECKS: Record<BackupTable, (r: Record<string, unknown>) => boolean> =
   measurements: (r) => id(r) && day(r, 'date') && MEASURES.every((k) => optNum(r, k, 0, 500)) && optNum(r, 'bodyFatPct', 0, 100),
   symptoms: (r) => id(r) && dateTime(r, 'datetime') && str(r, 'type') && Number.isInteger(r.severity) && num(r, 'severity', 1, 5) && optStr(r, 'notes'),
   foods: (r) => id(r) && food(r),
-  foodLog: (r) => id(r) && day(r, 'date') && food(r) && num(r, 'servings', 0, 1000) && optOneOf(r, 'meal', MEALS),
+  foodLog: (r) => id(r) && day(r, 'date') && food(r) && num(r, 'servings', 0, 1000) && optOneOf(r, 'meal', MEALS) && optStr(r, 'plateId'),
   water: (r) => id(r) && day(r, 'date') && num(r, 'ml', 0, 50_000),
   dayMarks: (r) => day(r, 'date') && r.kind === 'low-intake',
   appointments: (r) => id(r) && day(r, 'date') && optStr(r, 'who') && optStr(r, 'notes') && optStr(r, 'questions'),

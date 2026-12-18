@@ -1,6 +1,6 @@
 // Backup and restore, tying the pure modules to the phone's database and Dropbox (workflow 10a).
 import { afterRestore, beforeRestore } from '../milestoneCheck';
-import { db, SCHEMA_VERSION, UI_KEYS, type BackupState } from '../../db/db';
+import { db, pruneMealPhotos, SCHEMA_VERSION, UI_KEYS, type BackupState } from '../../db/db';
 import { deleteFile, downloadFile, DropboxError, listFiles, PKCE_KEY, refreshAccess, revoke, uploadFile, type DropboxFile } from './dropbox';
 import { BackupError, decryptBackup, decryptWithPassword, deriveKey, encryptBackup, keyFits, MAX_FILE_BYTES, PBKDF2_ITERATIONS, randomSalt, readHeader } from './format';
 import { BACKUP_TABLES, buildPayload, entryRows, fingerprint, validatePayload, type Payload, type Tables } from './serialize';
@@ -163,6 +163,7 @@ async function restoreTables(p: Payload): Promise<void> {
       if (p.tables[k].length) await db.table(k).bulkPut(p.tables[k]);
     }
   });
+  await pruneMealPhotos(); // meal photos aren't in backups: keep only those whose meal came back (workflow 68)
   for (const k of UI_KEYS) {
     try {
       if (p.prefs[k] !== undefined) localStorage.setItem(k, p.prefs[k]);

@@ -5,6 +5,7 @@ import type { DrugId } from '../lib/drugs';
 import { SHAKER_KEY, WATER_GLASS_KEY } from '../lib/shaker';
 import { removeFromLast } from '../lib/water';
 import { VISIT_DISMISS_KEY } from '../lib/appointments';
+import { MEAL_PHOTO_CAP, photosOverCap, plateKey } from '../lib/plates';
 
 /** The single profile record. All measurements metric. */
 export interface Profile {
@@ -110,6 +111,15 @@ export interface FoodLogEntry extends FoodValues {
   meal: Meal;
   servings: number;
   createdAt: string;
+  plateId?: string; // foods of one meal share it (workflow 68); not indexed, so no index change. Older entries group by day + meal.
+}
+
+/** A photo of a meal (workflow 68): on this phone only, never in a backup. `plateKey` is the plate's key (see lib/plates). */
+export interface MealPhoto {
+  id?: number;
+  plateKey: string;
+  blob: Blob;
+  createdAt: string;
 }
 
 /** Water drunk, in ml. `date` is YYYY-MM-DD. */
@@ -169,6 +179,7 @@ export const db = new Dexie('steady') as Dexie & {
   dayMarks: EntityTable<DayMark, 'date'>;
   appointments: EntityTable<Appointment, 'id'>;
   backupState: EntityTable<BackupState, 'id'>;
+  mealPhotos: EntityTable<MealPhoto, 'id'>;
 };
 
 // Keep every version declared: Dexie upgrades existing databases in place, so profile data is kept.
@@ -196,7 +207,12 @@ db.version(9).stores({
   profile: 'id', injections: '++id, datetime', weights: '++id, date', photos: '++id, weightId', measurements: '++id, date', symptoms: '++id, datetime',
   foods: '++id, name', foodLog: '++id, date', water: '++id, date', dayMarks: 'date', appointments: '++id, date', backupState: 'id',
 });
-export const SCHEMA_VERSION = 9;
+// v10 (workflow 68): meal photos, kept on this phone only (not in BACKUP_TABLES).
+db.version(10).stores({
+  profile: 'id', injections: '++id, datetime', weights: '++id, date', photos: '++id, weightId', measurements: '++id, date', symptoms: '++id, datetime',
+  foods: '++id, name', foodLog: '++id, date', water: '++id, date', dayMarks: 'date', appointments: '++id, date', backupState: 'id', mealPhotos: '++id, plateKey',
+});
+export const SCHEMA_VERSION = 10;
 
 export const getProfile = async (): Promise<Profile | null> => (await db.profile.get('me')) ?? null;
 
@@ -270,7 +286,46 @@ export const deleteFood = (id: number) => db.foods.delete(id);
 /** All food entries on or after a day (inclusive), oldest first. */
 export const listFoodLogSince = (fromDay: string) => db.foodLog.where('date').aboveOrEqual(fromDay).sortBy('date');
 export const saveFoodLog = (e: FoodLogEntry) => db.foodLog.put(e);
-export const deleteFoodLog = (id: number) => db.foodLog.delete(id);
+
+/** Removes a plate's photo once no food on that day belongs to the plate any more (workflow 68). Call inside a transaction on both tables. */
+async function dropOrphanPhoto(key: string, date: string): Promise<void> {
+  const left = (await db.foodLog.where('date').equals(date).toArray()).some((e) => plateKey(e) === key);
+  if (!left) await db.mealPhotos.where('plateKey').equals(key).delete();
+}
+/** Saves an edited entry; if it moved out of its plate and left it empty, the old plate's photo goes too. */
+export const saveFoodLogEdit = (e: FoodLogEntry, before: FoodLogEntry) =>
+  db.transaction('rw', db.foodLog, db.mealPhotos, async () => {
+    await db.foodLog.put(e);
+    if (plateKey(before) !== plateKey(e) || before.date !== e.date) await dropOrphanPhoto(plateKey(before), before.date);
+  });
+/** Deletes entries; a plate left with no foods loses its photo. */
+export const deleteFoodLogs = (ids: number[]) =>
+  db.transaction('rw', db.foodLog, db.mealPhotos, async () => {
+    const gone = (await db.foodLog.bulkGet(ids)).filter((e): e is FoodLogEntry => !!e);
+    await db.foodLog.bulkDelete(ids);
+    for (const e of gone) await dropOrphanPhoto(plateKey(e), e.date);
+  });
+export const deleteFoodLog = (id: number) => deleteFoodLogs([id]);
+/** Logs several entries at once (a plate again); returns their ids for Undo. */
+export const addFoodLogs = (entries: FoodLogEntry[]) => db.transaction('rw', db.foodLog, () => db.foodLog.bulkAdd(entries, { allKeys: true })) as Promise<number[]>;
+
+export const getMealPhoto = (key: string) => db.mealPhotos.where('plateKey').equals(key).first();
+/** After a restore: removes photos whose plate is no longer in the food log, so none can show on a different meal. */
+export const pruneMealPhotos = () =>
+  db.transaction('rw', db.foodLog, db.mealPhotos, async () => {
+    const keys = new Set((await db.foodLog.toArray()).map(plateKey));
+    const stale = ((await db.mealPhotos.orderBy('plateKey').uniqueKeys()) as string[]).filter((k) => !keys.has(k));
+    if (stale.length) await db.mealPhotos.where('plateKey').anyOf(stale).delete();
+  });
+/** Adds or replaces a plate's photo, then keeps only the newest 60, in one transaction. */
+export const saveMealPhoto = (key: string, blob: Blob) =>
+  db.transaction('rw', db.mealPhotos, async () => {
+    await db.mealPhotos.where('plateKey').equals(key).delete();
+    await db.mealPhotos.add({ plateKey: key, blob, createdAt: new Date().toISOString() });
+    const drop = photosOverCap((await db.mealPhotos.toCollection().primaryKeys()) as number[], MEAL_PHOTO_CAP);
+    if (drop.length) await db.mealPhotos.bulkDelete(drop);
+  });
+export const deleteMealPhoto = (key: string) => db.mealPhotos.where('plateKey').equals(key).delete();
 
 export const listWaterSince = (fromDay: string) => db.water.where('date').aboveOrEqual(fromDay).toArray();
 export const addWater = (date: string, ml: number) => db.water.add({ date, ml }); // returns the new entry's id (Undo, workflow 23)
@@ -308,12 +363,14 @@ export const saveAppointment = (a: Appointment) => db.appointments.put(a);
 export const deleteAppointment = (id: number) => db.appointments.delete(id);
 
 export const UI_KEYS = ['steady.helpShownOn', 'steady.alertsHidden', 'steady.alertsSeen', 'steady.offNoticeAck', 'steady.barcodeNoticeAck', 'steady.homeScreenTipDismissed', 'steady.homeRange'];
+/** The meal-photo note's "seen" mark (workflow 68): not backed up, as the photos aren't; Reset clears it. */
+export const MEAL_PHOTO_NOTE_KEY = 'steady.mealPhotoNoteAck';
 
 /** Deletes everything the owner has entered, in one transaction, then the saved screen preferences. */
 export async function resetAllData(): Promise<void> {
   await db.transaction('rw', db.tables, () => Promise.all(db.tables.map((t) => t.clear())));
   // UI_KEYS, plus the shaker's and water glass's memory and the visit card's dismissal (not backed up, but Reset clears them: workflows 16, 17, 23).
-  for (const k of [...UI_KEYS, SHAKER_KEY, WATER_GLASS_KEY, VISIT_DISMISS_KEY]) {
+  for (const k of [...UI_KEYS, SHAKER_KEY, WATER_GLASS_KEY, VISIT_DISMISS_KEY, MEAL_PHOTO_NOTE_KEY]) {
     try { localStorage.removeItem(k); } catch { /* storage blocked: nothing saved there */ }
   }
 }

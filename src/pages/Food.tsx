@@ -9,7 +9,7 @@ import { EmptyNote, HandCheck, KeyButton, LogNote, Tape } from '../components/jo
 import { BackIcon, ChevronIcon } from '../components/icons';
 import { Button } from '../components/ui';
 import {
-  addWater, deleteFood, deleteWater, removeWater, listDayMarksSince, listFoodLogSince, listFoods, listWaterSince, listWeights, saveFoodLog, setLowIntake,
+  addFoodLogs, deleteFoodLogs, MEAL_PHOTO_NOTE_KEY, addWater, deleteFood, deleteWater, removeWater, listDayMarksSince, listFoodLogSince, listFoods, listWaterSince, listWeights, saveFoodLog, setLowIntake,
   type Food as FoodRecord, type FoodLogEntry, type Profile,
 } from '../db/db';
 import { dayKey, fromDayKey, shortDate } from '../lib/dates';
@@ -22,6 +22,11 @@ import WaterGlass, { GlassDrawing, REST } from '../components/WaterGlass';
 import { usePour } from '../lib/usePour';
 import { bonusCupMl, waterAmount, waterStep, waterUnit } from '../lib/water';
 import { latestWeightKg } from '../lib/weight';
+import MealPhoto, { MEAL_PHOTO_NOTE } from '../components/MealPhoto';
+import { MEALS } from '../lib/nutrition';
+import { newPlateId, plateKey, relogEntries, type Plate } from '../lib/plates';
+
+const readNoteAck = () => { try { return localStorage.getItem(MEAL_PHOTO_NOTE_KEY) === '1'; } catch { return false; } };
 
 type Sheet = { kind: 'log' } | { kind: 'edit'; entry: FoodLogEntry } | { kind: 'favourites' };
 
@@ -39,6 +44,19 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
   const { pour, pending, done } = usePour(day === today);
   const heldRef = useRef<number>(); // the glass's last level, held while a pour is on its way (workflow 34)
   const [sheet, setSheet] = useState<Sheet | undefined>(startAdding ? { kind: 'log' } : undefined);
+  // Same plate again (workflow 68): the last plate logged, for Undo; the photo note shows once, after the first photo.
+  const [lastPlate, setLastPlate] = useState<{ tap: number; ids?: number[]; n: number; day?: string }>({ tap: 0, n: 0 });
+  const [photoNote, setPhotoNote] = useState(false);
+  const logPlate = (p: Plate) => {
+    setSheet(undefined);
+    const tap = Date.now();
+    setLastPlate({ tap, n: p.entries.length, day });
+    addFoodLogs(relogEntries(p, day, newPlateId(), new Date())).then(
+      (ids) => setLastPlate((l) => (l.tap === tap ? { ...l, ids } : l)),
+      () => setLastPlate((l) => (l.tap === tap ? { tap: 0, n: 0 } : l)), // nothing saved: no "Added" line
+    );
+  };
+  const photoAdded = () => { if (!readNoteAck()) setPhotoNote(true); };
   useEffect(() => {
     if (startAdding) clearAddParam();
   }, [startAdding]);
@@ -76,8 +94,19 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
   const pl = targets ? proteinLowDays(entries, marks.map((m) => m.date), targets.proteinG, now) : undefined;
   const note = pl ? proteinNote(pl.low, pl.logged) : null;
 
-  // Newest first, as a flat "Eaten today" list (owner, workflow 27c: no meal groups).
-  const eaten = [...dayEntries].sort((x, y) => (y.createdAt || '').localeCompare(x.createdAt || ''));
+  // Newest first (workflow 27c). Foods of one meal sit together under the meal's name, which holds its photo (workflow 68);
+  // foods with no meal stay as plain lines.
+  const newestFirst = [...dayEntries].sort((x, y) => (y.createdAt || '').localeCompare(x.createdAt || ''));
+  const eaten: ({ kind: 'meal'; key: string; label: string } | { kind: 'food'; e: FoodLogEntry })[] = [];
+  const placed = new Set<string>();
+  for (const e of newestFirst) {
+    if (e.meal === 'none') { eaten.push({ kind: 'food', e }); continue; }
+    const key = plateKey(e);
+    if (placed.has(key)) continue;
+    placed.add(key);
+    eaten.push({ kind: 'meal', key, label: MEALS.find((m) => m.id === e.meal)?.label ?? '' });
+    for (const x of newestFirst) if (x.meal !== 'none' && plateKey(x) === key) eaten.push({ kind: 'food', e: x });
+  }
   const proteinLevel = targets && targets.proteinG > 0 ? Math.min(1, totals.proteinG / targets.proteinG) : 0;
   const toGo = targets ? Math.max(0, targets.proteinG - Math.round(totals.proteinG)) : 0;
 
@@ -167,7 +196,15 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
           <EmptyNote doodle="plate" className="mt-2">{day === today ? 'an empty plate so far today' : 'nothing logged this day'}</EmptyNote>
         ) : (
           <ul className="mt-2">
-            {eaten.map((e) => {
+            {eaten.map((item) => {
+              if (item.kind === 'meal')
+                return (
+                  <li key={`m-${item.key}`} className="mt-2 flex min-h-11 items-center justify-between gap-2 font-bold first:mt-0">
+                    <span>{item.label}</span>
+                    <span className="flex items-center gap-2"><MealPhoto plateKey={item.key} label={`${item.label}, ${shortDate(fromDayKey(day))}`} onAdded={photoAdded} /></span>
+                  </li>
+                );
+              const e = item.e;
               const t = entryTotals(e);
               return (
                 <li key={e.id}>
@@ -181,6 +218,13 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
             })}
           </ul>
         )}
+        {photoNote && (
+          <div role="status" className="mt-2 border-l-[3px] border-[#b8742a] bg-[#fbf1dc] px-3 py-2 text-[15px]">
+            {MEAL_PHOTO_NOTE}{' '}
+            <button type="button" className="min-h-11 px-1 text-ink-blue underline" onClick={() => { try { localStorage.setItem(MEAL_PHOTO_NOTE_KEY, '1'); } catch { /* blocked: shows again next time */ } setPhotoNote(false); }}>OK</button>
+          </div>
+        )}
+        <UndoChip floating key={`plate-${day}`} tap={lastPlate.day === day ? lastPlate.tap : 0} text={`Added ${lastPlate.n} ${lastPlate.n === 1 ? 'food' : 'foods'}`} onUndo={() => { if (!lastPlate.ids) return false; void deleteFoodLogs(lastPlate.ids); setLastPlate({ tap: 0, n: 0 }); return true; }} />
         <div className="mt-3 grid grid-cols-2 gap-2.5">
           <button type="button" onClick={() => setSheet({ kind: 'log' })} className="min-h-11 bg-pen text-lg text-paper">+ log food</button>
           <button type="button" onClick={() => setSheet({ kind: 'favourites' })} className="min-h-11 border-[1.5px] border-dashed border-pen text-lg">my foods</button>
@@ -191,7 +235,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
         </label>
       </section>
 
-      {sheet?.kind === 'log' && <FoodSheet day={day} onDone={() => setSheet(undefined)} />}
+      {sheet?.kind === 'log' && <FoodSheet day={day} onDone={() => setSheet(undefined)} onPlate={logPlate} />}
       {sheet?.kind === 'edit' && <FoodSheet day={day} initial={sheet.entry} onDone={() => setSheet(undefined)} />}
       {sheet?.kind === 'favourites' && <MyFoods day={day} onDone={() => setSheet(undefined)} />}
     </div>
