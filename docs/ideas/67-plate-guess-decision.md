@@ -67,3 +67,7 @@ If you want a guess sooner, the next-best is **Option 3 as an opt-in switch, off
 3. Should the proxy (Option 4) be ruled out? (Recommended: yes.)
 4. Do you want the on-phone general model tried in the web app despite the size (Option 1), or wait for the App Store version?
 5. Take step B (same plate again, optional photo) next while you decide?
+
+## Owner decision — 18 Dec 2026
+- Plate guess: **option 3, cloud with the owner's own key on the phone** (opt-in, off by default, photo goes straight from the phone to the provider). This changes the product rules (photos leaving the phone, a third-party call, a small monthly cost), so it gets its own workflow with the exact CLAUDE.md rule change for the owner's approval before anything is built. Option 4 (proxy) is not chosen.
+- Step B (same plate again, plus an optional meal photo kept on the phone) is planned first, as change 68.
