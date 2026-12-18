@@ -41,3 +41,17 @@
 - Do not call the feature a "recommendation"; it only repeats what the owner ate.
 - Cost $0; no network.
 - Reset and "delete meal" must remove photos; Settings storage figure should count them.
+
+## After build (closing pass) — 18 Dec 2026
+
+**What landed:** a text-only "Recent plates" row in Log food (last 30 days, deduped, excluding the viewed day) that re-logs a whole meal in one tap with an "Added N foods · Undo" chip; Eaten today groups meals under headings; optional on-phone meal photo (720 px, newest 60 kept, never in backups).
+
+**Improvements and follow-ups**
+1. **Longer Undo (I-358).** 5 s is short for a tap you may only notice a moment later. Keep it until the next tap or about 10 s, and change the water Undo with it so they stay alike.
+2. **Photo count in Settings storage (I-359).** Shows how much room the photos take, so the 60-photo cap is not a surprise.
+3. **Database tests for photo pruning (I-360).** The delete-with-last-food and restore rules are only checked by hand. A dev-only fake-indexeddb would protect them.
+4. **Hide a plate from Recent plates (I-361).** A one-off restaurant meal can crowd the row; a long-press "Not this one" would clear it.
+
+**Still open from the opening pass:** named saved plates (I-356) and a servings nudge for a whole plate (I-357).
+
+**Felt off:** nothing found in the build notes. Worth checking on the real phone: that the meal heading does not make a day with many meals feel long, and that the one-time photo note wording reads calmly.
