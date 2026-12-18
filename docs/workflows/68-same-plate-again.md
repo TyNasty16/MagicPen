@@ -1,5 +1,5 @@
 # Workflow 68 — Same plate again
-Status: Built (18 Dec 2026; mockup approved, plate cards text only; review fixes applied). Not yet online.
+Status: Live (18 Dec 2026, PR #74; mockup approved, plate cards text only)
 Milestone: Post-plan feature (owner request 18 Dec 2026, step B of the photo-macros path after workflows 63 to 66; not in PLAN.md §5; related to Log food and Recent foods)
 
 ## Ideas considered
