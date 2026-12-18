@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 16 Dec 2026 (change 66 after-build) · Totals: 💡 251 · ✅ 125 · ⏭️ 61_
+_Last updated: 18 Dec 2026 (change 67 opening) · Totals: 💡 253 · ✅ 125 · ⏭️ 61_
 
 ---
 
@@ -259,6 +259,8 @@ _Last updated: 16 Dec 2026 (change 66 after-build) · Totals: 💡 251 · ✅ 12
 | I-349 | Label reader: keep typed changes when switching between "serving" and "100 g" (today the label's numbers replace them) | 66 after-build | Known limit from 66. Small: keep a per-field "edited" flag. |
 | I-350 | Label reader: also read the barcode from the same photo and keep it on the new My Food | 66 after-build | Pairs with I-343 and I-202. Avoids a second scan. |
 | I-351 | Next photo-path step: pick B (quick repeats: same plate as last time, optional on-phone meal photo) or C (plate-photo guess, needs the on-phone vs cloud decision first) | 66 after-build | C touches the privacy and $0 rules; needs an owner decision before any plan. |
+| I-352 | Plate-guess decision (change 67): options are on-phone general model in the web app, App Store on-device model later, cloud with your own key, cloud via proxy, keep tabled. Recommended: step B now, on-device model in the App Store version | 67 opening | Decision write-up only, `docs/ideas/67-plate-guess-decision.md`. Cloud needs a privacy and $0 rule change. Pairs with I-351. |
+| I-353 | Try a tiny on-phone general model on about 20 of your own plates to measure the real hit rate before committing | 67 opening | Optional; measure first. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
