@@ -1,5 +1,5 @@
 # Workflow 68 — Same plate again
-Status: Draft
+Status: Approved (owner, 18 Dec 2026; any meal size; photo button on the meal in Eaten today; unlabelled foods are not plates; mockup next)
 Milestone: Post-plan feature (owner request 18 Dec 2026, step B of the photo-macros path after workflows 63 to 66; not in PLAN.md §5; related to Log food and Recent foods)
 
 ## Ideas considered
@@ -75,4 +75,4 @@ Re-log a whole past meal in one tap from a "Recent plates" row in Log food, with
 - Approve the mockup once you see it? (yes / changes first)
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 18 Dec 2026 (any meal size; photo on the meal in Eaten today; no-meal foods left out)
