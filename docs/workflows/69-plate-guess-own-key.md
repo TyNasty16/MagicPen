@@ -1,5 +1,5 @@
 # Workflow 69 — Plate guess with your own key
-Status: Draft
+Status: Approved (owner, 18 Dec 2026; rule wording approved; unmatched foods show the AI's own estimate marked unverified; button in Log food only; model to be confirmed; mockup next)
 Milestone: Post-plan feature (owner request 18 Dec 2026, step C of the photo-macros path after workflows 63 to 68; not in PLAN.md §5; changes two product rules in CLAUDE.md)
 
 ## Ideas considered
@@ -19,20 +19,20 @@ Optionally take a photo of a meal, let an AI guess the foods and amounts, check 
 - First-use notice (like Open Food Facts): what is sent, to whom, that Anthropic's own retention rules apply (wording sourced after the retention check below), Cancel sends nothing.
 - "Guess" button in the Log food sheet beside Scan and Label: photo from the camera, resized (about 720 px, `src/lib/image.ts`), sent only on tap. Hidden when off or no key; disabled offline ("Needs a connection").
 - Model: the one the owner picks (question 1), set in code (no Settings control).
-- Call via the official `@anthropic-ai/sdk` (kept over a hand-written request, per Anthropic's guidance: typed errors and request shapes stay correct as the API changes), lazily loaded (dynamic import, only when Guess is tapped), `dangerouslyAllowBrowser: true`, structured output through `output_config.format` (JSON schema: list of food name, grams or standard portion, confidence word; no nutrition). One call per tap, no retries or loops, Cancel while waiting.
+- Call via the official `@anthropic-ai/sdk` (kept over a hand-written request, per Anthropic's guidance: typed errors and request shapes stay correct as the API changes), lazily loaded (dynamic import, only when Guess is tapped), `dangerouslyAllowBrowser: true`, structured output through `output_config.format` (JSON schema: list of food name, grams or standard portion, confidence word, and the AI's own per-food estimate of calories, protein, carbs and fat, used only when the food has no match in the list). One call per tap, no retries or loops, Cancel while waiting.
 - Check screen like the label reader: each guessed food is matched to the Steady food list (built-in USDA, standard portions, My Foods); macros are computed by the app; rows editable (swap match, change amount, delete, add by search) before "Log". Nothing logs by itself. Wording: "Guess, check before you log". No advice, no targets.
 - Failure handling: `stop_reason` refusal, bad key (401), rate limit or billing (429), offline, empty result ("Nothing found in this photo", search as the way forward). Plain messages, link to Settings.
 - CSP: `connect-src` adds `https://api.anthropic.com` only.
 
 ## Out of scope
-- AI-supplied calories or macros, or "AI estimate, unverified" numbers (approach C).
+- AI-supplied calories or macros for foods that match the list (the list's numbers always win).
 - "Guess" on a meal photo in Eaten today (D2); model comparison tooling; a guesses-this-month counter; "Test my key" button.
 - Other providers (OpenAI, Google); any server or proxy of ours.
 - Matching against Recent plates first; portion advice, dose logic, health claims.
 
 ## Steps
 1. **Retention check (before approval).** Done in part (18 Dec): Anthropic's "API and data retention" page says "Retained data is never used for model training without your express permission." The retention period itself is on Anthropic's commercial data-retention page (privacy.claude.com), which this session cannot open; the owner checks it there (link in "In plain English") before approving. The notice quotes the sourced wording.
-2. **Mockup (one).** Static HTML of: the Settings key screen, first-use notice, Guess button in Log food, check screen (including a "No match, search" row and the error notes). No Eaten-today placement. Send to the owner; wait for a yes or changes before any UI code.
+2. **Mockup (one).** Static HTML of: the Settings key screen, first-use notice, Guess button in Log food, check screen (including an "AI estimate, unverified" row for a food with no match, and the error notes). No Eaten-today placement. Send to the owner; wait for a yes or changes before any UI code.
 3. `src/lib/plateGuess.ts` and `src/lib/plateGuess.test.ts` (new): fixed instruction text, JSON schema, response parser (ignores anything outside the schema, handles refusal, empty), `matchGuessToFoods` (name to food-list row plus amount to grams or portion, no match returns "unmatched"), and get/set/remove key in `localStorage` under its own storage key.
 4. `src/db/db.ts`: add the key's storage key to the `resetAllData` clear list only (not `UI_KEYS`).
 5. `package.json`: add `@anthropic-ai/sdk`. `src/lib/plateGuessClient.ts` (new): lazy `import()` of the SDK, one `messages.create` call with the image and `output_config.format`, mapped errors, abort on Cancel.
@@ -48,7 +48,7 @@ Optionally take a photo of a meal, let an AI guess the foods and amounts, check 
 - Tapping Guess the first time shows the notice; Cancel sends nothing.
 - The request body holds only the resized photo and the fixed instruction text; no name, weight, dose or log data.
 - A mocked reply of "grilled chicken, 120 g; rice, 1 cup" shows two rows with macros from the Steady list; editing an amount changes the macros; "Log" adds the entries; leaving without Log adds nothing.
-- An unmatched food shows "No match, search" with no numbers.
+- An unmatched food shows the AI's own numbers, marked "AI estimate, unverified" (amber, like the label reader's unsure marks), with "search instead" to swap in a list food; a food that matches always uses the list's numbers.
 - Refusal, bad key, rate limit, offline and empty each show a plain message; no retry loop.
 - A backup payload contains no key; "Remove key" and "Reset all data" both clear it.
 - The request uses the model the owner chose (question 1).
@@ -95,4 +95,4 @@ Optionally take a photo of a meal, let an AI guess the foods and amounts, check 
 4. Approve the two rule wordings above, after you check the retention page?
 
 ## Approval
-- [ ] Approved by owner — date:
+- [x] Approved by owner — date: 18 Dec 2026 (rule wording approved; owner asked whether their Claude plan covers the API cost: it doesn't, the API is billed separately in Anthropic's Console)
