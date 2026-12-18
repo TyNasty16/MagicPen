@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 18 Dec 2026 (change 67 opening) · Totals: 💡 253 · ✅ 125 · ⏭️ 61_
+_Last updated: 18 Dec 2026 (change 68 opening) · Totals: 💡 257 · ✅ 125 · ⏭️ 61_
 
 ---
 
@@ -182,7 +182,7 @@ _Last updated: 18 Dec 2026 (change 67 opening) · Totals: 💡 253 · ✅ 125 ·
 | I-253 | Owner check: the installed home-screen app opens normally and a normal tab looks unchanged after the frame guard | 51 after-build | Scripted check covered tab and iframe only. Join the I-143 phone check. |
 | I-254 | Photo-assisted logging: keep a plate photo with the meal on the phone only (not in backups or reports), then pick foods from search | 52 opening | Recommended first step for the plate-photo request. Needs a photo size cap. |
 | I-256 | On-device dish recognizer (Food-101-style) suggesting foods from a plate photo | 52 opening | Large download, ~100 dishes, no portion size. Chosen and planned as change 52 (approved 10 Dec), then tabled by you the same day: the model is MIT, but its Food-101 training photos allow only scientific fair use. Plan kept in `docs/workflows/52-plate-photo-dish-guesser.md`. |
-| I-257 | "Same plate as last time" copy button for repeat meals | 52 opening | Cheap alternative to recognition. |
+| I-257 | "Same plate as last time" copy button for repeat meals | 52 opening, 68 opening | Cheap alternative to recognition. Planned as change 68 (see I-354). |
 | I-258 | Revisit plate recognition with Apple on-device tools in the App Store version | 52 opening | Not now. Cloud AI vision rejected unless owner changes the privacy rule. |
 | I-259 | "Looks like your usual" - the phone keeps a small numeric fingerprint of each photo-logged food and suggests your own closest past foods for a new photo | 53 opening | Personal, on-phone, you confirm. Needs a general image model; licence check first. Recommended after I-257 and I-254. You tabled change 53, 10 Dec. |
 | I-260 | Shared photo pool across many users that a model learns from | 53 opening | Needs server, accounts, storage, moderation, uploader consent. Breaks the on-phone, $0 and no-third-party rules; a different product. Not recommended. |
@@ -261,6 +261,10 @@ _Last updated: 18 Dec 2026 (change 67 opening) · Totals: 💡 253 · ✅ 125 ·
 | I-351 | Next photo-path step: pick B (quick repeats: same plate as last time, optional on-phone meal photo) or C (plate-photo guess, needs the on-phone vs cloud decision first) | 66 after-build | C touches the privacy and $0 rules; needs an owner decision before any plan. |
 | I-352 | Plate-guess decision (change 67): options are on-phone general model in the web app, App Store on-device model later, cloud with your own key, cloud via proxy, keep tabled. Recommended: step B now, on-device model in the App Store version | 67 opening | Decision write-up only, `docs/ideas/67-plate-guess-decision.md`. Cloud needs a privacy and $0 rule change. Pairs with I-351. |
 | I-353 | Try a tiny on-phone general model on about 20 of your own plates to measure the real hit rate before committing | 67 opening | Optional; measure first. |
+| I-354 | "Recent plates" row in Log food: one tap logs a whole past meal to today (needs an optional plate id on entries, no schema bump) | 68 opening | Recommended for change 68. Also the build of I-257. Write-up `docs/ideas/68-same-plate-again.md`. |
+| I-355 | Optional meal photo kept on the phone only, in a new table (schema v10), small size and ~60-photo cap | 68 opening | Same as I-254. Recommended as a second step; never in backups or reports. |
+| I-356 | Named saved plates ("Usual breakfast") with their own list | 68 opening | Bigger option; good base for a later cloud plate guess. |
+| I-357 | "Log again" on a past day's meal, with a one-tap servings nudge (x1.5) for the whole plate | 68 opening | Optional extra. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
