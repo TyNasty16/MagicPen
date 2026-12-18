@@ -78,6 +78,21 @@ Optionally take a photo of a meal, let an AI guess the foods and amounts, check 
 
 ## In plain English
 
+- **What you'd see:** A "Guess" button in the Log food sheet, next to Scan and Label. It is off by default. It appears only after you turn on Plate guess in Settings and paste your own key.
+- **What one Guess does:** You photograph a meal. The AI names the foods and rough amounts. Steady matches them to its own food list and works out the calories and macros. You check and edit the list, then tap Log. Nothing is logged by itself.
+- **What leaves the phone:** Only the one meal photo (shrunk) and a fixed instruction, sent to Anthropic, only when you tap Guess. Never your name, weight, doses or other health data. Your key never goes into a backup.
+- **Cost:** You pay Anthropic directly; Steady stays $0. Estimates for about 90 photos a month: Haiku 5.5 about $0.05, Sonnet 5.5 about $0.85, Opus 5.5 about $1.70. Set a monthly spend limit in the Anthropic console. Prices change, so these get rechecked before building.
+- **Privacy check you must do:** Anthropic's docs say your data is never used for training without your permission. How long they keep the photos is not confirmed here. Check at https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data before approving.
+- **Two written rules change (CLAUDE.md):**
+  - Data rule: adds that a meal photo and a fixed instruction go to Anthropic, only if you turn it on and tap Guess, using your own key. Nothing else about you leaves.
+  - Cost rule: "$0/month" becomes "Steady costs $0 to run; Plate guess is paid by you directly to the provider, expected under about $1 a month."
+- Nothing gets built until you approve, and you see a mockup first.
+
+**You need to decide**
+1. Which AI model: Haiku 5.5, Sonnet 5.5 (suggested), or Opus 5.5?
+2. A food with no match: left blank for you to search (suggested), or an AI-estimated number marked unverified?
+3. Guess button: Log food only (suggested), or also on the meal photo in Eaten today?
+4. Approve the two rule wordings above, after you check the retention page?
 
 ## Approval
 - [ ] Approved by owner — date:
