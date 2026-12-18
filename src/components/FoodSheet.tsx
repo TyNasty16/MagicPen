@@ -1,7 +1,7 @@
 import { HandCheck } from './journal';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { deleteFoodLog, listFoodLogSince, listFoods, saveFood, saveFoodLog, type Food, type FoodLogEntry, type FoodValues, type Meal } from '../db/db';
+import { deleteFoodLog, listFoodLogSince, listFoods, saveFood, saveFoodLog, saveFoodLogEdit, type Food, type FoodLogEntry, type FoodValues, type Meal } from '../db/db';
 import { addDays, dayKey } from '../lib/dates';
 import { recentFoods, RECENT_DAYS, type RecentFood } from '../lib/recentFoods';
 import { RESTAURANT_NOTE, fromUsda, loadFoods, pickValues, statesAmount, type Pickable, type PickedValues, type UsdaFood } from '../lib/foodSearch';
@@ -10,6 +10,8 @@ import { lookupBarcode, searchOnline } from '../lib/offClient';
 import { BARCODE_TEXT, lookupCodes, type ShortFormat } from '../lib/barcode';
 import { BRANDED_PRIVACY_SHORT, TYPING_PAUSE_MS, brandWaitMs, brandWaitState, brandedUnit, fromBranded, hasPieceWord, loadManifest, loadPiece, lookupBranded, pieceKey, type BrandedManifest, type BrandedRow } from '../lib/brandedFoods';
 import BarcodeScanner from './BarcodeScanner';
+import RecentPlates from './RecentPlates';
+import { PLATE_DAYS, plateIdFor, recentPlates, type Plate } from '../lib/plates';
 import LabelPanel, { type LabelState } from './LabelPanel';
 import { readLabel } from '../lib/labelReader';
 import { scaleValues, type LabelKey, type LabelRead, type LabelValues } from '../lib/labelParser';
@@ -33,7 +35,8 @@ const chip = (on: boolean) => `min-h-11 rounded-full border px-4 text-sm font-se
 const num = (n?: number) => (n === undefined ? '' : String(Math.round(n * 10) / 10));
 
 /** Log a food (with optional USDA search) or edit one log entry. */
-export default function FoodSheet({ day, initial, onDone }: { day: string; initial?: FoodLogEntry; onDone: () => void }) {
+/** `onPlate` (workflow 68): a tapped Recent plate; the caller logs it and closes the sheet. */
+export default function FoodSheet({ day, initial, onDone, onPlate }: { day: string; initial?: FoodLogEntry; onDone: () => void; onPlate?: (p: Plate) => void }) {
   const [name, setName] = useState(initial?.name ?? '');
   const [servingDesc, setServingDesc] = useState(initial?.servingDesc);
   const [nums, setNums] = useState<Record<NumKey, string>>({
@@ -54,9 +57,10 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
   useEffect(() => stopLabel, []); // closing the sheet mid-read stops the reader
   // Recent foods (workflow 21) and My Foods (searchable here, workflow 46): read when the sheet opens; not used when editing.
   const lists = useLiveQuery(async () => {
-    if (initial) return { mine: [], recent: [] };
+    if (initial) return { mine: [], recent: [], plates: [] };
     const mine = await listFoods();
-    return { mine, recent: recentFoods(await listFoodLogSince(dayKey(addDays(new Date(), -RECENT_DAYS))), mine) };
+    const logged = await listFoodLogSince(dayKey(addDays(new Date(), -RECENT_DAYS)));
+    return { mine, recent: recentFoods(logged, mine), plates: recentPlates(logged, dayKey(addDays(new Date(), -PLATE_DAYS)), day) };
   }, []);
 
   // A new pick fills the name; changing grams keeps whatever name is in the box. Online picks pre-tick My Foods.
@@ -126,7 +130,12 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
     if (Object.keys(e).length > 0) return;
     const { servings: s, ...rest } = v;
     const food = { ...rest, ...(steadyId ? { steadyId } : {}) };
-    await saveFoodLog({ ...food, ...(initial?.id ? { id: initial.id } : {}), date: initial?.date ?? day, meal, servings: s!, createdAt: initial?.createdAt ?? new Date().toISOString() });
+    const date = initial?.date ?? day;
+    // Foods logged into a meal join that meal's plate (workflow 68); an edit keeps its plate unless the meal changed.
+    const plateId = initial && initial.meal === meal ? initial.plateId : plateIdFor(await listFoodLogSince(date).then((l) => l.filter((x) => x.date === date)), date, meal, initial?.id);
+    const entry: FoodLogEntry = { ...food, ...(initial?.id ? { id: initial.id } : {}), date, meal, servings: s!, createdAt: initial?.createdAt ?? new Date().toISOString(), ...(plateId ? { plateId } : {}) };
+    if (initial?.id) await saveFoodLogEdit(entry, initial);
+    else await saveFoodLog(entry);
     if (favourite) await saveFood(food);
     onDone();
   };
@@ -150,7 +159,7 @@ export default function FoodSheet({ day, initial, onDone }: { day: string; initi
       footer={<Button className="w-full" onClick={save}>Save{preview}</Button>}
     >
       <div className="space-y-4">
-        {!initial && <FoodSearch onPick={(v, n, o) => { stopLabel(); setLabel(undefined); setUnsure([]); fill(v, n, o); }} recent={lists?.recent ?? []} mine={lists?.mine} onSaved={(f, n) => { stopLabel(); setLabel(undefined); setUnsure([]); fill(f, true, false); setServings(String(n)); }} onLabel={onLabel} />}
+        {!initial && <FoodSearch onPick={(v, n, o) => { stopLabel(); setLabel(undefined); setUnsure([]); fill(v, n, o); }} recent={lists?.recent ?? []} mine={lists?.mine} plates={onPlate && lists?.plates.length ? <RecentPlates plates={lists.plates} onPick={onPlate} /> : undefined} onSaved={(f, n) => { stopLabel(); setLabel(undefined); setUnsure([]); fill(f, true, false); setServings(String(n)); }} onLabel={onLabel} />}
         {label && <LabelPanel label={label} values={{ kcal: parseNum(nums.kcal), proteinG: parseNum(nums.proteinG), carbsG: parseNum(nums.carbsG), fatG: parseNum(nums.fatG) }} onPer={switchPer} onClose={() => { stopLabel(); setLabel(undefined); setUnsure([]); }} />}
         <Field label="Name" htmlFor="fname" error={errors.name} hint={servingDesc ? `Per serving: ${servingDesc}` : undefined}>
           <input id="fname" className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" placeholder={label?.state === 'done' ? 'Type a name' : undefined} />
@@ -220,7 +229,7 @@ type Online = { state: 'idle' } | { state: 'notice' } | { state: 'loading' } | {
  * then USDA brand, generic and restaurant foods, shown together once every list has answered.
  * "Search online" sends the words to Open Food Facts only when tapped. Picking a food and a portion fills the form.
  */
-function FoodSearch({ onPick, recent, mine, onSaved, onLabel }: { onPick: (v: PickedValues, newPick: boolean, online: boolean) => void; recent: RecentFood[]; mine?: Food[]; onSaved: (f: FoodValues, servings: number) => void; onLabel: (photo: File) => void }) {
+function FoodSearch({ onPick, recent, mine, onSaved, onLabel, plates }: { onPick: (v: PickedValues, newPick: boolean, online: boolean) => void; recent: RecentFood[]; mine?: Food[]; onSaved: (f: FoodValues, servings: number) => void; onLabel: (photo: File) => void; plates?: ReactNode }) {
   const [foods, setFoods] = useState<UsdaFood[]>();
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
@@ -433,6 +442,7 @@ function FoodSearch({ onPick, recent, mine, onSaved, onLabel }: { onPick: (v: Pi
       {scan.state === 'open' && <BarcodeScanner onCode={(c, f) => void onCode(c, f)} onClose={() => setScan({ state: 'idle' })} />}
       {failed && <p role="alert" className="mt-2 text-sm text-danger">The food list couldn’t load. You can still type the values below.</p>}
 
+      {!query && !picked && !recentUsed && plates}
       {recent.length > 0 && !query && !picked && !recentUsed && (
         <div className="mt-3">
           <p className="mb-1 text-sm font-medium" id="recent-label">Recent</p>

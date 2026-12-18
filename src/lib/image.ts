@@ -8,14 +8,14 @@ export function fitWithin(w: number, h: number, max = PHOTO_MAX_EDGE): { width: 
   return { width: Math.round(w * scale), height: Math.round(h * scale) };
 }
 
-/** Resizes an image file to a JPEG whose long edge is ≤ 1080px. Modern browsers apply the photo's rotation when drawing. */
-export async function resizeToJpeg(file: Blob, quality = 0.8): Promise<Blob> {
+/** Resizes an image file to a JPEG whose long edge is ≤ `maxEdge` (1080px unless given). Modern browsers apply the photo's rotation when drawing. */
+export async function resizeToJpeg(file: Blob, quality = 0.8, maxEdge = PHOTO_MAX_EDGE): Promise<Blob> {
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
     img.src = url;
     await img.decode();
-    const { width, height } = fitWithin(img.naturalWidth, img.naturalHeight);
+    const { width, height } = fitWithin(img.naturalWidth, img.naturalHeight, maxEdge);
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;

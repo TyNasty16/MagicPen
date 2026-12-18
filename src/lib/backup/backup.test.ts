@@ -55,6 +55,7 @@ describe('contents and validation', () => {
     const p = validatePayload({ format: 1, schemaVersion: 9, createdAt: 'x', tables: sample(), prefs: { 'steady.helpShownOn': '2026-11-27', other: 'dropped' } }, 9);
     expect(BACKUP_TABLES).not.toContain('photos');
     expect(BACKUP_TABLES).not.toContain('backupState');
+    expect(BACKUP_TABLES).not.toContain('mealPhotos'); // meal photos stay on the phone (workflow 68)
     expect(p.prefs).toEqual({ 'steady.helpShownOn': '2026-11-27' });
     expect(summarize(p)).toEqual({ injections: 1, weighIns: 1, measurements: 0, symptoms: 0, food: 1, appointments: 1, lastEntry: '2026-11-24' });
     expect(entryRows(sample())).toBe(4);
@@ -74,6 +75,14 @@ describe('contents and validation', () => {
     expect((p.tables.foodLog[0] as { steadyId?: string }).steadyId).toBe('u12345678905');
     expect(() => validatePayload({ format: 1, schemaVersion: 9, tables: sample() }, 9)).not.toThrow();
     expect(() => validatePayload({ format: 1, schemaVersion: 9, tables: { ...t, foods: [{ ...t.foods[0], steadyId: 42 }] } }, 9)).toThrow('unreadable');
+  });
+  it('keeps the plate id on log entries; a v9 backup restores into v10 (workflow 68)', () => {
+    const t = { ...sample(), foodLog: [{ ...sample().foodLog[0], plateId: 'pabc' }] };
+    const p = validatePayload({ format: 1, schemaVersion: 10, createdAt: 'x', tables: t }, 10);
+    expect((p.tables.foodLog[0] as { plateId?: string }).plateId).toBe('pabc');
+    expect(Object.keys(p.tables)).not.toContain('mealPhotos');
+    expect(() => validatePayload({ format: 1, schemaVersion: 9, tables: sample() }, 10)).not.toThrow();
+    expect(() => validatePayload({ format: 1, schemaVersion: 10, tables: { ...t, foodLog: [{ ...t.foodLog[0], plateId: 7 }] } }, 10)).toThrow('unreadable');
   });
   it('rejects a backup from a newer Steady', () => expect(() => validatePayload({ format: 1, schemaVersion: 10, tables: sample() }, 9)).toThrow('newer'));
   it('fingerprint changes when data changes', async () => {

@@ -1,5 +1,5 @@
 # Workflow 66 — Nutrition-label reader
-Status: Built (16 Dec 2026, not yet online; approved by owner 16 Dec 2026; 6–8 MB download OK; discard photo; US labels only; mockup approved: separate "Label" button (B), check screen as shown)
+Status: Live (18 Dec 2026, PR #73; approved by owner 16 Dec 2026; 6–8 MB download OK; discard photo; US labels only; mockup approved: separate "Label" button (B), check screen as shown)
 Milestone: Post-plan feature (owner request 16 Dec 2026, I-255, step 3 of the photo-macros path after workflows 63 to 65; not in PLAN.md §5; related to My Foods and the food-search scanner)
 
 ## Ideas considered
