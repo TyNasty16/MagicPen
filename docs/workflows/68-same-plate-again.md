@@ -63,7 +63,16 @@ Re-log a whole past meal in one tap from a "Recent plates" row in Log food, with
 - Plain-Language Explainer: summary for owner
 
 ## In plain English
-(Left blank — filled by the Plain-Language Explainer.)
+- **What you'll see:** In Log food, a new "Recent plates" row lists your meals from the last month, each with its foods and total calories.
+- **What one tap does:** Tap a meal and every food in it is added to the day you're viewing, at the same meal and amount. A message says "Added N foods, Undo". Undo removes exactly those foods.
+- **Optional meal photo:** You can attach a photo to a meal. It stays on your phone only and is never included in backups. Only the newest 60 are kept; adding more removes the oldest. Your phone can clear storage on its own, so a photo may disappear.
+- **Before any code:** You'll see a sketch (mockup) of the row, the Undo message and the photo controls. Nothing is built until you say yes.
+
+**You need to decide (answer each one):**
+- Show "Recent plates" only for meals with 2 or more foods? (yes / no)
+- Where should the add-photo button sit? (on the meal row / in the Log food sheet / both)
+- Should foods logged with no meal label count as one meal? (yes / no)
+- Approve the mockup once you see it? (yes / changes first)
 
 ## Approval
 - [ ] Approved by owner — date:
