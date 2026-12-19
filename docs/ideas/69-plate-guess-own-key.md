@@ -79,3 +79,6 @@ Replace the cost rule with: "The app costs $0/month to run. Plate guess, off by 
 3. Button in the Log food sheet only first, or also on Eaten today's meal photo now?
 4. When a food has no match in the list, may the AI offer its own number marked "unverified" (approach C), or must you search by hand?
 5. Is Claude the only provider, or do you want others kept open?
+
+## Owner decision — 19 Dec 2026
+Tabled before building. The owner doesn't want to put an API key into the app. The approved plan, the mockups (Settings with and without a key, the "How to get a key" guide, the one-time notice, the Guess button and the check screen) and the rule wording stay in `docs/workflows/69-plate-guess-own-key.md` for a later review. CLAUDE.md is unchanged. Note: the owner's Claude plan doesn't cover API use (separate Console billing). Possible later routes: Apple's on-phone tools in the App Store version (I-258), or a key-free option if one appears.

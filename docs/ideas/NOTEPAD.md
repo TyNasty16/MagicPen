@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 18 Dec 2026 (change 69 opening) · Totals: 💡 261 · ✅ 127 · ⏭️ 61_
+_Last updated: 19 Dec 2026 (change 69 tabled) · Totals: 💡 261 · ✅ 127 · ⏭️ 61_
 
 ---
 
@@ -256,7 +256,7 @@ _Last updated: 18 Dec 2026 (change 69 opening) · Totals: 💡 261 · ✅ 127 ·
 | I-348 | Label reader: two-column and "per 100 g" labels (owner chose US labels only for 66) | 66 after-build | Parser reads the first column only today. Show which column was used. Pairs with I-339. |
 | I-349 | Label reader: keep typed changes when switching between "serving" and "100 g" (today the label's numbers replace them) | 66 after-build | Known limit from 66. Small: keep a per-field "edited" flag. |
 | I-350 | Label reader: also read the barcode from the same photo and keep it on the new My Food | 66 after-build | Pairs with I-343 and I-202. Avoids a second scan. |
-| I-351 | Next photo-path step: pick B (quick repeats: same plate as last time, optional on-phone meal photo) or C (plate-photo guess, needs the on-phone vs cloud decision first) | 66 after-build | C touches the privacy and $0 rules; needs an owner decision before any plan. |
+| I-351 | Next photo-path step: pick B (quick repeats: same plate as last time, optional on-phone meal photo) or C (plate-photo guess, needs the on-phone vs cloud decision first) | 66 after-build | B built and live as change 68 (18 Dec). C planned as change 69, then tabled by you, 19 Dec (see I-362). |
 | I-352 | Plate-guess decision (change 67): options are on-phone general model in the web app, App Store on-device model later, cloud with your own key, cloud via proxy, keep tabled. Recommended: step B now, on-device model in the App Store version | 67 opening | Decision write-up only, `docs/ideas/67-plate-guess-decision.md`. Cloud needs a privacy and $0 rule change. Pairs with I-351. |
 | I-353 | Try a tiny on-phone general model on about 20 of your own plates to measure the real hit rate before committing | 67 opening | Optional; measure first. |
 | I-356 | Named saved plates ("Usual breakfast") with their own list | 68 opening | Bigger option; good base for a later cloud plate guess. |
@@ -265,7 +265,7 @@ _Last updated: 18 Dec 2026 (change 69 opening) · Totals: 💡 261 · ✅ 127 ·
 | I-359 | Show meal-photo count and size in Settings storage | 68 after-build | Deferred from change 68; helps judge the 60-photo cap. |
 | I-360 | Database-level tests for meal-photo pruning (add fake-indexeddb as a dev-only tool) | 68 after-build (review) | Not done in change 68; protects the delete-with-last-food and restore rules. |
 | I-361 | Let a plate card be hidden from Recent plates (long-press, "Not this one") | 68 after-build | Stops one-off meals cluttering the row. |
-| I-362 | Plate guess with your own Anthropic key (change 69): AI names foods and amounts, Steady's list computes the numbers, you check and edit before logging; opt-in, off by default; needs new CLAUDE.md privacy and cost wording | 69 opening | Recommended: hybrid, button in Log food sheet, Sonnet by default. Provider data retention still to verify. Details in `69-plate-guess-own-key.md`. |
+| I-362 | Plate guess with your own Anthropic key (change 69): AI names foods and amounts, Steady's list computes the numbers, you check and edit before logging; opt-in, off by default; needs new CLAUDE.md privacy and cost wording | 69 opening | Tabled by you, 19 Dec 2026: you don't want an API key in the app. Plan (approved 18 Dec), mockups and rule wording kept in workflow 69 for a later review. |
 | I-363 | Settings counter "photos guessed this month" (count only) and a reminder to set a spend limit in the provider console | 69 opening | Optional. |
 | I-364 | Match the guess to your own past foods and Recent plates before the built-in list | 69 opening | Optional; better for usual meals. |
 | I-365 | Try 10 of your own plates on Haiku and Sonnet to pick the model; "Test my key" button that sends text only | 69 opening | Optional; settles the cost against accuracy choice. |

@@ -1,5 +1,5 @@
 # Workflow 69 — Plate guess with your own key
-Status: Approved (owner, 18 Dec 2026; rule wording approved; unmatched foods show the AI's own estimate marked unverified; button in Log food only; model Sonnet 5.5 (`claude-sonnet-5-5`); mockup next)
+Status: Tabled (owner, 19 Dec 2026: "I still don't want to add the key into the app. Let's put this idea aside for now and review later." Plan was approved 18 Dec with Sonnet 5.5, AI estimate marked for unmatched foods, button in Log food only; mockup made incl. revised Settings with a "How to get a key" guide; nothing built, CLAUDE.md unchanged.)
 Milestone: Post-plan feature (owner request 18 Dec 2026, step C of the photo-macros path after workflows 63 to 68; not in PLAN.md §5; changes two product rules in CLAUDE.md)
 
 ## Ideas considered
