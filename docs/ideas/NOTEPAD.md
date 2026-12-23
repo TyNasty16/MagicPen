@@ -5,7 +5,7 @@ The Ideas agent adds new ideas here on every pass (status **Suggested**); when a
 
 **Status key:** 💡 Suggested (open) · ✅ Done · ⏭️ Skipped (with reason)
 
-_Last updated: 19 Dec 2026 (change 69 tabled) · Totals: 💡 261 · ✅ 127 · ⏭️ 61_
+_Last updated: 23 Dec 2026 (change 70 opening) · Totals: 💡 266 · ✅ 127 · ⏭️ 61_
 
 ---
 
@@ -269,6 +269,11 @@ _Last updated: 19 Dec 2026 (change 69 tabled) · Totals: 💡 261 · ✅ 127 · 
 | I-363 | Settings counter "photos guessed this month" (count only) and a reminder to set a spend limit in the provider console | 69 opening | Optional. |
 | I-364 | Match the guess to your own past foods and Recent plates before the built-in list | 69 opening | Optional; better for usual meals. |
 | I-365 | Try 10 of your own plates on Haiku and Sonnet to pick the model; "Test my key" button that sends text only | 69 opening | Optional; settles the cost against accuracy choice. |
+| I-366 | Speak or type what you ate; an on-phone parser turns it into foods; check screen before logging (keyboard dictation, no AI, no key) | 70 opening | Recommended approach A. Apple dictation privacy wording needs a cited source. |
+| I-367 | In-app mic button (Web Speech API) feeding the same parser | 70 opening | Later add-on; likely less reliable in the installed iPhone app. |
+| I-368 | Say a plate name ("same breakfast as yesterday") to fill from Recent plates | 70 opening | Optional; no parsing needed. |
+| I-369 | Learn your phrasing: remember a match you corrected ("my yoghurt") on the phone | 70 opening | Optional; stays on the device. |
+| I-370 | Confidence cue per line (clear / close / assumed portion) and "add to today's lunch" by voice | 70 opening | Optional. |
 | I-215 | Scheduled twice-yearly CI check that rebuilds branded data only when USDA publishes a new release | 44 opening | Keep the last good data if the download fails. |
 | I-216 | Later "download all branded foods" button (Wi-Fi, with size shown) | 44 opening | Owner deferred this on 6 Dec; revisit after seeing real piece sizes. |
 | I-195 | Let the owner choose how much the curve bends (gentle, medium or close) | 40 after-build, 5 Dec | Optional; medium is the default. |
