@@ -1,5 +1,5 @@
 # Workflow 70 — Speak what you ate
-Status: Built (24 Dec 2026; code review fixed; not yet online)
+Status: Live (24 Dec 2026, PR #76)
 Milestone: Post-plan feature (owner request 23 Dec 2026; not in PLAN.md §5; related to Log food, My Foods, Recent foods and the food list from workflows 63 to 65)
 
 ## Ideas considered
