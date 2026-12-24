@@ -13,6 +13,8 @@ import BarcodeScanner from './BarcodeScanner';
 import RecentPlates from './RecentPlates';
 import { PLATE_DAYS, plateIdFor, recentPlates, type Plate } from '../lib/plates';
 import LabelPanel, { type LabelState } from './LabelPanel';
+import SayPanel, { SayBox, findFoods, type SayPick } from './SayPanel';
+import type { OwnFood, SayResult } from '../lib/sayParser';
 import { readLabel } from '../lib/labelReader';
 import { scaleValues, type LabelKey, type LabelRead, type LabelValues } from '../lib/labelParser';
 import { hiddenLine, OFF_CREDIT, OFF_MESSAGES, OFF_NOTICE, OFF_WARNING, offSavedName, type OffProduct } from '../lib/offSearch';
@@ -36,7 +38,8 @@ const num = (n?: number) => (n === undefined ? '' : String(Math.round(n * 10) / 
 
 /** Log a food (with optional USDA search) or edit one log entry. */
 /** `onPlate` (workflow 68): a tapped Recent plate; the caller logs it and closes the sheet. */
-export default function FoodSheet({ day, initial, onDone, onPlate }: { day: string; initial?: FoodLogEntry; onDone: () => void; onPlate?: (p: Plate) => void }) {
+/** `onSay` (workflow 70): foods checked on the "Say it" screen; the caller logs them together and closes the sheet. */
+export default function FoodSheet({ day, initial, onDone, onPlate, onSay }: { day: string; initial?: FoodLogEntry; onDone: () => void; onPlate?: (p: Plate) => void; onSay?: (entries: FoodLogEntry[]) => void }) {
   const [name, setName] = useState(initial?.name ?? '');
   const [servingDesc, setServingDesc] = useState(initial?.servingDesc);
   const [nums, setNums] = useState<Record<NumKey, string>>({
@@ -62,6 +65,34 @@ export default function FoodSheet({ day, initial, onDone, onPlate }: { day: stri
     const logged = await listFoodLogSince(dayKey(addDays(new Date(), -RECENT_DAYS)));
     return { mine, recent: recentFoods(logged, mine), plates: recentPlates(logged, dayKey(addDays(new Date(), -PLATE_DAYS)), day) };
   }, []);
+
+  // "Say it" (workflow 70): the sentence stays only while this sheet is open (owner decision: not saved with the foods).
+  const [sayText, setSayText] = useState('');
+  const [say, setSay] = useState<SayResult & { foods: UsdaFood[]; text: string }>();
+  const sayDraft = useRef<SayResult & { foods: UsdaFood[]; text: string }>(undefined); // edits kept through Back while the sentence is unchanged
+  const sayLogged = useRef(false);
+  const [sayBusy, setSayBusy] = useState(false);
+  const [sayError, setSayError] = useState<string>();
+  const own: OwnFood[] = [...(lists?.mine ?? []), ...(lists?.recent ?? [])].map(({ name, servingDesc, kcal, proteinG, carbsG, fatG, fiberG, steadyId }) => ({ name, servingDesc, kcal, proteinG, carbsG, fatG, fiberG, ...(steadyId ? { steadyId } : {}) }));
+  const findSaid = async () => {
+    setSayBusy(true);
+    setSayError(undefined);
+    try {
+      const d = sayDraft.current;
+      setSay(d && d.text === sayText ? d : { ...(await findFoods(sayText, own)), text: sayText });
+    } catch {
+      setSayError("The food list couldn't load. Check your connection once, then try again.");
+    } finally {
+      setSayBusy(false);
+    }
+  };
+  const logSaid = async (picks: SayPick[], m: Meal) => {
+    if (sayLogged.current) return;
+    sayLogged.current = true;
+    const plateId = m === 'none' ? undefined : plateIdFor(await listFoodLogSince(day).then((l) => l.filter((x) => x.date === day)), day, m);
+    const now = new Date().toISOString();
+    onSay?.(picks.map(({ values, servings: n }) => ({ ...values, date: day, meal: m, servings: n, createdAt: now, ...(plateId ? { plateId } : {}) })));
+  };
 
   // A new pick fills the name; changing grams keeps whatever name is in the box. Online picks pre-tick My Foods.
   const fill = (v: PickedValues, newPick: boolean, online: boolean) => {
@@ -152,6 +183,8 @@ export default function FoodSheet({ day, initial, onDone, onPlate }: { day: stri
   const k = parseNum(nums.kcal);
   const preview = p !== undefined && k !== undefined && s > 0 ? ` · ${whole(p * s)} g protein · ${whole(k * s)} kcal` : '';
 
+  if (say) return <SayPanel text={say.text} foods={say.foods} own={own} initial={say.lines} meal={say.meal} onBack={(lines, m) => { sayDraft.current = { ...say, lines, meal: m }; setSay(undefined); }} onLog={(p, m) => void logSaid(p, m)} />;
+
   return (
     <BottomSheet
       title={initial ? 'Edit food' : 'Log food'}
@@ -159,6 +192,7 @@ export default function FoodSheet({ day, initial, onDone, onPlate }: { day: stri
       footer={<Button className="w-full" onClick={save}>Save{preview}</Button>}
     >
       <div className="space-y-4">
+        {!initial && onSay && <SayBox text={sayText} onText={setSayText} onFind={() => void findSaid()} busy={sayBusy} error={sayError} />}
         {!initial && <FoodSearch onPick={(v, n, o) => { stopLabel(); setLabel(undefined); setUnsure([]); fill(v, n, o); }} recent={lists?.recent ?? []} mine={lists?.mine} plates={onPlate && lists?.plates.length ? <RecentPlates plates={lists.plates} onPick={onPlate} /> : undefined} onSaved={(f, n) => { stopLabel(); setLabel(undefined); setUnsure([]); fill(f, true, false); setServings(String(n)); }} onLabel={onLabel} />}
         {label && <LabelPanel label={label} values={{ kcal: parseNum(nums.kcal), proteinG: parseNum(nums.proteinG), carbsG: parseNum(nums.carbsG), fatG: parseNum(nums.fatG) }} onPer={switchPer} onClose={() => { stopLabel(); setLabel(undefined); setUnsure([]); }} />}
         <Field label="Name" htmlFor="fname" error={errors.name} hint={servingDesc ? `Per serving: ${servingDesc}` : undefined}>

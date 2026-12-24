@@ -47,15 +47,17 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
   // Same plate again (workflow 68): the last plate logged, for Undo; the photo note shows once, after the first photo.
   const [lastPlate, setLastPlate] = useState<{ tap: number; ids?: number[]; n: number; day?: string }>({ tap: 0, n: 0 });
   const [photoNote, setPhotoNote] = useState(false);
-  const logPlate = (p: Plate) => {
+  // A Recent plate (workflow 68) or the foods checked on "Say it" (workflow 70): logged together, with one Undo.
+  const logMany = (entries: FoodLogEntry[]) => {
     setSheet(undefined);
     const tap = Date.now();
-    setLastPlate({ tap, n: p.entries.length, day });
-    addFoodLogs(relogEntries(p, day, newPlateId(), new Date())).then(
+    setLastPlate({ tap, n: entries.length, day });
+    addFoodLogs(entries).then(
       (ids) => setLastPlate((l) => (l.tap === tap ? { ...l, ids } : l)),
       () => setLastPlate((l) => (l.tap === tap ? { tap: 0, n: 0 } : l)), // nothing saved: no "Added" line
     );
   };
+  const logPlate = (p: Plate) => logMany(relogEntries(p, day, newPlateId(), new Date()));
   const photoAdded = () => { if (!readNoteAck()) setPhotoNote(true); };
   useEffect(() => {
     if (startAdding) clearAddParam();
@@ -235,7 +237,7 @@ export default function Food({ profile, backHref, startAdding }: { profile: Prof
         </label>
       </section>
 
-      {sheet?.kind === 'log' && <FoodSheet day={day} onDone={() => setSheet(undefined)} onPlate={logPlate} />}
+      {sheet?.kind === 'log' && <FoodSheet day={day} onDone={() => setSheet(undefined)} onPlate={logPlate} onSay={logMany} />}
       {sheet?.kind === 'edit' && <FoodSheet day={day} initial={sheet.entry} onDone={() => setSheet(undefined)} />}
       {sheet?.kind === 'favourites' && <MyFoods day={day} onDone={() => setSheet(undefined)} />}
     </div>
