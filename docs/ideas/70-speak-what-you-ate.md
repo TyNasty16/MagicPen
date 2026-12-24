@@ -79,3 +79,21 @@
 3. Keep the sentence you said (text only, on the phone) so you can see it later, or throw it away after logging?
 4. Should "yesterday" and other dates be in version one or later?
 5. Where should it live: a "Say it" button next to Scan, Label in Log food?
+
+## After-build ideas — 24 Dec 2026
+
+**What landed.** A "Say it" box at the top of Log food: dictate or type, check the matched foods on your phone, then "Log N foods" with Undo (not yet online).
+
+**Quick wins**
+1. Keep the Undo chip clear of the milestone stamp. On a fresh day a stamp such as "Nice start" covers it for its 5 seconds, which also affects Recent plates (I-371).
+2. Reword "assumed", for example "usual size, check". "An apple" or "a coffee" shows it only because no size was said (I-373).
+3. Add the short note about Apple's keyboard dictation. The plan included it, but only the "Use the 🎙 key" hint shipped. Needs sourced wording (I-375).
+
+**Follow-ups**
+1. Grow the short spoken-name table from real misses (I-372), or learn from your swaps (I-369). Common words would then land on the right food.
+2. Keep your line edits when you go back and change the sentence, re-reading only the changed parts (I-374).
+3. In the iPhone session you agreed to (I-143), dictate three real meals, check the lines, log and Undo.
+
+**What felt off** (from reading the code, not from a phone)
+- The check screen's footnote says "assumed" means no amount was said. It is also shown when the unit fits no portion, or the number is implausibly high.
+- The plan's heading was "Is this what you ate?", but the screen says "Check foods". Fine if the mockup you approved said so.
